@@ -11,6 +11,8 @@ API HUB 제약: 요청당 키워드 그룹 5개, 그룹당 키워드 5개, 월 5
   python3 collect_datalab.py --groups 02_검색어_묶음.csv --env .env --out 검색량_수집 --pilot "강남,연남,망원,합정,문래"
   python3 collect_datalab.py --groups 02_검색어_묶음.csv --env .env --out 검색량_수집 --anchor-root 연남
   ... --mock  : API 없이 가짜 응답으로 전체 흐름 시험
+  ... --time-unit week --ages 3,4,5,6 : 주 단위, 19~39세만 (데이터랩 연령 코드 3=19~24, 4=25~29, 5=30~34, 6=35~39)
+      주 단위 출력은 파일 이름이 '주별', 기간 열 이름이 'period'다 (월 단위 출력은 그대로)
 """
 import argparse, json, os, sys, time, random
 import urllib.request, urllib.error
@@ -97,11 +99,21 @@ def main():
     ap.add_argument("--sleep", type=float, default=0.2)
     ap.add_argument("--anchor-root", default="", help="기준으로 쓸 묶음의 뿌리. 그 묶음의 첫 조각(검색어 5개)이 기준이 된다")
     ap.add_argument("--pilot", default="", help="기준 후보 뿌리(쉼표, 최대 5개): 첫 조각끼리 한 번 비교하고 끝냄")
+    ap.add_argument("--time-unit", default="month", choices=["month", "week", "date"])
+    ap.add_argument("--ages", default="", help="데이터랩 연령 코드(쉼표). 비우면 전 연령")
     a = ap.parse_args()
+    EXTRA = {"ages": [x.strip() for x in a.ages.split(",") if x.strip()]} if a.ages else {}
+    LABEL, PCOL = {"month": ("월별", "month"), "week": ("주별", "period"), "date": ("일별", "period")}[a.time_unit]
 
     g = pd.read_csv(a.groups, encoding="utf-8-sig")
     g["kw"] = g.keywords.str.split(r"\s*\|\s*")
-    months = pd.date_range(a.start, a.end, freq="MS").strftime("%Y-%m-%d").tolist()
+    if a.time_unit == "month":
+        months = pd.date_range(a.start, a.end, freq="MS").strftime("%Y-%m-%d").tolist()
+    elif a.time_unit == "week":   # 데이터랩 주 구간은 월요일 시작이고, 시작일이 든 주의 월요일로 표시된다
+        s0 = pd.Timestamp(a.start); s0 = s0 - pd.Timedelta(days=s0.weekday())
+        months = pd.date_range(s0, a.end, freq="W-MON").strftime("%Y-%m-%d").tolist()
+    else:
+        months = pd.date_range(a.start, a.end, freq="D").strftime("%Y-%m-%d").tolist()
     os.makedirs(os.path.join(a.out, "raw"), exist_ok=True)
     env = {}
     def ask(body):  # 키는 실제로 요청할 때만 읽는다 (이미 받은 요청만 있으면 .env 없이 다시 계산 가능)
@@ -114,10 +126,12 @@ def main():
 
     if a.pilot:
         roots = [r.strip() for r in a.pilot.split(",") if r.strip()][:5]
-        body = {"startDate": a.start, "endDate": a.end, "timeUnit": "month",
+        body = {"startDate": a.start, "endDate": a.end, "timeUnit": a.time_unit, **EXTRA,
                 "keywordGroups": [{"groupName": r, "keywords": first_chunk(r)} for r in roots]}
         res = ask(body)
         json.dump({"request": body, "response": res}, open(os.path.join(a.out, "pilot.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        got = sorted({d["period"] for r in res["results"] for d in r["data"]})
+        print(f"응답 기간 {len(got)}개 ({got[:2]} ... {got[-1:]}), 예상 축 {len(months)}개, 축에 없는 기간 {len(set(got) - set(months))}개")
         print("후보 | 평균 | 최소 | 0인 달 | 변동계수 | 검색어")
         for r in res["results"]:
             v = series_of(r, months)
@@ -139,7 +153,7 @@ def main():
         fp = os.path.join(a.out, "raw", f"batch_{bi:04d}.json")
         if os.path.exists(fp):
             continue
-        body = {"startDate": a.start, "endDate": a.end, "timeUnit": "month",
+        body = {"startDate": a.start, "endDate": a.end, "timeUnit": a.time_unit, **EXTRA,
                 "keywordGroups": [anchor] + [{"groupName": uid, "keywords": kws} for uid, _, kws in b]}
         res = ask(body)
         json.dump({"request": body, "response": res}, open(fp, "w", encoding="utf-8"), ensure_ascii=False)
@@ -163,16 +177,17 @@ def main():
     k = {bi: ref.sum() / anc[bi].sum() for bi in anc}
     base = ref[[i for i, m in enumerate(months) if m.startswith("2022")]].mean()
     shape_corr = min(np.corrcoef(ref, anc[bi])[0, 1] for bi in anc)
-    unit_idx = pd.DataFrame([(unit_group[u], u, m[:7], x * k[bi] / base * 100, x, bi)
+    pkey = (lambda m: m[:7]) if a.time_unit == "month" else (lambda m: m)
+    unit_idx = pd.DataFrame([(unit_group[u], u, pkey(m), x * k[bi] / base * 100, x, bi)
                              for bi, u, v in val for m, x in zip(months, v)],
-                            columns=["keyword_group_id", "unit", "month", "index", "ratio", "batch"])
-    unit_idx.round(5).to_csv(os.path.join(a.out, "검색량_조각별_월별.csv"), index=False, encoding="utf-8-sig")
-    grp = unit_idx.groupby(["keyword_group_id", "month"])["index"].sum().reset_index()
+                            columns=["keyword_group_id", "unit", PCOL, "index", "ratio", "batch"])
+    unit_idx.round(5).to_csv(os.path.join(a.out, f"검색량_조각별_{LABEL}.csv"), index=False, encoding="utf-8-sig")
+    grp = unit_idx.groupby(["keyword_group_id", PCOL])["index"].sum().reset_index()
     grp = grp.merge(g[["keyword_group_id", "root"]], on="keyword_group_id", how="left")
-    grp[["keyword_group_id", "root", "month", "index"]].round(5).to_csv(
-        os.path.join(a.out, "검색량_묶음별_월별.csv"), index=False, encoding="utf-8-sig")
-    pd.DataFrame({"month": [m[:7] for m in months], "anchor_index": ref / base * 100,
-                  "anchor": " | ".join(anchor["keywords"])}).to_csv(os.path.join(a.out, "기준묶음_월별.csv"), index=False, encoding="utf-8-sig")
+    grp[["keyword_group_id", "root", PCOL, "index"]].round(5).to_csv(
+        os.path.join(a.out, f"검색량_묶음별_{LABEL}.csv"), index=False, encoding="utf-8-sig")
+    pd.DataFrame({PCOL: [pkey(m) for m in months], "anchor_index": ref / base * 100,
+                  "anchor": " | ".join(anchor["keywords"])}).to_csv(os.path.join(a.out, f"기준묶음_{LABEL}.csv"), index=False, encoding="utf-8-sig")
     print(f"저장: 묶음 {grp.keyword_group_id.nunique()}개 x {len(months)}개월. 요청 간 배율 {min(k.values()):.3f}~{max(k.values()):.3f}, "
           f"기준 조각 모양 상관 최소 {shape_corr:.4f}", flush=True)
 
