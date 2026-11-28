@@ -61,3 +61,5 @@ time,step,git,spec_version,plan,seed,note,extra
 2026-11-16 14:36:07,gt/02g_placebo,3160623,,gt_midterm,42,rows=329628; sec=1673,
 2026-11-16 14:36:09,gt/02g_placebo,3160623,,gt_midterm,42,rows=329628; sec=1675,
 2026-11-16 14:36:16,gt/03g_placebo_eval,3160623,,gt_midterm,42,s13 placebo d0427=0.29,
+2026-11-28 21:55:00,dl/heat_dl.run daily_jan_did,aa28e88,,gt_midterm,42,DL 1차 linear·mlp·gru·lstm (seed 42~44),mean4 gru=10.18 mlp=10.24 linear=10.18 lstm=10.49; ref ridge=9.94 arima_blend=10.98
+2026-11-28 21:55:00,dl/heat_dl.run legacy --mask-train,aa28e88,,gt_midterm,42,DL 1차 linear·mlp·gru·lstm (seed 42~44),mean4 mlp=11.18 gru=11.31; ref lgbm=11.60 arima_blend=11.67

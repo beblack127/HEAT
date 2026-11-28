@@ -1,0 +1,614 @@
+{
+ "correction": "daily_jan_did",
+ "factor_at_origins": {
+  "2024-10-27": {
+   "summer2024": {
+    "growth": 0.9914031883607122,
+    "monthly": {
+     "2024-08": 1.6798021933426648,
+     "2024-09": 1.432832435689543,
+     "2024-10": 1.4661287723187781
+    },
+    "before_days": 56,
+    "after_days": 0,
+    "inside_days": 81,
+    "district_median": 0.8512254341249936,
+    "district_p05": 0.6994028549278034,
+    "district_p95": 1.1628037801319893
+   },
+   "jan2025": null,
+   "spring2025": null
+  },
+  "2025-01-26": {
+   "summer2024": {
+    "growth": 0.9914031883607122,
+    "monthly": {
+     "2024-08": 1.6798021933426648,
+     "2024-09": 1.432832435689543,
+     "2024-10": 1.4645233661459918
+    },
+    "before_days": 56,
+    "after_days": 56,
+    "inside_days": 85,
+    "district_median": 0.8378600929407651,
+    "district_p05": 0.7113602842674779,
+    "district_p95": 1.1400266138463875
+   },
+   "jan2025": {
+    "growth": 1.0309980877839857,
+    "monthly": {
+     "2025-01": 1.158058289241942
+    },
+    "before_days": 56,
+    "after_days": 0,
+    "inside_days": 26,
+    "district_median": 0.9003179569396587,
+    "district_p05": 0.8325932714735784,
+    "district_p95": 1.1705494390424187
+   },
+   "spring2025": null
+  },
+  "2025-04-27": {
+   "summer2024": {
+    "growth": 0.9914031883607122,
+    "monthly": {
+     "2024-08": 1.6798021933426648,
+     "2024-09": 1.432832435689543,
+     "2024-10": 1.4645233661459918
+    },
+    "before_days": 56,
+    "after_days": 56,
+    "inside_days": 85,
+    "district_median": 0.8378600929407651,
+    "district_p05": 0.7113602842674779,
+    "district_p95": 1.1400266138463875
+   },
+   "jan2025": {
+    "growth": 1.0309980877839857,
+    "monthly": {
+     "2025-01": 1.1513211359930307
+    },
+    "before_days": 56,
+    "after_days": 26,
+    "inside_days": 26,
+    "district_median": 0.8960689868993847,
+    "district_p05": 0.8319942605637013,
+    "district_p95": 1.1787648781236761
+   },
+   "spring2025": {
+    "growth": 1.0309980877839857,
+    "monthly": {
+     "2025-03": 1.1808234772800728,
+     "2025-04": 1.1249857579791465
+    },
+    "before_days": 56,
+    "after_days": 0,
+    "inside_days": 58,
+    "district_median": 0.9839711431354068,
+    "district_p05": 0.8903954518667396,
+    "district_p95": 1.0902436356193577
+   }
+  },
+  "2025-07-27": {
+   "summer2024": {
+    "growth": 0.9914031883607122,
+    "monthly": {
+     "2024-08": 1.6798021933426648,
+     "2024-09": 1.432832435689543,
+     "2024-10": 1.4645233661459918
+    },
+    "before_days": 56,
+    "after_days": 56,
+    "inside_days": 85,
+    "district_median": 0.8378600929407651,
+    "district_p05": 0.7113602842674779,
+    "district_p95": 1.1400266138463875
+   },
+   "jan2025": {
+    "growth": 1.0309980877839857,
+    "monthly": {
+     "2025-01": 1.1513211359930307
+    },
+    "before_days": 56,
+    "after_days": 56,
+    "inside_days": 26,
+    "district_median": 0.8955144572124758,
+    "district_p05": 0.8078860502556939,
+    "district_p95": 1.18175020288031
+   },
+   "spring2025": {
+    "growth": 1.0309980877839857,
+    "monthly": {
+     "2025-03": 1.1808234772800728,
+     "2025-04": 1.1358789332554227
+    },
+    "before_days": 56,
+    "after_days": 56,
+    "inside_days": 61,
+    "district_median": 0.9799220408998228,
+    "district_p05": 0.8797599632328086,
+    "district_p95": 1.0701368968434442
+   }
+  }
+ },
+ "models": {
+  "linear": {
+   "model": "linear",
+   "lr": 0.001,
+   "wd": 0.001
+  },
+  "mlp": {
+   "model": "mlp",
+   "params": {
+    "emb": 8,
+    "hidden": 256,
+    "dropout": 0.2
+   }
+  },
+  "gru": {
+   "model": "gru",
+   "params": {
+    "emb": 8,
+    "hidden": 64,
+    "dropout": 0.2
+   }
+  },
+  "lstm": {
+   "model": "lstm",
+   "params": {
+    "emb": 8,
+    "hidden": 64,
+    "dropout": 0.2
+   }
+  }
+ },
+ "mask_train": false,
+ "early_stopping": "WAPE on clean target weeks of origins c-26w and c-13w",
+ "history_weeks": 26,
+ "seeds": 3,
+ "max_epochs": 150,
+ "seed_start": 42,
+ "origins": [
+  "2024-10-27",
+  "2025-01-26",
+  "2025-04-27",
+  "2025-07-27"
+ ],
+ "units": 426,
+ "size_floor_units": 319,
+ "truth": "raw weekly daily mean (uncorrected)",
+ "training": {
+  "2024-10-27|linear": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 18,
+     "valid_wape": 5.886697024106979
+    },
+    {
+     "seed": 43,
+     "epochs": 20,
+     "valid_wape": 5.901319161057472
+    },
+    {
+     "seed": 44,
+     "epochs": 19,
+     "valid_wape": 6.069552898406982
+    }
+   ]
+  },
+  "2024-10-27|mlp": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 6.664742529392242
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 6.795511394739151
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 7.024790346622467
+    }
+   ]
+  },
+  "2024-10-27|gru": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 7.034166157245636
+    },
+    {
+     "seed": 43,
+     "epochs": 3,
+     "valid_wape": 6.547897309064865
+    },
+    {
+     "seed": 44,
+     "epochs": 4,
+     "valid_wape": 6.7543961107730865
+    }
+   ]
+  },
+  "2024-10-27|lstm": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 7.104518264532089
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 6.620696932077408
+    },
+    {
+     "seed": 44,
+     "epochs": 3,
+     "valid_wape": 6.33956715464592
+    }
+   ]
+  },
+  "2025-01-26|linear": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 3,
+     "valid_wape": 7.68723264336586
+    },
+    {
+     "seed": 43,
+     "epochs": 9,
+     "valid_wape": 7.160893827676773
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 7.142519950866699
+    }
+   ]
+  },
+  "2025-01-26|mlp": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 24,
+     "valid_wape": 6.6788457334041595
+    },
+    {
+     "seed": 43,
+     "epochs": 36,
+     "valid_wape": 6.430841237306595
+    },
+    {
+     "seed": 44,
+     "epochs": 4,
+     "valid_wape": 6.943850964307785
+    }
+   ]
+  },
+  "2025-01-26|gru": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 11,
+     "valid_wape": 6.739301234483719
+    },
+    {
+     "seed": 43,
+     "epochs": 2,
+     "valid_wape": 6.455354392528534
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 6.7703694105148315
+    }
+   ]
+  },
+  "2025-01-26|lstm": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 38,
+     "valid_wape": 6.657563894987106
+    },
+    {
+     "seed": 43,
+     "epochs": 18,
+     "valid_wape": 6.535282731056213
+    },
+    {
+     "seed": 44,
+     "epochs": 8,
+     "valid_wape": 6.662009656429291
+    }
+   ]
+  },
+  "2025-04-27|linear": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 11,
+     "valid_wape": 6.546889245510101
+    },
+    {
+     "seed": 43,
+     "epochs": 20,
+     "valid_wape": 6.614819169044495
+    },
+    {
+     "seed": 44,
+     "epochs": 5,
+     "valid_wape": 6.626787036657333
+    }
+   ]
+  },
+  "2025-04-27|mlp": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 32,
+     "valid_wape": 5.9868983924388885
+    },
+    {
+     "seed": 43,
+     "epochs": 29,
+     "valid_wape": 5.751743912696838
+    },
+    {
+     "seed": 44,
+     "epochs": 25,
+     "valid_wape": 6.317029148340225
+    }
+   ]
+  },
+  "2025-04-27|gru": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 7,
+     "valid_wape": 6.4394064247608185
+    },
+    {
+     "seed": 43,
+     "epochs": 12,
+     "valid_wape": 6.142868101596832
+    },
+    {
+     "seed": 44,
+     "epochs": 5,
+     "valid_wape": 6.403825432062149
+    }
+   ]
+  },
+  "2025-04-27|lstm": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 6.503818184137344
+    },
+    {
+     "seed": 43,
+     "epochs": 9,
+     "valid_wape": 6.191578507423401
+    },
+    {
+     "seed": 44,
+     "epochs": 8,
+     "valid_wape": 6.064213439822197
+    }
+   ]
+  },
+  "2025-07-27|linear": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 3,
+     "valid_wape": 6.736171245574951
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 6.543227285146713
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 6.549718976020813
+    }
+   ]
+  },
+  "2025-07-27|mlp": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 5.730257928371429
+    },
+    {
+     "seed": 43,
+     "epochs": 9,
+     "valid_wape": 5.549223721027374
+    },
+    {
+     "seed": 44,
+     "epochs": 4,
+     "valid_wape": 5.687003582715988
+    }
+   ]
+  },
+  "2025-07-27|gru": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 6.036699563264847
+    },
+    {
+     "seed": 43,
+     "epochs": 3,
+     "valid_wape": 5.568641796708107
+    },
+    {
+     "seed": 44,
+     "epochs": 2,
+     "valid_wape": 5.754609778523445
+    }
+   ]
+  },
+  "2025-07-27|lstm": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 5.7732295244932175
+    },
+    {
+     "seed": 43,
+     "epochs": 5,
+     "valid_wape": 5.7085070759058
+    },
+    {
+     "seed": 44,
+     "epochs": 3,
+     "valid_wape": 5.7374827563762665
+    }
+   ]
+  }
+ }
+}

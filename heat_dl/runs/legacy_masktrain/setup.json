@@ -1,0 +1,489 @@
+{
+ "correction": "legacy",
+ "factor_at_origins": {
+  "2024-10-27": 1.5198522103623002,
+  "2025-01-26": 1.5198522103623002,
+  "2025-04-27": 1.5198522103623002,
+  "2025-07-27": 1.5198522103623002
+ },
+ "models": {
+  "linear": {
+   "model": "linear",
+   "lr": 0.001,
+   "wd": 0.001
+  },
+  "mlp": {
+   "model": "mlp",
+   "params": {
+    "emb": 8,
+    "hidden": 256,
+    "dropout": 0.2
+   }
+  },
+  "gru": {
+   "model": "gru",
+   "params": {
+    "emb": 8,
+    "hidden": 64,
+    "dropout": 0.2
+   }
+  },
+  "lstm": {
+   "model": "lstm",
+   "params": {
+    "emb": 8,
+    "hidden": 64,
+    "dropout": 0.2
+   }
+  }
+ },
+ "mask_train": true,
+ "early_stopping": "WAPE on clean target weeks of origins c-26w and c-13w",
+ "history_weeks": 26,
+ "seeds": 3,
+ "max_epochs": 150,
+ "seed_start": 42,
+ "origins": [
+  "2024-10-27",
+  "2025-01-26",
+  "2025-04-27",
+  "2025-07-27"
+ ],
+ "units": 426,
+ "size_floor_units": 319,
+ "truth": "raw weekly daily mean (uncorrected)",
+ "training": {
+  "2024-10-27|linear": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 18,
+     "valid_wape": 5.886697024106979
+    },
+    {
+     "seed": 43,
+     "epochs": 20,
+     "valid_wape": 5.901319161057472
+    },
+    {
+     "seed": 44,
+     "epochs": 19,
+     "valid_wape": 6.069552898406982
+    }
+   ]
+  },
+  "2024-10-27|mlp": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 6.664742529392242
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 6.795511394739151
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 7.024790346622467
+    }
+   ]
+  },
+  "2024-10-27|gru": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 4,
+     "valid_wape": 7.034166157245636
+    },
+    {
+     "seed": 43,
+     "epochs": 3,
+     "valid_wape": 6.547897309064865
+    },
+    {
+     "seed": 44,
+     "epochs": 4,
+     "valid_wape": 6.7543961107730865
+    }
+   ]
+  },
+  "2024-10-27|lstm": {
+   "train_es_rows": 13206,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-04-28",
+    "2024-07-28"
+   ],
+   "full_rows": 24282,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 7.104518264532089
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 6.620696932077408
+    },
+    {
+     "seed": 44,
+     "epochs": 3,
+     "valid_wape": 6.33956715464592
+    }
+   ]
+  },
+  "2025-01-26|linear": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 9.76475477218628
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 9.27470400929451
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.771666139364243
+    }
+   ]
+  },
+  "2025-01-26|mlp": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 8.814053982496262
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 8.606278151273727
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.999794721603394
+    }
+   ]
+  },
+  "2025-01-26|gru": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 7,
+     "valid_wape": 9.00842621922493
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 9.35150533914566
+    },
+    {
+     "seed": 44,
+     "epochs": 32,
+     "valid_wape": 8.303332328796387
+    }
+   ]
+  },
+  "2025-01-26|lstm": {
+   "train_es_rows": 18744,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-07-28",
+    "2024-10-27"
+   ],
+   "full_rows": 29820,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 36,
+     "valid_wape": 8.286165446043015
+    },
+    {
+     "seed": 43,
+     "epochs": 29,
+     "valid_wape": 8.353564888238907
+    },
+    {
+     "seed": 44,
+     "epochs": 5,
+     "valid_wape": 8.598758280277252
+    }
+   ]
+  },
+  "2025-04-27|linear": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 9.999386966228485
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 9.821552038192749
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 9.603182226419449
+    }
+   ]
+  },
+  "2025-04-27|mlp": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 9.125856310129166
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 9.207560867071152
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.867982774972916
+    }
+   ]
+  },
+  "2025-04-27|gru": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 8.539967983961105
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 8.838362246751785
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.724875748157501
+    }
+   ]
+  },
+  "2025-04-27|lstm": {
+   "train_es_rows": 24282,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2024-10-27",
+    "2025-01-26"
+   ],
+   "full_rows": 35358,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 8.631110936403275
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 8.707523345947266
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.402952551841736
+    }
+   ]
+  },
+  "2025-07-27|linear": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 10.397930443286896
+    },
+    {
+     "seed": 43,
+     "epochs": 5,
+     "valid_wape": 10.2570541203022
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 10.793329775333405
+    }
+   ]
+  },
+  "2025-07-27|mlp": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 10,
+     "valid_wape": 8.07415023446083
+    },
+    {
+     "seed": 43,
+     "epochs": 12,
+     "valid_wape": 8.858545869588852
+    },
+    {
+     "seed": 44,
+     "epochs": 8,
+     "valid_wape": 8.654055744409561
+    }
+   ]
+  },
+  "2025-07-27|gru": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 1,
+     "valid_wape": 9.369049966335297
+    },
+    {
+     "seed": 43,
+     "epochs": 13,
+     "valid_wape": 8.290989696979523
+    },
+    {
+     "seed": 44,
+     "epochs": 25,
+     "valid_wape": 8.518414199352264
+    }
+   ]
+  },
+  "2025-07-27|lstm": {
+   "train_es_rows": 29820,
+   "valid_rows": 852,
+   "valid_origins": [
+    "2025-01-26",
+    "2025-04-27"
+   ],
+   "full_rows": 40896,
+   "first_train_origin": "2023-07-02",
+   "seeds": [
+    {
+     "seed": 42,
+     "epochs": 14,
+     "valid_wape": 8.123613893985748
+    },
+    {
+     "seed": 43,
+     "epochs": 1,
+     "valid_wape": 7.947125285863876
+    },
+    {
+     "seed": 44,
+     "epochs": 1,
+     "valid_wape": 8.394798636436462
+    }
+   ]
+  }
+ }
+}

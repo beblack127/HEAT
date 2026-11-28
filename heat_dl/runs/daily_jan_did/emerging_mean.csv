@@ -1,0 +1,25 @@
+﻿truth,candidate,P@10,spearman
+corrected,change_4w(최근 4주 변화),0.539,0.639
+corrected,dl|gru|blend,0.555,0.686
+corrected,dl|gru|standalone,0.555,0.686
+corrected,dl|linear|blend,0.555,0.688
+corrected,dl|linear|standalone,0.555,0.688
+corrected,dl|lstm|blend,0.562,0.687
+corrected,dl|lstm|standalone,0.562,0.687
+corrected,dl|mlp|blend,0.539,0.68
+corrected,dl|mlp|standalone,0.539,0.68
+corrected,momentum(13주 변화),0.531,0.605
+corrected,ref|arima_blend(대표 모델),0.523,0.606
+corrected,ref|ridge|v2_final_best,0.578,0.682
+raw,change_4w(최근 4주 변화),0.492,0.606
+raw,dl|gru|blend,0.508,0.668
+raw,dl|gru|standalone,0.508,0.668
+raw,dl|linear|blend,0.531,0.672
+raw,dl|linear|standalone,0.531,0.672
+raw,dl|lstm|blend,0.516,0.649
+raw,dl|lstm|standalone,0.516,0.649
+raw,dl|mlp|blend,0.492,0.657
+raw,dl|mlp|standalone,0.492,0.657
+raw,momentum(13주 변화),0.461,0.565
+raw,ref|arima_blend(대표 모델),0.461,0.581
+raw,ref|ridge|v2_final_best,0.516,0.641

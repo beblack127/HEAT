@@ -1,0 +1,55 @@
+2024-10-27 linear
+2024-10-27 mlp
+2024-10-27 gru
+2024-10-27 lstm
+2025-01-26 linear
+2025-01-26 mlp
+2025-01-26 gru
+2025-01-26 lstm
+2025-04-27 linear
+2025-04-27 mlp
+2025-04-27 gru
+2025-04-27 lstm
+2025-07-27 linear
+2025-07-27 mlp
+2025-07-27 gru
+2025-07-27 lstm
+                  candidate  mean4  mean2  mean4_clean  mean2_clean
+0   ref|ridge|v2_final_best   9.94   9.59         8.22         6.64
+1      dl|linear|standalone  10.18   9.31         9.43         8.18
+2         dl|gru|standalone  10.18   9.68         9.11         7.99
+3         dl|mlp|standalone  10.24   9.79         9.07         7.88
+4        dl|lstm|standalone  10.49  10.46         9.14         8.22
+5           dl|linear|blend  10.69  10.04         9.71         8.51
+6              dl|gru|blend  10.78  10.24         9.78         8.70
+7              dl|mlp|blend  10.83  10.30         9.74         8.57
+8             dl|lstm|blend  10.85  10.43         9.63         8.44
+9    ref|arima_blend(대표 모델)  10.98  11.23         9.37         8.53
+10                 seasonal  12.39  11.99        11.53        10.72
+11                    naive  12.87  14.01        10.93        10.61
+                                    P@10  spearman
+truth     candidate                               
+corrected change_4w(최근 4주 변화)      0.539     0.639
+          dl|gru|blend             0.555     0.686
+          dl|gru|standalone        0.555     0.686
+          dl|linear|blend          0.555     0.688
+          dl|linear|standalone     0.555     0.688
+          dl|lstm|blend            0.562     0.687
+          dl|lstm|standalone       0.562     0.687
+          dl|mlp|blend             0.539     0.680
+          dl|mlp|standalone        0.539     0.680
+          momentum(13주 변화)         0.531     0.605
+          ref|arima_blend(대표 모델)   0.523     0.606
+          ref|ridge|v2_final_best  0.578     0.682
+raw       change_4w(최근 4주 변화)      0.492     0.606
+          dl|gru|blend             0.508     0.668
+          dl|gru|standalone        0.508     0.668
+          dl|linear|blend          0.531     0.672
+          dl|linear|standalone     0.531     0.672
+          dl|lstm|blend            0.516     0.649
+          dl|lstm|standalone       0.516     0.649
+          dl|mlp|blend             0.492     0.657
+          dl|mlp|standalone        0.492     0.657
+          momentum(13주 변화)         0.461     0.565
+          ref|arima_blend(대표 모델)   0.461     0.581
+          ref|ridge|v2_final_best  0.516     0.641
