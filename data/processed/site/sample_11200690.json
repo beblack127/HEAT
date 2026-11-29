@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "schema_version": "0.1-draft",
+  "origin_week": "2025-08-25",
+  "data_end": "2025-08-31",
+  "forecast_weeks": [
+   "2025-09-01",
+   "2025-09-08",
+   "2025-09-15",
+   "2025-09-22",
+   "2025-09-29",
+   "2025-10-06",
+   "2025-10-13",
+   "2025-10-20",
+   "2025-10-27",
+   "2025-11-03",
+   "2025-11-10",
+   "2025-11-17",
+   "2025-11-24"
+  ],
+  "unit": "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data",
+  "week_key": "Monday of a Monday-Sunday week",
+  "model": "baseline_v1: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4)",
+  "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
+  "emerging_probability_by_rank_13w": {
+   "1-10": 0.762,
+   "11-20": 0.606,
+   "21-32": 0.426,
+   "33-48": 0.259,
+   "49-80": 0.117,
+   "81+": 0.022
+  },
+  "reliability_cut_points_wape": [
+   0.0559,
+   0.0847
+  ],
+  "notes": [
+   "draft: forecast origin and model to be decided by the team",
+   "holiday alignment (reports/holiday) is not yet applied to the baseline",
+   "peak event names are not filled; match them by hand before showing"
+  ]
+ },
+ "history_axis": {
+  "weeks": [
+   "2025-08-04",
+   "2025-08-11",
+   "2025-08-18",
+   "2025-08-25",
+   "..."
+  ]
+ },
+ "dong": {
+  "code": "11200690",
+  "name": "성동구 성수2가3동",
+  "size_2023": 21519.6,
+  "in_emerging_set": true,
+  "history": {
+   "y": [
+    25971.1,
+    24501.1,
+    25075.9,
+    25986.6,
+    "..."
+   ],
+   "y_corrected": [
+    25971.1,
+    24501.1,
+    25075.9,
+    25986.6,
+    "..."
+   ]
+  },
+  "forecast": {
+   "y_hat": [
+    25627.5,
+    24516.8,
+    23870.9,
+    26065.7,
+    26795.7,
+    26174.8,
+    25648.8,
+    25451.5,
+    25530.5,
+    24799.6,
+    24889.1,
+    25336.5,
+    25017.2
+   ],
+   "lo80": [
+    23241.3,
+    22220.1,
+    21632.7,
+    23589.8,
+    24236.1,
+    23576.7,
+    22993.2,
+    22759.8,
+    22720.1,
+    22034.2,
+    22004.5,
+    22370.4,
+    22051.2
+   ],
+   "hi80": [
+    29800.8,
+    28579.8,
+    27880.7,
+    30393.6,
+    31270.2,
+    30561.2,
+    29911.0,
+    29710.7,
+    29853.2,
+    29063.7,
+    29220.6,
+    29773.5,
+    29470.5
+   ],
+   "parts": {
+    "recent_13w_mean": 26476.4,
+    "same_week_last_year": [
+     23867.5,
+     20453.8,
+     18468.8,
+     25214.1,
+     27457.8,
+     25549.6,
+     23933.0,
+     23326.7,
+     23569.3,
+     21322.9,
+     21597.9,
+     22972.9,
+     21991.7
+    ],
+    "w_last_year": 0.325
+   }
+  },
+  "emerging": {
+   "horizon_weeks": 13,
+   "score": 0.12,
+   "rank": 48,
+   "of": 318,
+   "rank_group": "33-48",
+   "probability": 0.259,
+   "band": "middle",
+   "parts": {
+    "change_4w": 0.1392,
+    "base_step_x0.25": -0.0192
+   }
+  },
+  "reliability": {
+   "past_wape": 0.0943,
+   "label": "large",
+   "warn": true
+  },
+  "context": {
+   "holiday_weeks": {
+    "2025-09-29": [
+     "chuseok_2025"
+    ],
+    "2025-10-06": [
+     "chuseok_2025"
+    ]
+   },
+   "last_year_peaks": [
+    {
+     "date": "2024-10-03",
+     "ratio_to_usual": 1.55,
+     "extra_people": 19685,
+     "event": null
+    }
+   ]
+  }
+ }
+}
