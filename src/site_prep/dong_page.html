@@ -34,7 +34,7 @@
     <label class="fopt"><input type="checkbox" id="warnon">예측 오차가 큰 동 표시(점선)</label>
     <div id="panel"><p class="empty">지도에서 동을 눌러 보세요.</p>
       <details class="help"><summary>이 지도 보는 법</summary>
-        <p><b>숫자의 뜻</b>: 20~39세가 쇼핑·여가·식사 목적으로 그 동에 도착한 하루 평균 이동이에요(서울시 생활이동). 동 전체 인구가 아니에요.</p>
+        <p><b>숫자의 뜻</b>: 20~39세가 쇼핑·여가·식사 목적으로 그 동에 도착한 이동의 하루 평균 건수예요(서울시 생활이동). 한 사람이 하루에 두 번 오면 두 번 세져서, 사람 수나 동 인구와는 달라요.</p>
         <p><b>떠오를 확률</b>: 다음 13주에 서울 안 비중이 1년 전 같은 13주보다 가장 많이 늘어난 상위 10%(32개 동)에 들 확률이에요. 과거 34개 시점에서 같은 순위의 동이 실제로 상위 10%에 든 비율로 정했어요. 규모가 작은 동은 판정하지 않아요(회색).</p>
         <p><b>방문 변화</b>: 다음 13주 예측 평균이 최근 13주 평균보다 얼마나 많거나 적은지예요.</p>
         <p><b>80% 범위</b>: 과거 예측 오차로 만든 범위예요. 과거 시험(2025년 상반기 18개 시점)에서 실제 값의 79%가 범위 안에 들었어요.</p>
@@ -169,9 +169,9 @@ document.addEventListener('mousemove', e => {
   const w = c.weeks[i], h = c.r.context.holiday_weeks[w];
   let t = `<b>${ymd(w)} 주</b>${h ? ' · ' + h.map(x => HOL[x.split('_')[0]] || x).join(', ') : ''}`;
   if (i < c.nh) { const k = AX.weeks.length - c.nh + i, raw = c.r.history.y[k], cor = c.r.history.y_corrected[k];
-    t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(cor)}명` + (Math.abs(raw - cor) > 1 ? ` <span style="color:${css('--muted')}">(원자료 ${fmtn(raw)}, 자료 이상 구간 보정)</span>` : ''); }
+    t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(cor)}건` + (Math.abs(raw - cor) > 1 ? ` <span style="color:${css('--muted')}">(원자료 ${fmtn(raw)}, 자료 이상 구간 보정)</span>` : ''); }
   else { const k = i - c.nh, f = c.r.forecast;
-    t += `<br><i style="background:${css('--c5')}"></i>예측 ${fmtn(f.y_hat[k])}명<br><i style="background:${css('--c4')}"></i>80% 범위 ${fmtn(f.lo80[k])} ~ ${fmtn(f.hi80[k])}`; }
+    t += `<br><i style="background:${css('--c5')}"></i>예측 ${fmtn(f.y_hat[k])}건<br><i style="background:${css('--c4')}"></i>80% 범위 ${fmtn(f.lo80[k])} ~ ${fmtn(f.hi80[k])}`; }
   tip.innerHTML = t; tip.style.display = 'block';
   tip.style.left = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
@@ -184,27 +184,27 @@ function panelHTML(code){
   let h = '';
   if (r.data_issue) h += r.data_issue.count_transfers.map(t => `<div class="warnbox">${ymd(t.week)} 주부터 이 동과 ${esc(t.partner_name.split(' ').pop())} 사이에 하루 수천 건이 ${t.direction === 'in' ? '이 동으로' : '그 동으로'} 옮겨 집계됐어요. 두 동을 더하면 그대로여서 실제 방문 변화가 아니라 자료 집계가 바뀐 것으로 봐요.${r.data_issue.emerging_excluded ? ' 그래서 이번 떠오름은 판정하지 않아요.' : ''}${t.week > addDays(FW[0], -364) ? ` 방문 예측에 쓰는 작년 값은 바뀌기 전 집계라 예측이 ${t.direction === 'in' ? '낮게' : '높게'} 나올 수 있어요.` : ''}</div>`).join('');
   if (r.reliability.warn) h +=`<div class="warnbox">이 동은 과거 예측 오차가 큰 편이에요(과거 오차 ${Math.round(r.reliability.past_wape * 100)}%). 범위를 넉넉히 보세요.</div>`;
-  h += `<div class="kpis"><div class="kpi"><small>다음 13주 하루 평균</small><b>${fmtn(fm)}</b><span class="sub">80% 범위 ${fmtn(mean(f.lo80))} ~ ${fmtn(mean(f.hi80))}명</span></div>`
-    + `<div class="kpi"><small>최근 13주보다</small><b class="${ch > 0.03 ? 'up' : ch < -0.03 ? 'down' : ''}">${fmtp(ch)}</b><span class="sub">최근 13주 ${fmtn(f.parts.recent_13w_mean)}명</span></div></div>`;
+  h += `<div class="kpis"><div class="kpi"><small>다음 13주 하루 평균 도착</small><b>${fmtn(fm)}</b><span class="sub">80% 범위 ${fmtn(mean(f.lo80))} ~ ${fmtn(mean(f.hi80))}건</span></div>`
+    + `<div class="kpi"><small>최근 13주보다</small><b class="${ch > 0.03 ? 'up' : ch < -0.03 ? 'down' : ''}">${fmtp(ch)}</b><span class="sub">최근 13주 ${fmtn(f.parts.recent_13w_mean)}건</span></div></div>`;
   h += e ? `<div class="kpi" style="margin:0 0 12px"><small>다음 13주 떠오를 확률</small><b>${Math.round(e.probability * 100)}%</b><span class="band ${e.band}">${BANDLAB[e.band]}</span><span class="sub">${e.of}개 동 중 ${e.rank}위 · 같은 순위대의 동이 과거에 실제로 떠오른 비율</span></div>`
     : `<p class="note">${r.data_issue && r.data_issue.emerging_excluded ? '자료 집계가 바뀐 동이라' : '규모가 작은 동이라'} 떠오름은 판정하지 않아요.</p>`;
-  h += `<div class="ch"><div class="chh"><b>주별 하루 평균</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span></span></div>${chart(r, W)}</div>`;
+  h += `<div class="ch"><div class="chh"><b>주별 하루 평균 도착(건)</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span></span></div>${chart(r, W)}</div>`;
   // 이 시기에 있는 일
   const hol = Object.entries(r.context.holiday_weeks).map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x.split('_')[0]] || x).join(', ')} 연휴. 작년 ${ns.map(x => HOL[x.split('_')[0]]).join(', ')} 주에 맞춰 예측했어요.</span></li>`);
-  const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}명 더). ${p.event ? esc(p.event) : '<em>무슨 일이었는지 확인 중</em>'}</span></li>`);
+  const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}건 더). ${p.event ? esc(p.event) : '<em>무슨 일이었는지 확인 중</em>'}</span></li>`);
   h += `<details open><summary>이 시기에 있는 일<em>${hol.length + pk.length}건</em></summary>${hol.length + pk.length ? `<ul class="ev">${hol.join('')}${pk.join('')}</ul>` : '<p class="none">명절이나 작년 같은 시기의 큰 피크가 없어요.</p>'}</details>`;
   // 어떻게 예측했나
   const ly = mean(f.parts.same_week_last_year), w = f.parts.w_last_year;
   h += `<details><summary>어떻게 예측했나</summary><div class="why">
-    <p><b>방문 수</b>는 두 값을 섞어요. 최근 13주 평균과 작년 같은 주(설·추석은 작년 명절 주에 맞춤)예요. 이 동은 과거 자료로 보면 작년 값을 <b>${Math.round(w * 100)}%</b> 믿는 게 가장 잘 맞았어요(서울 동 중앙값 ${Math.round(W_MED * 100)}%).</p>
-    <table class="parts"><tr><td>최근 13주 평균</td><td>${fmtn(f.parts.recent_13w_mean)}명</td></tr><tr><td>작년 같은 13주 평균</td><td>${fmtn(ly)}명</td></tr>
-    <tr class="sum"><td>예측 = ${100 - Math.round(w * 100)}% × 최근 + ${Math.round(w * 100)}% × 작년</td><td>${fmtn(fm)}명</td></tr></table>`
+    <p><b>도착 건수</b>는 두 값을 섞어요. 최근 13주 평균과 작년 같은 주(설·추석은 작년 명절 주에 맞춤)예요. 이 동은 과거 자료로 보면 작년 값을 <b>${Math.round(w * 100)}%</b> 믿는 게 가장 잘 맞았어요(서울 동 중앙값 ${Math.round(W_MED * 100)}%).</p>
+    <table class="parts"><tr><td>최근 13주 평균</td><td>${fmtn(f.parts.recent_13w_mean)}건</td></tr><tr><td>작년 같은 13주 평균</td><td>${fmtn(ly)}건</td></tr>
+    <tr class="sum"><td>예측 = ${100 - Math.round(w * 100)}% × 최근 + ${Math.round(w * 100)}% × 작년</td><td>${fmtn(fm)}건</td></tr></table>`
     + (e ? `<p style="margin-top:12px"><b>떠오름</b>은 서울 안 비중이 1년 전보다 얼마나 늘지를 두 조각으로 봐요.</p>
     <table class="parts"><tr><td>최근 4주에 1년 전보다 늘어난 정도</td><td>${fmtp(Math.expm1(e.parts.change_4w))}</td></tr>
     <tr><td>작년에 지금 시기에서 예측 기간으로 넘어가며 줄어든 만큼(기저 효과, 25%만 반영)</td><td>${fmtp(Math.expm1(e.parts['base_step_x0.25']))}</td></tr>
     <tr class="sum"><td>떠오름 점수 → ${e.of}개 동 중 ${e.rank}위</td><td>${fmtp(Math.expm1(e.score))}</td></tr></table>` : '')
     + `<p style="margin-top:12px">이 동의 과거 예측 오차(WAPE)는 <b>${Math.round(r.reliability.past_wape * 100)}%</b>예요. 서울 동 가운데 ${r.reliability.label === 'large' ? '큰 편' : r.reliability.label === 'small' ? '작은 편' : '보통'}이에요.</p></div></details>`;
-  h += `<p class="foot">20~39세, 쇼핑·여가·식사 목적 도착, 하루 평균(서울시 생활이동). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요.</p>`;
+  h += `<p class="foot">숫자는 20~39세가 쇼핑·여가·식사 목적으로 도착한 이동의 하루 평균 건수예요(서울시 생활이동, 사람 수 아님). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요.</p>`;
   return h;
 }
 function select(code, fly, at){
@@ -217,7 +217,7 @@ function select(code, fly, at){
   const f = r.forecast, fm = f.y_hat.reduce((a, b) => a + b, 0) / f.y_hat.length;
   lay.closeTooltip();
   L.popup({maxWidth: 260, autoPanPadding: [20, 20]}).setLatLng(at || lay.getCenter()).setContent(`<div class="pop"><b>${esc(p.dong_name)}</b><div class="g">${esc(p.gu)}</div>
-    <div class="r"><span>13주 하루 평균</span><span>${fmtn(fm)}명</span></div><div class="r"><span>최근보다</span><span>${fmtp(chgOf(code))}</span></div>
+    <div class="r"><span>13주 하루 평균 도착</span><span>${fmtn(fm)}건</span></div><div class="r"><span>최근보다</span><span>${fmtp(chgOf(code))}</span></div>
     <div class="r"><span>떠오를 확률</span><span>${r.emerging ? Math.round(r.emerging.probability * 100) + '% (' + BANDLAB[r.emerging.band] + ')' : '–'}</span></div></div>`).openOn(map);
   if (window.innerWidth <= 760) document.getElementById('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
   else document.querySelector('aside').scrollTop = 0;
