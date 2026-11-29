@@ -19,6 +19,13 @@ old = json.loads(next(b for a, b in scripts if 'id="data"' in a))
 fc = json.load(open(os.path.join(HEAT, "data", "processed", "site", "dongs.json"), encoding="utf-8"))
 for f in old["dongs"]["features"]:
     f["properties"] = {k: f["properties"][k] for k in ("dong_code8", "gu", "dong_name")}
+# 신설동 + 용두동 have one series (old 용신동 11230536, panel.CODE_MERGE): draw them as one feature
+parts = [f for f in old["dongs"]["features"] if f["properties"]["dong_code8"] in ("11230515", "11230533")]
+if len(parts) == 2 and "11230536" in fc["dongs"]:
+    polys = [p for f in parts for p in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])]
+    merged = {"type": "Feature", "properties": {"dong_code8": "11230536", "gu": parts[0]["properties"]["gu"], "dong_name": "신설동·용두동"},
+              "geometry": {"type": "MultiPolygon", "coordinates": polys}}
+    old["dongs"]["features"] = [f for f in old["dongs"]["features"] if f not in parts] + [merged]
 data = {"geo": {k: old[k] for k in ("dongs", "gus", "gu_labels", "river")}, "forecast": fc}
 missing = [f["properties"]["dong_code8"] for f in old["dongs"]["features"] if f["properties"]["dong_code8"] not in fc["dongs"]]
 tpl = open(os.path.join(HEAT, "src", "site_prep", "dong_page.html"), encoding="utf-8").read()

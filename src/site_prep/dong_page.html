@@ -51,7 +51,9 @@ const M = D.forecast.meta, AX = D.forecast.history_axis, R = D.forecast.dongs;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtn = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
-const fmtp = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(0) + '%';
+const fmtp = v => v == null ? '–' : Math.abs(v) < 0.005 ? '0%' : (v > 0 ? '+' : '−') + Math.abs(v * 100).toFixed(0) + '%';
+const CODE_NOTE = {'11230536': '2025년 8월에 용신동이 신설동과 용두동으로 나뉘었어요. 그 전 자료가 용신동 하나로만 있어서 두 동을 합쳐 보여 줘요.',
+  '11680675': '2023년 1월까지는 일원2동 코드로 집계됐어요. 같은 지역으로 보고 이어 붙였어요.'};
 const md = s => `${+s.slice(5, 7)}.${+s.slice(8, 10)}`;
 const ymd = s => `${s.slice(0, 4)}.${md(s)}`;
 const addDays = (s, k) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
@@ -182,7 +184,8 @@ function panelHTML(code){
   const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
   const fm = mean(f.y_hat), ch = fm / f.parts.recent_13w_mean - 1;
   let h = '';
-  if (r.data_issue) h += r.data_issue.count_transfers.map(t => `<div class="warnbox">${ymd(t.week)} 주부터 이 동과 ${esc(t.partner_name.split(' ').pop())} 사이에 하루 수천 건이 ${t.direction === 'in' ? '이 동으로' : '그 동으로'} 옮겨 집계됐어요. 두 동을 더하면 그대로여서 실제 방문 변화가 아니라 자료 집계가 바뀐 것으로 봐요.${r.data_issue.emerging_excluded ? ' 그래서 이번 떠오름은 판정하지 않아요.' : ''}${t.week > addDays(FW[0], -364) ? ` 방문 예측에 쓰는 작년 값은 바뀌기 전 집계라 예측이 ${t.direction === 'in' ? '낮게' : '높게'} 나올 수 있어요.` : ''}</div>`).join('');
+  if (CODE_NOTE[code]) h += `<p class="note" style="margin:0 0 10px">${CODE_NOTE[code]}</p>`;
+  if (r.data_issue) h +=r.data_issue.count_transfers.map(t => `<div class="warnbox">${ymd(t.week)} 주부터 이 동과 ${esc(t.partner_name.split(' ').pop())} 사이에 하루 수천 건이 ${t.direction === 'in' ? '이 동으로' : '그 동으로'} 옮겨 집계됐어요. 두 동을 더하면 그대로여서 실제 방문 변화가 아니라 자료 집계가 바뀐 것으로 봐요.${r.data_issue.emerging_excluded ? ' 그래서 이번 떠오름은 판정하지 않아요.' : ''}${t.week > addDays(FW[0], -364) ? ` 방문 예측에 쓰는 작년 값은 바뀌기 전 집계라 예측이 ${t.direction === 'in' ? '낮게' : '높게'} 나올 수 있어요.` : ''}</div>`).join('');
   if (r.reliability.warn) h +=`<div class="warnbox">이 동은 과거 예측 오차가 큰 편이에요(과거 오차 ${Math.round(r.reliability.past_wape * 100)}%). 범위를 넉넉히 보세요.</div>`;
   h += `<div class="kpis"><div class="kpi"><small>다음 13주 하루 평균 도착</small><b>${fmtn(fm)}</b><span class="sub">80% 범위 ${fmtn(mean(f.lo80))} ~ ${fmtn(mean(f.hi80))}건</span></div>`
     + `<div class="kpi"><small>최근 13주보다</small><b class="${ch > 0.03 ? 'up' : ch < -0.03 ? 'down' : ''}">${fmtp(ch)}</b><span class="sub">최근 13주 ${fmtn(f.parts.recent_13w_mean)}건</span></div></div>`;

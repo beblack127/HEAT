@@ -23,14 +23,23 @@ CAREET = {"11440660": "홍대(서교동)", "11410615": "연희동", "11110515": 
 SEONGSU = {"11200670": "성수2가1동", "11200690": "성수2가3동"}
 
 
-def load_daily(root):
+# Code changes inside the data period (checked in the daily files): 일원2동 11680740 (to 2023-01) became 개포3동 11680675
+# (from 2023-02); 용신동 11230536 (to 2025-07) split into 신설동 11230515 and 용두동 11230533 (from 2025-08). Without
+# merging, none of these codes covers every day and load_daily drops them. heat_ml (src/gt/common.py) merges the same way.
+CODE_MERGE = {"11680740": "11680675", "11230515": "11230536", "11230533": "11230536"}
+
+
+def load_daily(root, merge=False):
+    """merge=True joins the codes in CODE_MERGE into one continuous unit (sum per day). Default False keeps the
+    dong set used by the earlier reports."""
     files = sorted(glob.glob(os.path.join(root, "outputs", "nameplate_mobility_pilot", "age2030_daily_baseline", "daily_457_age2030_20????.csv")))
     young, allg = {}, {}
     for p in files:
         with open(p, encoding="utf-8-sig", newline="") as f:
             for r in csv.DictReader(f):
-                k = (r["date"], r["admin_dong_code"])
-                young[k] = float(r["age20_39"]); allg[k] = float(r["all_ages_457"])
+                c = CODE_MERGE.get(r["admin_dong_code"], r["admin_dong_code"]) if merge else r["admin_dong_code"]
+                k = (r["date"], c)
+                young[k] = young.get(k, 0.0) + float(r["age20_39"]); allg[k] = allg.get(k, 0.0) + float(r["all_ages_457"])
     days = sorted({d for d, _ in young}); dongs = sorted({c for _, c in young})
     di = {d: i for i, d in enumerate(days)}; ci = {c: j for j, c in enumerate(dongs)}
     Y = np.full((len(days), len(dongs)), np.nan); A = np.full_like(Y, np.nan)
@@ -219,14 +228,14 @@ def transfer_affected(weeks, o, h, transfers):
     return {c for w, up, dn in transfers if lo <= w <= hi for c in (up, dn)}
 
 
-def load_weekly_extended(root, end=DATA_END):
+def load_weekly_extended(root, end=DATA_END, merge=False):
     """Weekly mean of daily arrivals (20-39, purposes 4+5+7) from 2023-01-02, raw (W) and corrected with
     day-level S4 (C). Weeks up to `end` (None = 2025-12-22).
     Up to 2025-08-25 the weeks come from the daily files. After that: 준혁's explorer
     (data/interim/jh_explorer/dongs.json, field `a` = weekly sum, divided by 7; no anomaly window there).
     On the 129 overlapping weeks the two sources agree exactly (ratio 7.000 for all 58,936 dong-weeks)."""
     import json
-    dates, dongs, Y, _ = load_daily(root)
+    dates, dongs, Y, _ = load_daily(root, merge=merge)
     weeks, W = weekly(dates, Y)
     _, C = weekly(dates, correct_s4_daily(dates, Y))
     if end is None or end > weeks[-1]:

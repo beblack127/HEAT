@@ -20,7 +20,7 @@ import panel as P
 ROOT, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 LAG, H, LAM, K = P.LAG, 13, 4, 52
-weeks, dongs, W, C = P.load_weekly_extended(ROOT)
+weeks, dongs, W, C = P.load_weekly_extended(ROOT, merge=True)   # 용신동, 개포3동 joined across code changes
 n, N = W.shape
 O = n - 1                                     # forecast origin = last week of data
 keep = P.size_floor(weeks, W)
@@ -28,6 +28,7 @@ mask = P.anomaly_mask(weeks)
 ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(n)])
 m23 = W[[i for i, w in enumerate(weeks) if w.year == 2023]].mean(0)
 names = P.names()
+names.setdefault("11230536", "동대문구 용신동(신설동·용두동)")
 fw = [weeks[O] + timedelta(days=7 * s) for s in range(1, H + 1)]   # forecast weeks (Monday keys)
 widx = {w: i for i, w in enumerate(weeks)}
 ref = lambda w: widx[P.holiday_ref_week(w)]   # 'same week last year', aligned to 설·추석 (reports/holiday)
