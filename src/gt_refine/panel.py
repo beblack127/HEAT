@@ -141,9 +141,9 @@ DAY_ANOMALIES = [(date(2024, 8, 1), date(2024, 10, 31)), (date(2025, 1, 2), date
 DATA_END = date(2025, 8, 25)
 
 
-def correct_s4_daily(dates, Y):
+def correct_s4_daily(dates, Y, pull=0.5):
     """Rule S4 (src/anomaly) on days: divide each anomaly window by the per-dong factor pulled halfway (in
-    logs) toward the Seoul factor. Factor = observed / (same days 364 days earlier x YoY ratio of the up-to-56
+    logs) toward the Seoul factor (pull=0.5; pull=0 keeps the per-dong factor, pull=1 uses the Seoul factor). Factor = observed / (same days 364 days earlier x YoY ratio of the up-to-56
     clean days before the window). Windows are corrected in time order. Days outside windows are unchanged,
     so weeks only partly inside a window are only partly corrected."""
     idx = {d: i for i, d in enumerate(dates)}
@@ -159,7 +159,7 @@ def correct_s4_daily(dates, Y):
         r_s = C[pre].sum() / C[lag(pre)].sum()
         f_d = C[rows].sum(0) / (C[lag(rows)] * r_d).sum(0)
         f_s = C[rows].sum() / (C[lag(rows)].sum() * r_s)
-        C[rows] /= np.exp(0.5 * np.log(f_d) + 0.5 * np.log(f_s))
+        C[rows] /= np.exp((1 - pull) * np.log(f_d) + pull * np.log(f_s))
     return C
 
 
