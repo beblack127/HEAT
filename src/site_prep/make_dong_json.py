@@ -119,11 +119,27 @@ for name, (_, days) in P.HOLIDAYS.items():
         hol_weeks.setdefault(str(dd - timedelta(days=dd.weekday())), set()).add(name)
 peaks = {}
 lo_d, hi_d = fw[0] - timedelta(days=364), fw[-1] + timedelta(days=6) - timedelta(days=364)
+cand = {}                                    # best strong event candidate per (date, dong), src/site_prep/match_peak_events.py
+pe = os.path.join(os.path.dirname(HERE), "data", "processed", "site", "peak_events.csv")
+if os.path.exists(pe):
+    with open(pe, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["strong"] == "1" and (row["date"], row["dong"]) not in cand:
+                cand[(row["date"], row["dong"])] = {"name": row["event"], "source": row["source"], "place": row["place"], "candidate": True}
+FIXED_HOL = {"01-01": "신정", "03-01": "삼일절", "05-05": "어린이날", "06-06": "현충일", "08-15": "광복절", "10-03": "개천절",
+             "10-09": "한글날", "12-25": "성탄절"}                       # calendar facts, shown when no event matches
+BUDDHA = {"2023-05-27": "부처님오신날", "2024-05-15": "부처님오신날", "2025-05-05": "부처님오신날",
+          "2024-10-01": "국군의날(임시)", "2024-04-10": "국회의원 선거일", "2025-06-03": "대통령 선거일"}   # other dated holidays
+def hol_name(s):
+    return BUDDHA.get(s) or FIXED_HOL.get(s[5:])
 with open(os.path.join(os.path.dirname(HERE), "reports", "peaks", "spike_events.csv"), encoding="utf-8-sig") as f:
     for row in csv.DictReader(f):
+        if (row["date"], row["dong"]) not in cand and hol_name(row["date"]):
+            cand[(row["date"], row["dong"])] = {"name": hol_name(row["date"]) + " 공휴일", "source": "달력", "place": "", "candidate": False}
         if lo_d.isoformat() <= row["date"] <= hi_d.isoformat() and row["citywide_day"] == "False":
             peaks.setdefault(row["dong"], []).append({"date": row["date"], "ratio_to_usual": float(row["ratio"]),
-                                                      "extra_people": int(float(row["extra_people"])), "event": None})
+                                                      "extra_people": int(float(row["extra_people"])),
+                                                      "event": cand.get((row["date"], row["dong"]))})
 
 # ---- write ----
 UNIT = "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data"
@@ -136,7 +152,9 @@ meta = {"schema_version": "0.1-draft", "origin_week": str(weeks[O]), "data_end":
         "reliability_cut_points_wape": [round(float(x), 4) for x in cut],
         "notes": ["draft: forecast origin and model to be decided by the team",
                   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
-                  "peak event names are not filled; match them by hand before showing"]}
+                  "peak event names are candidates matched by date and place from Seoul culture events and KOPIS "
+                  "(src/site_prep/match_peak_events.py); confirm before relying on them",
+                  "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)"]}
 index, full = [], {}
 for j, c in enumerate(dongs):
     em = None

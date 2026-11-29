@@ -191,7 +191,7 @@ function panelHTML(code){
   h += `<div class="ch"><div class="chh"><b>주별 하루 평균 도착(건)</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span></span></div>${chart(r, W)}</div>`;
   // 이 시기에 있는 일
   const hol = Object.entries(r.context.holiday_weeks).map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x.split('_')[0]] || x).join(', ')} 연휴. 작년 ${ns.map(x => HOL[x.split('_')[0]]).join(', ')} 주에 맞춰 예측했어요.</span></li>`);
-  const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}건 더). ${p.event ? esc(p.event) : '<em>무슨 일이었는지 확인 중</em>'}</span></li>`);
+  const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}건 더). ${!p.event ? '<em>짝지어지는 행사를 못 찾았어요</em>' : p.event.candidate ? `그날 근처 행사: <b>${esc(p.event.name)}</b> <em>(${esc(p.event.source)}, 날짜·장소로 짝지은 후보)</em>` : `그날은 <b>${esc(p.event.name)}</b>이었어요.`}</span></li>`);
   h += `<details open><summary>이 시기에 있는 일<em>${hol.length + pk.length}건</em></summary>${hol.length + pk.length ? `<ul class="ev">${hol.join('')}${pk.join('')}</ul>` : '<p class="none">명절이나 작년 같은 시기의 큰 피크가 없어요.</p>'}</details>`;
   // 어떻게 예측했나
   const ly = mean(f.parts.same_week_last_year), w = f.parts.w_last_year;
@@ -204,7 +204,7 @@ function panelHTML(code){
     <tr><td>작년에 지금 시기에서 예측 기간으로 넘어가며 줄어든 만큼(기저 효과, 25%만 반영)</td><td>${fmtp(Math.expm1(e.parts['base_step_x0.25']))}</td></tr>
     <tr class="sum"><td>떠오름 점수 → ${e.of}개 동 중 ${e.rank}위</td><td>${fmtp(Math.expm1(e.score))}</td></tr></table>` : '')
     + `<p style="margin-top:12px">이 동의 과거 예측 오차(WAPE)는 <b>${Math.round(r.reliability.past_wape * 100)}%</b>예요. 서울 동 가운데 ${r.reliability.label === 'large' ? '큰 편' : r.reliability.label === 'small' ? '작은 편' : '보통'}이에요.</p></div></details>`;
-  h += `<p class="foot">숫자는 20~39세가 쇼핑·여가·식사 목적으로 도착한 이동의 하루 평균 건수예요(서울시 생활이동, 사람 수 아님). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요.</p>`;
+  h += `<p class="foot">숫자는 20~39세가 쇼핑·여가·식사 목적으로 도착한 이동의 하루 평균 건수예요(서울시 생활이동, 사람 수 아님). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요. 공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 행사 정보: 서울시 문화행사 정보(서울 열린데이터광장).</p>`;
   return h;
 }
 function select(code, fly, at){

@@ -37,7 +37,8 @@
   "notes": [
    "draft: forecast origin and model to be decided by the team",
    "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
-   "peak event names are not filled; match them by hand before showing"
+   "peak event names are candidates matched by date and place from Seoul culture events and KOPIS (src/site_prep/match_peak_events.py); confirm before relying on them",
+   "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)"
   ]
  },
  "history_axis": {
@@ -169,7 +170,12 @@
      "date": "2024-10-03",
      "ratio_to_usual": 1.55,
      "extra_people": 19685,
-     "event": null
+     "event": {
+      "name": "개천절 공휴일",
+      "source": "달력",
+      "place": "",
+      "candidate": false
+     }
     }
    ]
   }

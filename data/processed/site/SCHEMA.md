@@ -45,7 +45,7 @@ python src/site_prep/make_dong_json.py <codex_root> data/processed/site
 | `reliability` | 과거 수준 WAPE, label(small / middle / large), warn | "⚠ 과거 오차 큼" |
 | `data_issue` | 가까운 동과 집계가 옮겨진 기록(`data/processed/transfers/transfers.csv`). 주, 상대 동, 방향(in/out), 이번 떠오름 판정 제외 여부. 없으면 `null` | "자료 집계 변경" 경고 |
 | `context.holiday_weeks` | 예측 기간 안의 명절 주 | "추석 주" 표시 |
-| `context.last_year_peaks` | 작년 같은 시기의 하루 피크 (날짜, 평소 대비 배수, 평소보다 많았던 도착 건수 `extra_people`). `event`는 비어 있음 | "작년 10/5 평소의 2.4배" |
+| `context.last_year_peaks` | 작년 같은 시기의 하루 피크 (날짜, 평소 대비 배수, 평소보다 많았던 도착 건수 `extra_people`). `event`: 그날 그 동의 축제·대형 공연 후보(서울시 문화행사, KOPIS; `candidate=true`) 또는 공휴일(`source=달력`), 없으면 `null` | "작년 10/5 평소의 2.4배" |
 
 ## `index.json` → `dongs[]`
 
