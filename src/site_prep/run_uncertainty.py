@@ -23,8 +23,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import panel as P
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
+ALIGNED = len(sys.argv) > 3 and sys.argv[3] == "aligned"   # baseline_v2: 'same week last year' aligned to 설·추석
 os.makedirs(OUT, exist_ok=True)
 LAG, H, LAM, K = P.LAG, 13, 4, 52
+_widx = None
+def REF(t):
+    global _widx
+    if not ALIGNED:
+        return t - LAG
+    if _widx is None:
+        _widx = {w: i for i, w in enumerate(weeks)}
+    return _widx[P.holiday_ref_week(weeks[t])]
 weeks, dongs, W, C = P.load_weekly_extended(ROOT)
 n, N = W.shape
 keep = P.size_floor(weeks, W)
@@ -46,7 +55,7 @@ L = {}
 for o in range(LAG + 12, n - H):
     T = [t for t in range(o + 1, o + H + 1) if not mask[t]]
     if T:
-        L[o] = (C[o - 12:o + 1].mean(0), C[[t - LAG for t in T]], W[T], np.array([t - o for t in T]))
+        L[o] = (C[o - 12:o + 1].mean(0), C[[REF(t) for t in T]], W[T], np.array([t - o for t in T]))
 ev = [o for o in L if sum(p + H <= o for p in L) >= 10]
 F = {}
 for o in ev:

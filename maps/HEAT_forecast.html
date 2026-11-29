@@ -866,7 +866,7 @@ summary em{font-style:normal;color:var(--muted);font-weight:400;font-size:13px;m
     <div class="brand"><b>HEAT</b><span>다음 13주 동네 예측</span></div>
     <div class="seg" id="mode"><button data-v="em" class="on">떠오를 확률</button><button data-v="chg">방문 변화</button></div>
     <p class="sub2" id="period"></p>
-    <div class="top10"><div class="tt" id="tt"><button data-v="em" class="on">떠오를 가능성 높은 곳 10</button><button data-v="up">방문이 가장 늘 곳 10</button></div><ol id="top"></ol></div>
+    <div class="top10"><div class="tt" id="tt"><button data-v="em" class="on">떠오를 가능성 높은 곳 10</button><button data-v="up">방문이 가장 늘 곳 10</button></div><ol id="top"></ol><p class="sub2" id="topnote"></p></div>
     <div class="find"><input id="q" list="dl" placeholder="동 이름 검색" aria-label="동 이름 검색"><datalist id="dl"></datalist></div>
     <label class="fopt"><input type="checkbox" id="warnon">예측 오차가 큰 동 표시(점선)</label>
     <div id="panel"><p class="empty">지도에서 동을 눌러 보세요.</p>
@@ -874,7 +874,7 @@ summary em{font-style:normal;color:var(--muted);font-weight:400;font-size:13px;m
         <p><b>숫자의 뜻</b>: 20~39세가 쇼핑·여가·식사 목적으로 그 동에 도착한 하루 평균 이동이에요(서울시 생활이동). 동 전체 인구가 아니에요.</p>
         <p><b>떠오를 확률</b>: 다음 13주에 서울 안 비중이 1년 전 같은 13주보다 가장 많이 늘어난 상위 10%(32개 동)에 들 확률이에요. 과거 34개 시점에서 같은 순위의 동이 실제로 상위 10%에 든 비율로 정했어요. 규모가 작은 동은 판정하지 않아요(회색).</p>
         <p><b>방문 변화</b>: 다음 13주 예측 평균이 최근 13주 평균보다 얼마나 많거나 적은지예요.</p>
-        <p><b>80% 범위</b>: 과거 예측 오차로 만든 범위예요. 과거 시험에서 실제 값의 81%가 범위 안에 들었어요.</p>
+        <p><b>80% 범위</b>: 과거 예측 오차로 만든 범위예요. 과거 시험(2025년 상반기 18개 시점)에서 실제 값의 79%가 범위 안에 들었어요.</p>
       </details>
     </div>
   </aside>
@@ -955,8 +955,11 @@ function drawTop(){
   const list = TT === 'em' ? props.filter(p => rec(p.dong_code8).emerging).sort((a, b) => rec(a.dong_code8).emerging.rank - rec(b.dong_code8).emerging.rank)
     : props.slice().sort((a, b) => chgOf(b.dong_code8) - chgOf(a.dong_code8));
   document.getElementById('top').innerHTML = list.slice(0, 10).map((p, i) => { const r = rec(p.dong_code8);
-    const v = TT === 'em' ? `${Math.round(r.emerging.probability * 100)}%` : fmtp(chgOf(p.dong_code8));
+    const v = TT === 'em' ? fmtp(Math.expm1(r.emerging.score)) : fmtp(chgOf(p.dong_code8));
     return `<li tabindex="0" data-c="${p.dong_code8}"><span class="r">${i + 1}</span><span>${esc(p.dong_name)}<span class="g">${esc(p.gu)}</span></span><span class="v up">${v}</span></li>`; }).join('');
+  document.getElementById('topnote').textContent = TT === 'em'
+    ? `숫자는 서울 안 비중이 1년 전 같은 13주보다 늘 것으로 보는 정도예요. 1~10위는 과거에 ${Math.round(M.emerging_probability_by_rank_13w['1-10'] * 100)}%가 실제로 상위 10%에 들었어요.`
+    : '숫자는 다음 13주 예측 평균이 최근 13주보다 많은 정도예요.';
 }
 document.getElementById('top').addEventListener('click', e => { const li = e.target.closest('li'); if (li) select(li.dataset.c, true); });
 document.getElementById('top').addEventListener('keydown', e => { const li = e.target.closest('li'); if (li && e.key === 'Enter') select(li.dataset.c, true); });

@@ -10,6 +10,8 @@ week in the 12 weeks; medians so a one-week event does not count): a rises and b
   min(|da|, |db|) >= MIN_ABS per day and >= MIN_REL of that dong's level before,
   |da + db| <= CANCEL x min(|da|, |db|)  (the pair's sum barely moves),
 and the same holds for weeks t+6..t+11 when they are in the data and outside anomaly windows (the shift lasts).
+Shifts inside an anomaly window are checked by comparing the 6 weeks before the window with the 6 weeks after it
+(reported at the first week after the window).
 Per pair, consecutive qualifying weeks are merged and the week with the largest min(|da|, |db|) is kept.
 Writes <out_dir>/adjacency.csv and <out_dir>/transfers.csv. Data to 2025-08-31 (panel.DATA_END), no 2026 data.
 Usage: python src/gt_refine/find_transfers.py <codex_root> <out_dir>
@@ -65,27 +67,41 @@ with open(os.path.join(OUT, "adjacency.csv"), "w", newline="", encoding="utf-8")
 weeks, dongs, W, C = P.load_weekly_extended(ROOT)
 anom = P.anomaly_mask(weeks)
 ix = {c: j for j, c in enumerate(dongs)}
+WIN, s = [], None                           # anomaly windows as (first week, last week) indices
+for i, v in enumerate(list(anom) + [False]):
+    if v and s is None:
+        s = i
+    if not v and s is not None:
+        WIN.append((s, i - 1)); s = None
 found = []
 for (a, b), steps in sorted(pairs.items()):
     if a not in ix or b not in ix:
         continue
     ya, yb = C[:, ix[a]], C[:, ix[b]]
     cand = []
-    for t in range(K, len(weeks) - K + 1):
-        if anom[t - K:t + K].any():
-            continue
-        a0, b0 = np.median(ya[t - K:t]), np.median(yb[t - K:t])
+    def check(t, bs, as_):
+        """bs, as_: first week of the 6 weeks before and after; t: week reported."""
+        if bs < 0 or as_ + K > len(weeks) or anom[bs:bs + K].any() or anom[as_:as_ + K].any():
+            return
+        a0, b0 = np.median(ya[bs:bs + K]), np.median(yb[bs:bs + K])
         def holds(a1, b1):
             da, db = a1 - a0, b1 - b0
             m = min(abs(da), abs(db))
             return da * db < 0 and m >= MIN_ABS and min(abs(da) / a0, abs(db) / b0) >= MIN_REL and abs(da + db) <= CANCEL * m
-        a1, b1 = np.median(ya[t:t + K]), np.median(yb[t:t + K])
+        a1, b1 = np.median(ya[as_:as_ + K]), np.median(yb[as_:as_ + K])
         da, db = a1 - a0, b1 - b0
         up, dn = (a, b) if da > 0 else (b, a)
         m = min(abs(da), abs(db))
-        later = t + 2 * K <= len(weeks) and not anom[t + K:t + 2 * K].any()   # the shift must last: check weeks t+6..t+11 too
-        if holds(a1, b1) and (not later or holds(np.median(ya[t + K:t + 2 * K]), np.median(yb[t + K:t + 2 * K]))):
+        ls = as_ + K
+        later = ls + K <= len(weeks) and not anom[ls:ls + K].any()   # the shift must last: check the next 6 weeks too
+        if holds(a1, b1) and (not later or holds(np.median(ya[ls:ls + K]), np.median(yb[ls:ls + K]))):
             cand.append((t, up, dn, m, da if up == a else db, db if up == a else da, (a0 + b0), (a1 + b1)))
+    for t in range(K, len(weeks) - K + 1):
+        if not anom[t - K:t + K].any():
+            check(t, t - K, t)
+    for s, e in WIN:                       # shifts hidden inside an anomaly window: 6 weeks before it vs 6 weeks after it
+        check(e + 1, s - K, e + 1)
+    cand.sort(key=lambda x: x[0])
     # merge consecutive weeks, keep the strongest
     groups, cur = [], []
     for c in cand:
