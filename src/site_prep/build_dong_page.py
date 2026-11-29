@@ -1,0 +1,28 @@
+"""Build maps/HEAT_forecast.html: the dong forecast page, in the style of maps/HEAT_system.html.
+
+Takes Leaflet (CSS and JS), the page style, dong and gu boundaries, gu labels and the Han river from
+maps/HEAT_system.html (midterm page), and the forecast data from data/processed/site/dongs.json
+(src/site_prep/make_dong_json.py). Template: src/site_prep/dong_page.html. One self-contained file, no network.
+Usage: python src/site_prep/build_dong_page.py [out_html]
+"""
+import json, os, re, sys
+
+HEAT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HEAT, "maps", "HEAT_forecast.html")
+src = open(os.path.join(HEAT, "maps", "HEAT_system.html"), encoding="utf-8").read()
+styles = re.findall(r"<style[^>]*>(.*?)</style>", src, re.S)
+scripts = re.findall(r"<script([^>]*)>(.*?)</script>", src, re.S)
+leaflet_css, base_style = styles[0], styles[1]
+leaflet_js = next(b for a, b in scripts if "Leaflet 1.9.4" in b[:200])
+old = json.loads(next(b for a, b in scripts if 'id="data"' in a))
+fc = json.load(open(os.path.join(HEAT, "data", "processed", "site", "dongs.json"), encoding="utf-8"))
+for f in old["dongs"]["features"]:
+    f["properties"] = {k: f["properties"][k] for k in ("dong_code8", "gu", "dong_name")}
+data = {"geo": {k: old[k] for k in ("dongs", "gus", "gu_labels", "river")}, "forecast": fc}
+missing = [f["properties"]["dong_code8"] for f in old["dongs"]["features"] if f["properties"]["dong_code8"] not in fc["dongs"]]
+tpl = open(os.path.join(HEAT, "src", "site_prep", "dong_page.html"), encoding="utf-8").read()
+html = (tpl.replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{BASE_STYLE}}", base_style).replace("{{LEAFLET_JS}}", leaflet_js)
+        .replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
+open(OUT, "w", encoding="utf-8").write(html)
+print(f"wrote {OUT} ({len(html) / 1e6:.2f} MB); map dongs {len(old['dongs']['features'])}, forecast dongs {len(fc['dongs'])}, "
+      f"map dongs without forecast {len(missing)}: {missing}")

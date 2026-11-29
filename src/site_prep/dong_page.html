@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEAT 동네 예측</title>
+<style>{{LEAFLET_CSS}}</style>
+<style>{{BASE_STYLE}}</style>
+<style>
+.band{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:3px}
+.band.high{background:var(--c5);color:#fff}.band.middle{background:var(--c4);color:var(--ink)}.band.low{background:var(--soft);color:var(--muted)}
+.ev{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.ev li{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.ev li span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.ev em{font-style:normal;color:var(--faint);font-size:12px}
+.parts{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.parts td{padding:5px 2px;border-bottom:1px solid var(--line)}
+.parts td:last-child{text-align:right;font-weight:600}
+.parts tr.sum td{border-top:2px solid var(--line);font-weight:800}
+.foot{font-size:12px;color:var(--faint);margin:18px 0 0}
+.legend .keys span b{display:inline;font-size:12px;color:var(--ink);margin:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="map" aria-label="서울 행정동 지도"></div>
+  <div class="gutter" id="gutter" title="끌어서 너비 조절, 두 번 누르면 넓게"></div>
+  <aside>
+    <div class="brand"><b>HEAT</b><span>다음 13주 동네 예측</span></div>
+    <div class="seg" id="mode"><button data-v="em" class="on">떠오를 확률</button><button data-v="chg">방문 변화</button></div>
+    <p class="sub2" id="period"></p>
+    <div class="top10"><div class="tt" id="tt"><button data-v="em" class="on">떠오를 가능성 높은 곳 10</button><button data-v="up">방문이 가장 늘 곳 10</button></div><ol id="top"></ol></div>
+    <div class="find"><input id="q" list="dl" placeholder="동 이름 검색" aria-label="동 이름 검색"><datalist id="dl"></datalist></div>
+    <label class="fopt"><input type="checkbox" id="warnon">예측 오차가 큰 동 표시(점선)</label>
+    <div id="panel"><p class="empty">지도에서 동을 눌러 보세요.</p>
+      <details class="help"><summary>이 지도 보는 법</summary>
+        <p><b>숫자의 뜻</b>: 20~39세가 쇼핑·여가·식사 목적으로 그 동에 도착한 하루 평균 이동이에요(서울시 생활이동). 동 전체 인구가 아니에요.</p>
+        <p><b>떠오를 확률</b>: 다음 13주에 서울 안 비중이 1년 전 같은 13주보다 가장 많이 늘어난 상위 10%(32개 동)에 들 확률이에요. 과거 34개 시점에서 같은 순위의 동이 실제로 상위 10%에 든 비율로 정했어요. 규모가 작은 동은 판정하지 않아요(회색).</p>
+        <p><b>방문 변화</b>: 다음 13주 예측 평균이 최근 13주 평균보다 얼마나 많거나 적은지예요.</p>
+        <p><b>80% 범위</b>: 과거 예측 오차로 만든 범위예요. 과거 시험에서 실제 값의 81%가 범위 안에 들었어요.</p>
+      </details>
+    </div>
+  </aside>
+</div>
+<script>{{LEAFLET_JS}}</script>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+window.addEventListener('error', e => { const p = document.getElementById('panel'); if (p) p.innerHTML = '<p class="empty">지도를 그리지 못했어요: ' + (e.message || e) + '</p>'; });
+const D = JSON.parse(document.getElementById('data').textContent);
+const M = D.forecast.meta, AX = D.forecast.history_axis, R = D.forecast.dongs;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtn = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
+const fmtp = v => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(0) + '%';
+const md = s => `${+s.slice(5, 7)}.${+s.slice(8, 10)}`;
+const ymd = s => `${s.slice(0, 4)}.${md(s)}`;
+const addDays = (s, k) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+const HOL = {seollal: '설', chuseok: '추석'};
+const BANDLAB = {high: '높음', middle: '중간', low: '낮음'};
+const FW = M.forecast_weeks;
+const W_MED = (a => a[a.length >> 1])(Object.values(R).map(r => r.forecast.parts.w_last_year).sort((a, b) => a - b));
+document.getElementById('period').textContent = `${ymd(FW[0])} ~ ${ymd(addDays(FW[FW.length - 1], 6))} 예측 · 자료 ${ymd(M.data_end)}까지 · 초안`;
+
+let MODE = 'em', TT = 'em', selected = null;
+const rec = c => R[c] || null;
+const chgOf = c => { const r = rec(c); if (!r) return null; const f = r.forecast.y_hat; return f.reduce((a, b) => a + b, 0) / f.length / r.forecast.parts.recent_13w_mean - 1; };
+const CC = ['--c1','--c2','--c3','--c4','--c5'], DB = [-0.1, -0.03, 0.03, 0.1];
+function fill(c){
+  const r = rec(c); if (!r) return css('--na');
+  if (MODE === 'em') { const e = r.emerging; if (!e) return css('--na');
+    return css(e.band === 'high' ? '--h6' : e.rank_group === '11-20' ? '--h5' : e.rank_group === '21-32' ? '--h4' : e.rank_group === '33-48' ? '--h3' : e.rank_group === '49-80' ? '--h2' : '--h1'); }
+  const v = chgOf(c); let k = 0; while (k < 4 && v >= DB[k]) k++; return css(CC[k]);
+}
+const warnOn = () => document.getElementById('warnon').checked;
+
+// ---------- 지도 ----------
+const map = L.map('map', {zoomControl: true}).setView([37.5565, 126.99], 11);
+map.attributionControl.setPrefix(false);
+map.attributionControl.addAttribution('한강 © OpenStreetMap, 경계 vuski/admdongkor, 자료 서울시 생활이동');
+map.createPane('water'); map.getPane('water').style.zIndex = 450; map.getPane('water').style.pointerEvents = 'none';
+const style = f => { const c = f.properties.dong_code8, w = warnOn() && rec(c) && rec(c).reliability.warn;
+  return {color: w ? css('--ink') : css('--panel'), weight: w ? 1.4 : 0.8, dashArray: w ? '3 3' : null, fillColor: fill(c), fillOpacity: 0.85}; };
+const dongLayer = L.geoJSON(D.geo.dongs, {style,
+  onEachFeature: (f, layer) => {
+    layer.on('click', e => select(f.properties.dong_code8, false, e.latlng));
+    layer.bindTooltip(`${esc(f.properties.dong_name)} <span style="color:${css('--muted')}">${esc(f.properties.gu)}</span>`, {sticky: true, direction: 'top'});
+  }}).addTo(map);
+const layerOf = {}; dongLayer.eachLayer(l => layerOf[l.feature.properties.dong_code8] = l);
+L.geoJSON(D.geo.river, {pane: 'water', interactive: false, style: () => ({color: css('--water'), weight: 3, opacity: .9, lineCap: 'round'})}).addTo(map);
+L.geoJSON(D.geo.gus, {interactive: false, style: () => ({color: css('--ink'), weight: 1.4, opacity: .5, fill: false})}).addTo(map);
+L.layerGroup(D.geo.gu_labels.map(g => L.marker([g.lat, g.lon], {interactive: false, keyboard: false, icon: L.divIcon({className: 'gulabel', html: g.gu, iconSize: null})}))).addTo(map);
+const hiLayer = L.layerGroup().addTo(map);
+const legend = L.control({position: 'bottomleft'});
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.addTo(map);
+function drawLegend(){
+  const el = document.getElementById('legend'); if (!el) return;
+  if (MODE === 'em') {
+    const P = M.emerging_probability_by_rank_13w;
+    const rows = [['--h6', '1~10위', P['1-10']], ['--h5', '11~20위', P['11-20']], ['--h4', '21~32위', P['21-32']], ['--h3', '33~48위', P['33-48']], ['--h2', '49~80위', P['49-80']], ['--h1', '81위~', P['81+']]];
+    el.innerHTML = '<b>다음 13주 떠오를 확률</b><div class="keys">' + rows.map(r => `<span><i style="background:var(${r[0]})"></i>${r[1]} <b>${Math.round(r[2] * 100)}%</b></span>`).join('')
+      + `<span><i style="background:var(--na)"></i>판정 안 함(작은 동)</span></div>`;
+  } else {
+    el.innerHTML = '<b>최근 13주 대비 예측 변화</b><div class="bar">' + CC.map(c => `<i style="background:var(${c})"></i>`).join('') + '</div><div class="ends"><span>−10%</span><span>0</span><span>+10%</span></div>';
+  }
+}
+function redraw(){ dongLayer.setStyle(style); drawLegend(); drawTop(); }
+
+// ---------- 목록, 검색 ----------
+const props = D.geo.dongs.features.map(f => f.properties).filter(p => rec(p.dong_code8));
+function drawTop(){
+  const list = TT === 'em' ? props.filter(p => rec(p.dong_code8).emerging).sort((a, b) => rec(a.dong_code8).emerging.rank - rec(b.dong_code8).emerging.rank)
+    : props.slice().sort((a, b) => chgOf(b.dong_code8) - chgOf(a.dong_code8));
+  document.getElementById('top').innerHTML = list.slice(0, 10).map((p, i) => { const r = rec(p.dong_code8);
+    const v = TT === 'em' ? `${Math.round(r.emerging.probability * 100)}%` : fmtp(chgOf(p.dong_code8));
+    return `<li tabindex="0" data-c="${p.dong_code8}"><span class="r">${i + 1}</span><span>${esc(p.dong_name)}<span class="g">${esc(p.gu)}</span></span><span class="v up">${v}</span></li>`; }).join('');
+}
+document.getElementById('top').addEventListener('click', e => { const li = e.target.closest('li'); if (li) select(li.dataset.c, true); });
+document.getElementById('top').addEventListener('keydown', e => { const li = e.target.closest('li'); if (li && e.key === 'Enter') select(li.dataset.c, true); });
+document.getElementById('dl').innerHTML = props.map(p => `<option value="${esc(p.dong_name)} (${esc(p.gu)})">`).join('');
+document.getElementById('q').addEventListener('change', e => { const v = e.target.value.trim();
+  const p = props.find(p => `${p.dong_name} (${p.gu})` === v) || props.find(p => p.dong_name === v.replace(/\s*\(.*\)$/, ''));
+  if (p) select(p.dong_code8, true); });
+const segs = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
+segs('mode', v => { MODE = v; TT = v === 'em' ? 'em' : 'up'; document.querySelectorAll('#tt button').forEach(x => x.classList.toggle('on', x.dataset.v === TT)); redraw(); });
+segs('tt', v => { TT = v; drawTop(); });
+document.getElementById('warnon').addEventListener('change', redraw);
+
+// ---------- 그래프: 최근 52주 + 예측 13주 ----------
+const CH = {};
+function chart(r, W){
+  const H = 240, ml = 46, mr = 10, mt = 10, mb = 22, pw = W - ml - mr, ph = H - mt - mb;
+  const nh = 52, wk = AX.weeks.slice(-nh), yc = r.history.y_corrected.slice(-nh);
+  const f = r.forecast, weeks = wk.concat(FW), n = weeks.length;
+  const vals = yc.concat(f.lo80, f.hi80).filter(v => v != null);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .08; lo = Math.max(0, lo - pad); hi += pad;
+  const X = i => ml + i / (n - 1) * pw, Yv = v => mt + ph - (v - lo) / (hi - lo) * ph;
+  const step = (() => { const raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / p; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 5 ? 5 : 10) * p; })();
+  let g = '';
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
+    g += `<line x1="${ml}" x2="${W - mr}" y1="${Yv(v).toFixed(1)}" y2="${Yv(v).toFixed(1)}" stroke="${css('--line')}"/><text x="${ml - 6}" y="${(Yv(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${css('--muted')}">${v >= 10000 ? +(v / 10000).toFixed(1) + '만' : v >= 1000 ? +(v / 1000).toFixed(1) + '천' : v}</text>`;
+  g += `<rect x="${X(nh - 0.5).toFixed(1)}" y="${mt}" width="${(X(n - 1) - X(nh - 0.5) + 4).toFixed(1)}" height="${ph}" fill="${css('--sta')}" opacity=".06"/>`;
+  Object.keys(r.context.holiday_weeks).forEach(w => { const i = weeks.indexOf(w); if (i >= 0)
+    g += `<rect x="${(X(i) - pw / n / 2).toFixed(1)}" y="${mt}" width="${(pw / n).toFixed(1)}" height="${ph}" fill="${css('--h3')}" opacity=".35"/>`; });
+  weeks.forEach((w, i) => { if (i % 13 === 0 || i === nh) g += `<text x="${X(i).toFixed(1)}" y="${H - 6}" font-size="10.5" fill="${css('--muted')}" text-anchor="${i === 0 ? 'start' : 'middle'}">${w.slice(2, 4)}.${+w.slice(5, 7)}</text>`; });
+  const path = (arr, off) => { let pen = false; return arr.map((v, i) => { if (v == null) { pen = false; return ''; }
+    const s = (pen ? 'L' : 'M') + X(i + off).toFixed(1) + ',' + Yv(v).toFixed(1); pen = true; return s; }).join(''); };
+  g += `<path d="${path(f.hi80, nh)}${f.lo80.slice().reverse().map((v, k) => 'L' + X(n - 1 - k).toFixed(1) + ',' + Yv(v).toFixed(1)).join('')}Z" fill="${css('--c4')}" opacity=".35"/>`;
+  g += `<path d="${path(yc, 0)}" fill="none" stroke="${css('--ink')}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  g += `<path d="M${X(nh - 1).toFixed(1)},${Yv(yc[nh - 1]).toFixed(1)}${f.y_hat.map((v, i) => 'L' + X(nh + i).toFixed(1) + ',' + Yv(v).toFixed(1)).join('')}" fill="none" stroke="${css('--c5')}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g += `<line x1="${X(nh - 0.5).toFixed(1)}" x2="${X(nh - 0.5).toFixed(1)}" y1="${mt}" y2="${mt + ph}" stroke="${css('--ink')}" stroke-dasharray="3 3" opacity=".45"/>`;
+  const id = 'c' + Math.random().toString(36).slice(2);
+  CH[id] = {ml, pw, n, weeks, nh, r};
+  return `<svg class="chart" data-cid="${id}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}<line class="hv" x1="0" x2="0" y1="${mt}" y2="${mt + ph}" stroke="${css('--muted')}" style="display:none"/><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
+}
+const tip = document.createElement('div'); tip.className = 'ctip'; document.body.appendChild(tip);
+document.addEventListener('mousemove', e => {
+  const sv = e.target.closest && e.target.closest('svg[data-cid]');
+  document.querySelectorAll('svg[data-cid] .hv').forEach(l => { if (!sv || !sv.contains(l)) l.style.display = 'none'; });
+  if (!sv) { tip.style.display = 'none'; return; }
+  const c = CH[sv.dataset.cid]; if (!c) return;
+  const b = sv.getBoundingClientRect(), sx = b.width / sv.viewBox.baseVal.width;
+  const i = Math.max(0, Math.min(c.n - 1, Math.round(((e.clientX - b.left) / sx - c.ml) / c.pw * (c.n - 1))));
+  const hv = sv.querySelector('.hv'), hx = c.ml + i / (c.n - 1) * c.pw; hv.setAttribute('x1', hx); hv.setAttribute('x2', hx); hv.style.display = '';
+  const w = c.weeks[i], h = c.r.context.holiday_weeks[w];
+  let t = `<b>${ymd(w)} 주</b>${h ? ' · ' + h.map(x => HOL[x.split('_')[0]] || x).join(', ') : ''}`;
+  if (i < c.nh) { const k = AX.weeks.length - c.nh + i, raw = c.r.history.y[k], cor = c.r.history.y_corrected[k];
+    t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(cor)}명` + (Math.abs(raw - cor) > 1 ? ` <span style="color:${css('--muted')}">(원자료 ${fmtn(raw)}, 자료 이상 구간 보정)</span>` : ''); }
+  else { const k = i - c.nh, f = c.r.forecast;
+    t += `<br><i style="background:${css('--c5')}"></i>예측 ${fmtn(f.y_hat[k])}명<br><i style="background:${css('--c4')}"></i>80% 범위 ${fmtn(f.lo80[k])} ~ ${fmtn(f.hi80[k])}`; }
+  tip.innerHTML = t; tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+
+// ---------- 상세 패널 ----------
+function panelHTML(code){
+  const r = rec(code), f = r.forecast, e = r.emerging, W = Math.max(280, document.getElementById('panel').clientWidth);
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const fm = mean(f.y_hat), ch = fm / f.parts.recent_13w_mean - 1;
+  let h = '';
+  if (r.reliability.warn) h += `<div class="warnbox">이 동은 과거 예측 오차가 큰 편이에요(과거 오차 ${Math.round(r.reliability.past_wape * 100)}%). 범위를 넉넉히 보세요.</div>`;
+  h += `<div class="kpis"><div class="kpi"><small>다음 13주 하루 평균</small><b>${fmtn(fm)}</b><span class="sub">80% 범위 ${fmtn(mean(f.lo80))} ~ ${fmtn(mean(f.hi80))}명</span></div>`
+    + `<div class="kpi"><small>최근 13주보다</small><b class="${ch > 0.03 ? 'up' : ch < -0.03 ? 'down' : ''}">${fmtp(ch)}</b><span class="sub">최근 13주 ${fmtn(f.parts.recent_13w_mean)}명</span></div></div>`;
+  h += e ? `<div class="kpi" style="margin:0 0 12px"><small>다음 13주 떠오를 확률</small><b>${Math.round(e.probability * 100)}%</b><span class="band ${e.band}">${BANDLAB[e.band]}</span><span class="sub">${e.of}개 동 중 ${e.rank}위 · 같은 순위대의 동이 과거에 실제로 떠오른 비율</span></div>`
+    : `<p class="note">규모가 작은 동이라 떠오름은 판정하지 않아요.</p>`;
+  h += `<div class="ch"><div class="chh"><b>주별 하루 평균</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span></span></div>${chart(r, W)}</div>`;
+  // 이 시기에 있는 일
+  const hol = Object.entries(r.context.holiday_weeks).map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x.split('_')[0]] || x).join(', ')} 연휴. 작년 ${ns.map(x => HOL[x.split('_')[0]]).join(', ')} 주에 맞춰 예측했어요.</span></li>`);
+  const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}명 더). ${p.event ? esc(p.event) : '<em>무슨 일이었는지 확인 중</em>'}</span></li>`);
+  h += `<details open><summary>이 시기에 있는 일<em>${hol.length + pk.length}건</em></summary>${hol.length + pk.length ? `<ul class="ev">${hol.join('')}${pk.join('')}</ul>` : '<p class="none">명절이나 작년 같은 시기의 큰 피크가 없어요.</p>'}</details>`;
+  // 어떻게 예측했나
+  const ly = mean(f.parts.same_week_last_year), w = f.parts.w_last_year;
+  h += `<details><summary>어떻게 예측했나</summary><div class="why">
+    <p><b>방문 수</b>는 두 값을 섞어요. 최근 13주 평균과 작년 같은 주(설·추석은 작년 명절 주에 맞춤)예요. 이 동은 과거 자료로 보면 작년 값을 <b>${Math.round(w * 100)}%</b> 믿는 게 가장 잘 맞았어요(서울 동 중앙값 ${Math.round(W_MED * 100)}%).</p>
+    <table class="parts"><tr><td>최근 13주 평균</td><td>${fmtn(f.parts.recent_13w_mean)}명</td></tr><tr><td>작년 같은 13주 평균</td><td>${fmtn(ly)}명</td></tr>
+    <tr class="sum"><td>예측 = ${100 - Math.round(w * 100)}% × 최근 + ${Math.round(w * 100)}% × 작년</td><td>${fmtn(fm)}명</td></tr></table>`
+    + (e ? `<p style="margin-top:12px"><b>떠오름</b>은 서울 안 비중이 1년 전보다 얼마나 늘지를 두 조각으로 봐요.</p>
+    <table class="parts"><tr><td>최근 4주에 1년 전보다 늘어난 정도</td><td>${fmtp(Math.expm1(e.parts.change_4w))}</td></tr>
+    <tr><td>작년에 지금 시기에서 예측 기간으로 넘어가며 줄어든 만큼(기저 효과, 25%만 반영)</td><td>${fmtp(Math.expm1(e.parts['base_step_x0.25']))}</td></tr>
+    <tr class="sum"><td>떠오름 점수 → ${e.of}개 동 중 ${e.rank}위</td><td>${fmtp(Math.expm1(e.score))}</td></tr></table>` : '')
+    + `<p style="margin-top:12px">이 동의 과거 예측 오차(WAPE)는 <b>${Math.round(r.reliability.past_wape * 100)}%</b>예요. 서울 동 가운데 ${r.reliability.label === 'large' ? '큰 편' : r.reliability.label === 'small' ? '작은 편' : '보통'}이에요.</p></div></details>`;
+  h += `<p class="foot">20~39세, 쇼핑·여가·식사 목적 도착, 하루 평균(서울시 생활이동). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요.</p>`;
+  return h;
+}
+function select(code, fly, at){
+  const lay = layerOf[code]; if (!lay || !rec(code)) return;
+  selected = code; const p = lay.feature.properties, r = rec(code);
+  hiLayer.clearLayers();
+  L.geoJSON(lay.feature, {interactive: false, style: {color: css('--sel'), weight: 3, fill: false}}).addTo(hiLayer);
+  if (fly) map.fitBounds(lay.getBounds(), {maxZoom: 14, padding: [30, 30]});
+  document.getElementById('panel').innerHTML = `<div class="dname"><h2>${esc(p.dong_name)}</h2><span>${esc(p.gu)}</span></div>${panelHTML(code)}`;
+  const f = r.forecast, fm = f.y_hat.reduce((a, b) => a + b, 0) / f.y_hat.length;
+  lay.closeTooltip();
+  L.popup({maxWidth: 260, autoPanPadding: [20, 20]}).setLatLng(at || lay.getCenter()).setContent(`<div class="pop"><b>${esc(p.dong_name)}</b><div class="g">${esc(p.gu)}</div>
+    <div class="r"><span>13주 하루 평균</span><span>${fmtn(fm)}명</span></div><div class="r"><span>최근보다</span><span>${fmtp(chgOf(code))}</span></div>
+    <div class="r"><span>떠오를 확률</span><span>${r.emerging ? Math.round(r.emerging.probability * 100) + '% (' + BANDLAB[r.emerging.band] + ')' : '–'}</span></div></div>`).openOn(map);
+  if (window.innerWidth <= 760) document.getElementById('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
+  else document.querySelector('aside').scrollTop = 0;
+}
+
+// ---------- 패널 너비 ----------
+(function(){
+  const gt = document.getElementById('gutter'), root = document.documentElement;
+  const setW = w => { w = Math.max(320, Math.min(window.innerWidth - 320, w)); root.style.setProperty('--pw', w + 'px'); };
+  try { const s = +localStorage.getItem('heat_fc_pw'); if (s) setW(s); } catch (e) {}
+  let raf = 0, cur = null;
+  const done = () => { map.invalidateSize(); if (selected) select(selected, false);
+    try { localStorage.setItem('heat_fc_pw', parseInt(getComputedStyle(root).getPropertyValue('--pw')) || 400); } catch (e) {} };
+  gt.addEventListener('pointerdown', e => { cur = e.pointerId; gt.setPointerCapture(cur); gt.classList.add('on'); document.body.classList.add('dragging'); });
+  gt.addEventListener('pointermove', e => { if (cur == null) return; setW(window.innerWidth - e.clientX - 4);
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; map.invalidateSize(); }); });
+  const up = () => { if (cur == null) return; cur = null; gt.classList.remove('on'); document.body.classList.remove('dragging'); done(); };
+  gt.addEventListener('pointerup', up); gt.addEventListener('pointercancel', up);
+  gt.addEventListener('dblclick', () => { const now = parseInt(getComputedStyle(root).getPropertyValue('--pw')) || 400;
+    setW(now < window.innerWidth * 0.45 ? Math.round(window.innerWidth * 0.55) : 400); done(); });
+})();
+redraw();
+</script>
+</body>
+</html>
