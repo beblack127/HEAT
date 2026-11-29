@@ -3,7 +3,8 @@
 Takes Leaflet (CSS and JS), the page style, dong and gu boundaries, gu labels and the Han river from
 maps/HEAT_system.html (midterm page), and the forecast data from data/processed/site/dongs.json
 (src/site_prep/make_dong_json.py). Template: src/site_prep/dong_page.html. One self-contained file, no network.
-Usage: python src/site_prep/build_dong_page.py [out_html]
+Usage: python src/site_prep/build_dong_page.py [out_html] [artifact_dir]
+  artifact_dir: also write a claude.ai Artifact build there (page + data.json)
 """
 import json, os, re, sys
 
@@ -24,5 +25,25 @@ tpl = open(os.path.join(HEAT, "src", "site_prep", "dong_page.html"), encoding="u
 html = (tpl.replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{BASE_STYLE}}", base_style).replace("{{LEAFLET_JS}}", leaflet_js)
         .replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
 open(OUT, "w", encoding="utf-8").write(html)
+if len(sys.argv) > 2:
+    # Artifact build (claude.ai page): no document wrapper (added at publish), Leaflet JS from cdnjs, data in a
+    # separate data.json fetched by the page, and the dark tokens repeated under [data-theme="dark"].
+    adir = sys.argv[2]
+    os.makedirs(adir, exist_ok=True)
+    dark = re.search(r'@media \(prefers-color-scheme: dark\)\{ :root:not\(\[data-theme="light"\]\)\{(.*?)\}\}', base_style, re.S).group(1)
+    extra = (f':root[data-theme="dark"]{{{dark} color-scheme:dark}}\n'
+             '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}\n'
+             '@media (min-width:761px){.app{height:100%}}')
+    head = tpl.split("<title>", 1)[1].split("</head>", 1)[0]
+    body = tpl.split("<body>", 1)[1].rsplit("</body>", 1)[0]
+    art = ("<title>" + head + body).replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{BASE_STYLE}}", base_style + "\n" + extra)
+    art = art.replace("<script>{{LEAFLET_JS}}</script>", '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>')
+    art = art.replace('<script id="data" type="application/json">{{DATA}}</script>\n<script>', '<script type="module">')
+    art = art.replace("const D = JSON.parse(document.getElementById('data').textContent);",
+                      "const D = await fetch('data.json').then(r => r.json()).catch(e => { document.getElementById('panel').innerHTML = '<p class=\"empty\">자료를 불러오지 못했어요.</p>'; throw e; });")
+    assert "{{" not in art and 'type="module"' in art and "await fetch" in art
+    open(os.path.join(adir, "HEAT_forecast_artifact.html"), "w", encoding="utf-8").write(art)
+    json.dump(data, open(os.path.join(adir, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"artifact build in {adir}: page {len(art) / 1e3:.0f} KB")
 print(f"wrote {OUT} ({len(html) / 1e6:.2f} MB); map dongs {len(old['dongs']['features'])}, forecast dongs {len(fc['dongs'])}, "
       f"map dongs without forecast {len(missing)}: {missing}")
