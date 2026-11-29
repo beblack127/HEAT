@@ -10,7 +10,7 @@ Model: baseline only (per-dong w, lam=4). Other models are added under "models" 
 Usage: python src/site_prep/make_dong_json.py <codex_root> <out_dir>
 """
 import csv, json, math, os, sys
-from datetime import date, timedelta
+from datetime import timedelta
 import numpy as np
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +29,8 @@ ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(n)]
 m23 = W[[i for i, w in enumerate(weeks) if w.year == 2023]].mean(0)
 names = P.names()
 fw = [weeks[O] + timedelta(days=7 * s) for s in range(1, H + 1)]   # forecast weeks (Monday keys)
+widx = {w: i for i, w in enumerate(weeks)}
+ref = lambda w: widx[P.holiday_ref_week(w)]   # 'same week last year', aligned to 설·추석 (reports/holiday)
 
 
 def pool(num, S, lam):
@@ -42,7 +44,7 @@ L = {}
 for o in range(LAG + 12, n - H):
     T = [t for t in range(o + 1, o + H + 1) if not mask[t]]
     if T:
-        L[o] = (C[o - 12:o + 1].mean(0), C[[t - LAG for t in T]], W[T], np.array([t - o for t in T]))
+        L[o] = (C[o - 12:o + 1].mean(0), C[[ref(weeks[t]) for t in T]], W[T], np.array([t - o for t in T]))
 
 
 def fit_w(o):
@@ -63,7 +65,7 @@ sj = np.sqrt((allR.shape[0] * np.mean(allR ** 2, 0) + K * v_pool) / (allR.shape[
 q = {s: np.quantile((allR[allS == s] / sj).ravel(), [0.1, 0.9]) for s in range(1, H + 1)}
 w_now = fit_w(O)                               # every origin whose target ended by the origin week
 M_now = C[O - 12:O + 1].mean(0)
-LY_now = C[[O + s - LAG for s in range(1, H + 1)]]
+LY_now = C[[ref(w) for w in fw]]
 F = M_now + w_now * (LY_now - M_now)
 LO = np.vstack([F[s - 1] * np.exp(sj * q[s][0]) for s in range(1, H + 1)])
 HI = np.vstack([F[s - 1] * np.exp(sj * q[s][1]) for s in range(1, H + 1)])
@@ -101,13 +103,10 @@ kidx = {j: i for i, j in enumerate(np.where(keep)[0])}
 band = lambda k: "high" if k == 0 else ("middle" if k <= 3 else "low")
 
 # ---- context: holidays and last year's one-day peaks in the forecast weeks ----
-HOL = {"seollal_2025": (date(2025, 1, 27), date(2025, 1, 30)), "chuseok_2025": (date(2025, 10, 3), date(2025, 10, 9))}   # src/holiday
 hol_weeks = {}
-for name, (d0, d1) in HOL.items():
-    dd = d0
-    while dd <= d1:
+for name, (_, days) in P.HOLIDAYS.items():
+    for dd in days:
         hol_weeks.setdefault(str(dd - timedelta(days=dd.weekday())), set()).add(name)
-        dd += timedelta(days=1)
 peaks = {}
 lo_d, hi_d = fw[0] - timedelta(days=364), fw[-1] + timedelta(days=6) - timedelta(days=364)
 with open(os.path.join(os.path.dirname(HERE), "reports", "peaks", "spike_events.csv"), encoding="utf-8-sig") as f:
@@ -120,12 +119,12 @@ with open(os.path.join(os.path.dirname(HERE), "reports", "peaks", "spike_events.
 UNIT = "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data"
 meta = {"schema_version": "0.1-draft", "origin_week": str(weeks[O]), "data_end": str(weeks[O] + timedelta(days=6)),
         "forecast_weeks": [str(w) for w in fw], "unit": UNIT, "week_key": "Monday of a Monday-Sunday week",
-        "model": "baseline_v1: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4)",
+        "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); "
+                 "same week last year aligned to 설·추석 (panel.holiday_ref_week)",
         "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
         "emerging_probability_by_rank_13w": dict(zip(GROUPS, [round(x, 3) for x in rate])),
         "reliability_cut_points_wape": [round(float(x), 4) for x in cut],
         "notes": ["draft: forecast origin and model to be decided by the team",
-                  "holiday alignment (reports/holiday) is not yet applied to the baseline",
                   "peak event names are not filled; match them by hand before showing"]}
 index, full = [], {}
 for j, c in enumerate(dongs):

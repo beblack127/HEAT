@@ -163,6 +163,46 @@ def correct_s4_daily(dates, Y, pull=0.5):
     return C
 
 
+# Lunar holidays (official public holidays incl. substitute/temporary days): name -> (main day, days).
+# Calendar facts, not data; 2026 is listed so forecasts made in late 2025 can be aligned.
+HOLIDAYS = {
+    "seollal_2023": (date(2023, 1, 22), [date(2023, 1, 21), date(2023, 1, 22), date(2023, 1, 23), date(2023, 1, 24)]),
+    "seollal_2024": (date(2024, 2, 10), [date(2024, 2, 9), date(2024, 2, 10), date(2024, 2, 11), date(2024, 2, 12)]),
+    "seollal_2025": (date(2025, 1, 29), [date(2025, 1, 27), date(2025, 1, 28), date(2025, 1, 29), date(2025, 1, 30)]),
+    "seollal_2026": (date(2026, 2, 17), [date(2026, 2, 16), date(2026, 2, 17), date(2026, 2, 18)]),
+    "chuseok_2023": (date(2023, 9, 29), [date(2023, 9, 28), date(2023, 9, 29), date(2023, 9, 30), date(2023, 10, 2), date(2023, 10, 3)]),
+    "chuseok_2024": (date(2024, 9, 17), [date(2024, 9, 16), date(2024, 9, 17), date(2024, 9, 18)]),
+    "chuseok_2025": (date(2025, 10, 6), [date(2025, 10, 3), date(2025, 10, 5), date(2025, 10, 6), date(2025, 10, 7), date(2025, 10, 8), date(2025, 10, 9)]),
+}
+
+
+def _monday(x):
+    return x - timedelta(days=x.weekday())
+
+
+_TOUCH = {_monday(x): (name, (_monday(x) - _monday(main)).days // 7) for name, (main, days) in HOLIDAYS.items() for x in days}
+
+
+def holiday_ref_week(w):
+    """'Same week last year' for the Monday-keyed week w, aligned to the lunar holidays (src/holiday):
+    a holiday week maps to the week at the same offset from last year's holiday; a normal week whose
+    week 52 earlier was a holiday maps to the nearest normal week to it (earlier side first); else w - 52 weeks."""
+    if w in _TOUCH:
+        name, off = _TOUCH[w]
+        kind, y = name.split("_")
+        prev = HOLIDAYS.get(f"{kind}_{int(y) - 1}")
+        if prev:
+            return _monday(prev[0]) + timedelta(weeks=off)
+        return w - timedelta(weeks=LAG)
+    base = w - timedelta(weeks=LAG)
+    if base in _TOUCH:
+        for k in (1, 2, 3):
+            for c in (base - timedelta(weeks=k), base + timedelta(weeks=k)):
+                if c not in _TOUCH:
+                    return c
+    return base
+
+
 def load_weekly_extended(root, end=DATA_END):
     """Weekly mean of daily arrivals (20-39, purposes 4+5+7) from 2023-01-02, raw (W) and corrected with
     day-level S4 (C). Weeks up to `end` (None = 2025-12-22).

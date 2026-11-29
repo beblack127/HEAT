@@ -20,7 +20,7 @@
   ],
   "unit": "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data",
   "week_key": "Monday of a Monday-Sunday week",
-  "model": "baseline_v1: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4)",
+  "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); same week last year aligned to 설·추석 (panel.holiday_ref_week)",
   "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
   "emerging_probability_by_rank_13w": {
    "1-10": 0.762,
@@ -31,12 +31,11 @@
    "81+": 0.022
   },
   "reliability_cut_points_wape": [
-   0.0559,
-   0.0847
+   0.0519,
+   0.0806
   ],
   "notes": [
    "draft: forecast origin and model to be decided by the team",
-   "holiday alignment (reports/holiday) is not yet applied to the baseline",
    "peak event names are not filled; match them by hand before showing"
   ]
  },
@@ -72,59 +71,59 @@
   },
   "forecast": {
    "y_hat": [
-    81350.5,
-    77948.8,
-    78580.9,
-    79348.4,
-    83832.3,
-    80832.9,
-    76839.2,
-    79161.4,
-    79290.1,
-    78204.0,
-    78071.1,
-    78548.0,
-    77422.4
+    81576.0,
+    77942.8,
+    77942.8,
+    79437.7,
+    77942.8,
+    78617.9,
+    76757.7,
+    79237.9,
+    79375.4,
+    78215.3,
+    78073.4,
+    78582.7,
+    77380.6
    ],
    "lo80": [
-    77198.2,
-    73945.2,
-    74541.0,
-    75214.8,
-    79439.8,
-    76427.8,
-    72466.5,
-    74557.3,
-    74485.0,
-    73401.3,
-    73082.4,
-    73476.6,
-    72358.2
+    77557.9,
+    74049.1,
+    74017.7,
+    75363.4,
+    73960.4,
+    74376.1,
+    72442.1,
+    74734.8,
+    74635.1,
+    73478.7,
+    73154.8,
+    73545.7,
+    72319.0
    ],
    "hi80": [
-    88202.9,
-    84626.8,
-    85401.4,
-    86158.9,
-    91067.1,
-    87833.0,
-    83439.6,
-    86007.3,
-    86225.1,
-    85146.4,
-    85083.0,
-    85645.3,
-    84529.2
+    88300.0,
+    84470.1,
+    84569.2,
+    86166.7,
+    84566.9,
+    85325.0,
+    83246.8,
+    85953.4,
+    86167.0,
+    85013.3,
+    84907.2,
+    85534.8,
+    84336.6
    ],
    "parts": {
     "recent_13w_mean": 78036.9,
     "same_week_last_year": [
      87800.0,
      77777.3,
-     79639.6,
+     77777.3,
      81901.1,
-     95112.2,
-     86275.0,
+     77777.3,
+     79639.6,
      74508.0,
      81350.0,
      81729.2,
@@ -133,7 +132,7 @@
      79542.6,
      76226.4
     ],
-    "w_last_year": 0.339
+    "w_last_year": 0.363
    }
   },
   "emerging": {
@@ -150,7 +149,7 @@
    }
   },
   "reliability": {
-   "past_wape": 0.0395,
+   "past_wape": 0.0386,
    "label": "small",
    "warn": false
   },
