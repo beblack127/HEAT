@@ -23,12 +23,12 @@
   "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); same week last year aligned to 설·추석 (panel.holiday_ref_week)",
   "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
   "emerging_probability_by_rank_13w": {
-   "1-10": 0.762,
-   "11-20": 0.606,
-   "21-32": 0.426,
-   "33-48": 0.259,
-   "49-80": 0.117,
-   "81+": 0.022
+   "1-10": 0.774,
+   "11-20": 0.609,
+   "21-32": 0.419,
+   "33-48": 0.257,
+   "49-80": 0.113,
+   "81+": 0.023
   },
   "reliability_cut_points_wape": [
    0.0519,
@@ -36,6 +36,7 @@
   ],
   "notes": [
    "draft: forecast origin and model to be decided by the team",
+   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
    "peak event names are not filled; match them by hand before showing"
   ]
  },
@@ -138,10 +139,10 @@
   "emerging": {
    "horizon_weeks": 13,
    "score": -0.1167,
-   "rank": 297,
-   "of": 318,
+   "rank": 295,
+   "of": 315,
    "rank_group": "81+",
-   "probability": 0.022,
+   "probability": 0.023,
    "band": "low",
    "parts": {
     "change_4w": -0.1356,
@@ -153,6 +154,7 @@
    "label": "small",
    "warn": false
   },
+  "data_issue": null,
   "context": {
    "holiday_weeks": {
     "2025-09-29": [

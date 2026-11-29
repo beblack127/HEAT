@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import panel as P
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
+NOTRANSFER = len(sys.argv) > 3 and sys.argv[3] == "notransfer"   # optional: drop dongs with a count transfer (find_transfers.py)
 os.makedirs(OUT, exist_ok=True)
 LAG = P.LAG
 
@@ -46,6 +47,8 @@ for k, Yc in daily.items():
     CORR[k] = np.vstack([Wc[:, cols], W[nd:]])
 n, N = W.shape
 keep = P.size_floor(weeks, W)
+KDONGS = np.array(dongs)[keep]
+TRANSFERS = P.load_transfers()
 mask = P.anomaly_mask(weeks)
 ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(n)])
 widx = {str(w): i for i, w in enumerate(weeks)}
@@ -105,6 +108,10 @@ for cname, C in CORR.items():
             if g is not None:
                 G[o] = g
         FX = {o: feats(C, ls, o, h) for o in G}
+        if NOTRANSFER:          # drop dongs with a count transfer in the weeks this origin reads (truth top 10% among the rest)
+            for o in G:
+                m = ~np.isin(KDONGS, list(P.transfer_affected(weeks, o, h, TRANSFERS)))
+                G[o], FX[o] = G[o][m], FX[o][m]
         for o in G:
             X = FX[o]
             grp = "to_2025_08" if o + h <= I_END else "touches_2025_09"

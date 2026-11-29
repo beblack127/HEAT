@@ -85,21 +85,31 @@ def blend_parts(o):
     yo4 = lsh(C, r(o - 3, o)) - lsh(C, r(o - 3 - LAG, o - LAG))
     bs = lsh(C, r(o - 3 - LAG, o - LAG)) - lsh(C, r(o + 1 - LAG, o + H - LAG))
     return yo4[keep], bs[keep]
+TR = P.load_transfers()                       # clear count transfers between nearby dongs (find_transfers.py)
+KD = np.array(dongs)[keep]
 hits = {k: [] for k in range(6)}
 for o in range(12 + LAG, n - H):
     S = [t for t in range(o + 1, o + H + 1) if ok[t]]
     if len(S) < math.ceil(H / 2):
         continue
-    g = (lsh(W, S) - lsh(W, [t - LAG for t in S]))[keep]
-    yo4, bs = blend_parts(o); pred = yo4 + 0.25 * bs
+    m = ~np.isin(KD, list(P.transfer_affected(weeks, o, H, TR)))
+    g = (lsh(W, S) - lsh(W, [t - LAG for t in S]))[keep][m]
+    yo4, bs = blend_parts(o); pred = (yo4 + 0.25 * bs)[m]
     rk = np.empty(len(pred), int); rk[np.argsort(-pred)] = np.arange(1, len(pred) + 1)
     hit = np.isin(np.arange(len(g)), list(P.topk(g)))
     for k in range(6):
         hits[k].append(hit[np.searchsorted(EDGES, rk) == k])
 rate = [float(np.concatenate(hits[k]).mean()) for k in range(6)]
 yo4, bs = blend_parts(O); score = yo4 + 0.25 * bs
-rank = np.empty(len(score), int); rank[np.argsort(-score)] = np.arange(1, len(score) + 1)
+excl = np.isin(KD, list(P.transfer_affected(weeks, O, H, TR)))   # not ranked at this origin
+rank = np.zeros(len(score), int)
+ok_i = np.where(~excl)[0]
+rank[ok_i[np.argsort(-score[ok_i])]] = np.arange(1, len(ok_i) + 1)
 kidx = {j: i for i, j in enumerate(np.where(keep)[0])}
+issues = {}
+for w, up, dn in TR:
+    issues.setdefault(up, []).append({"week": str(w), "partner": dn, "partner_name": names.get(dn, ""), "direction": "in"})
+    issues.setdefault(dn, []).append({"week": str(w), "partner": up, "partner_name": names.get(up, ""), "direction": "out"})
 band = lambda k: "high" if k == 0 else ("middle" if k <= 3 else "low")
 
 # ---- context: holidays and last year's one-day peaks in the forecast weeks ----
@@ -125,13 +135,14 @@ meta = {"schema_version": "0.1-draft", "origin_week": str(weeks[O]), "data_end":
         "emerging_probability_by_rank_13w": dict(zip(GROUPS, [round(x, 3) for x in rate])),
         "reliability_cut_points_wape": [round(float(x), 4) for x in cut],
         "notes": ["draft: forecast origin and model to be decided by the team",
+                  "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
                   "peak event names are not filled; match them by hand before showing"]}
 index, full = [], {}
 for j, c in enumerate(dongs):
     em = None
-    if keep[j]:
+    if keep[j] and not excl[kidx[j]]:
         i = kidx[j]; k = int(np.searchsorted(EDGES, rank[i]))
-        em = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rank[i]), "of": int(keep.sum()),
+        em = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rank[i]), "of": int(len(ok_i)),
               "rank_group": GROUPS[k], "probability": round(rate[k], 3), "band": band(k),
               "parts": {"change_4w": round(float(yo4[i]), 4), "base_step_x0.25": round(float(0.25 * bs[i]), 4)}}
     rel = {"past_wape": round(float(past_wape[j]), 4), "label": ["small", "middle", "large"][label[j]], "warn": bool(label[j] == 2)}
@@ -142,12 +153,13 @@ for j, c in enumerate(dongs):
     full[c] = {"code": c, "name": names.get(c, ""), "size_2023": round(float(m23[j]), 1), "in_emerging_set": bool(keep[j]),
                "history": {"y": [round(float(x), 1) for x in W[:, j]], "y_corrected": [round(float(x), 1) for x in C[:, j]]},
                "forecast": fc, "emerging": em, "reliability": rel,
+               "data_issue": {"count_transfers": issues[c], "emerging_excluded": bool(keep[j] and excl[kidx[j]])} if c in issues else None,
                "context": {"holiday_weeks": {w: sorted(v) for w, v in hol_weeks.items() if w in meta["forecast_weeks"]},
                            "last_year_peaks": peaks.get(c, [])}}
     index.append({"code": c, "name": names.get(c, ""), "y_hat_mean": round(float(F[:, j].mean()), 1),
                   "change_vs_recent": round(float(F[:, j].mean() / M_now[j] - 1), 3),
                   "emerging_band": em["band"] if em else None, "emerging_probability": em["probability"] if em else None,
-                  "reliability_warn": rel["warn"]})
+                  "reliability_warn": rel["warn"], "data_issue": c in issues})
 hist_meta = {"weeks": [str(w) for w in weeks], "anomaly_week": [bool(x) for x in mask]}
 json.dump({"meta": meta, "dongs": index}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump({"meta": meta, "history_axis": hist_meta, "dongs": full}, open(os.path.join(OUT, "dongs.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -203,6 +203,22 @@ def holiday_ref_week(w):
     return base
 
 
+def load_transfers():
+    """Clear count transfers between nearby dongs (src/gt_refine/find_transfers.py): list of (week, dong_up, dong_down)."""
+    p = os.path.join(HEAT, "data", "processed", "transfers", "transfers.csv")
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as f:
+        return [(date.fromisoformat(r["week"]), r["dong_up"], r["dong_down"]) for r in csv.DictReader(f) if r["clear"] == "1"]
+
+
+def transfer_affected(weeks, o, h, transfers):
+    """Dongs whose transfer week falls in any week an emerging score at origin o, horizon h reads:
+    from the 13 weeks before the origin a year earlier through the target window (weeks o-LAG-12 .. o+h)."""
+    lo, hi = weeks[max(0, o - LAG - 12)], weeks[min(len(weeks) - 1, o + h)] if o + h < len(weeks) else weeks[o] + timedelta(weeks=h)
+    return {c for w, up, dn in transfers if lo <= w <= hi for c in (up, dn)}
+
+
 def load_weekly_extended(root, end=DATA_END):
     """Weekly mean of daily arrivals (20-39, purposes 4+5+7) from 2023-01-02, raw (W) and corrected with
     day-level S4 (C). Weeks up to `end` (None = 2025-12-22).

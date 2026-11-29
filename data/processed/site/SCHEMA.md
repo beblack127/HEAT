@@ -43,6 +43,7 @@ python src/site_prep/make_dong_json.py <codex_root> data/processed/site
 | `forecast.parts` | 최근 13주 평균, 작년 같은 주(13개), 작년 값을 믿는 비중 `w_last_year` | "어떻게 예측했나" |
 | `emerging` | 13주 떠오름. score, rank / of, rank_group, probability, band(high / middle / low), parts(최근 4주 변화, 기저 효과). 규모 하한 밖의 동은 `null` | "떠오를 확률: 높음" |
 | `reliability` | 과거 수준 WAPE, label(small / middle / large), warn | "⚠ 과거 오차 큼" |
+| `data_issue` | 가까운 동과 집계가 옮겨진 기록(`data/processed/transfers/transfers.csv`). 주, 상대 동, 방향(in/out), 이번 떠오름 판정 제외 여부. 없으면 `null` | "자료 집계 변경" 경고 |
 | `context.holiday_weeks` | 예측 기간 안의 명절 주 | "추석 주" 표시 |
 | `context.last_year_peaks` | 작년 같은 시기의 하루 피크 (날짜, 평소 대비 배수, 추가 인원). `event`는 비어 있음 | "작년 10/5 평소의 2.4배" |
 
