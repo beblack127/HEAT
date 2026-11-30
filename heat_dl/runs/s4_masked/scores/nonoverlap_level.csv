@@ -1,0 +1,23 @@
+﻿candidate,vs,groups,origins_per_group,groups_more_wins,groups_more_losses,groups_even,mean_diff_by_group_min,mean_diff_by_group_max
+dl|a|linear,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,0,10,2,-1.2442,-0.0842
+dl|a|mlp,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,2,9,1,-0.3426,0.5075
+dl|b|linear,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,0,10,2,-1.1296,0.2896
+dl|b|mlp,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,5,6,1,-0.3848,1.2848
+dl|c|gru,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,6,6,0,-0.9417,0.7791
+dl|c|linear,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,0,10,2,-1.0183,0.4767
+dl|c|mlp,1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,6,5,1,-0.351,0.9121
+naive(지난주),1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,0,11,1,-6.3345,-0.9908
+"ref|ridge(준혁 v2_final, blend_aligned_level)",1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,9,2,1,-0.6553,2.0014
+"ref|ridge(준혁, standalone)",1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,4,7,1,-3.6738,1.1921
+seasonal(작년 같은 주),1:1 default(학습 없음),12,3/3/3/3/3/3/3/3/3/2/2/3,0,12,0,-1.6228,-0.7042
+1:1 default(학습 없음),"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,2,9,1,-2.0014,0.6553
+dl|a|linear,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,11,1,-2.9476,0.1467
+dl|a|mlp,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,6,6,0,-2.0688,1.1629
+dl|b|linear,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,11,1,-2.3777,0.4196
+dl|b|mlp,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,6,6,0,-1.2787,0.9052
+dl|c|gru,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,5,6,1,-1.4851,0.3229
+dl|c|linear,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,11,1,-2.2987,0.4435
+dl|c|mlp,"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,5,7,0,-1.3482,0.7533
+naive(지난주),"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,12,0,-5.6792,-1.6058
+"ref|ridge(준혁, standalone)","ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,12,0,-3.0216,-0.3407
+seasonal(작년 같은 주),"ref|ridge(준혁 v2_final, blend_aligned_level)",12,3/3/3/3/3/3/3/3/3/2/2/3,0,11,1,-3.47,-0.0488

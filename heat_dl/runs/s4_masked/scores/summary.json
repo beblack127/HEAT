@@ -1,0 +1,1267 @@
+{
+ "origins_13": 34,
+ "level_13w": [
+  {
+   "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+   "origins": 34,
+   "wape_masked": 7.013,
+   "wape_all_weeks": 10.91,
+   "wape_masked_notransfer": 6.911,
+   "seed_std": NaN,
+   "vs_default_better/tie/worse": "25/0/9",
+   "vs_ridge_better/tie/worse": "",
+   "wape_h1-4": 6.573,
+   "wape_h5-8": 7.067,
+   "wape_h9-13": 7.605
+  },
+  {
+   "candidate": "dl|c|mlp",
+   "origins": 34,
+   "wape_masked": 7.364,
+   "wape_all_weeks": 11.465,
+   "wape_masked_notransfer": 7.263,
+   "seed_std": 0.072,
+   "vs_default_better/tie/worse": "18/0/16",
+   "vs_ridge_better/tie/worse": "12/0/22",
+   "wape_h1-4": 6.804,
+   "wape_h5-8": 7.436,
+   "wape_h9-13": 8.476
+  },
+  {
+   "candidate": "dl|b|mlp",
+   "origins": 34,
+   "wape_masked": 7.387,
+   "wape_all_weeks": 11.512,
+   "wape_masked_notransfer": 7.287,
+   "seed_std": 0.031,
+   "vs_default_better/tie/worse": "17/0/17",
+   "vs_ridge_better/tie/worse": "14/0/20",
+   "wape_h1-4": 6.779,
+   "wape_h5-8": 7.429,
+   "wape_h9-13": 8.515
+  },
+  {
+   "candidate": "dl|c|gru",
+   "origins": 34,
+   "wape_masked": 7.406,
+   "wape_all_weeks": 11.266,
+   "wape_masked_notransfer": 7.305,
+   "seed_std": 0.158,
+   "vs_default_better/tie/worse": "16/0/18",
+   "vs_ridge_better/tie/worse": "13/0/21",
+   "wape_h1-4": 6.64,
+   "wape_h5-8": 7.436,
+   "wape_h9-13": 8.656
+  },
+  {
+   "candidate": "1:1 default(학습 없음)",
+   "origins": 34,
+   "wape_masked": 7.413,
+   "wape_all_weeks": 11.469,
+   "wape_masked_notransfer": 7.302,
+   "seed_std": NaN,
+   "vs_default_better/tie/worse": "",
+   "vs_ridge_better/tie/worse": "9/0/25",
+   "wape_h1-4": 6.859,
+   "wape_h5-8": 7.583,
+   "wape_h9-13": 8.587
+  },
+  {
+   "candidate": "dl|a|mlp",
+   "origins": 34,
+   "wape_masked": 7.538,
+   "wape_all_weeks": 11.67,
+   "wape_masked_notransfer": 7.436,
+   "seed_std": 0.087,
+   "vs_default_better/tie/worse": "14/0/20",
+   "vs_ridge_better/tie/worse": "14/0/20",
+   "wape_h1-4": 6.981,
+   "wape_h5-8": 7.529,
+   "wape_h9-13": 8.713
+  },
+  {
+   "candidate": "dl|c|linear",
+   "origins": 34,
+   "wape_masked": 7.996,
+   "wape_all_weeks": 12.123,
+   "wape_masked_notransfer": 7.899,
+   "seed_std": 0.051,
+   "vs_default_better/tie/worse": "8/0/26",
+   "vs_ridge_better/tie/worse": "4/0/30",
+   "wape_h1-4": 7.238,
+   "wape_h5-8": 7.847,
+   "wape_h9-13": 9.072
+  },
+  {
+   "candidate": "dl|b|linear",
+   "origins": 34,
+   "wape_masked": 8.095,
+   "wape_all_weeks": 12.192,
+   "wape_masked_notransfer": 7.999,
+   "seed_std": 0.081,
+   "vs_default_better/tie/worse": "8/0/26",
+   "vs_ridge_better/tie/worse": "6/0/28",
+   "wape_h1-4": 7.361,
+   "wape_h5-8": 7.914,
+   "wape_h9-13": 9.221
+  },
+  {
+   "candidate": "dl|a|linear",
+   "origins": 34,
+   "wape_masked": 8.261,
+   "wape_all_weeks": 12.367,
+   "wape_masked_notransfer": 8.168,
+   "seed_std": 0.046,
+   "vs_default_better/tie/worse": "9/0/25",
+   "vs_ridge_better/tie/worse": "5/0/29",
+   "wape_h1-4": 7.502,
+   "wape_h5-8": 8.128,
+   "wape_h9-13": 9.346
+  },
+  {
+   "candidate": "ref|ridge(준혁, standalone)",
+   "origins": 34,
+   "wape_masked": 8.287,
+   "wape_all_weeks": 11.788,
+   "wape_masked_notransfer": 8.195,
+   "seed_std": NaN,
+   "vs_default_better/tie/worse": "17/0/17",
+   "vs_ridge_better/tie/worse": "1/0/33",
+   "wape_h1-4": 7.603,
+   "wape_h5-8": 8.54,
+   "wape_h9-13": 8.892
+  },
+  {
+   "candidate": "seasonal(작년 같은 주)",
+   "origins": 34,
+   "wape_masked": 8.776,
+   "wape_all_weeks": 12.814,
+   "wape_masked_notransfer": 8.641,
+   "seed_std": NaN,
+   "vs_default_better/tie/worse": "0/0/34",
+   "vs_ridge_better/tie/worse": "5/0/29",
+   "wape_h1-4": 8.543,
+   "wape_h5-8": 8.738,
+   "wape_h9-13": 9.807
+  },
+  {
+   "candidate": "naive(지난주)",
+   "origins": 34,
+   "wape_masked": 9.851,
+   "wape_all_weeks": 13.086,
+   "wape_masked_notransfer": 9.776,
+   "seed_std": NaN,
+   "vs_default_better/tie/worse": "4/0/30",
+   "vs_ridge_better/tie/worse": "1/0/33",
+   "wape_h1-4": 7.511,
+   "wape_h5-8": 10.291,
+   "wape_h9-13": 12.151
+  }
+ ],
+ "level_4w": {
+  "origins_jaemin": 43,
+  "origins_scored_here": 26,
+  "wape": {
+   "ref|ridge(준혁 v2_final, blend_aligned_level)": 6.39,
+   "dl|c|gru": 6.532,
+   "dl|c|mlp": 6.661,
+   "dl|b|mlp": 6.69,
+   "1:1 default(학습 없음)": 6.777,
+   "dl|a|mlp": 6.89,
+   "naive(지난주)": 7.143,
+   "dl|c|linear": 7.145,
+   "dl|b|linear": 7.274,
+   "ref|ridge(준혁, standalone)": 7.383,
+   "dl|a|linear": 7.405,
+   "seasonal(작년 같은 주)": 8.51
+  }
+ },
+ "level_8w": {
+  "origins_jaemin": 44,
+  "origins_scored_here": 30,
+  "wape": {
+   "ref|ridge(준혁 v2_final, blend_aligned_level)": 6.665,
+   "dl|c|gru": 6.859,
+   "dl|c|mlp": 6.921,
+   "dl|b|mlp": 6.962,
+   "1:1 default(학습 없음)": 7.059,
+   "dl|a|mlp": 7.143,
+   "dl|c|linear": 7.466,
+   "dl|b|linear": 7.536,
+   "dl|a|linear": 7.707,
+   "ref|ridge(준혁, standalone)": 7.911,
+   "seasonal(작년 같은 주)": 8.488,
+   "naive(지난주)": 8.589
+  }
+ },
+ "emerging_13w": {
+  "origins_jaemin": 34,
+  "with_transfer": [
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.624,
+    "spearman": 0.723,
+    "top10_in_top20": 0.805,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "19/7/8",
+    "spearman_vs_blend_b/t/w": "24/0/10",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.597,
+    "spearman": 0.713,
+    "top10_in_top20": 0.806,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "16/4/14",
+    "spearman_vs_blend_b/t/w": "21/0/13",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.599,
+    "spearman": 0.709,
+    "top10_in_top20": 0.797,
+    "seed_std_P@10": 0.0,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "15/7/12",
+    "spearman_vs_blend_b/t/w": "19/0/15",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.622,
+    "spearman": 0.705,
+    "top10_in_top20": 0.792,
+    "seed_std_P@10": 0.018,
+    "seed_std_spearman": 0.012,
+    "P@10_vs_blend_b/t/w": "19/4/11",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.597,
+    "spearman": 0.704,
+    "top10_in_top20": 0.787,
+    "seed_std_P@10": 0.003,
+    "seed_std_spearman": 0.015,
+    "P@10_vs_blend_b/t/w": "15/5/14",
+    "spearman_vs_blend_b/t/w": "20/0/14",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.583,
+    "spearman": 0.703,
+    "top10_in_top20": 0.79,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "13/5/16",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.619,
+    "spearman": 0.699,
+    "top10_in_top20": 0.773,
+    "seed_std_P@10": 0.01,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "16/8/10",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.587,
+    "spearman": 0.697,
+    "top10_in_top20": 0.79,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 34
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.532,
+    "spearman": 0.691,
+    "top10_in_top20": 0.762,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "9/6/19",
+    "spearman_vs_blend_b/t/w": "13/0/21",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.602,
+    "spearman": 0.691,
+    "top10_in_top20": 0.776,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.004,
+    "P@10_vs_blend_b/t/w": "17/5/12",
+    "spearman_vs_blend_b/t/w": "15/0/19",
+    "origins": 34
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.567,
+    "spearman": 0.678,
+    "top10_in_top20": 0.786,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "8/11/15",
+    "spearman_vs_blend_b/t/w": "6/0/28",
+    "origins": 34
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.536,
+    "spearman": 0.649,
+    "top10_in_top20": 0.753,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "11/2/21",
+    "spearman_vs_blend_b/t/w": "9/0/25",
+    "origins": 34
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.567,
+    "spearman": 0.637,
+    "top10_in_top20": 0.756,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "9/6/19",
+    "spearman_vs_blend_b/t/w": "8/0/26",
+    "origins": 34
+   }
+  ],
+  "notransfer": [
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.631,
+    "spearman": 0.726,
+    "top10_in_top20": 0.801,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "21/7/6",
+    "spearman_vs_blend_b/t/w": "24/0/10",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.6,
+    "spearman": 0.715,
+    "top10_in_top20": 0.802,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "16/4/14",
+    "spearman_vs_blend_b/t/w": "22/0/12",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.604,
+    "spearman": 0.711,
+    "top10_in_top20": 0.79,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "15/8/11",
+    "spearman_vs_blend_b/t/w": "19/0/15",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.625,
+    "spearman": 0.707,
+    "top10_in_top20": 0.788,
+    "seed_std_P@10": 0.02,
+    "seed_std_spearman": 0.012,
+    "P@10_vs_blend_b/t/w": "20/4/10",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.601,
+    "spearman": 0.705,
+    "top10_in_top20": 0.782,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.015,
+    "P@10_vs_blend_b/t/w": "15/6/13",
+    "spearman_vs_blend_b/t/w": "19/0/15",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.586,
+    "spearman": 0.704,
+    "top10_in_top20": 0.785,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "13/5/16",
+    "spearman_vs_blend_b/t/w": "15/0/19",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.623,
+    "spearman": 0.7,
+    "top10_in_top20": 0.771,
+    "seed_std_P@10": 0.011,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "17/7/10",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.589,
+    "spearman": 0.699,
+    "top10_in_top20": 0.79,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 34
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.608,
+    "spearman": 0.692,
+    "top10_in_top20": 0.768,
+    "seed_std_P@10": 0.007,
+    "seed_std_spearman": 0.004,
+    "P@10_vs_blend_b/t/w": "19/4/11",
+    "spearman_vs_blend_b/t/w": "16/0/18",
+    "origins": 34
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.534,
+    "spearman": 0.69,
+    "top10_in_top20": 0.756,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "9/4/21",
+    "spearman_vs_blend_b/t/w": "13/0/21",
+    "origins": 34
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.573,
+    "spearman": 0.68,
+    "top10_in_top20": 0.78,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/9/15",
+    "spearman_vs_blend_b/t/w": "7/0/27",
+    "origins": 34
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.539,
+    "spearman": 0.649,
+    "top10_in_top20": 0.75,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "11/3/20",
+    "spearman_vs_blend_b/t/w": "8/0/26",
+    "origins": 34
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.575,
+    "spearman": 0.639,
+    "top10_in_top20": 0.754,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/7/17",
+    "spearman_vs_blend_b/t/w": "8/0/26",
+    "origins": 34
+   }
+  ]
+ },
+ "emerging_8w": {
+  "origins_jaemin": 44,
+  "with_transfer": [
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.634,
+    "spearman": 0.751,
+    "top10_in_top20": 0.843,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "15/4/11",
+    "spearman_vs_blend_b/t/w": "17/0/13",
+    "origins": 30
+   },
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.62,
+    "spearman": 0.738,
+    "top10_in_top20": 0.829,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.614,
+    "spearman": 0.738,
+    "top10_in_top20": 0.834,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "10/3/17",
+    "spearman_vs_blend_b/t/w": "14/0/16",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.611,
+    "spearman": 0.734,
+    "top10_in_top20": 0.829,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "9/3/18",
+    "spearman_vs_blend_b/t/w": "13/0/17",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.612,
+    "spearman": 0.732,
+    "top10_in_top20": 0.828,
+    "seed_std_P@10": 0.007,
+    "seed_std_spearman": 0.011,
+    "P@10_vs_blend_b/t/w": "11/3/16",
+    "spearman_vs_blend_b/t/w": "12/0/18",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.6,
+    "spearman": 0.731,
+    "top10_in_top20": 0.831,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "8/3/19",
+    "spearman_vs_blend_b/t/w": "11/0/19",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.621,
+    "spearman": 0.729,
+    "top10_in_top20": 0.828,
+    "seed_std_P@10": 0.008,
+    "seed_std_spearman": 0.01,
+    "P@10_vs_blend_b/t/w": "13/3/14",
+    "spearman_vs_blend_b/t/w": "11/0/19",
+    "origins": 30
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.571,
+    "spearman": 0.728,
+    "top10_in_top20": 0.805,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/1/19",
+    "spearman_vs_blend_b/t/w": "11/0/19",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.617,
+    "spearman": 0.723,
+    "top10_in_top20": 0.811,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.005,
+    "P@10_vs_blend_b/t/w": "11/7/12",
+    "spearman_vs_blend_b/t/w": "9/0/21",
+    "origins": 30
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.61,
+    "spearman": 0.718,
+    "top10_in_top20": 0.814,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "7/12/11",
+    "spearman_vs_blend_b/t/w": "6/0/24",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.601,
+    "spearman": 0.714,
+    "top10_in_top20": 0.805,
+    "seed_std_P@10": 0.001,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "10/4/16",
+    "spearman_vs_blend_b/t/w": "8/0/22",
+    "origins": 30
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.546,
+    "spearman": 0.664,
+    "top10_in_top20": 0.771,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/1/19",
+    "spearman_vs_blend_b/t/w": "5/0/25",
+    "origins": 30
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.575,
+    "spearman": 0.655,
+    "top10_in_top20": 0.761,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "6/3/21",
+    "spearman_vs_blend_b/t/w": "4/0/26",
+    "origins": 30
+   }
+  ],
+  "notransfer": [
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.641,
+    "spearman": 0.753,
+    "top10_in_top20": 0.843,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "16/3/11",
+    "spearman_vs_blend_b/t/w": "17/0/13",
+    "origins": 30
+   },
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.624,
+    "spearman": 0.74,
+    "top10_in_top20": 0.827,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.615,
+    "spearman": 0.739,
+    "top10_in_top20": 0.832,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "10/3/17",
+    "spearman_vs_blend_b/t/w": "14/0/16",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.612,
+    "spearman": 0.735,
+    "top10_in_top20": 0.829,
+    "seed_std_P@10": 0.006,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "9/3/18",
+    "spearman_vs_blend_b/t/w": "13/0/17",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.616,
+    "spearman": 0.733,
+    "top10_in_top20": 0.826,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.011,
+    "P@10_vs_blend_b/t/w": "11/4/15",
+    "spearman_vs_blend_b/t/w": "12/0/18",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.602,
+    "spearman": 0.731,
+    "top10_in_top20": 0.826,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "8/3/19",
+    "spearman_vs_blend_b/t/w": "11/0/19",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.624,
+    "spearman": 0.73,
+    "top10_in_top20": 0.826,
+    "seed_std_P@10": 0.01,
+    "seed_std_spearman": 0.011,
+    "P@10_vs_blend_b/t/w": "13/3/14",
+    "spearman_vs_blend_b/t/w": "11/0/19",
+    "origins": 30
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.573,
+    "spearman": 0.728,
+    "top10_in_top20": 0.803,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/1/19",
+    "spearman_vs_blend_b/t/w": "12/0/18",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.62,
+    "spearman": 0.724,
+    "top10_in_top20": 0.809,
+    "seed_std_P@10": 0.008,
+    "seed_std_spearman": 0.005,
+    "P@10_vs_blend_b/t/w": "11/6/13",
+    "spearman_vs_blend_b/t/w": "9/0/21",
+    "origins": 30
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.615,
+    "spearman": 0.719,
+    "top10_in_top20": 0.809,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "7/12/11",
+    "spearman_vs_blend_b/t/w": "6/0/24",
+    "origins": 30
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.604,
+    "spearman": 0.715,
+    "top10_in_top20": 0.801,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "10/4/16",
+    "spearman_vs_blend_b/t/w": "8/0/22",
+    "origins": 30
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.55,
+    "spearman": 0.664,
+    "top10_in_top20": 0.768,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "10/1/19",
+    "spearman_vs_blend_b/t/w": "5/0/25",
+    "origins": 30
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.579,
+    "spearman": 0.656,
+    "top10_in_top20": 0.758,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "6/3/21",
+    "spearman_vs_blend_b/t/w": "4/0/26",
+    "origins": 30
+   }
+  ]
+ },
+ "emerging_4w": {
+  "origins_jaemin": 43,
+  "with_transfer": [
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.654,
+    "spearman": 0.783,
+    "top10_in_top20": 0.862,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 26
+   },
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.65,
+    "spearman": 0.78,
+    "top10_in_top20": 0.858,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "8/8/10",
+    "spearman_vs_blend_b/t/w": "13/0/13",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.644,
+    "spearman": 0.773,
+    "top10_in_top20": 0.845,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "8/6/12",
+    "spearman_vs_blend_b/t/w": "10/0/16",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.654,
+    "spearman": 0.77,
+    "top10_in_top20": 0.849,
+    "seed_std_P@10": 0.008,
+    "seed_std_spearman": 0.006,
+    "P@10_vs_blend_b/t/w": "11/6/9",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.637,
+    "spearman": 0.768,
+    "top10_in_top20": 0.841,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "7/5/14",
+    "spearman_vs_blend_b/t/w": "10/0/16",
+    "origins": 26
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.614,
+    "spearman": 0.766,
+    "top10_in_top20": 0.838,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "6/5/15",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.629,
+    "spearman": 0.764,
+    "top10_in_top20": 0.843,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.003,
+    "P@10_vs_blend_b/t/w": "6/7/13",
+    "spearman_vs_blend_b/t/w": "9/0/17",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.641,
+    "spearman": 0.762,
+    "top10_in_top20": 0.845,
+    "seed_std_P@10": 0.007,
+    "seed_std_spearman": 0.008,
+    "P@10_vs_blend_b/t/w": "11/5/10",
+    "spearman_vs_blend_b/t/w": "7/0/19",
+    "origins": 26
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.637,
+    "spearman": 0.761,
+    "top10_in_top20": 0.84,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "4/8/14",
+    "spearman_vs_blend_b/t/w": "1/0/25",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.635,
+    "spearman": 0.756,
+    "top10_in_top20": 0.826,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.004,
+    "P@10_vs_blend_b/t/w": "9/3/14",
+    "spearman_vs_blend_b/t/w": "6/0/20",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.623,
+    "spearman": 0.747,
+    "top10_in_top20": 0.815,
+    "seed_std_P@10": 0.007,
+    "seed_std_spearman": 0.005,
+    "P@10_vs_blend_b/t/w": "10/4/12",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.579,
+    "spearman": 0.697,
+    "top10_in_top20": 0.791,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "7/1/18",
+    "spearman_vs_blend_b/t/w": "4/0/22",
+    "origins": 26
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.582,
+    "spearman": 0.682,
+    "top10_in_top20": 0.76,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "3/2/21",
+    "spearman_vs_blend_b/t/w": "2/0/24",
+    "origins": 26
+   }
+  ],
+  "notransfer": [
+   {
+    "candidate": "blend(4주 변화+0.25×기저 단계)",
+    "P@10": 0.654,
+    "spearman": 0.783,
+    "top10_in_top20": 0.861,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "",
+    "spearman_vs_blend_b/t/w": "",
+    "origins": 26
+   },
+   {
+    "candidate": "ref|ridge(준혁 v2_final, blend_aligned_level)",
+    "P@10": 0.65,
+    "spearman": 0.78,
+    "top10_in_top20": 0.858,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "8/8/10",
+    "spearman_vs_blend_b/t/w": "13/0/13",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|linear",
+    "P@10": 0.642,
+    "spearman": 0.773,
+    "top10_in_top20": 0.844,
+    "seed_std_P@10": 0.002,
+    "seed_std_spearman": 0.002,
+    "P@10_vs_blend_b/t/w": "8/6/12",
+    "spearman_vs_blend_b/t/w": "10/0/16",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|gru",
+    "P@10": 0.653,
+    "spearman": 0.769,
+    "top10_in_top20": 0.846,
+    "seed_std_P@10": 0.009,
+    "seed_std_spearman": 0.006,
+    "P@10_vs_blend_b/t/w": "11/6/9",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|b|linear",
+    "P@10": 0.635,
+    "spearman": 0.768,
+    "top10_in_top20": 0.838,
+    "seed_std_P@10": 0.004,
+    "seed_std_spearman": 0.001,
+    "P@10_vs_blend_b/t/w": "7/4/15",
+    "spearman_vs_blend_b/t/w": "10/0/16",
+    "origins": 26
+   },
+   {
+    "candidate": "ref|ridge(준혁, standalone)",
+    "P@10": 0.615,
+    "spearman": 0.765,
+    "top10_in_top20": 0.837,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "6/5/15",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|a|linear",
+    "P@10": 0.629,
+    "spearman": 0.764,
+    "top10_in_top20": 0.841,
+    "seed_std_P@10": 0.006,
+    "seed_std_spearman": 0.003,
+    "P@10_vs_blend_b/t/w": "6/6/14",
+    "spearman_vs_blend_b/t/w": "9/0/17",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|c|mlp",
+    "P@10": 0.641,
+    "spearman": 0.762,
+    "top10_in_top20": 0.843,
+    "seed_std_P@10": 0.007,
+    "seed_std_spearman": 0.008,
+    "P@10_vs_blend_b/t/w": "11/5/10",
+    "spearman_vs_blend_b/t/w": "7/0/19",
+    "origins": 26
+   },
+   {
+    "candidate": "change_4w(최근 4주 변화)",
+    "P@10": 0.636,
+    "spearman": 0.761,
+    "top10_in_top20": 0.837,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "4/8/14",
+    "spearman_vs_blend_b/t/w": "1/0/25",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|b|mlp",
+    "P@10": 0.637,
+    "spearman": 0.755,
+    "top10_in_top20": 0.823,
+    "seed_std_P@10": 0.005,
+    "seed_std_spearman": 0.004,
+    "P@10_vs_blend_b/t/w": "9/4/13",
+    "spearman_vs_blend_b/t/w": "6/0/20",
+    "origins": 26
+   },
+   {
+    "candidate": "dl|a|mlp",
+    "P@10": 0.624,
+    "spearman": 0.746,
+    "top10_in_top20": 0.814,
+    "seed_std_P@10": 0.008,
+    "seed_std_spearman": 0.005,
+    "P@10_vs_blend_b/t/w": "10/4/12",
+    "spearman_vs_blend_b/t/w": "8/0/18",
+    "origins": 26
+   },
+   {
+    "candidate": "1:1 default(학습 없음)",
+    "P@10": 0.579,
+    "spearman": 0.696,
+    "top10_in_top20": 0.788,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "7/1/18",
+    "spearman_vs_blend_b/t/w": "4/0/22",
+    "origins": 26
+   },
+   {
+    "candidate": "momentum(13주 변화)",
+    "P@10": 0.581,
+    "spearman": 0.681,
+    "top10_in_top20": 0.757,
+    "seed_std_P@10": NaN,
+    "seed_std_spearman": NaN,
+    "P@10_vs_blend_b/t/w": "3/2/21",
+    "spearman_vs_blend_b/t/w": "2/0/24",
+    "origins": 26
+   }
+  ]
+ },
+ "ablation": [
+  {
+   "model": "gru",
+   "from": "a",
+   "to": "c",
+   "metric": "wape",
+   "origins": 24,
+   "mean_diff": -0.5541,
+   "better/tie/worse": "20/0/4"
+  },
+  {
+   "model": "gru",
+   "from": "a",
+   "to": "c",
+   "metric": "P@10",
+   "origins": 24,
+   "mean_diff": 0.0417,
+   "better/tie/worse": "17/4/3"
+  },
+  {
+   "model": "gru",
+   "from": "a",
+   "to": "c",
+   "metric": "spearman",
+   "origins": 24,
+   "mean_diff": 0.0306,
+   "better/tie/worse": "19/0/5"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "b",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.1507,
+   "better/tie/worse": "23/0/11"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "b",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": 0.0165,
+   "better/tie/worse": "15/10/9"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "b",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0079,
+   "better/tie/worse": "20/0/14"
+  },
+  {
+   "model": "mlp",
+   "from": "b",
+   "to": "c",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.0226,
+   "better/tie/worse": "15/0/19"
+  },
+  {
+   "model": "mlp",
+   "from": "b",
+   "to": "c",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": 0.0037,
+   "better/tie/worse": "12/12/10"
+  },
+  {
+   "model": "mlp",
+   "from": "b",
+   "to": "c",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0067,
+   "better/tie/worse": "19/0/15"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "c",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.1733,
+   "better/tie/worse": "17/0/17"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "c",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": 0.0202,
+   "better/tie/worse": "15/12/7"
+  },
+  {
+   "model": "mlp",
+   "from": "a",
+   "to": "c",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0145,
+   "better/tie/worse": "22/0/12"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "b",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.166,
+   "better/tie/worse": "27/0/7"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "b",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": 0.0165,
+   "better/tie/worse": "16/11/7"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "b",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0062,
+   "better/tie/worse": "19/0/15"
+  },
+  {
+   "model": "linear",
+   "from": "b",
+   "to": "c",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.0997,
+   "better/tie/worse": "22/0/12"
+  },
+  {
+   "model": "linear",
+   "from": "b",
+   "to": "c",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": -0.0018,
+   "better/tie/worse": "7/20/7"
+  },
+  {
+   "model": "linear",
+   "from": "b",
+   "to": "c",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0041,
+   "better/tie/worse": "24/0/10"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "c",
+   "metric": "wape",
+   "origins": 34,
+   "mean_diff": -0.2656,
+   "better/tie/worse": "25/0/9"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "c",
+   "metric": "P@10",
+   "origins": 34,
+   "mean_diff": 0.0147,
+   "better/tie/worse": "15/12/7"
+  },
+  {
+   "model": "linear",
+   "from": "a",
+   "to": "c",
+   "metric": "spearman",
+   "origins": 34,
+   "mean_diff": 0.0103,
+   "better/tie/worse": "21/0/13"
+  }
+ ]
+}

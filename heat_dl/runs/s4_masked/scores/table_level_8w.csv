@@ -1,0 +1,13 @@
+﻿candidate,wape
+"ref|ridge(준혁 v2_final, blend_aligned_level)",6.665
+dl|c|gru,6.859
+dl|c|mlp,6.921
+dl|b|mlp,6.962
+1:1 default(학습 없음),7.059
+dl|a|mlp,7.143
+dl|c|linear,7.466
+dl|b|linear,7.536
+dl|a|linear,7.707
+"ref|ridge(준혁, standalone)",7.911
+seasonal(작년 같은 주),8.488
+naive(지난주),8.589

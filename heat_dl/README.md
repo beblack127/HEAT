@@ -66,3 +66,11 @@ python -m heat_dl.run --correction legacy --mask-train --out heat_dl/runs/legacy
   - 열: `dong_code8, origin_week, target_week, model, y_hat, share_hat, is_hot, is_emerging`
   - 주 키는 일요일(`week_end`)이에요.
 - `predictions_wide.csv`: 같은 행에 준혁 예측(대표 모델, 최고 ML)을 붙인 비교용 표
+
+## 팀 공통 설정 (2026-11-30, `reports/dl/REPORT_2026-11-30.md`)
+
+- `heat_dl/s4.py`: 재민 S4 표를 읽는 `S4Panel`(입력 = S4 `y`, 정답 = `y_raw`, 2025-08-31까지)과 재민 마스킹 채점(`Masked.truth`, 시점, blend 등 기준선)
+- `--correction none --target data/processed/mobility/target_2023_2025_s4.csv`로 돌려요. S4 표에 다른 보정을 주면 오류가 나요.
+- 입력 변형: (a) 원래, (b) + 기저 단계, (c) + 기저 단계 − log 규모 (`Windows(base_step=, log_scale=)`)
+- `python -m heat_dl.run_common ...` → `python -m heat_dl.score_common --runs ...` → `python -m heat_dl.summarize_common --runs ...`
+- 준혁 ridge 비교: `python -m heat_dl.ml_reference --out heat_dl/runs/s4_masked/ml_ref`
