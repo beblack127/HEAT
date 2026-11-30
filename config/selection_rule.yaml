@@ -19,9 +19,9 @@ emerging:                            # main task: Seoul share change vs the same
   secondary_metric: spearman
   a candidate replaces the baseline only if ALL hold:
     - mean P@10 over the origins is higher than the baseline's
-    - moving block bootstrap of (candidate - baseline) P@10, block length 13 origins, circular, 10000 draws, seed 0
-      (src/masked/block_check.py): share of draws above 0 >= 0.90
-    - 13-week blocks (origins cut by date every 13 weeks): blocks won >= blocks lost
+    - "moving block bootstrap of (candidate - baseline) P@10, block length 13 origins, circular, 10000 draws, seed 0
+      (src/masked/block_check.py): share of draws above 0 >= 0.90"
+    - "13-week blocks (origins cut by date every 13 weeks): blocks won >= blocks lost"
     - mean spearman not lower than the baseline's by more than 0.01
     - the same direction of the P@10 mean difference under at least 3 of the 4 input corrections (none, /1.52, per-dong, S4)
   otherwise: keep the baseline (the simpler method wins ties)
@@ -33,8 +33,8 @@ level:                               # visit forecast shown on the dong page
   primary_metric: WAPE on masked weeks (truth raw), origins as reports/partial_pool (40 origins, 2024-08-26..2025-05-26)
   a candidate replaces the baseline only if ALL hold:
     - mean WAPE lower than the baseline's
-    - moving block bootstrap of (baseline - candidate) WAPE, block length 13 origins: share above 0 >= 0.90
-    - 13-week blocks: blocks won >= blocks lost
+    - "moving block bootstrap of (baseline - candidate) WAPE, block length 13 origins: share above 0 >= 0.90"
+    - "13-week blocks: blocks won >= blocks lost"
 
 final_test:                          # proposal, not yet agreed by the team: after the choice is made with the rules above
   - freeze the chosen method and its settings (commit hash in experiments/log.csv)
