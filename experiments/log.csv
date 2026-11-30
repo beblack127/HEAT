@@ -63,3 +63,4 @@ time,step,git,spec_version,plan,seed,note,extra
 2026-11-16 14:36:16,gt/03g_placebo_eval,3160623,,gt_midterm,42,s13 placebo d0427=0.29,
 2026-11-28 21:55:00,dl/heat_dl.run daily_jan_did,aa28e88,,gt_midterm,42,DL 1차 linear·mlp·gru·lstm (seed 42~44),mean4 gru=10.18 mlp=10.24 linear=10.18 lstm=10.49; ref ridge=9.94 arima_blend=10.98
 2026-11-28 21:55:00,dl/heat_dl.run legacy --mask-train,aa28e88,,gt_midterm,42,DL 1차 linear·mlp·gru·lstm (seed 42~44),mean4 mlp=11.18 gru=11.31; ref lgbm=11.60 arima_blend=11.67
+2026-11-30 21:00:00,ml_common/heat_ml.common.run_ridge + score_rule,aadf500,,selection_rule,42,준혁 ridge v2_final 공통 설정(S4 입력·원자료 정답·마스킹) + 보정 4가지 + 선택 규칙 확인,"emerging 13w notransfer S4 P@10 0.631 vs blend 0.589, boot 0.98, blocks 3/2/0, 5 checks pass; level 40 origins WAPE ridge 7.30 vs baseline_v2 7.38 boot 0.60 (keep baseline_v2)"

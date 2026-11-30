@@ -1,0 +1,6 @@
+s4 2024-09-01 {'correction': 's4', 'seconds': 86.0, 'params': {'alpha': 0.1}, 'training_rows': 443040}
+s4 2024-12-15 {'correction': 's4', 'seconds': 89.9, 'params': {'alpha': 10}, 'training_rows': 526110}
+s4 2025-01-05 {'correction': 's4', 'seconds': 102.4, 'params': {'alpha': 0.1}, 'training_rows': 542724}
+s4 2025-01-26 {'correction': 's4', 'seconds': 102.3, 'params': {'alpha': 0.1}, 'training_rows': 559338}
+s4 2025-02-16 {'correction': 's4', 'seconds': 100.2, 'params': {'alpha': 1000}, 'training_rows': 575952}
+s4 2025-03-09 {'correction': 's4', 'seconds': 95.3, 'params': {'alpha': 1000}, 'training_rows': 592566}

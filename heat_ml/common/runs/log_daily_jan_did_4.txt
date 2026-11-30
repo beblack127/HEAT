@@ -1,0 +1,5 @@
+daily_jan_did 2024-04-28 {'correction': 'daily_jan_did', 'seconds': 37.5, 'params': {'alpha': 0.1}, 'training_rows': 343356}
+daily_jan_did 2024-06-09 {'correction': 'daily_jan_did', 'seconds': 40.2, 'params': {'alpha': 0.1}, 'training_rows': 376584}
+daily_jan_did 2024-10-27 {'correction': 'daily_jan_did', 'seconds': 61.0, 'params': {'alpha': 0.1}, 'training_rows': 487344}
+daily_jan_did 2024-12-08 {'correction': 'daily_jan_did', 'seconds': 61.7, 'params': {'alpha': 1000}, 'training_rows': 520572}
+daily_jan_did 2025-04-27 {'correction': 'daily_jan_did', 'seconds': 83.1, 'params': {'alpha': 0.1}, 'training_rows': 631332}

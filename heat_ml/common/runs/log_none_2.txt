@@ -1,0 +1,11 @@
+none 2024-04-14 {'correction': 'none', 'seconds': 50.2, 'params': {'alpha': 0.1}, 'training_rows': 332280}
+none 2024-05-05 {'correction': 'none', 'seconds': 46.7, 'params': {'alpha': 1}, 'training_rows': 348894}
+none 2024-05-26 {'correction': 'none', 'seconds': 62.0, 'params': {'alpha': 0.1}, 'training_rows': 365508}
+none 2024-09-22 {'correction': 'none', 'seconds': 77.4, 'params': {'alpha': 1}, 'training_rows': 459654}
+none 2024-10-13 {'correction': 'none', 'seconds': 83.7, 'params': {'alpha': 0.1}, 'training_rows': 476268}
+none 2024-11-03 {'correction': 'none', 'seconds': 94.1, 'params': {'alpha': 1000}, 'training_rows': 492882}
+none 2024-11-24 {'correction': 'none', 'seconds': 97.4, 'params': {'alpha': 10}, 'training_rows': 509496}
+none 2025-03-23 {'correction': 'none', 'seconds': 104.5, 'params': {'alpha': 0.1}, 'training_rows': 603642}
+none 2025-04-13 {'correction': 'none', 'seconds': 82.9, 'params': {'alpha': 0.1}, 'training_rows': 620256}
+none 2025-05-04 {'correction': 'none', 'seconds': 85.3, 'params': {'alpha': 0.1}, 'training_rows': 636870}
+none 2025-05-25 {'correction': 'none', 'seconds': 66.5, 'params': {'alpha': 0.1}, 'training_rows': 653484}

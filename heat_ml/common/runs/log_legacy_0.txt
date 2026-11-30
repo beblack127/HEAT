@@ -1,0 +1,12 @@
+legacy 2024-03-31 {'correction': 'legacy', 'seconds': 46.9, 'params': {'alpha': 1000}, 'training_rows': 321204}
+legacy 2024-04-21 {'correction': 'legacy', 'seconds': 47.0, 'params': {'alpha': 0.1}, 'training_rows': 337818}
+legacy 2024-05-12 {'correction': 'legacy', 'seconds': 59.4, 'params': {'alpha': 0.1}, 'training_rows': 354432}
+legacy 2024-06-02 {'correction': 'legacy', 'seconds': 50.4, 'params': {'alpha': 0.1}, 'training_rows': 371046}
+legacy 2024-09-29 {'correction': 'legacy', 'seconds': 87.1, 'params': {'alpha': 10}, 'training_rows': 465192}
+legacy 2024-10-20 {'correction': 'legacy', 'seconds': 87.1, 'params': {'alpha': 1}, 'training_rows': 481806}
+legacy 2024-11-10 {'correction': 'legacy', 'seconds': 91.2, 'params': {'alpha': 1}, 'training_rows': 498420}
+legacy 2024-12-01 {'correction': 'legacy', 'seconds': 81.8, 'params': {'alpha': 1000}, 'training_rows': 515034}
+legacy 2025-03-30 {'correction': 'legacy', 'seconds': 87.9, 'params': {'alpha': 0.1}, 'training_rows': 609180}
+legacy 2025-04-20 {'correction': 'legacy', 'seconds': 82.0, 'params': {'alpha': 0.1}, 'training_rows': 625794}
+legacy 2025-05-11 {'correction': 'legacy', 'seconds': 83.7, 'params': {'alpha': 1}, 'training_rows': 642408}
+legacy 2025-06-01 {'correction': 'legacy', 'seconds': 60.1, 'params': {'alpha': 1000}, 'training_rows': 659022}

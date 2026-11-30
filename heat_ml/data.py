@@ -7,13 +7,15 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-PROCESSED = ROOT / "HEAT/data/processed"
+# Workspace layout (heat_ml/ next to HEAT/) or in-repo layout (heat_ml/ inside the HEAT repo).
+_REPO = ROOT / "HEAT" if (ROOT / "HEAT").is_dir() else ROOT
+PROCESSED = _REPO / "data/processed"
 NAMES = PROCESSED / "nametags"
 DONGS = NAMES / "01_행정동_목록.csv"
 SEARCH = PROCESSED / "search/행정동_검색지수_월별.csv"
 FNB = PROCESSED / "fnb/행정동_개폐업_월별.csv"
-SUBWAY = ROOT / "HEAT/data/raw/subway/subway_daily.parquet"
-COMMON = ROOT / "HEAT/results/gt/unit_metrics.parquet"
+SUBWAY = _REPO / "data/raw/subway/subway_daily.parquet"
+COMMON = _REPO / "results/gt/unit_metrics.parquet"
 MERGE = {"11230515": "11230536", "11230533": "11230536"}
 MOBILITY_MAP = {**MERGE, "11680740": "11680675"}
 START = pd.Timestamp("2023-01-08")
