@@ -1,0 +1,235 @@
+{
+ "meta": {
+  "schema_version": "0.1-draft",
+  "origin_week": "2025-08-25",
+  "data_end": "2025-08-31",
+  "forecast_weeks": [
+   "2025-09-01",
+   "2025-09-08",
+   "2025-09-15",
+   "2025-09-22",
+   "2025-09-29",
+   "2025-10-06",
+   "2025-10-13",
+   "2025-10-20",
+   "2025-10-27",
+   "2025-11-03",
+   "2025-11-10",
+   "2025-11-17",
+   "2025-11-24"
+  ],
+  "unit": "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data",
+  "week_key": "Monday of a Monday-Sunday week",
+  "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); same week last year aligned to 설·추석 (panel.holiday_ref_week)",
+  "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
+  "emerging_probability_by_rank_13w": {
+   "1-10": 0.774,
+   "11-20": 0.609,
+   "21-32": 0.419,
+   "33-48": 0.257,
+   "49-80": 0.112,
+   "81+": 0.023
+  },
+  "reliability_cut_points_wape": [
+   0.0522,
+   0.08
+  ],
+  "notes": [
+   "draft: forecast origin and model to be decided by the team",
+   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
+   "peak event names are candidates matched by date and place from Seoul culture events and KOPIS (src/site_prep/match_peak_events.py); confirm before relying on them",
+   "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)"
+  ],
+  "models": {
+   "junhyeok_ridge": {
+    "label": "준혁 ML (ridge v2_final)",
+    "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
+    "model": "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level = (ridge + holiday/level-aligned same week last year) / 2, S4 input, alpha tuned on the two 13-week blocks before the origin",
+    "forecast_origin_sunday": "2025-08-31",
+    "emerging_score": "log Seoul share of the 13 forecast weeks - log share of the same weeks a year earlier (S4)",
+    "emerging_probability_by_rank_13w": {
+     "1-10": 0.8,
+     "11-20": 0.641,
+     "21-32": 0.48,
+     "33-48": 0.23,
+     "49-80": 0.114,
+     "81+": 0.019
+    },
+    "probability_from": "34 masked 13-week origins (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
+    "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
+    "unranked_codes_not_in_424": [
+     "11230536"
+    ],
+    "status": "candidate representative emerging model; the team has not confirmed it yet"
+   }
+  }
+ },
+ "history_axis": {
+  "weeks": [
+   "2025-08-04",
+   "2025-08-11",
+   "2025-08-18",
+   "2025-08-25",
+   "..."
+  ]
+ },
+ "dong": {
+  "code": "11440660",
+  "name": "마포구 서교동",
+  "size_2023": 79323.1,
+  "in_emerging_set": true,
+  "history": {
+   "y": [
+    80554.6,
+    79886.0,
+    78367.6,
+    78427.1,
+    "..."
+   ],
+   "y_corrected": [
+    80554.6,
+    79886.0,
+    78367.6,
+    78427.1,
+    "..."
+   ]
+  },
+  "forecast": {
+   "y_hat": [
+    81586.1,
+    77949.7,
+    77949.7,
+    79445.9,
+    77949.7,
+    78625.4,
+    76763.5,
+    79245.9,
+    79379.5,
+    78215.4,
+    78073.4,
+    78583.1,
+    77380.2
+   ],
+   "lo80": [
+    77564.1,
+    74051.8,
+    74021.7,
+    75370.9,
+    73965.4,
+    74380.1,
+    72442.7,
+    74737.4,
+    74633.0,
+    73476.1,
+    73139.8,
+    73532.1,
+    72309.6
+   ],
+   "hi80": [
+    88316.3,
+    84481.5,
+    84581.7,
+    86179.7,
+    84578.8,
+    85332.5,
+    83249.4,
+    85960.2,
+    86169.8,
+    85005.1,
+    84898.3,
+    85528.3,
+    84326.1
+   ],
+   "parts": {
+    "recent_13w_mean": 78036.9,
+    "same_week_last_year": [
+     87821.6,
+     77796.5,
+     77796.5,
+     81921.2,
+     77796.5,
+     79659.2,
+     74526.3,
+     81370.0,
+     81738.3,
+     78529.1,
+     78137.6,
+     79542.6,
+     76226.4
+    ],
+    "w_last_year": 0.363
+   }
+  },
+  "emerging": {
+   "horizon_weeks": 13,
+   "score": -0.1165,
+   "rank": 296,
+   "of": 316,
+   "rank_group": "81+",
+   "probability": 0.023,
+   "band": "low",
+   "parts": {
+    "change_4w": -0.1353,
+    "base_step_x0.25": 0.0188
+   }
+  },
+  "reliability": {
+   "past_wape": 0.0387,
+   "label": "small",
+   "warn": false
+  },
+  "data_issue": null,
+  "context": {
+   "holiday_weeks": {
+    "2025-09-29": [
+     "chuseok_2025"
+    ],
+    "2025-10-06": [
+     "chuseok_2025"
+    ]
+   },
+   "last_year_peaks": [
+    {
+     "date": "2024-10-03",
+     "ratio_to_usual": 1.66,
+     "extra_people": 74330,
+     "event": {
+      "name": "2024 잔다리 페스타",
+      "source": "서울시 문화행사",
+      "place": "홍대입구역 일대",
+      "candidate": true
+     }
+    },
+    {
+     "date": "2024-10-09",
+     "ratio_to_usual": 1.57,
+     "extra_people": 63993,
+     "event": {
+      "name": "한글날 공휴일",
+      "source": "달력",
+      "place": "",
+      "candidate": false
+     }
+    }
+   ]
+  },
+  "models": {
+   "junhyeok_ridge": {
+    "emerging": {
+     "horizon_weeks": 13,
+     "score": -0.1009,
+     "rank": 287,
+     "of": 315,
+     "rank_group": "81+",
+     "probability": 0.019,
+     "band": "low",
+     "rank_change_vs_blend": 9,
+     "parts": {
+      "ridge_half": -0.0641,
+      "last_year_aligned_half": -0.037
+     }
+    }
+   }
+  }
+ }
+}
