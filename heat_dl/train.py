@@ -2,6 +2,7 @@
 then refit on every labelled origin for the chosen number of epochs. Seeds are averaged."""
 
 import numpy as np
+import pandas as pd
 import torch
 
 torch.set_num_threads(1)
@@ -13,7 +14,8 @@ from .models import MODELS
 
 def tensors(data, stats, mask=False):
     static = data["static"].copy()
-    static[:, 0] = (static[:, 0] - stats[0]) / stats[1]
+    for k, (mu, sd) in stats.items():               # standardised static columns (log scale only)
+        static[:, k] = (static[:, k] - mu) / sd
     f = lambda a, dt=torch.float32: torch.as_tensor(a, dtype=dt)  # noqa: E731
     return (f(data["hist"]), f(data["fut"]), f(static), f(data["unit"], torch.long),
             f(np.nan_to_num(data["target"])), f(data["scale"]),
@@ -29,12 +31,12 @@ def wape_loss(out, target, scale, weight):
 def make(cfg, data, n_units):
     L, c_h = data["hist"].shape[1:]
     c_f = data["fut"].shape[2]
-    return MODELS[cfg["model"]](L, c_h, c_f, n_units, **cfg.get("params", {}))
+    return MODELS[cfg["model"]](L, c_h, c_f, n_units, c_s=data["static"].shape[1], **cfg.get("params", {}))
 
 
-def fit(cfg, train, n_units, epochs, seed, valid=None, patience=15):
+def fit(cfg, train, n_units, epochs, seed, valid=None, patience=15, standardize=(0,)):
     torch.manual_seed(seed); np.random.seed(seed)
-    stats = (train["static"][:, 0].mean(), train["static"][:, 0].std() + 1e-6)
+    stats = {k: (train["static"][:, k].mean(), train["static"][:, k].std() + 1e-6) for k in standardize}
     tr = tensors(train, stats, cfg.get("mask_train", False))
     va = None if valid is None else tensors(valid, stats, cfg.get("mask_valid", True))
     model = make(cfg, train, n_units)
@@ -75,7 +77,7 @@ def predict(model, stats, data):
     return np.exp(out) * data["scale"][:, None]                 # rows × 13 in original units
 
 
-def forecast(cfg, windows, origin, seeds=(0, 1, 2, 3, 4), max_epochs=150):
+def forecast(cfg, windows, origin, seeds=(0, 1, 2, 3, 4), max_epochs=150, per_seed=False):
     panel = windows.panel
     values = panel.corrected(origin)
     n_units = len(windows.units)
@@ -87,15 +89,25 @@ def forecast(cfg, windows, origin, seeds=(0, 1, 2, 3, 4), max_epochs=150):
     train_es = windows.build(values, all_origins[all_origins <= inner - HORIZON * WEEK], values)
     full = windows.build(values, all_origins, values)
     test = windows.build(values, [origin])
+    # Leakage guard: every label (validation, early-stopping fit, refit) ends on or before the origin.
+    for name, part in (("valid", valid), ("train_es", train_es), ("full", full)):
+        last = pd.Timestamp(part["origin"].max()) + HORIZON * WEEK
+        assert last <= origin, f"{name} labels reach {last.date()} after origin {origin.date()}"
     preds, audits = [], []
     for seed in seeds:
-        _, _, audit = fit(cfg, train_es, n_units, max_epochs, seed, valid)
+        std = getattr(windows, "standardize", (0,))
+        _, _, audit = fit(cfg, train_es, n_units, max_epochs, seed, valid, standardize=std)
         epochs = max(audit["best_epoch"], 1)
-        model, stats, _ = fit(cfg, full, n_units, epochs, seed)
+        model, stats, _ = fit(cfg, full, n_units, epochs, seed, standardize=std)
         preds.append(predict(model, stats, test))
         audits.append({"seed": seed, "epochs": epochs, "valid_wape": audit["best_valid_wape"]})
     meta = {"train_es_rows": len(train_es["unit"]), "valid_rows": len(valid["unit"]),
             "valid_origins": sorted({str(o)[:10] for o in valid["origin"]}),
             "full_rows": len(full["unit"]), "first_train_origin": str(all_origins[0].date()),
+            "valid_last_label": str((pd.Timestamp(valid["origin"].max()) + HORIZON * WEEK).date()),
+            "train_es_last_label": str((pd.Timestamp(train_es["origin"].max()) + HORIZON * WEEK).date()),
+            "full_last_label": str((pd.Timestamp(full["origin"].max()) + HORIZON * WEEK).date()),
             "seeds": audits}
+    if per_seed:
+        return test, np.stack(preds), meta
     return test, np.mean(preds, axis=0), meta

@@ -15,9 +15,9 @@ def base_of(fut):
 
 
 class Linear(nn.Module):
-    def __init__(self, L, c_h, c_f, n_units, emb=0, **_):
+    def __init__(self, L, c_h, c_f, n_units, emb=0, c_s=2, **_):
         super().__init__()
-        self.head = nn.Linear(L * c_h + 13 * c_f + 2, 13)
+        self.head = nn.Linear(L * c_h + 13 * c_f + c_s, 13)
         nn.init.zeros_(self.head.weight); nn.init.zeros_(self.head.bias)
 
     def forward(self, hist, fut, static, unit):
@@ -26,10 +26,10 @@ class Linear(nn.Module):
 
 
 class MLP(nn.Module):
-    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=256, dropout=0.2, **_):
+    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=256, dropout=0.2, c_s=2, **_):
         super().__init__()
         self.emb = nn.Embedding(n_units, emb) if emb else None
-        width = L * c_h + 13 * c_f + 2 + emb
+        width = L * c_h + 13 * c_f + c_s + emb
         self.net = nn.Sequential(nn.Linear(width, hidden), nn.ReLU(), nn.Dropout(dropout),
                                  nn.Linear(hidden, hidden), nn.ReLU(), nn.Dropout(dropout),
                                  nn.Linear(hidden, 13))
@@ -45,11 +45,11 @@ class MLP(nn.Module):
 class GRU(nn.Module):
     """GRU encoder over the history weeks + MLP decoder over the 13 target-week features."""
 
-    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=64, dropout=0.2, **_):
+    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=64, dropout=0.2, c_s=2, **_):
         super().__init__()
         self.emb = nn.Embedding(n_units, emb) if emb else None
         self.rnn = nn.GRU(c_h, hidden, batch_first=True)
-        width = hidden + 13 * c_f + 2 + emb
+        width = hidden + 13 * c_f + c_s + emb
         self.dec = nn.Sequential(nn.Linear(width, 128), nn.ReLU(), nn.Dropout(dropout), nn.Linear(128, 13))
         nn.init.zeros_(self.dec[-1].weight); nn.init.zeros_(self.dec[-1].bias)
 
@@ -64,8 +64,8 @@ class GRU(nn.Module):
 class LSTM(GRU):
     """Same as GRU with an LSTM encoder (README §3.4: pooled LSTM)."""
 
-    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=64, dropout=0.2, **_):
-        super().__init__(L, c_h, c_f, n_units, emb, hidden, dropout)
+    def __init__(self, L, c_h, c_f, n_units, emb=8, hidden=64, dropout=0.2, c_s=2, **_):
+        super().__init__(L, c_h, c_f, n_units, emb, hidden, dropout, c_s)
         self.rnn = nn.LSTM(c_h, hidden, batch_first=True)
 
     def forward(self, hist, fut, static, unit):
