@@ -28,7 +28,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import panel as P
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
-NOTRANSFER = len(sys.argv) > 3 and sys.argv[3] == "notransfer"   # optional: drop dongs with a count transfer (find_transfers.py)
+NOTRANSFER = len(sys.argv) > 3 and sys.argv[3] in ("notransfer", "nosteps")   # optional: drop dongs with a count transfer (find_transfers.py)
+NOSTEPS = len(sys.argv) > 3 and sys.argv[3] == "nosteps"   # also drop dongs with a non-seasonal level step (find_steps.py)
 os.makedirs(OUT, exist_ok=True)
 LAG = P.LAG
 
@@ -49,6 +50,9 @@ n, N = W.shape
 keep = P.size_floor(weeks, W)
 KDONGS = np.array(dongs)[keep]
 TRANSFERS = P.load_transfers()
+if NOSTEPS:
+    with open(os.path.join(P.HEAT, "data", "processed", "steps", "steps.csv"), encoding="utf-8") as f:
+        TRANSFERS += [(date.fromisoformat(r["week"]), r["dong"], r["dong"]) for r in csv.DictReader(f) if r["kind"] != "seasonal"]
 mask = P.anomaly_mask(weeks)
 ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(n)])
 widx = {str(w): i for i, w in enumerate(weeks)}

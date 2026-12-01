@@ -32,6 +32,9 @@ ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(len
 widx = {w: i for i, w in enumerate(weeks)}
 I_END = widx[P.DATA_END]
 TR = P.load_transfers()
+with open(os.path.join(HEAT, "data", "processed", "steps", "steps.csv"), encoding="utf-8") as f:   # find_steps.py (2026-12-01)
+    TRS = TR + [(date.fromisoformat(r["week"]), r["dong"], r["dong"]) for r in csv.DictReader(f) if r["kind"] != "seasonal"]
+TAGS = {"with_transfer": ("", None), "notransfer": ("notransfer", TR), "nosteps": ("nosteps", TRS)}
 
 
 def lsh(X, rows):
@@ -51,7 +54,7 @@ def load_run(path):
 
 
 blend = {}
-for tag, sub in (("with_transfer", ""), ("notransfer", "notransfer")):
+for tag, (sub, _) in TAGS.items():
     for r in csv.DictReader(open(os.path.join(HEAT, "reports", "masked", sub, "scores_by_origin.csv"), encoding="utf-8")):
         if r["correction"] == "S4" and r["h"] == "13" and r["group"] == "to_2025_08" and r["method"] == "blend":
             blend[(tag, r["origin"])] = (float(r["emerging_P@10"]), float(r["spearman"]))
@@ -73,8 +76,8 @@ for f in sorted(os.listdir(RUNS)):
     g = (lsh(W, S) - lsh(W, [t - LAG for t in S]))[keep]
     s = pred.sum(0)
     p = (np.log(s / s.sum()) - lsh(W, [t - LAG for t in S]))[keep]
-    for tag in ("with_transfer", "notransfer"):
-        km = np.ones(len(g), bool) if tag == "with_transfer" else ~np.isin(KD, list(P.transfer_affected(weeks, o, H, TR)))
+    for tag, (_, ex) in TAGS.items():
+        km = np.ones(len(g), bool) if ex is None else ~np.isin(KD, list(P.transfer_affected(weeks, o, H, ex)))
         tt = P.topk(g[km])
         b = blend[(tag, str(weeks[o]))]
         rows.append({"transfer": tag, "origin": str(weeks[o]), "target_end": str(weeks[o + H]),
@@ -85,7 +88,7 @@ for f in sorted(os.listdir(RUNS)):
 df = pd.DataFrame(rows)
 df.to_csv(os.path.join(OUT, "ridge_rescored_by_origin.csv"), index=False, float_format="%.4f")
 summ = {}
-for tag in ("with_transfer", "notransfer"):
+for tag in TAGS:
     d = df[df.transfer == tag]
     part = {}
     for name, sel in (("all", d), ("not_seen_in_choice", d[~d.seen_in_v2_final_choice]), ("seen_in_choice", d[d.seen_in_v2_final_choice])):
