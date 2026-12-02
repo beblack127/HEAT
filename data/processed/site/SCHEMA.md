@@ -65,15 +65,23 @@ code, name, y_hat_mean(13주 평균 예측), change_vs_recent(최근 13주 대�
 
 선택 규칙(`config/selection_rule.yaml`)상 **떠오름만** ridge가 blend를 대체한다(`reports/ml_common/REPORT_2026-11-30.md`). 수준 예측과 80% 범위는 baseline_v2 그대로라서 `emerging`만 넣었다. 팀 확정 전이라 기본 `emerging`은 바꾸지 않았다.
 
-만드는 법 (`dongs.json`, `index.json`, `sample_*.json`에 덧붙임. 재민 스크립트로 다시 만든 뒤에도 다시 돌리면 된다):
+만드는 법 (`--origin`은 화면 시점 주의 월요일):
 
 ```
-python -m heat_ml.common.site_ridge
+python -m heat_ml.common.site_ridge --origin 2025-05-26
+python -m heat_ml.common.site_ridge --origin 2025-08-25
 ```
+
+- 항상 `models/junhyeok_ridge_<시점>.json`(`meta` + `dongs[code]`)을 만든다.
+- `dongs.json`의 `meta.origin_week`가 같은 시점이면 `dongs.json`, `index.json`, `sample_*.json`에도 덧붙인다. 재민 스크립트로 화면 파일을 다시 만든 뒤 다시 돌리면 된다.
+- 지금 화면 파일은 2025-08-25 시점이다. 2025-05-26 화면 파일이 만들어지면 같은 명령으로 덧붙는다. 그전에는 `models/junhyeok_ridge_2025-05-26.json`을 쓴다.
+- 백테스트 시점(예: 2025-05-26)은 채점에 쓰는 주(1년 전 주가 이상 구간이 아닌 주)로만 점수를 낸다. 그래서 `meta.scored_weeks`가 13주보다 짧다. 2025-05-26은 2025-06-02 ~ 07-21의 8주다.
+- 백테스트 시점에는 `actual`(실제 비중 변화, 실제 순위, 실제 상위 10% 여부)과 `meta.actual_at_this_origin`(이 시점의 P@10·Spearman, ridge와 blend)이 들어간다. 화면의 "예측 vs 실제"에 쓴다.
+- 떠오를 확률은 그 시점 전에 13주가 끝난 마스킹 시점만으로 센다(2025-05-26은 23개 시점).
 
 | 위치 | 필드 | 뜻 |
 |---|---|---|
-| `meta.models.junhyeok_ridge` | `emerging_probability_by_rank_13w` | ridge 순위 구간별 떠오를 확률. 34개 마스킹 시점에서 셈(집계 이동 동 제외) |
+| `meta.models.junhyeok_ridge` | `emerging_probability_by_rank_13w` | ridge 순위 구간별 떠오를 확률. 화면 시점 전에 13주가 끝난 마스킹 시점에서 셈(집계 이동 동 제외) |
 | | `model`, `selection_check`, `status` | 모델식, 규칙 확인 결과, 확정 여부 |
 | `dongs[code].models.junhyeok_ridge.emerging` | `score`, `rank`, `of`, `rank_group`, `probability`, `band` | 기본 `emerging`과 같은 뜻. 순위를 매기는 동도 같다 |
 | | `rank_change_vs_blend` | blend 순위 − ridge 순위. 양수면 ridge에서 더 높음 |

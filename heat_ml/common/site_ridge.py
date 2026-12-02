@@ -1,43 +1,53 @@
-"""Add 준혁 ridge (v2_final) emerging values to the dong page JSON (data/processed/site, schema SCHEMA.md).
+"""준혁 ridge (v2_final) emerging values for the dong page (data/processed/site, schema SCHEMA.md).
 
-python -m heat_ml.common.site_ridge [--site data/processed/site]
+python -m heat_ml.common.site_ridge --origin 2025-05-26      # Monday key of the page's origin week
+python -m heat_ml.common.site_ridge --origin 2025-08-25
 
 Why only emerging: under config/selection_rule.yaml the ridge passes all five emerging checks against blend, but does
-not beat baseline_v2 on level (reports/ml_common/REPORT_2026-11-30.md). So `forecast` (level, 80% range) stays
-baseline_v2 and only the emerging values are added, under `models.junhyeok_ridge` as SCHEMA.md proposes.
+not beat baseline_v2 on level (reports/ml_common/REPORT_2026-11-30.md). So the level forecast and 80% range stay
+baseline_v2 (재민 src/site_prep/make_dong_json.py) and only the emerging values come from here.
+
+Writes data/processed/site/models/junhyeok_ridge_<origin>.json (always). If the page files (dongs.json, index.json,
+sample_*.json) are for the same origin week, the values are also added there under `models.junhyeok_ridge`.
 
 1. Forecast: ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level, S4 input,
-   origin 2025-08-31 (Sunday of 재민's origin week 2025-08-25), weeks 2025-09-07 .. 2025-11-30 (Monday keys
-   2025-09-01 .. 2025-11-24, the same 13 weeks as the page). Data through 2025-08-31 only.
-2. Score: log Seoul share of the forecast over the 13 weeks - log Seoul share of the same weeks a year earlier
-   (t - 52, S4-corrected, because 2024-09..10 is inside the 2024-08~10 anomaly window). Shares over 재민's 424
-   dongs (heat_dl.s4.Masked), as in the backtest.
-3. Ranked dongs: exactly the dongs 재민's page ranks (emerging != null: size floor, no count transfer).
+   data through 2025-08-31 only. A backtest origin reuses heat_ml/common/runs/s4/ridge_<sunday>.csv.gz (same model,
+   fit on data up to the origin); the last data week is forecast here (heat_ml/common/runs/s4_site).
+2. Score: log Seoul share of the forecast - log Seoul share of the same weeks a year earlier (S4 input, which equals
+   raw outside the anomaly windows). Shares over 재민's 424 dongs (heat_dl.s4.Masked).
+   - Origin with a masked truth (a backtest origin): the weeks scored by 재민 truth() only, so the score, rank and
+     the actual result are on the same weeks (weeks whose year-earlier week is in an anomaly window are left out).
+   - Last data week (2025-08-25): all 13 weeks; most year-earlier weeks are in the 2024-08~10 window (S4 values).
+3. Ranked dongs: the page's ranked dongs when the page is for this origin; otherwise the size floor (318) minus the
+   dongs with a clear count transfer in weeks o-64 .. o+13 (재민 transfer_affected), as the page does.
 4. Probability by rank group (1-10, 11-20, 21-32, 33-48, 49-80, 81+): share of dongs in the true top 10% among
-   dongs at that ridge rank, over the 34 masked 13-week origins (heat_ml/common/runs/s4), transfer dongs not ranked,
-   as make_dong_json.py does for blend. band: high = 1-10, middle = 11-48, low = 49+ (same as blend).
+   dongs at that ridge rank, over the masked origins whose 13 weeks ended by this origin (walk-forward), transfer
+   dongs not ranked. band: high = 1-10, middle = 11-48, low = 49+ (same as blend).
 5. parts: the predicted share change split into the ridge half and the aligned last-year half (v2_final is their mean).
+6. actual (backtest origin only): the masked truth for these weeks: share change, rank, and whether it was in the
+   true top 10%. It is the result the page can show next to the forecast.
 """
 
 import argparse
 import json
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from heat_dl.s4 import LAG, Masked, S4Panel, topk
+from heat_dl.s4 import LAG, Masked, S4Panel, spearman, topk
 from heat_ml.models import forecast
 
 from .run_ridge import CONDITION, build_panel
 from .score_rule import load_runs, mat
 
 ROOT = Path(__file__).resolve().parents[2]
-ORIGIN = pd.Timestamp("2025-08-31")
 H = 13
 EDGES, GROUPS = [10, 20, 32, 48, 80, 10 ** 6], ["1-10", "11-20", "21-32", "33-48", "49-80", "81+"]
 BAND = lambda k: "high" if k == 0 else ("middle" if k <= 3 else "low")
 NAME = f"ridge|{CONDITION}"
+BLEND = "blend(4주 변화+0.25×기저 단계)"
 
 
 def ranks(v):
@@ -46,117 +56,177 @@ def ranks(v):
     return r
 
 
-def calibrate(M, units, jcols):
-    """Hit rate of the true top 10% by ridge rank group over the 34 masked origins (transfer dongs not ranked)."""
+def ridge_frame(sunday, last_week):
+    """Ridge forecasts at the origin: the backtest file when there is one, else fit and forecast now."""
+    path = ROOT / f"heat_ml/common/runs/s4/ridge_{sunday.date()}.csv.gz"
+    if not path.is_file():
+        if not last_week:
+            raise FileNotFoundError(f"No backtest ridge run at {sunday.date()}: run heat_ml.common.run_ridge first.")
+        out = ROOT / "heat_ml/common/runs/s4_site"
+        out.mkdir(parents=True, exist_ok=True)
+        path = out / f"ridge_{sunday.date()}.csv.gz"
+        if not path.is_file():
+            panel = build_panel("s4")
+            frame = panel.examples([sunday])
+            wide = frame[["origin", "unit", "week_end", "h", "seasonal", "seasonal_aligned_level"]].copy()
+            pred, audit = forecast(panel, sunday, "ridge", CONDITION, 1, staged=True)
+            wide[f"{NAME}|standalone"] = pred
+            wide[f"{NAME}|blend_aligned_level"] = (pred + wide.seasonal_aligned_level.to_numpy()) / 2
+            wide.to_csv(path, index=False, compression="gzip")
+            (out / f"ridge_{sunday.date()}.json").write_text(json.dumps(
+                {"params": audit["params"], "training_rows": audit["training_rows"]}, default=str))
+    f = pd.read_csv(path, dtype={"unit": str}, parse_dates=["origin", "week_end"])
+    f[f"{NAME}|aligned_last_year"] = f.seasonal_aligned_level
+    return f, str(path.relative_to(ROOT)).replace("\\", "/")
+
+
+def calibrate(M, units, jcols, o):
+    """Hit rate of the true top 10% by ridge rank group over the masked origins whose 13 weeks ended by o."""
     ml = load_runs(ROOT / "heat_ml/common/runs/s4")
+    used = [p for p in M.origins(H) if p + H <= o]
     hits = {k: [] for k in range(6)}
-    for o in M.origins(H):
-        g, _ = M.truth(o, H)
-        p = M.predicted_change(o, H, mat(ml[M.weeks[o]], f"{NAME}|blend_aligned_level", units)[:, jcols])
-        m = ~np.isin(M.kdongs, list(M.transfer_affected(o, H)))
-        g, p = g[m], p[m]
+    for p in used:
+        g, _ = M.truth(p, H)
+        pr = M.predicted_change(p, H, mat(ml[M.weeks[p]], f"{NAME}|blend_aligned_level", units)[:, jcols])
+        m = ~np.isin(M.kdongs, list(M.transfer_affected(p, H)))
+        g, pr = g[m], pr[m]
         hit = np.isin(np.arange(len(g)), list(topk(g)))
-        grp = np.searchsorted(EDGES, ranks(p))
+        grp = np.searchsorted(EDGES, ranks(pr))
         for k in range(6):
             hits[k].append(hit[grp == k])
-    return [float(np.concatenate(hits[k]).mean()) for k in range(6)], len(M.origins(H))
+    return [float(np.concatenate(hits[k]).mean()) for k in range(6)], used
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--origin", default="2025-08-25", help="Monday of the page's origin week")
     ap.add_argument("--site", type=Path, default=ROOT / "data/processed/site")
     args = ap.parse_args()
-
-    # 1. forecast at the page origin
-    out = ROOT / "heat_ml/common/runs/s4_site"
-    out.mkdir(parents=True, exist_ok=True)
-    path = out / f"ridge_{ORIGIN.date()}.csv.gz"
-    if not path.is_file():
-        panel = build_panel("s4")
-        frame = panel.examples([ORIGIN])
-        wide = frame[["origin", "unit", "week_end", "h", "seasonal", "seasonal_aligned_level"]].copy()
-        pred, audit = forecast(panel, ORIGIN, "ridge", CONDITION, 1, staged=True)
-        wide[f"{NAME}|standalone"] = pred
-        wide[f"{NAME}|aligned_last_year"] = wide.seasonal_aligned_level.to_numpy()
-        wide[f"{NAME}|blend_aligned_level"] = (pred + wide.seasonal_aligned_level.to_numpy()) / 2
-        wide.to_csv(path, index=False, compression="gzip")
-        (out / f"ridge_{ORIGIN.date()}.json").write_text(json.dumps(
-            {"params": audit["params"], "training_rows": audit["training_rows"]}, default=str))
-    f = pd.read_csv(path, dtype={"unit": str}, parse_dates=["origin", "week_end"])
+    monday = pd.Timestamp(args.origin)
+    if monday.weekday() != 0:
+        raise ValueError("--origin is the Monday key of the origin week (재민's page convention).")
+    sunday = monday + timedelta(days=6)
 
     s4 = S4Panel()
     M = Masked(s4)
     units = list(s4.units)
     jcols = [units.index(d) for d in M.dongs]
-    o = int(M.weeks.get_loc(ORIGIN))
-    if o != M.i_end:
-        raise ValueError("The page origin must be the last data week.")
-    ly = [t - LAG for t in range(o + 1, o + H + 1)]
-    ly_share = M.lsh(M.C, ly)                                   # 424 dongs, S4
+    o = int(M.weeks.get_loc(sunday))
+    last_week = o == M.i_end
+    g_true, n_scored = (None, 0) if last_week else M.truth(o, H)
+    if not last_week and g_true is None:
+        raise ValueError(f"{monday.date()} has too few clean weeks to score (재민 truth()); pick a masked origin.")
+    weeks = list(range(o + 1, o + H + 1)) if last_week else M.scored_weeks(o, H)
+
+    f, source = ridge_frame(sunday, last_week)
+    ly_share = M.lsh(M.C, [t - LAG for t in weeks])            # 424 dongs, S4 (= raw outside anomaly windows)
 
     def change(col):
-        P = mat(f, f"{NAME}|{col}", units)[:, jcols]
+        P = mat(f, f"{NAME}|{col}", units)[:, jcols][[t - o - 1 for t in weeks]]
         s = P.sum(0)
         return np.log(s / s.sum()) - ly_share
 
     score = change("blend_aligned_level")
     part_ridge, part_ly = change("standalone"), change("aligned_last_year")
-    rate, n_origins = calibrate(M, units, jcols)
+    rate, used = calibrate(M, units, jcols, o)
 
-    # 3. rank exactly the dongs the page ranks
-    dj = json.loads((args.site / "dongs.json").read_text(encoding="utf-8"))
-    ix = json.loads((args.site / "index.json").read_text(encoding="utf-8"))
+    # ranked dongs, and the blend rank to compare with
     pos = {d: i for i, d in enumerate(M.dongs)}
-    ranked = [c for c, v in dj["dongs"].items() if v["emerging"] is not None]
+    page_dj = json.loads((args.site / "dongs.json").read_text(encoding="utf-8"))
+    page_match = page_dj["meta"].get("origin_week") == str(monday.date())
+    if page_match:
+        ranked = [c for c, v in page_dj["dongs"].items() if v["emerging"] is not None]
+        blend_rank = {c: page_dj["dongs"][c]["emerging"]["rank"] for c in ranked}
+    else:
+        excl = M.transfer_affected(o, H)
+        ranked = [c for c in M.kdongs if c not in excl]
     missing = [c for c in ranked if c not in pos]
     ranked = [c for c in ranked if c in pos]
-    sc = np.array([score[pos[c]] for c in ranked])
-    rk = dict(zip(ranked, ranks(sc)))
+    rk = dict(zip(ranked, ranks(np.array([score[pos[c]] for c in ranked]))))
+    kpos = {c: i for i, c in enumerate(M.kdongs)}
+    blend_all = M.baselines(o, H)[BLEND]                       # size-floor order
+    if not page_match:
+        blend_rank = dict(zip(ranked, ranks(np.array([blend_all[kpos[c]] for c in ranked]))))
 
-    model_meta = {
+    actual, summary = {}, None
+    if g_true is not None:
+        gk = np.array([g_true[kpos[c]] for c in ranked])
+        ark = dict(zip(ranked, ranks(gk)))
+        top_true = {ranked[i] for i in topk(gk)}
+        k10 = len(top_true)
+        top_ridge = {c for c in ranked if rk[c] <= k10}
+        top_blend = {c for c in ranked if blend_rank[c] <= k10}
+        actual = {c: {"share_change": round(float(gk[i]), 4), "rank": int(ark[c]), "in_true_top10pct": c in top_true}
+                  for i, c in enumerate(ranked)}
+        summary = {"dongs": len(ranked), "top10pct": k10, "scored_weeks": n_scored,
+                   "ridge": {"P@10": round(len(top_ridge & top_true) / k10, 3),
+                             "spearman": round(spearman(np.array([score[pos[c]] for c in ranked]), gk), 3)},
+                   "blend": {"P@10": round(len(top_blend & top_true) / k10, 3),
+                             "spearman": round(spearman(np.array([blend_all[kpos[c]] for c in ranked]), gk), 3)}}
+
+    meta = {
         "label": "준혁 ML (ridge v2_final)",
         "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
         "model": f"{NAME}, blend_aligned_level = (ridge + holiday/level-aligned same week last year) / 2, S4 input, "
                  "alpha tuned on the two 13-week blocks before the origin",
-        "forecast_origin_sunday": str(ORIGIN.date()),
-        "emerging_score": "log Seoul share of the 13 forecast weeks - log share of the same weeks a year earlier (S4)",
+        "origin_week": str(monday.date()), "origin_sunday": str(sunday.date()),
+        "forecast_weeks": [str((monday + timedelta(weeks=s)).date()) for s in range(1, H + 1)],
+        "scored_weeks": [str((monday + timedelta(weeks=t - o)).date()) for t in weeks],
+        "scored_weeks_note": ("weeks whose year-earlier week is in an anomaly window are left out, as in the masked truth"
+                              if not last_week else "all 13 weeks; most year-earlier weeks are S4-corrected anomaly weeks"),
+        "emerging_score": "log Seoul share of the scored forecast weeks - log share of the same weeks a year earlier",
         "emerging_probability_by_rank_13w": dict(zip(GROUPS, [round(x, 3) for x in rate])),
-        "probability_from": f"{n_origins} masked 13-week origins (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
-        "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
+        "probability_from": f"{len(used)} masked 13-week origins that ended by this origin "
+                            f"({(M.weeks[used[0]] - timedelta(days=6)).date()} .. {(M.weeks[used[-1]] - timedelta(days=6)).date()} Monday keys), "
+                            "transfer dongs not ranked",
+        "ranked_dongs": "page's ranked dongs" if page_match else "size floor minus count-transfer dongs (재민 transfer_affected)",
         "unranked_codes_not_in_424": missing,
+        "forecast_file": source,
+        "actual_at_this_origin": summary,
+        "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
         "status": "candidate representative emerging model; the team has not confirmed it yet",
     }
-    dj["meta"].setdefault("models", {})["junhyeok_ridge"] = model_meta
-    ix["meta"].setdefault("models", {})["junhyeok_ridge"] = model_meta
-    for c, v in dj["dongs"].items():
-        em = None
-        if c in rk:
-            i, k = pos[c], int(np.searchsorted(EDGES, rk[c]))
-            base = v["emerging"]
-            em = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rk[c]), "of": len(ranked),
-                  "rank_group": GROUPS[k], "probability": round(rate[k], 3), "band": BAND(k),
-                  "rank_change_vs_blend": int(base["rank"] - rk[c]),
-                  "parts": {"ridge_half": round(float(part_ridge[i] / 2), 4),
-                            "last_year_aligned_half": round(float(part_ly[i] / 2), 4)}}
-        v.setdefault("models", {})["junhyeok_ridge"] = {"emerging": em}
-    for row in ix["dongs"]:
-        em = dj["dongs"][row["code"]]["models"]["junhyeok_ridge"]["emerging"]
-        row.setdefault("models", {})["junhyeok_ridge"] = {"emerging_band": em["band"] if em else None,
-                                                          "emerging_probability": em["probability"] if em else None,
-                                                          "emerging_rank": em["rank"] if em else None}
-    sep = (",", ":")
-    (args.site / "dongs.json").write_text(json.dumps(dj, ensure_ascii=False, separators=sep), encoding="utf-8")
-    (args.site / "index.json").write_text(json.dumps(ix, ensure_ascii=False, separators=sep), encoding="utf-8")
-    for sample in sorted(args.site.glob("sample_*.json")):
-        s = json.loads(sample.read_text(encoding="utf-8"))
-        c = s["dong"]["code"]
-        s["meta"] = dj["meta"]
-        s["dong"].setdefault("models", {})["junhyeok_ridge"] = dj["dongs"][c]["models"]["junhyeok_ridge"]
-        sample.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-    top = sorted(rk, key=rk.get)[:10]
-    print("rates", [round(x, 3) for x in rate], "ranked", len(ranked), "missing", missing)
-    for c in top:
-        print(rk[c], c, dj["dongs"][c]["name"], "blend rank", dj["dongs"][c]["emerging"]["rank"])
+    records = {}
+    for c in ranked:
+        i, k = pos[c], int(np.searchsorted(EDGES, rk[c]))
+        records[c] = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rk[c]), "of": len(ranked),
+                      "rank_group": GROUPS[k], "probability": round(rate[k], 3), "band": BAND(k),
+                      "rank_change_vs_blend": int(blend_rank[c] - rk[c]),
+                      "parts": {"ridge_half": round(float(part_ridge[i] / 2), 4),
+                                "last_year_aligned_half": round(float(part_ly[i] / 2), 4)}}
+        if actual:
+            records[c]["actual"] = actual[c]
+
+    out = args.site / "models" / f"junhyeok_ridge_{monday.date()}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"meta": meta, "dongs": records}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    if page_match:                                             # also add to the page files
+        ix = json.loads((args.site / "index.json").read_text(encoding="utf-8"))
+        page_dj["meta"].setdefault("models", {})["junhyeok_ridge"] = meta
+        ix["meta"].setdefault("models", {})["junhyeok_ridge"] = meta
+        for c, v in page_dj["dongs"].items():
+            v.setdefault("models", {})["junhyeok_ridge"] = {"emerging": records.get(c)}
+        for row in ix["dongs"]:
+            em = records.get(row["code"])
+            row.setdefault("models", {})["junhyeok_ridge"] = {"emerging_band": em["band"] if em else None,
+                                                              "emerging_probability": em["probability"] if em else None,
+                                                              "emerging_rank": em["rank"] if em else None}
+        sep = (",", ":")
+        (args.site / "dongs.json").write_text(json.dumps(page_dj, ensure_ascii=False, separators=sep), encoding="utf-8")
+        (args.site / "index.json").write_text(json.dumps(ix, ensure_ascii=False, separators=sep), encoding="utf-8")
+        for sample in sorted(args.site.glob("sample_*.json")):
+            s = json.loads(sample.read_text(encoding="utf-8"))
+            s["meta"] = page_dj["meta"]
+            s["dong"].setdefault("models", {})["junhyeok_ridge"] = page_dj["dongs"][s["dong"]["code"]]["models"]["junhyeok_ridge"]
+            sample.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print("origin", monday.date(), "page match", page_match, "ranked", len(ranked), "missing", missing,
+          "scored weeks", len(weeks), "calibration origins", len(used))
+    print("rates", [round(x, 3) for x in rate], "actual", summary)
+    for c in sorted(rk, key=rk.get)[:10]:
+        a = f" actual {actual[c]['rank']}" if actual else ""
+        print(rk[c], c, "blend", blend_rank[c], a)
 
 
 if __name__ == "__main__":

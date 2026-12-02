@@ -45,8 +45,40 @@
     "label": "준혁 ML (ridge v2_final)",
     "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
     "model": "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level = (ridge + holiday/level-aligned same week last year) / 2, S4 input, alpha tuned on the two 13-week blocks before the origin",
-    "forecast_origin_sunday": "2025-08-31",
-    "emerging_score": "log Seoul share of the 13 forecast weeks - log share of the same weeks a year earlier (S4)",
+    "origin_week": "2025-08-25",
+    "origin_sunday": "2025-08-31",
+    "forecast_weeks": [
+     "2025-09-01",
+     "2025-09-08",
+     "2025-09-15",
+     "2025-09-22",
+     "2025-09-29",
+     "2025-10-06",
+     "2025-10-13",
+     "2025-10-20",
+     "2025-10-27",
+     "2025-11-03",
+     "2025-11-10",
+     "2025-11-17",
+     "2025-11-24"
+    ],
+    "scored_weeks": [
+     "2025-09-01",
+     "2025-09-08",
+     "2025-09-15",
+     "2025-09-22",
+     "2025-09-29",
+     "2025-10-06",
+     "2025-10-13",
+     "2025-10-20",
+     "2025-10-27",
+     "2025-11-03",
+     "2025-11-10",
+     "2025-11-17",
+     "2025-11-24"
+    ],
+    "scored_weeks_note": "all 13 weeks; most year-earlier weeks are S4-corrected anomaly weeks",
+    "emerging_score": "log Seoul share of the scored forecast weeks - log share of the same weeks a year earlier",
     "emerging_probability_by_rank_13w": {
      "1-10": 0.8,
      "11-20": 0.641,
@@ -55,11 +87,14 @@
      "49-80": 0.114,
      "81+": 0.019
     },
-    "probability_from": "34 masked 13-week origins (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
-    "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
+    "probability_from": "34 masked 13-week origins that ended by this origin (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
+    "ranked_dongs": "page's ranked dongs",
     "unranked_codes_not_in_424": [
      "11230536"
     ],
+    "forecast_file": "heat_ml/common/runs/s4_site/ridge_2025-08-31.csv.gz",
+    "actual_at_this_origin": null,
+    "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
     "status": "candidate representative emerging model; the team has not confirmed it yet"
    }
   }
