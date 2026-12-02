@@ -14,12 +14,15 @@ sample_*.json) are for the same origin week, the values are also added there und
    data through 2025-08-31 only. A backtest origin reuses heat_ml/common/runs/s4/ridge_<sunday>.csv.gz (same model,
    fit on data up to the origin); the last data week is forecast here (heat_ml/common/runs/s4_site).
 2. Score: log Seoul share of the forecast - log Seoul share of the same weeks a year earlier (S4 input, which equals
-   raw outside the anomaly windows). Shares over 재민's 424 dongs (heat_dl.s4.Masked).
+   raw outside the anomaly windows). Shares use 재민's 424 dongs (heat_dl.s4.Masked) as the denominator; the two units
+   his 424 leave out (용신동 11230536, 개포3동 11680675: codes changed in his daily data) are added on that same
+   scale, so the page's 426 units can all be ranked and the 424 dongs' values do not move.
    - Origin with a masked truth (a backtest origin): the weeks scored by 재민 truth() only, so the score, rank and
      the actual result are on the same weeks (weeks whose year-earlier week is in an anomaly window are left out).
    - Last data week (2025-08-25): all 13 weeks; most year-earlier weeks are in the 2024-08~10 window (S4 values).
-3. Ranked dongs: the page's ranked dongs when the page is for this origin; otherwise the size floor (318) minus the
-   dongs with a clear count transfer in weeks o-64 .. o+13 (재민 transfer_affected), as the page does.
+3. Ranked dongs: the page's ranked dongs when the page is for this origin; otherwise the size floor (318 of the 424,
+   plus an added unit above the same floor: 용신동) minus the dongs with a clear count transfer in weeks o-64 .. o+13
+   (재민 transfer_affected), as the page does.
 4. Probability by rank group (1-10, 11-20, 21-32, 33-48, 49-80, 81+): share of dongs in the true top 10% among
    dongs at that ridge rank, over the masked origins whose 13 weeks ended by this origin (walk-forward), transfer
    dongs not ranked. band: high = 1-10, middle = 11-48, low = 49+ (same as blend).
@@ -125,22 +128,35 @@ def main():
     weeks = list(range(o + 1, o + H + 1)) if last_week else M.scored_weeks(o, H)
 
     f, source = ridge_frame(sunday, last_week)
-    ly_share = M.lsh(M.C, [t - LAG for t in weeks])            # 424 dongs, S4 (= raw outside anomaly windows)
+    # 재민's 424 dongs leave out 용신동 and 개포3동 (codes changed in his daily data), but the page joins them (426
+    # units). They go after the 424 as extra columns; every share keeps the 424-dong total as its denominator, so the
+    # 424 dongs' values are exactly as before and an extra unit's share is on the same scale.
+    extra = [u for u in units if u not in M.dongs]
+    pool, nb = list(M.dongs) + extra, len(M.dongs)
+    pcols = [units.index(d) for d in pool]
+    C_ext = s4.s4.loc[M.weeks, pool].to_numpy(dtype="float64")     # S4 input
+    W_ext = s4.raw.loc[M.weeks, pool].to_numpy(dtype="float64")    # raw (truth)
+
+    def lsh(X, rows):
+        v = X[rows].sum(0)
+        return np.log(v / v[:nb].sum())
+
+    ly_share = lsh(C_ext, [t - LAG for t in weeks])            # S4 (= raw outside anomaly windows)
 
     def change(col):
-        P = mat(f, f"{NAME}|{col}", units)[:, jcols][[t - o - 1 for t in weeks]]
-        s = P.sum(0)
-        return np.log(s / s.sum()) - ly_share
+        P = mat(f, f"{NAME}|{col}", units)[:, pcols][[t - o - 1 for t in weeks]]
+        v = P.sum(0)
+        return np.log(v / v[:nb].sum()) - ly_share
 
     score = change("blend_aligned_level")
     part_ridge, part_ly = change("standalone"), change("aligned_last_year")
     alpha = json.loads((ROOT / source).with_suffix("").with_suffix(".json").read_text())["params"]["alpha"]
-    groups, parts_check = ridge_parts(build_panel("s4"), sunday, CONDITION, alpha, units, list(M.dongs),
-                                      [t - o - 1 for t in weeks], mat(f, f"{NAME}|standalone", units))
+    groups, parts_check = ridge_parts(build_panel("s4"), sunday, CONDITION, alpha, units, pool,
+                                      [t - o - 1 for t in weeks], mat(f, f"{NAME}|standalone", units), n_base=nb)
     rate, used = calibrate(M, units, jcols, o)
 
     # ranked dongs, and the blend rank to compare with
-    pos = {d: i for i, d in enumerate(M.dongs)}
+    pos = {d: i for i, d in enumerate(pool)}
     page_dj = json.loads((args.site / "dongs.json").read_text(encoding="utf-8"))
     page_match = page_dj["meta"].get("origin_week") == str(monday.date())
     if page_match:
@@ -148,18 +164,30 @@ def main():
         blend_rank = {c: page_dj["dongs"][c]["emerging"]["rank"] for c in ranked}
     else:
         excl = M.transfer_affected(o, H)
-        ranked = [c for c in M.kdongs if c not in excl]
+        y23 = W_ext[[i for i, w in enumerate(M.weeks) if w.year == 2023]].mean(0)
+        floor = np.quantile(y23[:nb], 0.25)                        # 재민's size floor on the 424
+        sized = [*M.kdongs, *(u for u in extra if y23[pos[u]] >= floor)]
+        ranked = [c for c in sized if c not in excl]
     missing = [c for c in ranked if c not in pos]
     ranked = [c for c in ranked if c in pos]
     rk = dict(zip(ranked, ranks(np.array([score[pos[c]] for c in ranked]))))
-    kpos = {c: i for i, c in enumerate(M.kdongs)}
-    blend_all = M.baselines(o, H)[BLEND]                       # size-floor order
+
+    # blend (재민 feats) on the same 424-denominator shares, so the extra units have one too
+    r = lambda a, b: list(range(a, b + 1))
+    yo4 = lsh(C_ext, r(o - 3, o)) - lsh(C_ext, r(o - 3 - LAG, o - LAG))
+    blend_all = yo4 + 0.25 * (lsh(C_ext, r(o - 3 - LAG, o - LAG)) - lsh(C_ext, r(o + 1 - LAG, o + H - LAG)))
+    kidx = [pos[c] for c in M.kdongs]
+    if not np.allclose(blend_all[kidx], M.baselines(o, H)[BLEND]):
+        raise ValueError("Blend on the extended shares does not match 재민 baselines() on the 424.")
     if not page_match:
-        blend_rank = dict(zip(ranked, ranks(np.array([blend_all[kpos[c]] for c in ranked]))))
+        blend_rank = dict(zip(ranked, ranks(np.array([blend_all[pos[c]] for c in ranked]))))
 
     actual, summary = {}, None
     if g_true is not None:
-        gk = np.array([g_true[kpos[c]] for c in ranked])
+        g_pool = lsh(W_ext, M.scored_weeks(o, H)) - lsh(W_ext, [t - LAG for t in M.scored_weeks(o, H)])
+        if not np.allclose(g_pool[kidx], g_true):
+            raise ValueError("Truth on the extended shares does not match 재민 truth() on the 424.")
+        gk = np.array([g_pool[pos[c]] for c in ranked])
         ark = dict(zip(ranked, ranks(gk)))
         top_true = {ranked[i] for i in topk(gk)}
         k10 = len(top_true)
@@ -171,7 +199,7 @@ def main():
                    "ridge": {"P@10": round(len(top_ridge & top_true) / k10, 3),
                              "spearman": round(spearman(np.array([score[pos[c]] for c in ranked]), gk), 3)},
                    "blend": {"P@10": round(len(top_blend & top_true) / k10, 3),
-                             "spearman": round(spearman(np.array([blend_all[kpos[c]] for c in ranked]), gk), 3)}}
+                             "spearman": round(spearman(np.array([blend_all[pos[c]] for c in ranked]), gk), 3)}}
 
     by_dong = {}
     for c in ranked:
@@ -200,6 +228,11 @@ def main():
                             "transfer dongs not ranked",
         "ranked_dongs": "page's ranked dongs" if page_match else "size floor minus count-transfer dongs (재민 transfer_affected)",
         "unranked_codes_not_in_424": missing,
+        "units_added_to_424": [c for c in extra if c in rk],
+        "units_added_note": "재민's 424 leave these out (codes changed in his daily data); the page joins them. Their "
+                            "shares use the 424-dong total as denominator, so the 424 dongs' scores are unchanged. "
+                            "S4 used the Seoul factor for them in the anomaly windows; probability by rank group "
+                            "still counts on the 424 backtest",
         "forecast_file": source,
         "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha %s, max rel diff to the saved "
                         "forecast %.1e); per feature group, movement against the same point a year earlier, weighted "

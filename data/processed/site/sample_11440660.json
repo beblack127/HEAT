@@ -89,9 +89,11 @@
     },
     "probability_from": "34 masked 13-week origins that ended by this origin (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
     "ranked_dongs": "page's ranked dongs",
-    "unranked_codes_not_in_424": [
+    "unranked_codes_not_in_424": [],
+    "units_added_to_424": [
      "11230536"
     ],
+    "units_added_note": "재민's 424 leave these out (codes changed in his daily data); the page joins them. Their shares use the 424-dong total as denominator, so the 424 dongs' scores are unchanged. S4 used the Seoul factor for them in the anomaly windows; probability by rank group still counts on the 424 backtest",
     "forecast_file": "heat_ml/common/runs/s4_site/ridge_2025-08-31.csv.gz",
     "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha 1000, max rel diff to the saved forecast 2.0e-15); per feature group, movement against the same point a year earlier, weighted over the scored weeks, against the 424-dong average, half weight (1:1 blend); base_effect = log share of the year-ago ridge forecast - log share of the year-ago actual, half weight. drivers = up to 3 largest by size, at least 0.01; parts_common = the part all ranked dongs share (median of score - sum of by_group; it moves no rank); residual = score - sum of by_group - parts_common; residual_large = the residual is at least as large as every group (the reasons do not explain the score)",
     "parts_common": 0.0225,
@@ -336,12 +338,12 @@
     "emerging": {
      "horizon_weeks": 13,
      "score": -0.1009,
-     "rank": 287,
-     "of": 315,
+     "rank": 288,
+     "of": 316,
      "rank_group": "81+",
      "probability": 0.019,
      "band": "low",
-     "rank_change_vs_blend": 9,
+     "rank_change_vs_blend": 8,
      "parts": {
       "ridge_half": -0.0641,
       "last_year_aligned_half": -0.037,

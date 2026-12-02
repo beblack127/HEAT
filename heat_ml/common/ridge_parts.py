@@ -100,11 +100,13 @@ def group_parts(pre, ridge, frame, units):
     return cube, keys, x @ ridge.coef_ + ridge.intercept_, index
 
 
-def ridge_parts(panel, origin, condition, alpha, units, dongs, scored_h, saved_standalone):
+def ridge_parts(panel, origin, condition, alpha, units, dongs, scored_h, saved_standalone, n_base=None):
     """Per dong in `dongs`: {group: contribution to the ridge standalone score}, plus a refit check.
 
     units: panel unit order of saved_standalone's columns; saved_standalone: (13, len(units)) saved ridge forecast.
-    scored_h: 0-based horizon rows of the scored weeks. Returns (DataFrame dongs x groups, check dict).
+    scored_h: 0-based horizon rows of the scored weeks. n_base: the first n_base dongs set the average and the share
+    denominator (default all); later ones (units added to 재민's 424) are measured on that same scale.
+    Returns (DataFrame dongs x groups, check dict).
     """
     pre, ridge = fit(panel, origin, condition, alpha)
     now = panel.examples([origin])
@@ -124,12 +126,13 @@ def ridge_parts(panel, origin, condition, alpha, units, dongs, scored_h, saved_s
     w = w / w.sum(0)                                                  # weekly weights per dong
     delta = (cube_now - cube_past)[scored_h][:, cols, :]              # (week, dong, group)
     per_dong = (delta * w[:, :, None]).sum(0)                         # (dong, group)
-    per_dong -= per_dong.mean(0)                                      # against the average of the 424 dongs
+    nb = len(dongs) if n_base is None else n_base
+    per_dong -= per_dong[:nb].mean(0)                                 # against the average of the 424 dongs
     table = pd.DataFrame(per_dong, index=dongs, columns=keys)
     past_pred = pd.Series(restore(z_past), index=idx_past)
     past_pred = np.stack([past_pred.xs(h, level=0).reindex(units).to_numpy() for h in sorted(past.h.unique())])
     s = past_pred[scored_h][:, cols].sum(0)
-    table[BASE[0]] = np.log(s / s.sum())          # log share of the year-ago forecast; site_ridge subtracts the actual
+    table[BASE[0]] = np.log(s / s[:nb].sum())          # log share of the year-ago forecast; site_ridge subtracts the actual
     check = {"refit_max_rel_diff": float(rel), "alpha": alpha, "dong_level_max_abs": float(np.abs(table[DONG]).max())}
     return table.drop(columns=DONG), check
 
