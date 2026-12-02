@@ -93,6 +93,89 @@
      "11230536"
     ],
     "forecast_file": "heat_ml/common/runs/s4_site/ridge_2025-08-31.csv.gz",
+    "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha 1000, max rel diff to the saved forecast 2.0e-15); per feature group, movement against the same point a year earlier, weighted over the scored weeks, against the 424-dong average, half weight (1:1 blend); base_effect = log share of the year-ago ridge forecast - log share of the year-ago actual, half weight. drivers = up to 3 largest by size, at least 0.01; parts_common = the part all ranked dongs share (median of score - sum of by_group; it moves no rank); residual = score - sum of by_group - parts_common; residual_large = the residual is at least as large as every group (the reasons do not explain the score)",
+    "parts_common": 0.0225,
+    "parts_groups": {
+     "recent_4w": {
+      "label": "최근 4주 흐름",
+      "features": [
+       "lag0",
+       "lag1",
+       "lag2",
+       "lag3",
+       "lag4",
+       "mean4"
+      ]
+     },
+     "recent_13w": {
+      "label": "최근 13주 평균",
+      "features": [
+       "lag13",
+       "mean13"
+      ]
+     },
+     "last_year": {
+      "label": "작년 이맘때 값",
+      "features": [
+       "lag52_aligned",
+       "target_lag52_aligned"
+      ]
+     },
+     "season": {
+      "label": "계절 흐름",
+      "features": [
+       "h",
+       "sin1",
+       "cos1",
+       "sin2",
+       "cos2",
+       "sin3",
+       "cos3"
+      ]
+     },
+     "holiday": {
+      "label": "명절·공휴일",
+      "features": [
+       "holiday_weekdays",
+       "seollal_pre",
+       "seollal_week",
+       "seollal_post",
+       "chuseok_pre",
+       "chuseok_week",
+       "chuseok_post"
+      ]
+     },
+     "festival": {
+      "label": "행사 민감도",
+      "features": [
+       "festival_sens",
+       "festival_sens_x_week"
+      ]
+     },
+     "semester": {
+      "label": "학기",
+      "features": [
+       "in_semester",
+       "semester_start",
+       "term_week",
+       "semester_amp",
+       "semester_amp_x_term",
+       "semester_amp_x_start"
+      ]
+     },
+     "ly_level_half": {
+      "label": "작년 대비 13주 증가율",
+      "features": [
+       "seasonal_aligned_level (blend half)"
+      ]
+     },
+     "base_effect": {
+      "label": "작년 같은 기간 기저 효과",
+      "features": [
+       "year-ago ridge forecast vs year-ago actual (log share)"
+      ]
+     }
+    },
     "actual_at_this_origin": null,
     "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
     "status": "candidate representative emerging model; the team has not confirmed it yet"
@@ -250,7 +333,40 @@
      "rank_change_vs_blend": -8,
      "parts": {
       "ridge_half": 0.0292,
-      "last_year_aligned_half": 0.0704
+      "last_year_aligned_half": 0.0704,
+      "drivers": [
+       {
+        "key": "ly_level_half",
+        "label": "작년 대비 13주 증가율",
+        "direction": "up",
+        "value": 0.0704
+       },
+       {
+        "key": "recent_4w",
+        "label": "최근 4주 흐름",
+        "direction": "up",
+        "value": 0.032
+       },
+       {
+        "key": "base_effect",
+        "label": "작년 같은 기간 기저 효과",
+        "direction": "down",
+        "value": -0.0227
+       }
+      ],
+      "by_group": {
+       "recent_4w": 0.032,
+       "recent_13w": -0.0006,
+       "last_year": -0.001,
+       "season": 0.0,
+       "holiday": 0.0006,
+       "festival": 0.0002,
+       "semester": -0.0,
+       "ly_level_half": 0.0704,
+       "base_effect": -0.0227
+      },
+      "residual": -0.0011,
+      "residual_large": false
      }
     }
    }

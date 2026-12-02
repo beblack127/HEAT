@@ -85,11 +85,39 @@ python -m heat_ml.common.site_ridge --origin 2025-08-25
 | | `model`, `selection_check`, `status` | 모델식, 규칙 확인 결과, 확정 여부 |
 | `dongs[code].models.junhyeok_ridge.emerging` | `score`, `rank`, `of`, `rank_group`, `probability`, `band` | 기본 `emerging`과 같은 뜻. 순위를 매기는 동도 같다 |
 | | `rank_change_vs_blend` | blend 순위 − ridge 순위. 양수면 ridge에서 더 높음 |
-| | `parts.ridge_half`, `parts.last_year_aligned_half` | 점수를 ridge 몫과 "명절·수준 맞춘 작년 같은 주" 몫으로 나눈 값(v2_final은 둘의 평균) |
+| | `parts.drivers` | **왜 떠오르는지**: 아래 요인 중 크기 상위 3개(0.01 미만은 뺌). 항목마다 `key`, `label`(화면 문구), `direction`(up / down), `value`(점수에 더한 몫) |
+| | `parts.by_group` | 요인 전체의 몫. `by_group` 합 + `meta.parts_common` + `residual` = `score` |
+| | `parts.residual`, `parts.residual_large` | 요인으로 설명되지 않는 나머지(지금 두 시점 모두 ±0.03 안). `residual_large`가 참이면 이유 문구를 띄우지 않는다 |
+| | `parts.ridge_half`, `parts.last_year_aligned_half` | (1차 버전, 호환용) 점수를 ridge 몫과 "명절·수준 맞춘 작년 같은 주" 몫으로 나눈 값 |
+| `meta.models.junhyeok_ridge` | `parts_groups`, `parts_method`, `parts_common` | 요인 정의(포함 피처), 계산 방식, 모든 동이 같이 받는 몫(순위에 영향 없음) |
 | `index.json` `dongs[].models.junhyeok_ridge` | `emerging_band`, `emerging_probability`, `emerging_rank` | 지도용 |
 
 - 점수 = 예측 13주의 서울 비중(log) − 1년 전 같은 주의 비중(log, S4 보정값).
 - 용신동(11230536)은 재민 424개 동 집합(백테스트 기준)에 없어 ridge 순위에서 빠졌다(`null`).
+
+#### `parts` 요인 목록 (공통 요인 이름 초안, 2026-12-02)
+
+DL·blend도 설명값을 낼 때 같은 `key`를 쓰면 화면 문구를 하나로 맞출 수 있다. 이름은 초안이라 팀이 바꿀 수 있다.
+
+| `key` | `label` | 뜻 (ridge 기준) |
+|---|---|---|
+| `recent_4w` | 최근 4주 흐름 | 최근 4주 값(lag0~4, mean4)이 1년 전 같은 시점보다 얼마나 올랐나 |
+| `recent_13w` | 최근 13주 평균 | 최근 13주 평균(mean13, lag13)의 같은 변화 |
+| `last_year` | 작년 이맘때 값 | 모델이 입력으로 쓴 작년 같은 주(명절 맞춤) 값의 변화 |
+| `season` | 계절 흐름 | 푸리에 항, 예측 거리. 1년 전과 같은 주를 비교해서 거의 0 |
+| `holiday` | 명절·공휴일 | 설·추석 위치, 평일 공휴일 수의 차이 |
+| `festival` | 행사 민감도 | 동별 축제 민감도 |
+| `semester` | 학기 | 학기 여부, 개강, 학기 주차와 동별 학기 진폭 |
+| `ly_level_half` | 작년 대비 13주 증가율 | blend의 다른 절반(작년 같은 주 × 최근 13주 / 1년 전 13주) |
+| `base_effect` | 작년 같은 기간 기저 효과 | 작년 같은 기간 실제 값이 모델이 1년 전에 예상한 값보다 낮으면 +(그만큼 올해 상승이 커 보임) |
+
+계산 (`heat_ml/common/ridge_parts.py`):
+1. 시점에서 ridge를 저장된 alpha로 다시 학습한다. 저장된 예측과 같아야 한다(상대 차이 0.1% 안, 실제 1e-5 이하).
+2. 요인마다 (이 시점 입력의 몫 − 1년 전 같은 시점 입력의 몫)을 구한다. 동 더미와 절편은 상쇄된다.
+3. 채점하는 주에 걸쳐 예측값 비중으로 평균하고 424개 동 평균을 뺀다(점수가 서울 비중이라서).
+4. 점수가 ridge와 작년 같은 주를 반반 섞으므로 ridge 요인은 절반을 더한다. `ly_level_half`와 `base_effect`도 같은 식으로 절반씩이다.
+
+읽는 예: 2025-08-25 고척1동(9위)은 `base_effect` +0.215가 대부분이다. 작년 8월 값이 부풀어 작년 가을이 유독 낮았던 것이 원인이고, 최근 4주 흐름은 오히려 −0.042다. 2025-05-26 상봉1동(1위)은 작년 대비 13주 증가율 +0.288, 최근 4주 흐름 +0.281이다(재민 "자료 급변" 목록의 2024-11 계단).
 
 ## 아직 남은 것
 

@@ -23,7 +23,12 @@ sample_*.json) are for the same origin week, the values are also added there und
 4. Probability by rank group (1-10, 11-20, 21-32, 33-48, 49-80, 81+): share of dongs in the true top 10% among
    dongs at that ridge rank, over the masked origins whose 13 weeks ended by this origin (walk-forward), transfer
    dongs not ranked. band: high = 1-10, middle = 11-48, low = 49+ (same as blend).
-5. parts: the predicted share change split into the ridge half and the aligned last-year half (v2_final is their mean).
+5. parts: why the dong ranks where it does (heat_ml.common.ridge_parts). The ridge is refit at the origin with the
+   saved alpha (it must reproduce the saved forecast); each feature group's movement against the same point a year
+   earlier, weighted over the scored weeks and taken against the 424-dong average, is one driver (half weight, as the
+   score blends 1:1), the aligned-last-year half is one more, and base_effect (last year's weeks against what the
+   model expected a year earlier) another. drivers = up to 3 largest (>= 0.01); residual = the rest.
+   ridge_half / last_year_aligned_half are kept from the first version.
 6. actual (backtest origin only): the masked truth for these weeks: share change, rank, and whether it was in the
    true top 10%. It is the result the page can show next to the forecast.
 """
@@ -39,6 +44,7 @@ import pandas as pd
 from heat_dl.s4 import LAG, Masked, S4Panel, spearman, topk
 from heat_ml.models import forecast
 
+from .ridge_parts import BASE, GROUPS as PART_GROUPS, LY_HALF, drivers, ridge_parts
 from .run_ridge import CONDITION, build_panel
 from .score_rule import load_runs, mat
 
@@ -128,6 +134,9 @@ def main():
 
     score = change("blend_aligned_level")
     part_ridge, part_ly = change("standalone"), change("aligned_last_year")
+    alpha = json.loads((ROOT / source).with_suffix("").with_suffix(".json").read_text())["params"]["alpha"]
+    groups, parts_check = ridge_parts(build_panel("s4"), sunday, CONDITION, alpha, units, list(M.dongs),
+                                      [t - o - 1 for t in weeks], mat(f, f"{NAME}|standalone", units))
     rate, used = calibrate(M, units, jcols, o)
 
     # ranked dongs, and the blend rank to compare with
@@ -164,6 +173,16 @@ def main():
                    "blend": {"P@10": round(len(top_blend & top_true) / k10, 3),
                              "spearman": round(spearman(np.array([blend_all[kpos[c]] for c in ranked]), gk), 3)}}
 
+    by_dong = {}
+    for c in ranked:
+        i = pos[c]
+        by = {k: float(groups.loc[c, k] / 2) for k in PART_GROUPS}
+        by[LY_HALF[0]] = float(part_ly[i] / 2)
+        by[BASE[0]] = float((groups.loc[c, BASE[0]] - ly_share[i]) / 2)
+        by_dong[c] = by
+    # the part every ranked dong shares (shares are not centred); it moves no rank
+    common = float(np.median([score[pos[c]] - sum(by_dong[c].values()) for c in ranked]))
+
     meta = {
         "label": "준혁 ML (ridge v2_final)",
         "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
@@ -182,18 +201,36 @@ def main():
         "ranked_dongs": "page's ranked dongs" if page_match else "size floor minus count-transfer dongs (재민 transfer_affected)",
         "unranked_codes_not_in_424": missing,
         "forecast_file": source,
+        "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha %s, max rel diff to the saved "
+                        "forecast %.1e); per feature group, movement against the same point a year earlier, weighted "
+                        "over the scored weeks, against the 424-dong average, half weight (1:1 blend); base_effect = log share of the "
+                        "year-ago ridge forecast - log share of the year-ago actual, half weight. "
+                        "drivers = up to 3 largest by size, at least 0.01; parts_common = the part all ranked dongs share (median of "
+                        "score - sum of by_group; it moves no rank); residual = score - sum of by_group - parts_common; "
+                        "residual_large = the residual is at least as large as every group (the reasons do not explain the score)" % (alpha, parts_check["refit_max_rel_diff"]),
+        "parts_common": round(common, 4),
+        "parts_groups": {**{k: {"label": v[0], "features": list(v[1])} for k, v in PART_GROUPS.items()},
+                         LY_HALF[0]: {"label": LY_HALF[1], "features": ["seasonal_aligned_level (blend half)"]},
+                         BASE[0]: {"label": BASE[1], "features": ["year-ago ridge forecast vs year-ago actual (log share)"]}},
         "actual_at_this_origin": summary,
         "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
         "status": "candidate representative emerging model; the team has not confirmed it yet",
     }
+    def parts_record(c, i):
+        by = by_dong[c]
+        rest = float(score[i] - sum(by.values()) - common)
+        return {"ridge_half": round(float(part_ridge[i] / 2), 4),
+                "last_year_aligned_half": round(float(part_ly[i] / 2), 4),
+                "drivers": drivers(by), "by_group": {k: round(v, 4) for k, v in by.items()},
+                "residual": round(rest, 4), "residual_large": bool(abs(rest) >= max(abs(v) for v in by.values()))}
+
     records = {}
     for c in ranked:
         i, k = pos[c], int(np.searchsorted(EDGES, rk[c]))
         records[c] = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rk[c]), "of": len(ranked),
                       "rank_group": GROUPS[k], "probability": round(rate[k], 3), "band": BAND(k),
                       "rank_change_vs_blend": int(blend_rank[c] - rk[c]),
-                      "parts": {"ridge_half": round(float(part_ridge[i] / 2), 4),
-                                "last_year_aligned_half": round(float(part_ly[i] / 2), 4)}}
+                      "parts": parts_record(c, i)}
         if actual:
             records[c]["actual"] = actual[c]
 
