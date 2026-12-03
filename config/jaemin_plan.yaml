@@ -1,0 +1,62 @@
+# 재민 attention-model plan, committed BEFORE any result (2026-12-03).
+# Team decision (2026-12-03): each member tries about two models of their choice; 재민 takes attention-based models.
+# Candidates: TFT (Temporal Fusion Transformer) and TimeXer. Judged against the current emerging representative,
+# 준혁 ridge v2_final, with config/selection_rule.yaml and the revised condition 5 agreed on Slack (재현 search plan).
+# Change only with a note in experiments/log.csv and on Slack.
+
+models:
+  tft:
+    paper: "Lim et al. 2019, Temporal Fusion Transformers for interpretable multi-horizon time series forecasting"
+    why: "static inputs (dong), known future inputs (holidays, semester, last year's same week) and past inputs are separate;
+          multi-horizon quantile output gives an 80% range; variable importance can explain a rank on the dong page"
+  timexer:
+    paper: "Wang et al. 2024 (NeurIPS), TimeXer: empowering Transformers for time series forecasting with exogenous variables"
+    why: "patch self-attention on the target series and cross-attention to exogenous series; same inputs as TFT, a
+          different attention design"
+  implementation: "neuralforecast (Nixtla) TFT and TimeXer, CPU; package install only after the user's approval"
+
+target:
+  series: "per dong, weekly daily-mean arrivals (20-39, purposes 4+5+7), S4-corrected input (panel.load_weekly_extended C)"
+  formulation: "residual on a known base: log(y + 1) - log(base + 1), base = baseline_v2 forecast at the origin
+                (recent 13-week mean + per-dong pooled w x holiday-aligned same week last year), so the model learns only
+                what the base misses (as 경호 DL learns a residual on the 1:1 default)"
+  horizon_weeks: 13
+  quantiles: [0.1, 0.5, 0.9]   # median for scores, 0.1/0.9 for the 80% range
+
+inputs:
+  static: ["dong id (embedding)", "log size 2023", "dong type from the seasonal profile (4 groups, k-means on 2023 weekly share pattern)"]
+  known_future: ["holiday-aligned same week last year / recent 13-week mean (log)", "seollal/chuseok week offsets -1..+1",
+                 "weekday public holidays in the week", "semester flags (in term, start week)", "week of year sin/cos"]
+  past_observed: ["log Seoul share, last 52 weeks", "4-week and 13-week change vs a year earlier",
+                  "change 26-39 weeks earlier (재현 leading-signal finding, 2026-12-03)"]
+  not_used: ["2026 data", "2025-09.. data", "search, subway, card (no gain in earlier checks)"]
+
+training:
+  scope: "one global model over all dongs (dong embedding gives per-dong adjustment)"
+  walk_forward: "refit at every 4th weekly origin; in between, the last fitted model is applied with updated inputs
+                 (never a model fitted after the origin)"
+  labels: "only weeks up to the origin; anomaly-window weeks get zero loss weight"
+  early_stopping: "the two 13-week blocks before the origin (as 경호 / 준혁)"
+  hyperparameters: "library defaults for a small model, fixed in advance: hidden 32, heads 4, dropout 0.1, lr 1e-3,
+                    max 300 steps, input size 52; no tuning on the scored origins"
+  seeds: 3   # the candidate is the mean of the three seeds' medians
+
+scoring:
+  method: "masked truth (src/masked/run_masked_eval.py truth()), raw data, weeks dropped in pairs; data to 2025-08"
+  emerging: "13 weeks, 34 masked origins, size floor minus count-transfer dongs (main); also reported without
+             level-step dongs (reports/steps) and on the 11 origins not used to choose ridge v2_final"
+  level: "WAPE on masked weeks, 40 origins (reports/partial_pool), vs baseline_v2; 80% range coverage vs range C"
+  rule_vs_ridge_v2_final:
+    - "mean P@10 higher than ridge v2_final"
+    - "moving block bootstrap (block 13 origins, 10000 draws, seed 0) of P@10 difference: share above 0 >= 0.90"
+    - "13-week blocks won >= lost"
+    - "mean spearman not lower by more than 0.01"
+    - "revised condition 5: bootstrap share >= 0.80 under at least 3 of the 4 input corrections
+       (none, /1.52, per-dong, S4); other corrections run with 1 seed to limit compute"
+  level_rule: "replaces baseline_v2 only if mean WAPE lower, bootstrap share >= 0.90, 13-week blocks won >= lost"
+
+reporting:
+  - "report a tie as a tie: 'attention models did not beat ridge on ~2.5 years of data' is a valid result"
+  - "known shared limitations: S4 factors use whole anomaly windows; the data are assumed known up to the origin
+     (재현: monthly files arrive 5-9 days into the next month, about a 4-week lag in practice)"
+  - "a 4-week publication-lag variant is proposed to the team as a common check; not part of this judgement unless agreed"
