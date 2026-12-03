@@ -22,3 +22,7 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
+
+# DL plan forecasts (config/dl_plan.yaml, ~130MB). Regenerate with heat_ml/common/run_dl_plan.sh; scores are in reports/dl_v2/
+heat_ml/common/runs/models/*
+!heat_ml/common/runs/models/last_year_aligned/
