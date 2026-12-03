@@ -1,0 +1,170 @@
+"""행사 달력 만들기 (재현, 2026-12-04). 2023-01 ~ 2026-12, 동 × 날짜 단위.
+
+입력
+  KOPIS (재현 맥에서 src/events/kopis_fetch_seoul.py로 받음, git 제외): data/raw/kopis_jh/{facilities,halls,performances,details}.csv
+    출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)
+  KBO 일정 (재현 맥에서 kbo_fetch.py로 받음, git 제외): data/raw/kbo/games_raw.csv
+  직접 모은 행사: data/external/events/manual_events.csv (출처 열 있음)
+규칙
+  - 공연장 좌표 → 행정동(2025-12-31 경계, 팀 단위 코드 = 행안부 코드 앞 8자리, 11230515·11230533 → 11230536)
+  - KOPIS 공연: 상세(dtguidance)의 요일 안내로 실제 공연 날을 고른다. 못 읽으면 기간 전체(최대 31일).
+    좌석: 상세의 '시설 (공연장)' 이름으로 공연장 좌석을 찾는다. 못 찾으면 그 시설의 가장 큰 공연장 좌석.
+    좌석 MIN_SEATS(3,000) 이상 공연만 남긴다.
+  - 야구: 구장 '잠실' → 잠실종합운동장 동, '고척' → 고척스카이돔 동. 우천취소 등 비고가 있는 경기는 뺀다.
+  - 대학 축제: 대학 이름이 들어간 KOPIS 시설 좌표로 동을 찾는다. 없으면 UNIV_DONG 표.
+  - announce: 'annual'(매년 같은 시기), 'season'(정규 시즌 일정), 'forecast'(기상청·민간 예보), 'listing'(공연, 발표일 모름), 'sudden'(돌발)
+출력: data/processed/events/event_days.csv (date, unit, event, category, seats, shows, announce, source)
+"""
+import re
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+
+ROOT = Path("/home/claude/heat")
+KOPIS = ROOT / "data/raw/kopis_jh"
+KBO = ROOT / "data/raw/kbo/games_raw.csv"
+MANUAL = ROOT / "data/external/events/manual_events.csv"
+OUT = ROOT / "data/processed/events"
+MERGE = {"11230515": "11230536", "11230533": "11230536"}
+MIN_SEATS = 3000      # 수집도 3,000석 이상 공연장만 상세 조회 (재민 BIG_SEATS와 같음)
+MAXRUN = 31
+DAYS = {"월": 0, "화": 1, "수": 2, "목": 3, "금": 4, "토": 5, "일": 6}
+UNIV_DONG = {}   # KOPIS 좌표로 못 찾을 때만 채운다 (대학 이름 → 행정동 이름)
+
+
+def dongs():
+    d = gpd.read_parquet(ROOT / "data/external/geo/emd_20251231.parquet")
+    d = d[d.sidocd.astype(str) == "11"].set_geometry("geom").to_crs(5179)
+    d["unit"] = d.emdcd.astype(str).str[:8].map(lambda c: MERGE.get(c, c))
+    return d[["unit", "emdnm", "geom"]]
+
+
+def to_unit(df, lat, lon, D):
+    g = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(pd.to_numeric(df[lon], errors="coerce"), pd.to_numeric(df[lat], errors="coerce")), crs=4326).to_crs(5179)
+    j = gpd.sjoin(g, D[["unit", "geom"]], how="left", predicate="within")
+    return j["unit"].to_numpy()
+
+
+def seats(x):
+    try:
+        return int(str(x).replace(",", "").strip())
+    except ValueError:
+        return 0
+
+
+def show_days(start, end, guide):
+    days = pd.date_range(start, end, freq="D")
+    if len(days) == 0:
+        return []
+    want = set()
+    g = str(guide or "")
+    for a, b in re.findall(r"([월화수목금토일])요일\s*~\s*([월화수목금토일])요일", g):
+        i, j = DAYS[a], DAYS[b]
+        want |= set(range(i, j + 1)) if i <= j else set(range(i, 7)) | set(range(0, j + 1))
+    for a in re.findall(r"([월화수목금토일])요일", g):
+        want.add(DAYS[a])
+    pick = [d for d in days if d.weekday() in want] if want else list(days)
+    if not want and len(days) > MAXRUN:
+        pick = list(days[:MAXRUN])
+    return pick
+
+
+def kopis(D):
+    fac = pd.read_csv(KOPIS / "facilities.csv", dtype=str)
+    halls = pd.read_csv(KOPIS / "halls.csv", dtype=str)
+    perf = pd.read_csv(KOPIS / "performances.csv", dtype=str)
+    det = pd.read_csv(KOPIS / "details.csv", dtype=str)
+    fac["unit"] = to_unit(fac, "la", "lo", D)
+    halls["seats"] = halls.seatscale.map(seats)
+    fmax = halls.groupby("mt10id").seats.max()
+    d = det.merge(perf[["mt20id", "prfpdfrom", "prfpdto"]], on="mt20id", how="left", suffixes=("", "_l"))
+    d = d.merge(fac[["mt10id", "unit", "fcltynm"]].rename(columns={"fcltynm": "facility"}), on="mt10id", how="left")
+    rows = []
+    for r in d.itertuples():
+        hall = re.search(r"\(([^()]*)\)\s*$", str(r.fcltynm))
+        hs = halls[(halls.mt10id == r.mt10id)]
+        s = 0
+        if hall is not None:
+            m = hs[hs.prfplcnm.astype(str).str.replace(" ", "") == hall.group(1).replace(" ", "")]
+            s = int(m.seats.max()) if len(m) else 0
+        if s == 0:
+            s = int(fmax.get(r.mt10id, 0))
+        if s < MIN_SEATS or pd.isna(r.unit):
+            continue
+        st = pd.to_datetime(str(r.prfpdfrom).replace(".", "-"), errors="coerce")
+        ed = pd.to_datetime(str(r.prfpdto).replace(".", "-"), errors="coerce")
+        if pd.isna(st) or pd.isna(ed):
+            continue
+        for day in show_days(st, ed, r.dtguidance):
+            rows.append({"date": day.date(), "unit": r.unit, "event": f"{r.prfnm} @ {r.fcltynm}", "category": f"kopis:{r.genrenm}",
+                         "seats": s, "shows": 1, "announce": "listing", "source": "KOPIS"})
+    return pd.DataFrame(rows), fac
+
+
+def kbo(fac):
+    if not KBO.exists():
+        return pd.DataFrame()
+    g = pd.read_csv(KBO, dtype=str)
+    venue = {"잠실": fac[fac.fcltynm.str.contains("잠실종합운동장|잠실실내체육관", na=False)].unit.dropna(),
+             "고척": fac[fac.fcltynm.str.contains("고척", na=False)].unit.dropna()}
+    venue = {k: (v.mode().iloc[0] if len(v) else None) for k, v in venue.items()}
+    rows = []
+    for r in g.itertuples():
+        cells = str(r.cells)
+        if any(w in cells for w in ("취소", "연기")):
+            continue
+        for k, u in venue.items():
+            if u and re.search(rf"(^|\|)\s*{k}\s*(\||$)", cells):
+                md = re.match(r"(\d{2})\.(\d{2})", str(r.day or ""))
+                if md:
+                    rows.append({"date": pd.Timestamp(int(r.year), int(md.group(1)), int(md.group(2))).date(), "unit": u,
+                                 "event": f"KBO @ {k}", "category": "baseball", "seats": 23750 if k == "잠실" else 16000,
+                                 "shows": 1, "announce": "season", "source": "KBO"})
+    return pd.DataFrame(rows).drop_duplicates()
+
+
+def manual(D, fac):
+    m = pd.read_csv(MANUAL, dtype=str)
+    name2unit = D.groupby("emdnm").unit.first()
+    rows = []
+    for r in m.itertuples():
+        days = pd.date_range(r.start, r.end, freq="D")
+        if r.place_kind == "city":
+            units = ["ALL"]
+        elif r.place_kind == "dong":
+            units = [name2unit.get(n) for n in r.place.split("|")]
+        else:
+            u = fac[fac.fcltynm.str.contains(r.place, na=False)].unit.dropna()
+            units = [u.mode().iloc[0]] if len(u) else [name2unit.get(UNIV_DONG.get(r.place, ""), None)]
+        for u in units:
+            if u is None:
+                print("  동을 못 찾음:", r.name, r.place)
+                continue
+            for day in days:
+                rows.append({"date": day.date(), "unit": u, "event": r.name, "category": r.category, "seats": np.nan,
+                             "shows": 1, "announce": r.announce, "source": r.source})
+    return pd.DataFrame(rows)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    D = dongs()
+    if (KOPIS / "details.csv").exists():
+        k, fac = kopis(D)
+    else:
+        print("  KOPIS 파일 없음: 직접 모은 행사만")
+        k, fac = pd.DataFrame(), pd.DataFrame(columns=["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"])
+    b = kbo(fac)
+    m = manual(D, fac)
+    ev = pd.concat([k, b, m], ignore_index=True)
+    ev = ev[(pd.to_datetime(ev.date) >= "2023-01-01") & (pd.to_datetime(ev.date) <= "2026-12-31")]
+    ev.sort_values(["date", "unit"]).to_csv(OUT / "event_days.csv", index=False, encoding="utf-8-sig")
+    fac[["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"]].to_csv(OUT / "kopis_facility_unit.csv", index=False, encoding="utf-8-sig")
+    print(ev.groupby("category").size().sort_values(ascending=False).head(25))
+    print("동-날 수:", len(ev), " 동 수:", ev.unit.nunique())
+
+
+if __name__ == "__main__":
+    main()

@@ -21,7 +21,7 @@ from datetime import date
 BASE = "http://www.kopis.or.kr/openApi/restful"
 SEOUL = "11"
 START, END = (2023, 1), (2026, 12)
-MIN_SEATS = 1000          # 이 좌석 수 이상 공연장의 공연만 상세 조회
+MIN_SEATS = 3000          # 이 좌석 수 이상 공연장의 공연만 상세 조회 (동 방문을 움직일 만한 규모, 재민 기준과 같음)
 ROWS = 100
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")

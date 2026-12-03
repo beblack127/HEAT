@@ -1,0 +1,191 @@
+{
+ "days": [
+  "2023-01-01",
+  "2025-12-31"
+ ],
+ "dongs_kept": 320,
+ "citywide_peak_days": [
+  "2024-09-17"
+ ],
+ "A_by_category": {
+  "festival": {
+   "event_days": 43.0,
+   "median_ratio": 1.148,
+   "share_ge_1.2": 0.442,
+   "share_ge_1.5": 0.279,
+   "share_peak": 0.256,
+   "neighbor_median_ratio": 1.048
+  },
+  "rally": {
+   "event_days": 2.0,
+   "median_ratio": 3.555,
+   "share_ge_1.2": 1.0,
+   "share_ge_1.5": 1.0,
+   "share_peak": 1.0,
+   "neighbor_median_ratio": 1.135
+  }
+ },
+ "B_peaks": {
+  "total": 1685,
+  "by_reason": {
+   "공휴일": 926,
+   "설명 안 됨": 625,
+   "벚꽃 기간": 103,
+   "이웃 동 행사": 18,
+   "같은 동 행사": 13
+  },
+  "by_size_share_explained_by_event": {
+   "1.5~2배": 0.011,
+   "2~3배": 0.025,
+   "3배+": 0.098
+  }
+ },
+ "B_top_peak_dongs": {
+  "11530720": {
+   "peaks": 70,
+   "explained_by_event": 0.0
+  },
+  "11440730": {
+   "peaks": 68,
+   "explained_by_event": 0.0
+  },
+  "11710566": {
+   "peaks": 44,
+   "explained_by_event": 0.0
+  },
+  "11350580": {
+   "peaks": 42,
+   "explained_by_event": 0.0
+  },
+  "11305645": {
+   "peaks": 40,
+   "explained_by_event": 0.0
+  },
+  "11170650": {
+   "peaks": 39,
+   "explained_by_event": 0.0
+  },
+  "11710670": {
+   "peaks": 38,
+   "explained_by_event": 0.0
+  },
+  "11500640": {
+   "peaks": 34,
+   "explained_by_event": 0.0
+  },
+  "11320521": {
+   "peaks": 32,
+   "explained_by_event": 0.0
+  },
+  "11560515": {
+   "peaks": 32,
+   "explained_by_event": 0.0
+  },
+  "11110540": {
+   "peaks": 32,
+   "explained_by_event": 0.0
+  },
+  "11170520": {
+   "peaks": 31,
+   "explained_by_event": 0.0
+  },
+  "11170690": {
+   "peaks": 30,
+   "explained_by_event": 0.0
+  },
+  "11110515": {
+   "peaks": 27,
+   "explained_by_event": 0.037
+  },
+  "11710580": {
+   "peaks": 26,
+   "explained_by_event": 0.0
+  },
+  "11710680": {
+   "peaks": 24,
+   "explained_by_event": 0.0
+  },
+  "11260580": {
+   "peaks": 23,
+   "explained_by_event": 0.0
+  },
+  "11440710": {
+   "peaks": 23,
+   "explained_by_event": 0.0
+  },
+  "11560535": {
+   "peaks": 23,
+   "explained_by_event": 0.0
+  },
+  "11215840": {
+   "peaks": 23,
+   "explained_by_event": 0.0
+  },
+  "11170660": {
+   "peaks": 22,
+   "explained_by_event": 0.0
+  },
+  "11290760": {
+   "peaks": 21,
+   "explained_by_event": 0.0
+  },
+  "11440690": {
+   "peaks": 21,
+   "explained_by_event": 0.0
+  },
+  "11200650": {
+   "peaks": 20,
+   "explained_by_event": 0.0
+  },
+  "11350621": {
+   "peaks": 19,
+   "explained_by_event": 0.0
+  }
+ },
+ "C_blossom": {
+  "years": [
+   2023,
+   2024,
+   2025
+  ],
+  "median_dong_ratio_by_year": {
+   "2023": 1.018,
+   "2024": 1.04,
+   "2025": 0.985
+  },
+  "dongs_ratio_ge_1.2_by_year": {
+   "2023": 12,
+   "2024": 22,
+   "2025": 4
+  },
+  "rank_corr_between_years": {
+   "2023": {
+    "2023": 1.0,
+    "2024": 0.542,
+    "2025": 0.395
+   },
+   "2024": {
+    "2023": 0.542,
+    "2024": 1.0,
+    "2025": 0.518
+   },
+   "2025": {
+    "2023": 0.395,
+    "2024": 0.518,
+    "2025": 1.0
+   }
+  }
+ },
+ "D_weekly": {
+  "train_rows": 13,
+  "test_rows": 8,
+  "beta(const, log1p(seat-days/daily size), event days)": [
+   0.4197,
+   0.0,
+   -0.0567
+  ],
+  "test_R2": 0.295,
+  "test_MAE_no_event_term": 0.2294,
+  "test_MAE_with_event_term": 0.1067
+ }
+}

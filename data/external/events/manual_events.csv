@@ -1,0 +1,60 @@
+name,category,start,end,place_kind,place,announce,source
+서울 벚꽃 개화 2023,blossom_city,2023-03-25,2023-04-06,city,서울 전체,forecast,https://www.kma.go.kr/kma/flexer/html/press/2023/03/25/ATC202303251459032_bda3c608-6554-4e62-8720-2428bdc5dc76.hwp.files/Sections1.html
+서울 벚꽃 개화 2024,blossom_city,2024-04-01,2024-04-13,city,서울 전체,forecast,https://www.kma.go.kr/kma/flexer/html/press/2025/04/04/ATC202504041406132_1b2121a2-f6d6-4e38-836a-b37c7b8f1a66.hwp.files/Sections1.html
+서울 벚꽃 개화 2025,blossom_city,2025-04-04,2025-04-16,city,서울 전체,forecast,https://www.kma.go.kr/kma/flexer/html/press/2025/04/04/ATC202504041406132_1b2121a2-f6d6-4e38-836a-b37c7b8f1a66.hwp.files/Sections1.html
+서울 벚꽃 개화 2026,blossom_city,2026-03-29,2026-04-10,city,서울 전체,forecast,https://www.kma.go.kr/kma/flexer/html/press/2026/03/29/ATC202603291603412_b86c30ac-d966-46d4-94a2-02c312fb8a7f.hwp.files/Sections1.html
+여의도 봄꽃축제 2023,festival,2023-04-04,2023-04-09,dong,여의동,annual,https://www.kukinews.com/article/view/kuk202304060014
+여의도 봄꽃축제 2025,festival,2025-04-04,2025-04-08,dong,여의동,annual,https://www.newsis.com/view/NISX20250314_0003099683
+석촌호수 호수의 봄 축제 2023,festival,2023-04-05,2023-04-09,dong,송파1동|잠실3동,annual,https://www.kukinews.com/article/view/kuk202304060014
+석촌호수 벚꽃축제 2025,festival,2025-04-02,2025-04-06,dong,송파1동|잠실3동,annual,https://mediahub.seoul.go.kr/archives/2013980
+서울세계불꽃축제 2023,festival,2023-10-07,2023-10-07,dong,여의동|이촌1동|이촌2동|노량진1동,annual,재민 reports/peaks (2026-11-27)
+서울세계불꽃축제 2024,festival,2024-10-05,2024-10-05,dong,여의동|이촌1동|이촌2동|노량진1동,annual,재민 reports/peaks (2026-11-27)
+서울세계불꽃축제 2025,festival,2025-09-27,2025-09-27,dong,여의동|이촌1동|이촌2동|노량진1동,annual,https://www.wikitree.co.kr/articles/1150719
+서울세계불꽃축제 2026,festival,2026-09-05,2026-09-05,dong,여의동|이촌1동|이촌2동|노량진1동,annual,https://www.wikitree.co.kr/articles/1150719
+연등회 2023,festival,2023-05-20,2023-05-20,dong,종로1·2·3·4가동,annual,https://www.newdaily.co.kr/site/data/html/2023/05/19/2023051900130.amp.html
+연등회 2024,festival,2024-05-11,2024-05-11,dong,종로1·2·3·4가동,annual,https://v.daum.net/v/20240511225457152
+연등회 2025,festival,2025-04-26,2025-04-26,dong,종로1·2·3·4가동,annual,재민 reports/peaks (2026-11-27)
+연등회 2026,festival,2026-05-16,2026-05-16,dong,종로1·2·3·4가동,annual,https://www.newsis.com/view/NISX20260516_0003632233
+국회 앞 대규모 집회,rally,2024-12-07,2024-12-07,dong,여의동,sudden,재민 reports/peaks (2026-11-27)
+국회 앞 대규모 집회,rally,2024-12-14,2024-12-14,dong,여의동,sudden,재민 reports/peaks (2026-11-27)
+서울대 축제 2024,univ_festival,2024-05-07,2024-05-09,univ,서울대학교,annual,https://www.wikitree.co.kr/articles/950491
+한국외대 축제 2024,univ_festival,2024-05-08,2024-05-09,univ,한국외국어대학교,annual,https://www.wikitree.co.kr/articles/950491
+이화여대 축제 2024,univ_festival,2024-05-08,2024-05-10,univ,이화여자대학교,annual,https://www.wikitree.co.kr/articles/950491
+한체대 축제 2024,univ_festival,2024-05-13,2024-05-14,univ,한국체육대학교,annual,https://www.wikitree.co.kr/articles/950491
+서강대 축제 2024,univ_festival,2024-05-16,2024-05-16,univ,서강대학교,annual,https://www.wikitree.co.kr/articles/950491
+서울시립대 축제 2024,univ_festival,2024-05-20,2024-05-22,univ,서울시립대학교,annual,https://www.wikitree.co.kr/articles/950491
+고려대 축제 2024,univ_festival,2024-05-21,2024-05-25,univ,고려대학교,annual,https://www.wikitree.co.kr/articles/950491
+연세대 축제 2024,univ_festival,2024-05-21,2024-05-26,univ,연세대학교,annual,https://www.wikitree.co.kr/articles/950491
+건국대 축제 2024,univ_festival,2024-05-21,2024-05-24,univ,건국대학교,annual,https://www.wikitree.co.kr/articles/950491
+경희대 축제 2024,univ_festival,2024-05-22,2024-05-24,univ,경희대학교,annual,https://www.wikitree.co.kr/articles/950491
+광운대 축제 2024,univ_festival,2024-05-22,2024-05-24,univ,광운대학교,annual,https://www.wikitree.co.kr/articles/950491
+한양대 축제 2024,univ_festival,2024-05-22,2024-05-24,univ,한양대학교,annual,https://www.wikitree.co.kr/articles/950491
+중앙대 축제 2024,univ_festival,2024-05-27,2024-05-31,univ,중앙대학교,annual,https://www.wikitree.co.kr/articles/950491
+동국대 축제 2024,univ_festival,2024-05-28,2024-05-30,univ,동국대학교,annual,https://www.wikitree.co.kr/articles/950491
+서울대 축제 2023 가을,univ_festival,2023-09-12,2023-09-14,univ,서울대학교,annual,https://v.daum.net/v/20230914175800991
+홍익대 축제 2023 가을,univ_festival,2023-09-13,2023-09-15,univ,홍익대학교,annual,https://v.daum.net/v/20230914175800991
+경희대 축제 2023 가을,univ_festival,2023-09-14,2023-09-15,univ,경희대학교,annual,https://v.daum.net/v/20230914175800991
+중앙대 축제 2023 가을,univ_festival,2023-09-18,2023-09-20,univ,중앙대학교,annual,https://v.daum.net/v/20230914175800991
+한국외대 축제 2023 가을,univ_festival,2023-09-19,2023-09-21,univ,한국외국어대학교,annual,https://v.daum.net/v/20230914175800991
+숭실대 축제 2023 가을,univ_festival,2023-09-20,2023-09-22,univ,숭실대학교,annual,https://v.daum.net/v/20230914175800991
+경희대 축제 2025,univ_festival,2025-05-14,2025-05-16,univ,경희대학교,annual,https://fanplus.co.kr/community/misc/106196038
+세종대 축제 2025,univ_festival,2025-05-14,2025-05-16,univ,세종대학교,annual,https://fanplus.co.kr/community/misc/106196038
+서울대 축제 2025,univ_festival,2025-05-14,2025-05-16,univ,서울대학교,annual,https://fanplus.co.kr/community/misc/106196038
+중앙대 축제 2025,univ_festival,2025-05-15,2025-05-17,univ,중앙대학교,annual,https://fanplus.co.kr/community/misc/106196038
+서울시립대 축제 2025,univ_festival,2025-05-19,2025-05-21,univ,서울시립대학교,annual,https://fanplus.co.kr/community/misc/106727244
+건국대 축제 2025,univ_festival,2025-05-20,2025-05-22,univ,건국대학교,annual,https://fanplus.co.kr/community/misc/106727244
+숭실대 축제 2025,univ_festival,2025-05-21,2025-05-23,univ,숭실대학교,annual,https://fanplus.co.kr/community/misc/106727244
+서울대 축제 2026,univ_festival,2026-05-12,2026-05-14,univ,서울대학교,annual,https://www.wikitree.co.kr/articles/1135403
+성균관대 축제 2026,univ_festival,2026-05-14,2026-05-15,univ,성균관대학교,annual,https://www.wikitree.co.kr/articles/1135403
+홍익대 축제 2026,univ_festival,2026-05-13,2026-05-15,univ,홍익대학교,annual,https://www.wikitree.co.kr/articles/1135403
+서강대 축제 2026,univ_festival,2026-05-13,2026-05-15,univ,서강대학교,annual,https://www.wikitree.co.kr/articles/1135403
+숭실대 축제 2026,univ_festival,2026-05-13,2026-05-15,univ,숭실대학교,annual,https://www.wikitree.co.kr/articles/1135403
+덕성여대 축제 2026,univ_festival,2026-05-13,2026-05-15,univ,덕성여자대학교,annual,https://www.wikitree.co.kr/articles/1135403
+연세대 아카라카 2026,univ_festival,2026-05-17,2026-05-17,univ,연세대학교,annual,https://www.wikitree.co.kr/articles/1135403
+서울시립대 축제 2026,univ_festival,2026-05-18,2026-05-20,univ,서울시립대학교,annual,https://www.wikitree.co.kr/articles/1135403
+중앙대 축제 2026,univ_festival,2026-05-18,2026-05-22,univ,중앙대학교,annual,https://www.wikitree.co.kr/articles/1135403
+건국대 축제 2026,univ_festival,2026-05-19,2026-05-22,univ,건국대학교,annual,https://www.wikitree.co.kr/articles/1135403
+고려대 축제 2026,univ_festival,2026-05-19,2026-05-21,univ,고려대학교,annual,https://www.wikitree.co.kr/articles/1135403
+연세대 축제 2026,univ_festival,2026-05-26,2026-05-29,univ,연세대학교,annual,https://www.wikitree.co.kr/articles/1135403
+경희대 축제 2026,univ_festival,2026-05-27,2026-05-29,univ,경희대학교,annual,https://www.wikitree.co.kr/articles/1135403
+한양대 축제 2026,univ_festival,2026-05-27,2026-05-29,univ,한양대학교,annual,https://www.wikitree.co.kr/articles/1135403
