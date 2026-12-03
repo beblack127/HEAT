@@ -1,6 +1,14 @@
 """Check 준혁 ridge (v2_final) against config/selection_rule.yaml (재민, 2026-11-30), team common setting.
 
 python -m heat_ml.common.score_rule --runs heat_ml/common/runs --out reports/ml_common
+python -m heat_ml.common.score_rule --runs heat_ml/common/runs --out reports/ml_common/models/NAME --model NAME
+
+New models (--model NAME, repeatable; run by heat_ml.common.run_model into runs/models/NAME/<correction>/):
+  two candidates each, "NAME" (blend_aligned_level, as ridge v2_final) and "NAME standalone". Emerging: the rule
+  against blend (summary "emerging", plus check 0: all 34 origins present) and the same checks against ridge v2_final,
+  the current emerging method (summary "emerging_vs_ridge"; information for the team, not part of the rule). Level:
+  scored against baseline_v2 when all 40 pool origins under S4 exist, else listed in "level_missing".
+  Without --model the output is the ridge-only check of REPORT_2026-11-30.md, unchanged.
 
 Emerging (13 weeks, 34 masked origins, 318 size-floor dongs, 재민 truth() via heat_dl.s4.Masked):
   candidate = ridge forecasts -> predicted share change on the same masked weeks (heat_dl.s4.predicted_change).
@@ -36,9 +44,9 @@ CORR = {"s4": "S4", "none": "none", "legacy": "midterm /1.52", "daily_jan_did": 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def load_runs(path):
+def load_runs(path, prefix="ridge"):
     out = {}
-    for f in sorted(path.glob("ridge_*.csv.gz")):
+    for f in sorted(path.glob(f"{prefix}_*.csv.gz")):
         d = pd.read_csv(f, dtype={"unit": str}, parse_dates=["origin", "week_end"])
         out[d.origin.iloc[0]] = d
     return out
@@ -93,18 +101,37 @@ def baseline_v2(M):
     return out
 
 
-def emerging(M, runs, units, jcols, jaemin):
+def candidates(runs, models):
+    """label -> (directory holding <correction>/ subfolders, file prefix, forecast column)."""
+    out = {"ridge v2_final": (runs, "ridge", f"{COND}|blend_aligned_level"),
+           "ridge standalone": (runs, "ridge", f"{COND}|standalone")}
+    for name in models:
+        if not (runs / "models" / name).is_dir():
+            raise FileNotFoundError(f"No runs for {name}: run heat_ml.common.run_model --model {name} first.")
+        out[name] = (runs / "models" / name, name, "blend_aligned_level")
+        out[f"{name} standalone"] = (runs / "models" / name, name, "standalone")
+    return out
+
+
+def emerging(M, cands, units, jcols, jaemin):
     rows = []
     origins = M.origins(H)
     for corr, label in CORR.items():
-        ml = load_runs(runs / corr)
+        cache = {}
+        for base, prefix, _ in cands.values():
+            if (base, prefix) not in cache:
+                cache[base, prefix] = load_runs(base / corr, prefix)
+        ml = cache[cands["ridge v2_final"][0], "ridge"]
         for o in origins:
             origin = M.weeks[o]
             if origin not in ml:
                 continue
             g, _ = M.truth(o, H)
-            preds = {f"ridge v2_final": M.predicted_change(o, H, mat(ml[origin], f"{COND}|blend_aligned_level", units)[:, jcols]),
-                     "ridge standalone": M.predicted_change(o, H, mat(ml[origin], f"{COND}|standalone", units)[:, jcols])}
+            preds = {}
+            for name, (base, prefix, col) in cands.items():
+                runs_c = cache[base, prefix]
+                if origin in runs_c:
+                    preds[name] = M.predicted_change(o, H, mat(runs_c[origin], col, units)[:, jcols])
             if corr == "s4":
                 preds["blend"] = M.baselines(o, H)["blend(4주 변화+0.25×기저 단계)"]
             affected = M.transfer_affected(o, H)
@@ -123,7 +150,9 @@ def emerging(M, runs, units, jcols, jaemin):
     return pd.DataFrame(rows)
 
 
-def rule_emerging(em, candidate):
+def rule_emerging(em, candidate, reference="blend", expected=None):
+    """The emerging rule for candidate vs reference (blend in the rule). expected: origins that must all be present
+    (check 0; given for new models only, so the ridge-only summary keeps its keys)."""
     res = {}
     for tr in ("notransfer", "with_transfer"):
         part = em.loc[em.transfer.eq(tr)]
@@ -134,29 +163,42 @@ def rule_emerging(em, candidate):
                 continue
             p = sub.pivot_table(index="origin", columns="candidate", values=["P@10", "spearman"])
             p = p.dropna()
-            d = (p["P@10"][candidate] - p["P@10"]["blend"]).to_numpy()
-            ds = (p["spearman"][candidate] - p["spearman"]["blend"]).to_numpy()
+            d = (p["P@10"][candidate] - p["P@10"][reference]).to_numpy()
+            ds = (p["spearman"][candidate] - p["spearman"][reference]).to_numpy()
             lo, hi, share = mbb(d)
-            per[label] = {"origins": len(d), "P@10": [round(float(p["P@10"][candidate].mean()), 4), round(float(p["P@10"]["blend"].mean()), 4)],
-                          "spearman": [round(float(p["spearman"][candidate].mean()), 4), round(float(p["spearman"]["blend"].mean()), 4)],
+            per[label] = {"origins": len(d), "P@10": [round(float(p["P@10"][candidate].mean()), 4), round(float(p["P@10"][reference].mean()), 4)],
+                          "spearman": [round(float(p["spearman"][candidate].mean()), 4), round(float(p["spearman"][reference].mean()), 4)],
                           "P@10_origins_better_equal_worse": [int((d > 1e-9).sum()), int((abs(d) <= 1e-9).sum()), int((d < -1e-9).sum())],
                           "P@10_blocks_better_equal_worse": blocks(list(p.index), d),
                           "bootstrap_95": [round(lo, 4), round(hi, 4)], "bootstrap_share_above_0": round(share, 3),
                           "spearman_diff": round(float(ds.mean()), 4)}
             signs[label] = np.sign(d.mean())
         s4 = per["S4"]
-        checks = {"1_mean_P@10_higher": bool(s4["P@10"][0] > s4["P@10"][1]),
+        checks = {} if expected is None else {"0_all_origins": bool(s4["origins"] == expected)}
+        checks |= {"1_mean_P@10_higher": bool(s4["P@10"][0] > s4["P@10"][1]),
                   "2_bootstrap_share>=0.90": bool(s4["bootstrap_share_above_0"] >= 0.90),
                   "3_blocks_won>=lost": bool(s4["P@10_blocks_better_equal_worse"][0] >= s4["P@10_blocks_better_equal_worse"][2]),
                   "4_spearman_not_lower_by_0.01": bool(s4["spearman_diff"] >= -0.01),
                   "5_same_sign_>=3_of_4": bool(sum(v > 0 for v in signs.values()) >= 3) if len(signs) == 4 else None}
         res[tr] = {"by_correction": per, "checks": checks,
-                   "replaces_blend": all(v is True for v in checks.values())}
+                   ("replaces_blend" if reference == "blend" else f"beats_{reference}"): all(v is True for v in checks.values())}
     return res
 
 
-def level(M, runs, panel_units, v2):
+def level(M, cands, panel_units, v2):
+    """WAPE rows for baseline_v2, ridge (required at all origins) and each new model with all origins under S4."""
+    runs = cands["ridge v2_final"][0]
     ml = load_runs(runs / "s4")
+    extra, missing = {}, {}
+    for name, (base, prefix, col) in cands.items():
+        if prefix == "ridge":
+            continue
+        got = load_runs(base / "s4", prefix)
+        lack = [str(M.weeks[o].date()) for o in v2 if M.weeks[o] not in got]
+        if lack:
+            missing[name] = lack
+        else:
+            extra[name] = (got, col)
     raw = M.W
     dongs = M.dongs
     jcols = [panel_units.index(d) for d in dongs]
@@ -172,6 +214,8 @@ def level(M, runs, panel_units, v2):
         rv2 = mat(ml[origin], f"{COND}|blend_aligned_level", panel_units)[:, jcols]
         rst = mat(ml[origin], f"{COND}|standalone", panel_units)[:, jcols]
         cands = {"baseline_v2": F, "ridge v2_final": rv2, "ridge standalone": rst, "ridge+v2": (rst + F) / 2}
+        for name, (got, col) in extra.items():
+            cands[name] = mat(got[origin], col, panel_units)[:, jcols]
         affected = M.transfer_affected(o, H)
         notr = ~np.isin(dongs, list(affected))
         for dset, dm in (("424", np.ones(len(dongs), bool)), ("416", c416)):
@@ -182,7 +226,7 @@ def level(M, runs, panel_units, v2):
                                  "abs_err": float(np.abs(Y - P)[sel].sum()), "actual": float(Y[sel].sum())})
     lv = pd.DataFrame(rows)
     lv["wape"] = 100 * lv.abs_err / lv.actual
-    return lv
+    return lv, missing
 
 
 def rule_level(lv):
@@ -211,7 +255,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--model", action="append", default=[], help="new model in runs/models/NAME (repeatable)")
     args = ap.parse_args()
+    cands = candidates(args.runs, args.model)
     args.out.mkdir(parents=True, exist_ok=True)
     panel = S4Panel()
     M = Masked(panel)
@@ -221,7 +267,7 @@ def main():
     for tr, sub in (("with_transfer", ""), ("notransfer", "notransfer/")):
         j = pd.read_csv(ROOT / f"reports/masked/{sub}scores_by_origin.csv", parse_dates=["origin"])
         jaemin[tr] = j.loc[j.h.eq(H) & j.group.eq("to_2025_08") & j.method.eq("blend")]
-    em = emerging(M, args.runs, units, jcols, jaemin)
+    em = emerging(M, cands, units, jcols, jaemin)
     em.to_csv(args.out / "emerging_by_origin.csv", index=False, encoding="utf-8-sig")
     # sanity: blend recomputed under S4 must equal 재민's S4 numbers
     js4 = jaemin["with_transfer"].loc[jaemin["with_transfer"].correction.eq("S4")].set_index("origin")["emerging_P@10"]
@@ -229,12 +275,18 @@ def main():
     mine.index = mine.index - timedelta(days=6)
     gap = float((mine - js4.reindex(mine.index)).abs().max())
     v2 = baseline_v2(M)
-    lv = level(M, args.runs, units, v2)
+    lv, level_missing = level(M, cands, units, v2)
     lv.to_csv(args.out / "level_by_origin.csv", index=False, encoding="utf-8-sig")
     summary = {"sanity_blend_S4_max_abs_gap_vs_jaemin": gap,
                "level_origins": [str(M.weeks[min(v2)].date()), str(M.weeks[max(v2)].date()), len(v2)],
                "emerging": {c: rule_emerging(em, c) for c in ("ridge v2_final", "ridge standalone")},
                "level": rule_level(lv)}
+    if args.model:
+        new = [c for c in cands if c not in ("ridge v2_final", "ridge standalone")]
+        n = len(M.origins(H))
+        summary["emerging"] |= {c: rule_emerging(em, c, expected=n) for c in new}
+        summary["emerging_vs_ridge"] = {c: rule_emerging(em, c, "ridge v2_final", expected=n) for c in new}
+        summary["level_missing"] = level_missing
     (args.out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1, default=str))
 
