@@ -73,3 +73,4 @@ time,step,git,spec_version,plan,seed,note,extra
 2026-12-03 13:09:48,search_v2_final,cef3382,,search_v2,42,V0 최종 판정: 챔피언 교체 안 됨 (조건 2·5 실패) / 위약도 같은 개선,S4 P@10 0.637 vs 0.631 boot 0.814; placebo 0.633; WAPE 7.16 vs 7.38
 2026-12-03 15:18:14,extra_R_O_s4,c0718d0,,extra,42,챔피언+rev_yoy26/39(R)·open_yoy(O) S4 34시점,R P@10 0.630 boot 0.39; O 0.627 boot 0.00; 교체 안 함
 2026-12-04 02:04:51,gapfill,8bc041e,,gapfill,42,생활이동 빈 주(평균 4주) 채우기: recent/lastyear/subway/subway_yoy/avg,gap WAPE avg 6.42 (best single 7.72); blend P@10 stale 0.524 avg 0.537 oracle 0.589
+2026-12-04 04:20:47,events_jh,eff9c8b,,events,42,행사 달력(KOPIS 2023-2026 + 직접 모은 행사) 두 방향 대조·효과,공연 1만~2만석 1.37배 2만+ 2.47배; 튄 날 3배+ 36% 행사 설명; 주 효과 야구동 제외 MAE 0.101->0.088

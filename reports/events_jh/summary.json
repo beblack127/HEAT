@@ -23,35 +23,55 @@
    "share_ge_1.5": 1.0,
    "share_peak": 1.0,
    "neighbor_median_ratio": 1.135
+  },
+  "univ_festival": {
+   "event_days": 84.0,
+   "median_ratio": 1.132,
+   "share_ge_1.2": 0.333,
+   "share_ge_1.5": 0.06,
+   "share_peak": 0.036,
+   "neighbor_median_ratio": 1.008
+  },
+  "공연(KOPIS)": {
+   "event_days": 607.0,
+   "median_ratio": 1.111,
+   "share_ge_1.2": 0.371,
+   "share_ge_1.5": 0.194,
+   "share_peak": 0.12,
+   "neighbor_median_ratio": 1.015
   }
  },
  "B_peaks": {
-  "total": 1685,
+  "total": 1724,
   "by_reason": {
-   "공휴일": 926,
-   "설명 안 됨": 625,
-   "벚꽃 기간": 103,
-   "이웃 동 행사": 18,
-   "같은 동 행사": 13
+   "공휴일": 906,
+   "설명 안 됨": 558,
+   "벚꽃 기간": 102,
+   "같은 동 행사": 89,
+   "이웃 동 행사": 69
   },
   "by_size_share_explained_by_event": {
-   "1.5~2배": 0.011,
-   "2~3배": 0.025,
-   "3배+": 0.098
+   "1.5~2배": 0.061,
+   "2~3배": 0.131,
+   "3배+": 0.364
   }
  },
  "B_top_peak_dongs": {
   "11530720": {
-   "peaks": 70,
-   "explained_by_event": 0.0
+   "peaks": 81,
+   "explained_by_event": 0.148
   },
   "11440730": {
-   "peaks": 68,
-   "explained_by_event": 0.0
+   "peaks": 73,
+   "explained_by_event": 0.096
   },
   "11710566": {
-   "peaks": 44,
-   "explained_by_event": 0.0
+   "peaks": 51,
+   "explained_by_event": 0.549
+  },
+  "11710670": {
+   "peaks": 48,
+   "explained_by_event": 0.312
   },
   "11350580": {
    "peaks": 42,
@@ -63,10 +83,6 @@
   },
   "11170650": {
    "peaks": 39,
-   "explained_by_event": 0.0
-  },
-  "11710670": {
-   "peaks": 38,
    "explained_by_event": 0.0
   },
   "11500640": {
@@ -87,7 +103,7 @@
   },
   "11170520": {
    "peaks": 31,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.032
   },
   "11170690": {
    "peaks": 30,
@@ -95,7 +111,7 @@
   },
   "11110515": {
    "peaks": 27,
-   "explained_by_event": 0.037
+   "explained_by_event": 0.333
   },
   "11710580": {
    "peaks": 26,
@@ -103,7 +119,7 @@
   },
   "11710680": {
    "peaks": 24,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.083
   },
   "11260580": {
    "peaks": 23,
@@ -111,7 +127,7 @@
   },
   "11440710": {
    "peaks": 23,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.043
   },
   "11560535": {
    "peaks": 23,
@@ -119,7 +135,7 @@
   },
   "11215840": {
    "peaks": 23,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.13
   },
   "11170660": {
    "peaks": 22,
@@ -151,7 +167,7 @@
   "median_dong_ratio_by_year": {
    "2023": 1.018,
    "2024": 1.04,
-   "2025": 0.985
+   "2025": 0.986
   },
   "dongs_ratio_ge_1.2_by_year": {
    "2023": 12,
@@ -161,31 +177,67 @@
   "rank_corr_between_years": {
    "2023": {
     "2023": 1.0,
-    "2024": 0.542,
-    "2025": 0.395
+    "2024": 0.54,
+    "2025": 0.4
    },
    "2024": {
-    "2023": 0.542,
+    "2023": 0.54,
     "2024": 1.0,
-    "2025": 0.518
+    "2025": 0.526
    },
    "2025": {
-    "2023": 0.395,
-    "2024": 0.518,
+    "2023": 0.4,
+    "2024": 0.526,
     "2025": 1.0
    }
   }
  },
  "D_weekly": {
-  "train_rows": 13,
-  "test_rows": 8,
+  "train_rows": 163,
+  "test_rows": 73,
   "beta(const, log1p(seat-days/daily size), event days)": [
-   0.4197,
-   0.0,
-   -0.0567
+   0.0621,
+   0.0714,
+   -0.0039
   ],
-  "test_R2": 0.295,
-  "test_MAE_no_event_term": 0.2294,
-  "test_MAE_with_event_term": 0.1067
+  "test_R2": -0.417,
+  "test_MAE_no_event_term": 0.117,
+  "test_MAE_with_event_term": 0.1322
+ },
+ "D2_dong_history": {
+  "test_MAE_no_event_term": 0.117,
+  "test_MAE_dong_history": 0.1276,
+  "test_weeks_better_worse": [
+   43,
+   29
+  ],
+  "dongs_with_history": 12
+ },
+ "D3_effect_table": {
+  "daily_effect_by_cat_seat(2023-24)": {
+   "공연(KOPIS)|1만~2만": 1.444,
+   "공연(KOPIS)|2만+": 2.206,
+   "공연(KOPIS)|3천~5천": 1.063,
+   "공연(KOPIS)|5천~1만": 1.139
+  },
+  "test_MAE_no_event_term": 0.117,
+  "test_MAE_effect_table": 0.1243,
+  "test_weeks_better_worse": [
+   33,
+   25
+  ],
+  "test_MAE_weeks_with_10k+_seats": [
+   0.1279,
+   0.1437
+  ],
+  "excl_baseball_dongs": {
+   "weeks": 54,
+   "MAE_no": 0.1011,
+   "MAE_table": 0.0881,
+   "better_worse": [
+    28,
+    11
+   ]
+  }
  }
 }

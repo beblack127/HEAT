@@ -174,6 +174,28 @@ def main():
     res["D_weekly"] = {"train_rows": len(tr), "test_rows": len(te), "beta(const, log1p(seat-days/daily size), event days)": np.round(beta, 4).tolist(),
                        "test_R2": round(float(1 - np.sum((te.lr - pred) ** 2) / np.sum((te.lr - te.lr.mean()) ** 2)), 3),
                        "test_MAE_no_event_term": round(float(np.mean(np.abs(te.lr))), 4), "test_MAE_with_event_term": round(float(np.mean(np.abs(te.lr - pred))), 4)}
+    # D2. 동별 과거 효과: 2023-24 그 동 행사 주 평균 효과를 개수만큼 믿고(n/(n+5)) 2025 행사 주에 적용
+    hist = tr.groupby("unit").lr.agg(["mean", "size"])
+    shr = (hist["mean"] * hist["size"] / (hist["size"] + 5)).reindex(te.unit).fillna(0).to_numpy()
+    res["D2_dong_history"] = {"test_MAE_no_event_term": round(float(np.mean(np.abs(te.lr))), 4),
+                              "test_MAE_dong_history": round(float(np.mean(np.abs(te.lr - shr))), 4),
+                              "test_weeks_better_worse": [int((np.abs(te.lr - shr) < np.abs(te.lr) - 1e-9).sum()), int((np.abs(te.lr - shr) > np.abs(te.lr) + 1e-9).sum())],
+                              "dongs_with_history": int((hist["size"] >= 3).sum())}
+    # D3. 일 단위 효과표(2023-24: 종류 × 좌석 구간 중앙 배율)로 2025 행사 주의 주 효과를 예상: log(1 + Σ(배율−1)/7)
+    ad = a.dropna(subset=["ratio"]).copy()
+    ad["key"] = ad.cat + "|" + ad.seat_bin.astype(str)
+    eff = ad[ad.date < "2025-01-01"].groupby("key").ratio.median()
+    ad["exp"] = ad.key.map(eff).fillna(1.0) - 1
+    ad["week"] = ad.date + pd.to_timedelta((6 - ad.date.dt.weekday) % 7, unit="D")
+    ew = ad.groupby(["week", "unit"]).exp.sum().reset_index()
+    ew["pred"] = np.log1p(ew.exp.clip(lower=-0.9) / 7)
+    t3 = te.merge(ew, on=["week", "unit"], how="left").fillna({"pred": 0})
+    res["D3_effect_table"] = {"daily_effect_by_cat_seat(2023-24)": eff.round(3).to_dict(),
+                              "test_MAE_no_event_term": round(float(np.mean(np.abs(t3.lr))), 4),
+                              "test_MAE_effect_table": round(float(np.mean(np.abs(t3.lr - t3.pred))), 4),
+                              "test_weeks_better_worse": [int((np.abs(t3.lr - t3.pred) < np.abs(t3.lr) - 1e-9).sum()), int((np.abs(t3.lr - t3.pred) > np.abs(t3.lr) + 1e-9).sum())],
+                              "test_MAE_weeks_with_10k+_seats": [round(float(np.mean(np.abs(t3[t3.seat_days >= 10000].lr))), 4),
+                                                                 round(float(np.mean(np.abs((t3.lr - t3.pred)[t3.seat_days >= 10000]))), 4)]}
     wk.to_csv(OUT / "D_event_weeks.csv", index=False, encoding="utf-8-sig")
     json.dump(res, open(OUT / "summary.json", "w"), ensure_ascii=False, indent=1, default=str)
     print(json.dumps(res, ensure_ascii=False, indent=1, default=str)[:6000])

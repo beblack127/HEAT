@@ -1,3 +1,5 @@
 ﻿cat,event_days,median_ratio,share_ge_1.2,share_ge_1.5,share_peak,neighbor_median_ratio
 festival,43.0,1.148,0.442,0.279,0.256,1.048
 rally,2.0,3.555,1.0,1.0,1.0,1.135
+univ_festival,84.0,1.132,0.333,0.06,0.036,1.008
+공연(KOPIS),607.0,1.111,0.371,0.194,0.12,1.015

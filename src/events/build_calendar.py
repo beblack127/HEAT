@@ -13,7 +13,8 @@
   - 야구: 구장 '잠실' → 잠실종합운동장 동, '고척' → 고척스카이돔 동. 우천취소 등 비고가 있는 경기는 뺀다.
   - 대학 축제: 대학 이름이 들어간 KOPIS 시설 좌표로 동을 찾는다. 없으면 UNIV_DONG 표.
   - announce: 'annual'(매년 같은 시기), 'season'(정규 시즌 일정), 'forecast'(기상청·민간 예보), 'listing'(공연, 발표일 모름), 'sudden'(돌발)
-출력: data/processed/events/event_days.csv (date, unit, event, category, seats, shows, announce, source)
+출력: data/processed/events/event_days.csv (date, unit, event, category, seats, shows, announce, registered, source)
+  registered = KOPIS 최초 등록일(frstregdt). 2026 시험에서 '예측 시점에 알 수 있던 공연'을 고르는 데 쓴다(등록일 ≤ 예측 시점).
 """
 import re
 from pathlib import Path
@@ -31,7 +32,13 @@ MERGE = {"11230515": "11230536", "11230533": "11230536"}
 MIN_SEATS = 3000      # 수집도 3,000석 이상 공연장만 상세 조회 (재민 BIG_SEATS와 같음)
 MAXRUN = 31
 DAYS = {"월": 0, "화": 1, "수": 2, "목": 3, "금": 4, "토": 5, "일": 6}
-UNIV_DONG = {}   # KOPIS 좌표로 못 찾을 때만 채운다 (대학 이름 → 행정동 이름)
+# 대학 본캠퍼스 → 행정동(팀 단위 코드). 확인 방법: 캠퍼스 안 KOPIS 공연시설 좌표가 들어간 동(서울대·외대·고려대·연세대·한양대·경희대·
+# 건국대·숭실대·광운대·세종대·성균관대·서강대), 나머지는 캠퍼스 주소의 행정동(이화여대: 대현동 → 행정동 신촌동). 확실하지 않은 대학(덕성여대)은 넣지 않는다.
+UNIV_DONG = {"서울대학교": "11620735", "한국외국어대학교": "11230740", "고려대학교": "11290600", "연세대학교": "11410585",
+             "한양대학교": "11200550", "경희대학교": "11230710", "건국대학교": "11215710", "숭실대학교": "11590530",
+             "광운대학교": "11350560", "세종대학교": "11215730", "성균관대학교": "11110650", "서강대학교": "11440600",
+             "중앙대학교": "11590605", "동국대학교": "11140570", "홍익대학교": "11440660", "서울시립대학교": "11230560",
+             "이화여자대학교": "11410585", "한국체육대학교": "11710566"}
 
 
 def dongs():
@@ -81,14 +88,16 @@ def kopis(D):
     fmax = halls.groupby("mt10id").seats.max()
     d = det.merge(perf[["mt20id", "prfpdfrom", "prfpdto"]], on="mt20id", how="left", suffixes=("", "_l"))
     d = d.merge(fac[["mt10id", "unit", "fcltynm"]].rename(columns={"fcltynm": "facility"}), on="mt10id", how="left")
+    hseat = halls.set_index("mt13id").seats
     rows = []
     for r in d.itertuples():
-        hall = re.search(r"\(([^()]*)\)\s*$", str(r.fcltynm))
-        hs = halls[(halls.mt10id == r.mt10id)]
-        s = 0
-        if hall is not None:
-            m = hs[hs.prfplcnm.astype(str).str.replace(" ", "") == hall.group(1).replace(" ", "")]
-            s = int(m.seats.max()) if len(m) else 0
+        s = int(hseat.get(r.mt13id, 0)) if isinstance(r.mt13id, str) else 0      # 상세의 공연장 ID로 좌석
+        if s == 0:
+            hall = re.search(r"\(([^()]*)\)\s*$", str(r.fcltynm))
+            hs = halls[(halls.mt10id == r.mt10id)]
+            if hall is not None:
+                m = hs[hs.prfplcnm.astype(str).str.replace(" ", "") == hall.group(1).replace(" ", "")]
+                s = int(m.seats.max()) if len(m) else 0
         if s == 0:
             s = int(fmax.get(r.mt10id, 0))
         if s < MIN_SEATS or pd.isna(r.unit):
@@ -97,9 +106,11 @@ def kopis(D):
         ed = pd.to_datetime(str(r.prfpdto).replace(".", "-"), errors="coerce")
         if pd.isna(st) or pd.isna(ed):
             continue
+        reg = pd.to_datetime(str(r.frstregdt)[:10], errors="coerce")
         for day in show_days(st, ed, r.dtguidance):
             rows.append({"date": day.date(), "unit": r.unit, "event": f"{r.prfnm} @ {r.fcltynm}", "category": f"kopis:{r.genrenm}",
-                         "seats": s, "shows": 1, "announce": "listing", "source": "KOPIS"})
+                         "seats": s, "shows": 1, "announce": "listing", "registered": None if pd.isna(reg) else reg.date(),
+                         "source": "KOPIS"})
     return pd.DataFrame(rows), fac
 
 
@@ -136,8 +147,7 @@ def manual(D, fac):
         elif r.place_kind == "dong":
             units = [name2unit.get(n) for n in r.place.split("|")]
         else:
-            u = fac[fac.fcltynm.str.contains(r.place, na=False)].unit.dropna()
-            units = [u.mode().iloc[0]] if len(u) else [name2unit.get(UNIV_DONG.get(r.place, ""), None)]
+            units = [UNIV_DONG.get(r.place)]
         for u in units:
             if u is None:
                 print("  동을 못 찾음:", r.name, r.place)
