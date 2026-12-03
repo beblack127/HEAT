@@ -1,0 +1,16 @@
+{
+ "series": 5088,
+ "origins": 16,
+ "median": {
+  "sd_actual": 0.047,
+  "sd_ridge": 0.017,
+  "shape_ridge": 0.337,
+  "sd_lastyear": 0.047,
+  "shape_lastyear": 0.522,
+  "sd_champion": 0.028,
+  "shape_champion": 0.537,
+  "flat_ridge": 0.398,
+  "flat_lastyear": 0.974,
+  "flat_champion": 0.629
+ }
+}
