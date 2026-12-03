@@ -1,0 +1,138 @@
+{
+ "stores_used": 623142,
+ "delay_weeks": 5,
+ "origins": 34,
+ "resid_mean": {
+  "resid_open_yoy": 0.0706,
+  "raw_open_yoy": 0.0623,
+  "resid_open_rate": 0.0162,
+  "raw_open_rate": 0.0664,
+  "resid_net_rate": 0.015,
+  "raw_net_rate": 0.0888,
+  "resid_trend_open": -0.0088,
+  "raw_trend_open": -0.003,
+  "resid_trend_stock": -0.0253,
+  "raw_trend_stock": 0.0013
+ },
+ "resid_share_origins_above_0": {
+  "resid_open_yoy": 0.824,
+  "resid_open_rate": 0.676,
+  "resid_net_rate": 0.618,
+  "resid_trend_open": 0.478,
+  "resid_trend_stock": 0.353
+ },
+ "leadlag_w13 (k = 신호가 앞선 주, 신고 지연 전)": {
+  "opens": {
+   "0": {
+    "weeks": 75,
+    "signal_vs_visit": 0.0082,
+    "visit_own_lag": null,
+    "partial_given_past_visit": null
+   },
+   "1": {
+    "weeks": 74,
+    "signal_vs_visit": 0.0084,
+    "visit_own_lag": 0.9915,
+    "partial_given_past_visit": 0.0055
+   },
+   "2": {
+    "weeks": 73,
+    "signal_vs_visit": 0.0081,
+    "visit_own_lag": 0.9788,
+    "partial_given_past_visit": 0.0063
+   },
+   "4": {
+    "weeks": 71,
+    "signal_vs_visit": 0.0068,
+    "visit_own_lag": 0.9439,
+    "partial_given_past_visit": 0.0075
+   },
+   "8": {
+    "weeks": 67,
+    "signal_vs_visit": 0.0089,
+    "visit_own_lag": 0.8468,
+    "partial_given_past_visit": 0.0156
+   },
+   "13": {
+    "weeks": 62,
+    "signal_vs_visit": 0.0188,
+    "visit_own_lag": 0.7181,
+    "partial_given_past_visit": 0.0299
+   },
+   "26": {
+    "weeks": 49,
+    "signal_vs_visit": 0.0102,
+    "visit_own_lag": 0.5106,
+    "partial_given_past_visit": 0.0155
+   },
+   "39": {
+    "weeks": 36,
+    "signal_vs_visit": 0.0579,
+    "visit_own_lag": 0.2968,
+    "partial_given_past_visit": 0.0573
+   },
+   "52": {
+    "weeks": 23,
+    "signal_vs_visit": 0.0416,
+    "visit_own_lag": 0.114,
+    "partial_given_past_visit": 0.0408
+   }
+  },
+  "opens_trend": {
+   "0": {
+    "weeks": 75,
+    "signal_vs_visit": -0.0083,
+    "visit_own_lag": null,
+    "partial_given_past_visit": null
+   },
+   "1": {
+    "weeks": 74,
+    "signal_vs_visit": -0.0081,
+    "visit_own_lag": 0.9915,
+    "partial_given_past_visit": 0.0136
+   },
+   "2": {
+    "weeks": 73,
+    "signal_vs_visit": -0.0086,
+    "visit_own_lag": 0.9788,
+    "partial_given_past_visit": 0.0114
+   },
+   "4": {
+    "weeks": 71,
+    "signal_vs_visit": -0.0095,
+    "visit_own_lag": 0.9439,
+    "partial_given_past_visit": 0.0115
+   },
+   "8": {
+    "weeks": 67,
+    "signal_vs_visit": 0.0002,
+    "visit_own_lag": 0.8468,
+    "partial_given_past_visit": 0.0227
+   },
+   "13": {
+    "weeks": 62,
+    "signal_vs_visit": 0.0143,
+    "visit_own_lag": 0.7181,
+    "partial_given_past_visit": 0.0278
+   },
+   "26": {
+    "weeks": 49,
+    "signal_vs_visit": 0.0275,
+    "visit_own_lag": 0.5106,
+    "partial_given_past_visit": 0.0351
+   },
+   "39": {
+    "weeks": 36,
+    "signal_vs_visit": 0.0369,
+    "visit_own_lag": 0.2968,
+    "partial_given_past_visit": 0.0312
+   },
+   "52": {
+    "weeks": 23,
+    "signal_vs_visit": 0.0421,
+    "visit_own_lag": 0.114,
+    "partial_given_past_visit": 0.0388
+   }
+  }
+ }
+}

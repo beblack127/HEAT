@@ -1,0 +1,137 @@
+[
+ {
+  "version": "V0",
+  "origins": 34,
+  "select_origins": 11,
+  "report_origins": 23,
+  "visit_lag_weeks_mean": 4.03,
+  "visit_lag_weeks_range": [
+   2,
+   6
+  ],
+  "beta_chosen": 0.1,
+  "P@10_report": {
+   "oracle": 0.553,
+   "stale": 0.5068,
+   "stale+search": 0.5
+  },
+  "P@10_all_by_beta": {
+   "0.0": 0.5239,
+   "0.1": 0.5267,
+   "0.2": 0.5175,
+   "0.3": 0.5009,
+   "0.4": 0.4899,
+   "0.5": 0.477,
+   "0.6": 0.454,
+   "0.7": 0.4403,
+   "0.8": 0.4228,
+   "0.9": 0.3888,
+   "1.0": 0.3722,
+   "1.1": 0.3493,
+   "1.2": 0.3392,
+   "1.3": 0.3217,
+   "1.4": 0.3116,
+   "1.5": 0.3006
+  },
+  "stale+search_vs_stale_report_better_equal_worse": [
+   4,
+   13,
+   6
+  ],
+  "rho_search_change_vs_unseen_visit_change": 0.129,
+  "nowcast_rho_current_4w": {
+   "stale": 0.7694,
+   "stale+search(0.5sd)": 0.706
+  }
+ },
+ {
+  "version": "V4m",
+  "origins": 34,
+  "select_origins": 11,
+  "report_origins": 23,
+  "visit_lag_weeks_mean": 4.03,
+  "visit_lag_weeks_range": [
+   2,
+   6
+  ],
+  "beta_chosen": 0.1,
+  "P@10_report": {
+   "oracle": 0.553,
+   "stale": 0.5068,
+   "stale+search": 0.4986
+  },
+  "P@10_all_by_beta": {
+   "0.0": 0.5239,
+   "0.1": 0.5285,
+   "0.2": 0.5138,
+   "0.3": 0.511,
+   "0.4": 0.5083,
+   "0.5": 0.4899,
+   "0.6": 0.4678,
+   "0.7": 0.4494,
+   "0.8": 0.4274,
+   "0.9": 0.4062,
+   "1.0": 0.3842,
+   "1.1": 0.3649,
+   "1.2": 0.3548,
+   "1.3": 0.3447,
+   "1.4": 0.3373,
+   "1.5": 0.33
+  },
+  "stale+search_vs_stale_report_better_equal_worse": [
+   5,
+   10,
+   8
+  ],
+  "rho_search_change_vs_unseen_visit_change": 0.1474,
+  "nowcast_rho_current_4w": {
+   "stale": 0.7694,
+   "stale+search(0.5sd)": 0.7112
+  }
+ },
+ {
+  "version": "V0 placebo",
+  "origins": 34,
+  "select_origins": 11,
+  "report_origins": 23,
+  "visit_lag_weeks_mean": 4.03,
+  "visit_lag_weeks_range": [
+   2,
+   6
+  ],
+  "beta_chosen": 0.0,
+  "P@10_report": {
+   "oracle": 0.553,
+   "stale": 0.5068,
+   "stale+search": 0.5068
+  },
+  "P@10_all_by_beta": {
+   "0.0": 0.5239,
+   "0.1": 0.5083,
+   "0.2": 0.4936,
+   "0.3": 0.4715,
+   "0.4": 0.4531,
+   "0.5": 0.4403,
+   "0.6": 0.4274,
+   "0.7": 0.4108,
+   "0.8": 0.3915,
+   "0.9": 0.375,
+   "1.0": 0.3612,
+   "1.1": 0.3401,
+   "1.2": 0.3226,
+   "1.3": 0.3107,
+   "1.4": 0.3006,
+   "1.5": 0.2932
+  },
+  "stale+search_vs_stale_report_better_equal_worse": [
+   0,
+   23,
+   0
+  ],
+  "rho_search_change_vs_unseen_visit_change": -0.0086,
+  "nowcast_rho_current_4w": {
+   "stale": 0.7694,
+   "stale+search(0.5sd)": 0.6612
+  }
+ }
+]
