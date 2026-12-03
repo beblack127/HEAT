@@ -1,0 +1,77 @@
+# 검색량 피처 재설계 실험 계획 (재현, 2026-12-03). 결과를 보기 전에 커밋한다.
+# 합의: Slack #agent 스레드 2026-12-02 19:10 (준혁: ridge v2_final 대비 판정 + 조건 5 개정안 동의)
+# 바꿀 때는 팀 합의 후 바꾸고, 바꾼 내용과 이유를 experiments/log.csv에 남긴다.
+
+question:
+  - 검색량을 근거 있는 키워드·배분으로 다시 만들면 떠오름 예측(13주)이 나아지는가
+  - 아니라면 검색은 방문과 같이 움직이는 설명·점검용 신호인가
+
+search_data:
+  source: 네이버 API HUB 검색어 트렌드 (src/search/collect_datalab.py)
+  time_unit: week                    # 데이터랩 주 = 월~일, 월요일 날짜로 표시
+  ages: [3, 4, 5, 6]                 # 19~39세 (정답은 20~39세, 19세가 섞인다)
+  period: 2022-01-01 ~ 2025-08-31    # 2025-09 이후와 2026은 받지 않는다
+  anchor: 문래 묶음 첫 조각            # 재민 검색 1단계와 같다
+  quality_exclusion:                 # 버전과 무관하게 고정
+    - 팀 월별 규칙의 제외 160개 묶음 (data/processed/search/검색어묶음_품질.csv, excluded == 1)
+    - 주별 19~39세: 2022년 52주 중 0인 주가 26주 이상인 묶음 (새 묶음에도 같은 규칙)
+
+versions:                            # 동 지수 = 칸(동네·역·권역·장소) 안에서 가중 평균 → 있는 칸들의 평균 → 서울 합계 대비 비중
+  V0:  {keywords: 기존 566개 묶음(의도어 6개 섞임), weight: 동 육지 면적 중 이름 영역 비율 (04 연결표 weight)}
+  V2a: {keywords: V0과 같음, weight: "동의 영업 음식점(include==1, 2023-12-31 기준) 중 이름 영역 안 비율. 영역 = 법정동 / 같은 강변 역 1000m 원 / 권역+50m (V0과 같은 영역)"}
+  V2b: {keywords: "기존 뿌리를 의도어 두 묶음으로 나눠 새로 수집: F(맛집·카페·술집), L(데이트·가볼만한곳·핫플)",
+        weight: "F = V2a 음식점 비율, L = 동의 상권 영역 면적 중 이름 영역 안 비율(동에 상권 영역이 없으면 육지 면적 비율)",
+        dong_index: "F와 L을 각각 서울 비중으로 바꾼 뒤 평균"}
+  V3:  {keywords: "V2b + 서울시 주요 121장소 이름(jaemin legacy/.../seoul_121_place_boundaries). 이름 정리 규칙: '·'로 나누고 '관광특구'·괄호 제거, 기존 뿌리와 같으면 추가하지 않음",
+        weight: "장소 영역을 이름 영역으로 쓰고 V2b와 같은 규칙", tier: 장소}
+  placebo: "선택된 버전의 동 지수를 318개 동 사이에서 무작위로 섞어 배정 (seed 42, 모든 시점 같은 배정)"
+  mobility_not_used_for_mapping: true
+
+version_selection:                   # 시험 시점을 보지 않고 하나만 고른다
+  window: 2024-01-07 ~ 2024-06-30 주 (정답 학습 구간, 1년 전 비교 가능, 이상 구간 없음)
+  metric: "주마다 318개 동 사이 순위 상관(검색 비중 13주 평균의 1년 전 대비 로그 변화 vs S4 방문 비중의 같은 변화), 주 평균"
+  rule: 가장 높은 버전 하나. 차이 < 0.01이면 단순한 쪽(V0 < V2a < V2b < V3)
+  preliminary: "V0·V2a는 V2b·V3 수집 전에 모델까지 돌려 '예비 결과'로 공유할 수 있다. 판정은 선택된 버전 하나로만 한다"
+
+features:                            # 예측 시점 o(일요일) 기준, 검색은 o − 7일까지 끝난 주만 (공개 시차 1주)
+  s_level:   최근 13주 검색 서울 비중 평균의 로그
+  s_g4:      최근 4주 검색 비중 평균 / 52주 전 같은 4주 (로그)
+  s_slope13: 최근 13주 로그 검색 비중의 기울기
+  s_surge:   (최근 4주 로그 비중 평균 − 그 전 26주 평균) / 그 26주 표준편차
+  s_gap:     s_g4 − 방문 비중의 같은 4주 로그 변화(o까지, 모델 입력과 같은 보정)
+  scaling:   시점마다 동 사이 표준화(그 시점 값만 사용). 검색 없는 동은 0 + 결측 표시 열
+  lag_check: 모든 시점에서 사용한 마지막 검색 주 ≤ o − 7일인지 코드로 검사하고 기록 (화면 시점 2025-05-26 포함)
+
+models:
+  champion: "준혁 ridge v2_final (ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level). 예측은 junhyeok-common heat_ml/common/runs/ 결과를 다시 돌리지 않고 쓴다"
+  candidate: "같은 코드·튜닝에 search 피처 묶음 추가 (heat_ml SearchMixin). 출력 열 blend_aligned_level"
+  no_training_check: "blend 점수 + β × s_gap. β ∈ {0, 0.05, …, 0.5}는 목표가 2024-10-27 전에 끝나는 시점에서만 고르고 나머지 시점에서 보고"
+  seed: 42
+
+scoring:                             # config/selection_rule.yaml 그대로
+  method: masked (재민 truth(), 정답 원자료)
+  input_correction: S4 (조건 5는 none, ÷1.52, daily_jan_did 포함 4가지)
+  emerging: {horizon: 13, origins: masked13 34개, dongs: 규모 하한 318, metric: P@10, secondary: spearman}
+  level: {horizon: 13, origins: pool40 40개, baseline: baseline_v2, metric: masked WAPE}
+  transfers: "jaemin data/processed/transfers/transfers.csv 최신본. status 확정은 제외, 의심은 넣은 것·뺀 것 둘 다 보고. 쓴 커밋 해시를 기록"
+  data: 2025-08까지, 2026 미사용
+
+decision:                            # 후보가 champion을 대체하려면 모두 만족
+  emerging_vs_champion:
+    - 평균 P@10 > champion
+    - 블록 부트스트랩(블록 13, 10,000번, seed 0) 0 초과 비율 ≥ 0.90
+    - 13주 묶음 승 ≥ 패
+    - 순위 상관이 champion보다 0.01 넘게 낮지 않음
+    - "조건 5 (개정안): 보정 4가지 중 3가지 이상에서 부트스트랩 0 초과 비율 ≥ 0.80"
+  report_also: "원래 조건 5(방향만), 설정 선택과 겹치지 않는 11개 시점(목표가 2024-10-27 전에 끝남), blend 대비 결과"
+  level_vs_baseline_v2: selection_rule.yaml level 조건 그대로
+
+subsets_report_only:
+  - 서울시 121장소 동 (src/gt_refine/panel.py ref_121: 발달상권·관광특구)
+  - Z세대 핫플 동 (panel.CAREET + SEONGSU)
+  - 검색 k주 앞섬 상관 (k = −8 … 8, 재민 1단계와 같은 방식)
+
+outputs:
+  report: reports/search_v2/REPORT_<날짜>.md
+  site: 동 화면 JSON parts.drivers에 검색 기여(계수 × 값) 상위 항목을 사람이 읽는 이름으로 추가 (화면 시점 2025-05-26)
+  log: experiments/log.csv 실행마다 한 줄
