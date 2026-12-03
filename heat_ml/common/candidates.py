@@ -36,8 +36,20 @@ def last_year_aligned(panel, origin, future):
     return future.seasonal_aligned_level.to_numpy(), {}
 
 
+def _lazy(module, name):
+    """Import torch-based models only when they run (ridge and LightGBM runs do not need torch)."""
+    def call(panel, origin, future):
+        from importlib import import_module
+        return getattr(import_module(f"heat_ml.common.{module}"), name)(panel, origin, future)
+    call.__name__ = name
+    return call
+
+
 MODELS = {
     "ridge_v2_final": ridge_v2_final,
     "lightgbm_v2_final": lightgbm_v2_final,
     "last_year_aligned": last_year_aligned,
+    # config/dl_plan.yaml
+    **{name: _lazy("dl_new", name) for name in ("dl_xrank", "dl_xrank_l0", "dl_graph", "dl_graph_placebo", "dl_gru_c")},
+    **{name: _lazy("zero_shot", name) for name in ("zs_chronos", "zs_timesfm")},
 }
