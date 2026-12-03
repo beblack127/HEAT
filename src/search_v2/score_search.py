@@ -20,7 +20,7 @@ from heat_ml.search import SEARCH_COLUMNS
 
 ROOT = Path(__file__).resolve().parents[2]
 CHAMP = ROOT / "heat_ml/common/runs"
-CAND_COL = f"ridge|{COND}{''.join('+' + c for c in SEARCH_COLUMNS)}|blend_aligned_level"
+CAND_COL = f"{COND}{''.join('+' + c for c in SEARCH_COLUMNS)}|blend_aligned_level"
 CHAMP_COL = f"{COND}|blend_aligned_level"
 CUT = pd.Timestamp("2024-10-27")
 
