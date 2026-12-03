@@ -1,0 +1,91 @@
+# 새 DL 모델 실험 계획 (준혁, 2026-12-03). 결과를 보기 전에 커밋한다.
+# 후보 3가지: (1) 동 사이 attention + 순위 손실, (2) 이웃 동 그래프, (3) 사전학습 시계열 모델 학습 없는 예측.
+# 상태: 경호(DL 담당)와 Slack 확인 전. 바꿀 때는 결과를 보기 전에 바꾸고, 바꾼 내용과 이유를 experiments/log.csv에 남긴다.
+# 결과를 본 뒤에는 구조·입력·탐색 범위·판정을 바꾸지 않는다. 바꾸면 "사후 실험"으로 따로 보고한다.
+
+question:
+  - 지금까지의 DL(linear·MLP·GRU·LSTM)은 동을 하나씩 따로 보고 수준 오차(WAPE)로 학습했다. 동끼리 비교하는 구조와 순위 손실이 떠오름 예측(13주)을 낫게 하는가 (후보 1)
+  - 이웃 동의 흐름이 떠오름을 미리 알려 주는가. 지금까지 어떤 모델도 다른 동의 정보를 쓰지 않았다 (후보 2)
+  - 우리 자료로 학습하지 않은 사전학습 모델이 짧은 동별 이력(약 65~125주)으로 얼마나 맞히는가 (후보 3, 참고 비교)
+
+common:                              # 세 후보 모두 같다
+  runner: "heat_ml.common.run_model (candidates.MODELS에 등록). 출력 열 standalone, blend_aligned_level"
+  input: "run_ridge.build_panel(correction)의 보정 이력. 정답 y는 모델에 넘기지 않는다"
+  data: 2025-08-31 주까지. 2025-09 이후와 2026은 쓰지 않는다
+  units: 426 (학습·예측). 채점 동 집합은 score_rule 그대로
+  training_labels: "시점 c에서 13주 목표가 c 이전에 끝난 표본만 (heat_dl Windows.training_origins)"
+  early_stopping: "heat_dl과 같다: c−26주·c−13주의 13주 블록 두 개로 에폭 수를 정하고, 그 에폭 수로 c 이전 라벨 전체에 다시 학습"
+  seeds: [42, 43, 44]                # 세 seed 예측의 평균을 낸다
+  anomaly: "목표 주가 이상 구간에 걸리면 손실에서 뺀다 (heat_dl clean 가중치와 같다)"
+  environment: "torch는 .venv에 없다. 설치한 버전을 첫 실행 로그에 남긴다. GPU 없이 CPU 기준"
+
+candidates:
+  dl_xrank:                          # 후보 1
+    idea: 시점마다 426개 동을 한 묶음으로 넣고 동끼리 attention. 손실에 동 사이 순위 항을 더한다
+    encoder: "동마다 heat_dl 입력 (c) 변형(hist L=26, fut, static: 기저 단계 포함, log 규모 제외)을 MLP(hidden 64)로 요약 → 토큰 32차원"
+    cross_section: "Transformer encoder 1층, 4 heads, d=32, dropout 0.2, 위치 정보 없음(동 순서 무관). 동 임베딩 4차원 추가"
+    head: "heat_dl과 같은 1:1 기본값(작년 같은 주와 최근 13주 평균의 기하 평균) 위에 13주 로그 잔차"
+    loss: "WAPE + λ × ListNet. ListNet = 동 사이 softmax 교차 엔트로피, 대상 g = 목표 13주 로그 서울 비중 − 기준 로그 비중"
+    reference_weeks: "기준 = 1년 전 같은 13주(떠오름 정의). 1년 전 주가 자료 앞(2023-01-08 전)이거나 이상 구간에 걸리면 시점 직전 13주로 대신하고, 그 비율을 시점마다 기록"
+    lambda_grid: [0, 0.3, 1]         # 시점마다 내부 블록 두 개의 순위 상관(g 기준) 평균으로 고른다. 같으면 작은 값
+    known_limit: "첫 시점(2024-03-31)의 학습 시점은 약 26개이고 1년 전 기준이 있는 시점은 거의 없다. 학습 시점은 뒤로 갈수록 늘어난다(마지막 약 75개)"
+    control_report_only: "λ = 0 고정 판(구조 효과만)을 S4 34개 시점에서 같이 돌려 보고"
+    primary_column: standalone       # 이미 작년 같은 주와 섞인 구조라서
+
+  dl_graph:                          # 후보 2
+    idea: 인접 동 그래프 위에서 이웃의 최근 흐름을 섞는다
+    graph: "data/external/geo/emd_20251231.parquet 경계를 패널 426개 단위로 합친 뒤(합쳐진 동은 합집합), 한강(han_river_5179.parquet)을 뺀 육지끼리 경계를 1m 이상 공유하면 인접. 다리는 따로 잇지 않는다. 이웃 없는 동은 자기 자신만"
+    graph_check_before_runs: "동별 이웃 수 분포, 이웃 없는 동 목록을 결과 보기 전에 reports에 남긴다"
+    encoder: "heat_dl GRU (c) 그대로(hidden 64, emb 8, dropout 0.2)"
+    graph_layers: "평균 집계 GraphSAGE 2층(hidden 64, 자기 자신 포함, 잔차 연결)"
+    head: heat_dl과 같은 1:1 기본값 위 13주 로그 잔차
+    loss: WAPE (heat_dl과 같다. 그래프 효과만 보려고 손실은 바꾸지 않는다)
+    tuning: 없음 (위 값 고정, 에폭만 조기 종료)
+    controls:
+      - "GRU (c): 그래프 없는 같은 인코더. heat_dl/runs/s4_masked/forecasts의 경호 결과를 쓰고, 같은 결과가 run_model에서 나오는지 먼저 2개 시점으로 확인"
+      - "위약 그래프: 동별 이웃 수를 유지한 채 무작위로 다시 이은 그래프(seed 42, 모든 시점 같은 그래프). S4 34개 시점에서 같이 돌려 보고"
+    reading: "실제 그래프가 위약 그래프보다 평균 P@10이 높지 않으면 '이웃 정보의 효과는 보이지 않음'으로 쓴다"
+    primary_column: standalone
+
+  zero_shot:                         # 후보 3 (참고 비교, 학습·튜닝 없음)
+    models:
+      zs_chronos: Chronos-Bolt Base
+      zs_timesfm: TimesFM 2.x 공개 체크포인트 (설치 시점의 최신)
+    record: "첫 실행 전에 체크포인트 id·버전과 모델 카드의 학습 자료 목록을 experiments/log.csv에 남긴다"
+    input: "동마다 보정 이력 전체(2023-01-08 ~ 시점, 로그 변환 없이 원래 단위), 외생 변수 없음. 중앙값 예측 13주"
+    leakage_note: "사전학습 자료에 서울 생활이동이 들어 있을 가능성은 낮지만 확인할 수 없다. 그래서 판정 대상이 아니라 참고 비교로만 쓴다"
+    primary_column: blend_aligned_level   # 명절 정보가 없어서 명절 맞춘 작년 같은 주와 1:1로 섞은 쪽을 주 결과로
+
+runs:                                # 순서대로. 앞 단계가 끝나기 전에는 결과를 열어 보지 않는다
+  1_S4_emerging: "masked13 34개 시점, S4. 후보 4개(dl_xrank, dl_graph, zs_chronos, zs_timesfm) + 통제(λ=0, 위약 그래프)"
+  2_other_corrections: "masked13, none·legacy·daily_jan_did. 판정 대상 후보만 (조건 5용)"
+  3_level: "pool40 40개 시점, S4. 판정 대상 후보만"
+  compute_cap: "후보 하나가 S4 34개 시점 × seed 3개에 20시간을 넘으면 seed를 1개로 줄이고 그 사실을 보고한다 (구조·입력은 그대로)"
+
+scoring:                             # config/selection_rule.yaml(origin/jaehyun-search) 그대로, heat_ml.common.score_rule --model NAME
+  method: masked (재민 truth(), 정답 원자료)
+  emerging: {horizon: 13, origins: masked13 34개, dongs: 규모 하한 318에서 집계 이동 동 제외, metric: P@10, secondary: spearman}
+  level: {horizon: 13, origins: pool40 40개, baseline: baseline_v2, metric: masked WAPE}
+  supplementary: ROC·PR-AUC (heat_ml.common.plot_roc_pr 방식)
+
+decision:
+  judged: [dl_xrank, dl_graph]       # 각 후보의 primary_column 하나만 판정한다. zero_shot은 참고 비교
+  emerging_vs_champion:              # champion = 준혁 ridge v2_final (blend_aligned_level). 대체하려면 모두 만족
+    - 34개 시점이 모두 있음
+    - 평균 P@10 > champion
+    - 블록 부트스트랩(블록 13, 순환, 10,000번, seed 0) 0 초과 비율 ≥ 0.90
+    - 13주 묶음 승 ≥ 패
+    - 순위 상관이 champion보다 0.01 넘게 낮지 않음
+    - "조건 5 (search_plan.yaml과 같은 개정안): 보정 4가지 중 3가지 이상에서 부트스트랩 0 초과 비율 ≥ 0.80"
+  level_vs_baseline_v2: selection_rule.yaml level 조건 그대로 (떠오름과 따로 판정)
+  report_also:
+    - blend 대비 결과 (selection_rule.yaml 원래 기준과 원래 조건 5)
+    - 설정 선택과 겹치지 않는 11개 시점(목표가 2024-10-27 전에 끝남)만의 결과
+    - "판정 후보가 2개라서 둘 중 하나가 우연히 통과할 수 있다. 통과한 후보의 부트스트랩 비율이 0.95 미만이면 그 점을 같이 쓴다"
+  tie: 판정을 통과하지 못하면 champion을 유지한다 (단순한 쪽이 이긴다)
+
+outputs:
+  forecasts: heat_ml/common/runs/models/<후보>/<보정>/
+  graph: reports/dl_v2/graph_neighbors.csv (실행 전)
+  report: reports/dl_v2/REPORT_<날짜>.md
+  log: experiments/log.csv 실행마다 한 줄
