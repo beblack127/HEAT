@@ -1,0 +1,19 @@
+# 챔피언 + 추가 피처 실험 (재현, 2026-12-03). 실행 전에 커밋한다.
+# 근거: reports/search_v2/LEADING_SIGNALS_2026-12-03.md (사후 점검에서 찾은 두 신호). 이 실험 자체는 그 점검 뒤에 정한 것이라
+#       보고서에 '점검 후 추가 실험'으로 표시한다.
+champion: "heat_ml/common/runs/<보정> 준혁 ridge v2_final (base_lag0_aligned+holiday+festival_sens+semester+semester_amp), blend_aligned_level"
+variants:
+  R:  # 반년 전 방문 변화의 반대(평균 회귀)
+    columns: [rev_yoy26, rev_yoy39]
+    definition: "−(보정 방문 13주 합 서울 비중의 1년 전 대비 로그 변화), 끝 주 = o−26, o−39. 방문은 o까지(팀 공통 가정)"
+    note: "방문 자료가 2023-01부터라 o−26은 2024-08 이후 시점, o−39는 2025-03 이후 시점에서만 값이 있다. 없으면 NaN(모델의 중앙값 + 결측 표시)"
+  O:  # 음식점 개업 증가
+    columns: [open_yoy]
+    definition: "13주 개업 수(+1) 서울 비중의 1년 전 대비 로그 변화, 끝 주 = o−5 (신고 지연 규칙)"
+    source: "data/processed/search_v2/opens_weekly.csv.gz (음식점_정리본, include==1, 인허가일)"
+  placebo: "O가 S4에서 조건 1~4를 통과하면: open_yoy를 318개 동 사이 무작위 배정(seed 42)으로 같은 실행"
+order:
+  1: "R, O를 S4 masked13 34개 시점에서 실행"
+  2: "조건 1~4 통과한 것만 none, legacy, daily_jan_did 실행 → 조건 5"
+decision: "config/selection_rule.yaml 조건 1~4 + 조건 5 개정안 (score_search.py와 같음). 동시에 두 개를 고르지 않는다: 둘 다 통과하면 R+O를 한 번 더 돌려 같은 규칙으로 본다"
+seed: 42

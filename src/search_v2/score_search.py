@@ -115,7 +115,11 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--level", action="store_true")
+    ap.add_argument("--cols", default=None, help="검색 대신 추가한 열(쉼표). 예: rev_yoy26,rev_yoy39")
     a = ap.parse_args()
+    global CAND_COL
+    if a.cols:
+        CAND_COL = f"{COND}{''.join('+' + c for c in a.cols.split(','))}|blend_aligned_level"
     a.out.mkdir(parents=True, exist_ok=True)
     panel = S4Panel()
     M = Masked(panel)
