@@ -78,6 +78,10 @@ q = {s: np.quantile((allR[allS == s] / sj).ravel(), [0.1, 0.9]) for s in range(1
 w_now = fit_w(O)                               # every origin whose target ended by the origin week
 M_now = C[O - 12:O + 1].mean(0)
 LY_now = C[[ref(w) for w in fw]]
+LY_raw = W[[ref(w) for w in fw]]               # same weeks before the anomaly correction (page shows both)
+# how much the correction moves the dong's Seoul share in those weeks (Seoul-wide inflation cancels out; this is what
+# changes the emerging comparison): S4 share / raw share - 1. The page warns at |gap| >= 10%.
+LY_gap = (LY_now.sum(0) / LY_now.sum()) / (LY_raw.sum(0) / LY_raw.sum()) - 1
 F = M_now + w_now * (LY_now - M_now)
 LO = np.vstack([F[s - 1] * np.exp(sj * q[s][0]) for s in range(1, H + 1)])
 HI = np.vstack([F[s - 1] * np.exp(sj * q[s][1]) for s in range(1, H + 1)])
@@ -218,7 +222,9 @@ for j, c in enumerate(dongs):
     fc = {"y_hat": [round(float(x), 1) for x in F[:, j]], "lo80": [round(float(x), 1) for x in LO[:, j]],
           "hi80": [round(float(x), 1) for x in HI[:, j]],
           "parts": {"recent_13w_mean": round(float(M_now[j]), 1), "same_week_last_year": [round(float(x), 1) for x in LY_now[:, j]],
-                    "w_last_year": round(float(w_now[j]), 3)}}
+                    "w_last_year": round(float(w_now[j]), 3),
+                    "last_year_mean": round(float(LY_now[:, j].mean()), 1), "last_year_mean_raw": round(float(LY_raw[:, j].mean()), 1),
+                    "last_year_share_gap": round(float(LY_gap[j]), 3)}}
     full[c] = {"code": c, "name": names.get(c, ""), "size_2023": round(float(m23[j]), 1), "in_emerging_set": bool(keep[j]),
                "history": {"y": [round(float(x), 1) for x in W[:, j]], "y_corrected": [round(float(x), 1) for x in C[:, j]]},
                "forecast": fc, "emerging": em, "reliability": rel,

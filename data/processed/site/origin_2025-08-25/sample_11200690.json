@@ -296,7 +296,10 @@
      22972.9,
      21991.7
     ],
-    "w_last_year": 0.36
+    "w_last_year": 0.36,
+    "last_year_mean": 22128.7,
+    "last_year_mean_raw": 31435.9,
+    "last_year_share_gap": -0.057
    }
   },
   "emerging": {
