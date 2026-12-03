@@ -60,3 +60,13 @@ reporting:
   - "known shared limitations: S4 factors use whole anomaly windows; the data are assumed known up to the origin
      (재현: monthly files arrive 5-9 days into the next month, about a 4-week lag in practice)"
   - "a 4-week publication-lag variant is proposed to the team as a common check; not part of this judgement unless agreed"
+
+amendments_before_results:   # 2026-12-03, after a 2-origin smoke test that only checked the code runs (no scores looked at)
+  - "input_size 26 instead of 52: at the first origin (2024-03-25) there are 65 weeks of data; 52 + 13 + 26 validation
+     weeks do not fit. A 26-week input still holds last year's same weeks through the ly_log future input."
+  - "target: log1p(weekly value) with last year's same week (holiday-aligned) as an input, instead of a residual on
+     baseline_v2; baseline_v2 depends on the origin and cannot be defined for neuralforecast's sliding training windows"
+  - "TimeXer in neuralforecast takes no future inputs: the same known values 13 weeks ahead (lead13_ly_log,
+     lead13_hol_week) enter as history inputs"
+  - "compute: server CPU (16 threads per process, nice 10), GPU left to its owner's job; refit every 4 origins as planned"
+  - "dong id embedding dropped (neuralforecast TFT/TimeXer static inputs only): static inputs are size and 4 dong types"

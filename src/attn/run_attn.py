@@ -1,0 +1,87 @@
+"""Walk-forward TFT / TimeXer forecasts (config/jaemin_plan.yaml), CPU only.
+
+Origins: every Monday 2024-03-25 .. 2025-05-26 (covers the 34 masked emerging origins and the 40 level origins).
+Refit at every --refit-every-th origin on rows with ds <= that origin (validation = its last 26 weeks, anomaly weeks
+carry no loss via available_mask); later origins up to the next refit reuse that model with inputs up to their own
+origin. Target y = log1p(weekly daily mean, chosen correction); output = expm1 of the 0.1 / 0.5 / 0.9 quantiles.
+TFT gets the calendar and last year's same week as future inputs; TimeXer takes no future inputs in neuralforecast,
+so it gets the same values 13 weeks ahead as history inputs (lead13_*).
+Usage: python run_attn.py --model tft|timexer --panel panel_s4.csv.gz --static static.csv --seeds 0,1,2
+       --out out_dir [--threads 16] [--refit-every 4] [--origins 2024-03-25,2025-05-26] [--max-steps 300]
+"""
+import argparse, os, time
+import numpy as np
+import pandas as pd
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--model", required=True); ap.add_argument("--panel", required=True); ap.add_argument("--static", required=True)
+ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--out", required=True); ap.add_argument("--threads", type=int, default=16)
+ap.add_argument("--refit-every", type=int, default=4); ap.add_argument("--origins", default="2024-03-25,2025-05-26")
+ap.add_argument("--max-steps", type=int, default=300); ap.add_argument("--limit", type=int, default=0)
+a = ap.parse_args()
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
+import torch
+torch.set_num_threads(a.threads)
+import logging
+logging.getLogger("pytorch_lightning").setLevel(logging.ERROR); logging.getLogger("lightning").setLevel(logging.ERROR)
+from neuralforecast import NeuralForecast
+from neuralforecast.models import TFT, TimeXer
+from neuralforecast.losses.pytorch import MQLoss
+
+H, INPUT = 13, 26
+FUTR = ["ly_log", "ly_missing", "hol_pre", "hol_week", "hol_post", "fixed_hol", "in_term", "term_start", "woy_sin", "woy_cos"]
+HIST = ["chg4", "chg13", "chg26_39"]
+LEAD = ["lead13_ly_log", "lead13_hol_week"]
+STAT = ["size_log", "type_0", "type_1", "type_2", "type_3"]
+df = pd.read_csv(a.panel, parse_dates=["ds"], dtype={"unique_id": str})
+st = pd.read_csv(a.static, dtype={"unique_id": str})
+N = df.unique_id.nunique()
+lo, hi = map(pd.Timestamp, a.origins.split(","))
+origins = sorted(d for d in df.ds.unique() if lo <= d <= hi)
+if a.limit:
+    origins = origins[:a.limit]
+os.makedirs(a.out, exist_ok=True)
+trainer = dict(accelerator="cpu", devices=1, enable_progress_bar=False, logger=False, enable_checkpointing=False, enable_model_summary=False)
+
+
+def make(seed):
+    common = dict(h=H, input_size=INPUT, loss=MQLoss(quantiles=[0.1, 0.5, 0.9]), max_steps=a.max_steps, learning_rate=1e-3,
+                  early_stop_patience_steps=5, val_check_steps=25, scaler_type="robust", random_seed=seed, **trainer)
+    if a.model == "tft":
+        return TFT(hidden_size=32, n_head=4, dropout=0.1, futr_exog_list=FUTR, hist_exog_list=HIST, stat_exog_list=STAT,
+                   batch_size=64, windows_batch_size=256, **common)
+    return TimeXer(n_series=N, patch_len=13, hidden_size=32, n_heads=4, e_layers=1, d_ff=64, dropout=0.1,
+                   hist_exog_list=HIST + LEAD, stat_exog_list=STAT, batch_size=N, **common)
+
+
+cols = ["unique_id", "ds", "y", "available_mask"] + (FUTR + HIST if a.model == "tft" else HIST + LEAD)
+for seed in map(int, a.seeds.split(",")):
+    path = os.path.join(a.out, f"{a.model}_seed{seed}.csv")
+    done = set(pd.read_csv(path, usecols=["origin"]).origin) if os.path.exists(path) else set()
+    nf = None
+    for k, o in enumerate(origins):
+        if str(o.date()) in done:
+            continue
+        if nf is None or k % a.refit_every == 0:
+            r = origins[(k // a.refit_every) * a.refit_every]
+            t0 = time.time()
+            nf = NeuralForecast(models=[make(seed)], freq="W-MON")
+            nf.fit(df=df.loc[df.ds <= r, cols], static_df=st, val_size=26)
+            print(f"{a.model} seed {seed} fit at {r.date()} ({time.time() - t0:.0f}s)", flush=True)
+        hist = df.loc[df.ds <= o, cols]
+        kw = {}
+        if a.model == "tft":
+            fut = df.loc[(df.ds > o) & (df.ds <= o + pd.Timedelta(weeks=H)), ["unique_id", "ds"] + FUTR]
+            kw["futr_df"] = fut
+        p = nf.predict(df=hist, static_df=st, **kw).reset_index()
+        qc = [c for c in p.columns if c not in ("unique_id", "ds", "cutoff", "index")]
+        qc = sorted(qc, key=lambda c: p[c].mean())          # the three quantile columns, low to high
+        if len(qc) != 3:
+            raise ValueError(f"unexpected prediction columns {list(p.columns)}")
+        q = {"-lo-80": qc[0], "-median": qc[1], "-hi-80": qc[2]}
+        if k == 0:
+            print("  prediction columns", list(p.columns), flush=True)
+        out = pd.DataFrame({"origin": str(o.date()), "unique_id": p.unique_id, "ds": p.ds.dt.date.astype(str),
+                            "q10": np.expm1(p[q["-lo-80"]]), "q50": np.expm1(p[q["-median"]]), "q90": np.expm1(p[q["-hi-80"]])})
+        out.to_csv(path, mode="a", header=not os.path.exists(path), index=False, float_format="%.1f")
+        print(f"  origin {o.date()} done", flush=True)
