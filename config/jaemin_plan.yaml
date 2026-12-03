@@ -74,3 +74,9 @@ amendments_before_results:   # 2026-12-03, after a 2-origin smoke test that only
      training step (neuralforecast builds tokens for every dong's exogenous inputs), about 100 hours in all. Light run:
      history inputs only lead13_ly_log and lead13_hol_week, no static inputs, max_steps 100, refit every 8 origins
      (about 3 s per step). TFT keeps the planned setting."
+  - "Kaggle GPU (2026-12-03, user's choice, before any score): the server used for the CPU runs was destroyed before any
+     output was copied (TFT had finished seed 0, TimeXer light had just started; no score was looked at). Runs move to
+     a Kaggle notebook with T4 GPUs (run_attn.py --device gpu). With a GPU the TimeXer light setting is no longer
+     needed, so TimeXer returns to the planned setting (history inputs chg4, chg13, chg26_39 and the two lead13 inputs,
+     static inputs, max_steps 300, refit every 4 origins). TFT keeps the planned setting. GPU results may differ
+     slightly from CPU for the same seed."

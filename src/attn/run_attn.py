@@ -1,4 +1,4 @@
-"""Walk-forward TFT / TimeXer forecasts (config/jaemin_plan.yaml), CPU only.
+"""Walk-forward TFT / TimeXer forecasts (config/jaemin_plan.yaml), CPU or one GPU (--device gpu, e.g. Kaggle T4).
 
 Origins: every Monday 2024-03-25 .. 2025-05-26 (covers the 34 masked emerging origins and the 40 level origins).
 Refit at every --refit-every-th origin on rows with ds <= that origin (validation = its last 26 weeks, anomaly weeks
@@ -7,7 +7,7 @@ origin. Target y = log1p(weekly daily mean, chosen correction); output = expm1 o
 TFT gets the calendar and last year's same week as future inputs; TimeXer takes no future inputs in neuralforecast,
 so it gets the same values 13 weeks ahead as history inputs (lead13_*).
 Usage: python run_attn.py --model tft|timexer --panel panel_s4.csv.gz --static static.csv --seeds 0,1,2
-       --out out_dir [--threads 16] [--refit-every 4] [--origins 2024-03-25,2025-05-26] [--max-steps 300]
+       --out out_dir [--threads 16] [--refit-every 4] [--origins 2024-03-25,2025-05-26] [--max-steps 300] [--device cpu|gpu]
 """
 import argparse, os, time
 import numpy as np
@@ -19,8 +19,10 @@ ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--out", required=T
 ap.add_argument("--refit-every", type=int, default=4); ap.add_argument("--origins", default="2024-03-25,2025-05-26")
 ap.add_argument("--max-steps", type=int, default=300); ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--light", action="store_true", help="TimeXer light (CPU): only the two lead13 inputs, no static inputs")
+ap.add_argument("--device", default="cpu", choices=["cpu", "gpu"])
 a = ap.parse_args()
-os.environ["CUDA_VISIBLE_DEVICES"] = ""
+if a.device == "cpu":
+    os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import torch
 torch.set_num_threads(a.threads)
 import logging
@@ -42,7 +44,7 @@ origins = sorted(d for d in df.ds.unique() if lo <= d <= hi)
 if a.limit:
     origins = origins[:a.limit]
 os.makedirs(a.out, exist_ok=True)
-trainer = dict(accelerator="cpu", devices=1, enable_progress_bar=False, logger=False, enable_checkpointing=False, enable_model_summary=False)
+trainer = dict(accelerator=a.device, devices=1, enable_progress_bar=False, logger=False, enable_checkpointing=False, enable_model_summary=False)
 
 
 def make(seed):
