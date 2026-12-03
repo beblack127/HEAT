@@ -1,0 +1,32 @@
+{
+ "window": [
+  "2024-01-07",
+  "2024-06-30"
+ ],
+ "results": {
+  "V0": {
+   "mean_spearman": 0.1798,
+   "weeks": 26,
+   "dongs_with_search": 318
+  },
+  "V2a": {
+   "mean_spearman": 0.1831,
+   "weeks": 26,
+   "dongs_with_search": 318
+  },
+  "V2b": {
+   "mean_spearman": 0.1727,
+   "weeks": 26,
+   "dongs_with_search": 274
+  },
+  "V3": {
+   "mean_spearman": 0.1792,
+   "weeks": 26,
+   "dongs_with_search": 274
+  }
+ },
+ "best": "V2a",
+ "chosen": "V0",
+ "complete": true,
+ "rule": "highest; ties within 0.01 go to the simpler version"
+}
