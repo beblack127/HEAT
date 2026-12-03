@@ -22,3 +22,6 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
+
+# search_v2 모델 실행 결과(시점별 예측, 로컬). 요약은 reports/search_v2
+runs/
