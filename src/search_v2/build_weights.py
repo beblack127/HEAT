@@ -245,6 +245,16 @@ pll["sk_share"] = [float(_sp.get((c, k), 0.0)) if c in sk_area.index else np.nan
 pll = pll[pll.side_share >= GWON_SIDE_MIN].merge(_pl.drop(columns="geometry"), on="AREA_CD")
 pll.drop(columns="a").round(5).to_csv(f"{OUT}/08_장소_연결표.csv", index=False, encoding="utf-8-sig")
 
+# ---------------- search_v2 V4(공간 배분)용 원자료 저장 ----------------
+_g = f"{OUT}/geo"; os.makedirs(_g, exist_ok=True)
+land.to_parquet(f"{_g}/land.parquet"); skland.to_parquet(f"{_g}/skland.parquet")
+umd[["legal_full", "EMD_NM", "geometry"]].to_parquet(f"{_g}/umd.parquet")
+gw[["gwon", "geometry"]].to_parquet(f"{_g}/gwon.parquet")
+sta[["main", "in_seoul", "geometry"]].to_parquet(f"{_g}/stations.parquet")
+p[["dong_code8", "business_type", "geometry"]].to_parquet(f"{_g}/stores_20231231.parquet")
+d[["dong_code8", "dong_name", "geometry"]].to_parquet(f"{_g}/dongs.parquet")
+gpd.GeoDataFrame({"g": [0]}, geometry=[river], crs=KM).to_parquet(f"{_g}/river.parquet")
+
 # ---------------- 6. 이름 사전 + 검색어 묶음 ----------------
 SUFFIXES = ("맛집", "카페", "술집", "데이트", "가볼만한곳", "핫플")  # 방문 의도 검색어(묶음 안에서 합산)
 def kw(root, extra=()):

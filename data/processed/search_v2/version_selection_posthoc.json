@@ -1,0 +1,44 @@
+{
+ "window": [
+  "2024-01-07",
+  "2024-06-30"
+ ],
+ "results": {
+  "V0": {
+   "mean_spearman": 0.1798,
+   "weeks": 26,
+   "dongs_with_search": 318
+  },
+  "V2a": {
+   "mean_spearman": 0.1831,
+   "weeks": 26,
+   "dongs_with_search": 318
+  },
+  "V2b": {
+   "mean_spearman": 0.1727,
+   "weeks": 26,
+   "dongs_with_search": 274
+  },
+  "V3": {
+   "mean_spearman": 0.1792,
+   "weeks": 26,
+   "dongs_with_search": 274
+  },
+  "V4": {
+   "mean_spearman": 0.194,
+   "weeks": 26,
+   "dongs_with_search": 279
+  },
+  "V4m": {
+   "mean_spearman": 0.2063,
+   "weeks": 26,
+   "dongs_with_search": 315
+  },
+  "V4a": {
+   "mean_spearman": 0.1859,
+   "weeks": 26,
+   "dongs_with_search": 318
+  }
+ },
+ "note": "post-hoc sensitivity; pre-registered choice stays in version_selection.json"
+}

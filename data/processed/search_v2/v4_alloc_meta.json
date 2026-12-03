@@ -1,0 +1,24 @@
+{
+ "groups": 565,
+ "pairs": 3049,
+ "names_without_footprint": [
+  [
+   "역",
+   "철산"
+  ]
+ ],
+ "ambiguous_groups": [
+  "KG0299",
+  "KG0330",
+  "KG0335",
+  "KG0448"
+ ],
+ "pieces_dropped_ambiguity": 14,
+ "groups_fallback_land_store": 0,
+ "groups_fallback_land_sk": 7,
+ "pairs_old_links": 2301,
+ "old_links_kept_in_v4": 1923,
+ "new_pairs_w_store>=0.05_not_in_old": 81,
+ "old_links_with_w_store<0.05": 1046,
+ "station_cell_median_km2": 1.355
+}

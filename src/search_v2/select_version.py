@@ -4,8 +4,10 @@
   검색 비중 13주 평균(t−12..t)의 1년 전 대비 로그 변화  vs  S4 방문 비중의 같은 변화
 주 평균이 가장 높은 버전. 차이 < 0.01이면 단순한 쪽(V0 < V2a < V2b < V3).
 사용: python3 -m src.search_v2.select_version  (저장소 루트, heat_dl 사용)
+     python3 -m src.search_v2.select_version V4 V4m V4a  -> 사전 등록 버전 + 추가 버전 비교(사후 민감도, version_selection_posthoc.json)
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -34,7 +36,8 @@ def main():
     weeks = pd.DatetimeIndex(m.weeks)
     win = [w for w in weeks if pd.Timestamp(WIN[0]) <= w <= pd.Timestamp(WIN[1])]
     res = {}
-    for v in ORDER:
+    extra = sys.argv[1:]
+    for v in ORDER + extra:
         f = D / f"dong_share_{v}.csv.gz"
         if not f.exists():
             continue
@@ -48,6 +51,11 @@ def main():
             rs.append(spearman(a, b))
         res[v] = {"mean_spearman": round(float(np.nanmean(rs)), 4), "weeks": len(rs),
                   "dongs_with_search": int(s.reindex(columns=keep).notna().all().sum())}
+    if extra:
+        out = {"window": WIN, "results": res, "note": "post-hoc sensitivity; pre-registered choice stays in version_selection.json"}
+        json.dump(out, open(D / "version_selection_posthoc.json", "w"), ensure_ascii=False, indent=1)
+        print(json.dumps(out, ensure_ascii=False, indent=1))
+        return
     avail = [v for v in ORDER if v in res]
     best = max(avail, key=lambda v: res[v]["mean_spearman"])
     chosen = next(v for v in avail if res[best]["mean_spearman"] - res[v]["mean_spearman"] < 0.01)
