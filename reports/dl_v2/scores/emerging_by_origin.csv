@@ -1,0 +1,2721 @@
+﻿correction,transfer,origin,candidate,P@10,spearman
+S4,with_transfer,2024-03-31,ridge v2_final,0.75,0.7237964824828498
+S4,with_transfer,2024-03-31,ridge standalone,0.78125,0.7256369461513246
+S4,with_transfer,2024-03-31,dl_xrank,0.625,0.6716332193243462
+S4,with_transfer,2024-03-31,dl_xrank standalone,0.625,0.6410998822842126
+S4,with_transfer,2024-03-31,dl_graph,0.59375,0.6597840216631381
+S4,with_transfer,2024-03-31,dl_graph standalone,0.5625,0.5984509057622522
+S4,with_transfer,2024-03-31,dl_xrank_l0,0.5625,0.6598388773320889
+S4,with_transfer,2024-03-31,dl_xrank_l0 standalone,0.59375,0.5979527267279023
+S4,with_transfer,2024-03-31,dl_graph_placebo,0.59375,0.6597455853780909
+S4,with_transfer,2024-03-31,dl_graph_placebo standalone,0.5625,0.5982344684289767
+S4,with_transfer,2024-03-31,dl_gru_c,0.625,0.6596373667114531
+S4,with_transfer,2024-03-31,dl_gru_c standalone,0.59375,0.5984844908656916
+S4,with_transfer,2024-03-31,kh_gru_c,0.625,0.6596373667114531
+S4,with_transfer,2024-03-31,kh_gru_c standalone,0.59375,0.5984844908656916
+S4,with_transfer,2024-03-31,zs_chronos,0.65625,0.6679769210632521
+S4,with_transfer,2024-03-31,zs_chronos standalone,0.6875,0.6437441494283349
+S4,with_transfer,2024-03-31,zs_timesfm,0.6875,0.6680078939919796
+S4,with_transfer,2024-03-31,zs_timesfm standalone,0.71875,0.673222541052658
+S4,with_transfer,2024-03-31,blend,0.6875,0.6211458528274646
+S4,notransfer,2024-03-31,ridge v2_final,0.75,0.7245827742320943
+S4,notransfer,2024-03-31,ridge standalone,0.78125,0.726571429217218
+S4,notransfer,2024-03-31,dl_xrank,0.625,0.6720787415456734
+S4,notransfer,2024-03-31,dl_xrank standalone,0.625,0.64246100480758
+S4,notransfer,2024-03-31,dl_graph,0.59375,0.6598812306982932
+S4,notransfer,2024-03-31,dl_graph standalone,0.5625,0.5992353529288114
+S4,notransfer,2024-03-31,dl_xrank_l0,0.5625,0.6597584230595074
+S4,notransfer,2024-03-31,dl_xrank_l0 standalone,0.59375,0.5976128605967546
+S4,notransfer,2024-03-31,dl_graph_placebo,0.59375,0.6598235939843845
+S4,notransfer,2024-03-31,dl_graph_placebo standalone,0.5625,0.5990183676529199
+S4,notransfer,2024-03-31,dl_gru_c,0.625,0.659733183452763
+S4,notransfer,2024-03-31,dl_gru_c standalone,0.59375,0.5990888125254749
+S4,notransfer,2024-03-31,kh_gru_c,0.625,0.659733183452763
+S4,notransfer,2024-03-31,kh_gru_c standalone,0.59375,0.5990888125254749
+S4,notransfer,2024-03-31,zs_chronos,0.65625,0.6679375624868621
+S4,notransfer,2024-03-31,zs_chronos standalone,0.6875,0.6438213065979345
+S4,notransfer,2024-03-31,zs_timesfm,0.6875,0.6685173200208847
+S4,notransfer,2024-03-31,zs_timesfm standalone,0.71875,0.6738327058591297
+S4,notransfer,2024-03-31,blend,0.6875,0.621038229339875
+S4,with_transfer,2024-04-07,ridge v2_final,0.5625,0.7356154535509625
+S4,with_transfer,2024-04-07,ridge standalone,0.375,0.644334127745419
+S4,with_transfer,2024-04-07,dl_xrank,0.6875,0.7369234067460159
+S4,with_transfer,2024-04-07,dl_xrank standalone,0.625,0.6972881335060107
+S4,with_transfer,2024-04-07,dl_graph,0.65625,0.7217254011040917
+S4,with_transfer,2024-04-07,dl_graph standalone,0.71875,0.6782121679202929
+S4,with_transfer,2024-04-07,dl_xrank_l0,0.65625,0.7220407279086052
+S4,with_transfer,2024-04-07,dl_xrank_l0 standalone,0.6875,0.6807123922874423
+S4,with_transfer,2024-04-07,dl_graph_placebo,0.65625,0.7216242726259579
+S4,with_transfer,2024-04-07,dl_graph_placebo standalone,0.75,0.6783453888306022
+S4,with_transfer,2024-04-07,dl_gru_c,0.65625,0.7285107115022822
+S4,with_transfer,2024-04-07,dl_gru_c standalone,0.75,0.7020646815507138
+S4,with_transfer,2024-04-07,kh_gru_c,0.65625,0.7285107115022822
+S4,with_transfer,2024-04-07,kh_gru_c standalone,0.75,0.7021348371001204
+S4,with_transfer,2024-04-07,zs_chronos,0.75,0.7260291455259326
+S4,with_transfer,2024-04-07,zs_chronos standalone,0.78125,0.6875290487821762
+S4,with_transfer,2024-04-07,zs_timesfm,0.75,0.7319550504438925
+S4,with_transfer,2024-04-07,zs_timesfm standalone,0.84375,0.749861134926474
+S4,with_transfer,2024-04-07,blend,0.75,0.7483382370694087
+S4,notransfer,2024-04-07,ridge v2_final,0.5625,0.7362958353142028
+S4,notransfer,2024-04-07,ridge standalone,0.375,0.6452923612895253
+S4,notransfer,2024-04-07,dl_xrank,0.6875,0.7369765512752027
+S4,notransfer,2024-04-07,dl_xrank standalone,0.625,0.6979158112197963
+S4,notransfer,2024-04-07,dl_graph,0.65625,0.7217254247223078
+S4,notransfer,2024-04-07,dl_graph standalone,0.71875,0.6786086421920333
+S4,notransfer,2024-04-07,dl_xrank_l0,0.65625,0.7219981631593657
+S4,notransfer,2024-04-07,dl_xrank_l0 standalone,0.6875,0.6806737694184869
+S4,notransfer,2024-04-07,dl_graph_placebo,0.65625,0.7216225827425882
+S4,notransfer,2024-04-07,dl_graph_placebo standalone,0.75,0.6787423744367235
+S4,notransfer,2024-04-07,dl_gru_c,0.65625,0.7286678234191907
+S4,notransfer,2024-04-07,dl_gru_c standalone,0.75,0.7031667795542609
+S4,notransfer,2024-04-07,kh_gru_c,0.65625,0.7286678234191907
+S4,notransfer,2024-04-07,kh_gru_c standalone,0.75,0.703237224426816
+S4,notransfer,2024-04-07,zs_chronos,0.75,0.7261193765591106
+S4,notransfer,2024-04-07,zs_chronos standalone,0.78125,0.6881642819633249
+S4,notransfer,2024-04-07,zs_timesfm,0.75,0.7321960944157181
+S4,notransfer,2024-04-07,zs_timesfm standalone,0.84375,0.7505230625964849
+S4,notransfer,2024-04-07,blend,0.75,0.7483385181261814
+S4,with_transfer,2024-04-14,ridge v2_final,0.71875,0.7911618561292535
+S4,with_transfer,2024-04-14,ridge standalone,0.6875,0.7598250887812881
+S4,with_transfer,2024-04-14,dl_xrank,0.65625,0.7634489214423906
+S4,with_transfer,2024-04-14,dl_xrank standalone,0.6875,0.7361703540933431
+S4,with_transfer,2024-04-14,dl_graph,0.6875,0.7562486484328165
+S4,with_transfer,2024-04-14,dl_graph standalone,0.75,0.7280468639070038
+S4,with_transfer,2024-04-14,dl_xrank_l0,0.6875,0.7562344680558089
+S4,with_transfer,2024-04-14,dl_xrank_l0 standalone,0.71875,0.7336186325675867
+S4,with_transfer,2024-04-14,dl_graph_placebo,0.6875,0.756227377867305
+S4,with_transfer,2024-04-14,dl_graph_placebo standalone,0.75,0.7279326745553101
+S4,with_transfer,2024-04-14,dl_gru_c,0.6875,0.7597474698755616
+S4,with_transfer,2024-04-14,dl_gru_c standalone,0.75,0.7406140364461812
+S4,with_transfer,2024-04-14,kh_gru_c,0.6875,0.7597474698755616
+S4,with_transfer,2024-04-14,kh_gru_c standalone,0.75,0.7406140364461812
+S4,with_transfer,2024-04-14,zs_chronos,0.71875,0.7611692392544929
+S4,with_transfer,2024-04-14,zs_chronos standalone,0.78125,0.7204368526354697
+S4,with_transfer,2024-04-14,zs_timesfm,0.75,0.7676854956573529
+S4,with_transfer,2024-04-14,zs_timesfm standalone,0.8125,0.7969862594012636
+S4,with_transfer,2024-04-14,blend,0.6875,0.7656465067107702
+S4,notransfer,2024-04-14,ridge v2_final,0.71875,0.7910480765536106
+S4,notransfer,2024-04-14,ridge standalone,0.6875,0.7595622322058887
+S4,notransfer,2024-04-14,dl_xrank,0.65625,0.7634363234858683
+S4,notransfer,2024-04-14,dl_xrank standalone,0.6875,0.736214842546292
+S4,notransfer,2024-04-14,dl_graph,0.6875,0.7561725906911808
+S4,notransfer,2024-04-14,dl_graph standalone,0.75,0.7281110452286217
+S4,notransfer,2024-04-14,dl_xrank_l0,0.6875,0.7561115635823363
+S4,notransfer,2024-04-14,dl_xrank_l0 standalone,0.71875,0.7335714646280096
+S4,notransfer,2024-04-14,dl_graph_placebo,0.6875,0.7561518716110176
+S4,notransfer,2024-04-14,dl_graph_placebo standalone,0.75,0.7279965252219012
+S4,notransfer,2024-04-14,dl_gru_c,0.6875,0.7595916156286658
+S4,notransfer,2024-04-14,dl_gru_c standalone,0.75,0.7407918757096282
+S4,notransfer,2024-04-14,kh_gru_c,0.6875,0.7595916156286658
+S4,notransfer,2024-04-14,kh_gru_c standalone,0.75,0.7407918757096282
+S4,notransfer,2024-04-14,zs_chronos,0.71875,0.7611534575624265
+S4,notransfer,2024-04-14,zs_chronos standalone,0.78125,0.7205418001791635
+S4,notransfer,2024-04-14,zs_timesfm,0.75,0.7675443520164184
+S4,notransfer,2024-04-14,zs_timesfm standalone,0.8125,0.797107842435539
+S4,notransfer,2024-04-14,blend,0.6875,0.7653809033368265
+S4,with_transfer,2024-04-21,ridge v2_final,0.65625,0.7900908644973551
+S4,with_transfer,2024-04-21,ridge standalone,0.75,0.7632425596401469
+S4,with_transfer,2024-04-21,dl_xrank,0.65625,0.7554452181249848
+S4,with_transfer,2024-04-21,dl_xrank standalone,0.75,0.7683426441813156
+S4,with_transfer,2024-04-21,dl_graph,0.65625,0.7566475648281124
+S4,with_transfer,2024-04-21,dl_graph standalone,0.75,0.7674634608068374
+S4,with_transfer,2024-04-21,dl_xrank_l0,0.65625,0.7554452181249848
+S4,with_transfer,2024-04-21,dl_xrank_l0 standalone,0.75,0.7683426441813156
+S4,with_transfer,2024-04-21,dl_graph_placebo,0.65625,0.7566960766441915
+S4,with_transfer,2024-04-21,dl_graph_placebo standalone,0.75,0.7668798263426252
+S4,with_transfer,2024-04-21,dl_gru_c,0.65625,0.7573920346210175
+S4,with_transfer,2024-04-21,dl_gru_c standalone,0.78125,0.7707715934956104
+S4,with_transfer,2024-04-21,kh_gru_c,0.65625,0.7573920346210175
+S4,with_transfer,2024-04-21,kh_gru_c standalone,0.78125,0.7707715934956104
+S4,with_transfer,2024-04-21,zs_chronos,0.6875,0.7515773337122231
+S4,with_transfer,2024-04-21,zs_chronos standalone,0.75,0.7158073327102676
+S4,with_transfer,2024-04-21,zs_timesfm,0.65625,0.7729874639869736
+S4,with_transfer,2024-04-21,zs_timesfm standalone,0.78125,0.8050828815048515
+S4,with_transfer,2024-04-21,blend,0.6875,0.7874671215831123
+S4,notransfer,2024-04-21,ridge v2_final,0.65625,0.7915886561905973
+S4,notransfer,2024-04-21,ridge standalone,0.75,0.764242484059493
+S4,notransfer,2024-04-21,dl_xrank,0.65625,0.7566039242691249
+S4,notransfer,2024-04-21,dl_xrank standalone,0.75,0.7686759905038805
+S4,notransfer,2024-04-21,dl_graph,0.65625,0.7577284052561668
+S4,notransfer,2024-04-21,dl_graph standalone,0.75,0.7678295219015745
+S4,notransfer,2024-04-21,dl_xrank_l0,0.65625,0.7566039242691249
+S4,notransfer,2024-04-21,dl_xrank_l0 standalone,0.75,0.7686759905038805
+S4,notransfer,2024-04-21,dl_graph_placebo,0.65625,0.7577773776274618
+S4,notransfer,2024-04-21,dl_graph_placebo standalone,0.75,0.7672422301565834
+S4,notransfer,2024-04-21,dl_gru_c,0.65625,0.7583838816104223
+S4,notransfer,2024-04-21,dl_gru_c standalone,0.78125,0.7709147812931568
+S4,notransfer,2024-04-21,kh_gru_c,0.65625,0.7583838816104223
+S4,notransfer,2024-04-21,kh_gru_c standalone,0.78125,0.7709147812931568
+S4,notransfer,2024-04-21,zs_chronos,0.6875,0.7529095239207431
+S4,notransfer,2024-04-21,zs_chronos standalone,0.75,0.7169332898358219
+S4,notransfer,2024-04-21,zs_timesfm,0.65625,0.7741405537193008
+S4,notransfer,2024-04-21,zs_timesfm standalone,0.78125,0.8057428016264855
+S4,notransfer,2024-04-21,blend,0.6875,0.7897235622653563
+S4,with_transfer,2024-04-28,ridge v2_final,0.6875,0.8082783175131948
+S4,with_transfer,2024-04-28,ridge standalone,0.75,0.7995088738373725
+S4,with_transfer,2024-04-28,dl_xrank,0.65625,0.765958848172756
+S4,with_transfer,2024-04-28,dl_xrank standalone,0.75,0.7969392402564486
+S4,with_transfer,2024-04-28,dl_graph,0.65625,0.7676168327792103
+S4,with_transfer,2024-04-28,dl_graph standalone,0.75,0.7953051383902175
+S4,with_transfer,2024-04-28,dl_xrank_l0,0.65625,0.765958848172756
+S4,with_transfer,2024-04-28,dl_xrank_l0 standalone,0.75,0.7969392402564486
+S4,with_transfer,2024-04-28,dl_graph_placebo,0.65625,0.7677112442366565
+S4,with_transfer,2024-04-28,dl_graph_placebo standalone,0.75,0.7954178350706473
+S4,with_transfer,2024-04-28,dl_gru_c,0.65625,0.7695931295327064
+S4,with_transfer,2024-04-28,dl_gru_c standalone,0.75,0.8013441131564232
+S4,with_transfer,2024-04-28,kh_gru_c,0.65625,0.7695931295327064
+S4,with_transfer,2024-04-28,kh_gru_c standalone,0.75,0.8013441131564232
+S4,with_transfer,2024-04-28,zs_chronos,0.65625,0.7680560512986333
+S4,with_transfer,2024-04-28,zs_chronos standalone,0.75,0.764866959143162
+S4,with_transfer,2024-04-28,zs_timesfm,0.625,0.789607612175645
+S4,with_transfer,2024-04-28,zs_timesfm standalone,0.75,0.836761843740082
+S4,with_transfer,2024-04-28,blend,0.53125,0.7446073052451162
+S4,notransfer,2024-04-28,ridge v2_final,0.6875,0.8092993259141446
+S4,notransfer,2024-04-28,ridge standalone,0.75,0.7995025913918624
+S4,notransfer,2024-04-28,dl_xrank,0.65625,0.7675970914931977
+S4,notransfer,2024-04-28,dl_xrank standalone,0.75,0.7973014716574284
+S4,notransfer,2024-04-28,dl_graph,0.65625,0.769226364615126
+S4,notransfer,2024-04-28,dl_graph standalone,0.75,0.7953941861507638
+S4,notransfer,2024-04-28,dl_xrank_l0,0.65625,0.7675970914931977
+S4,notransfer,2024-04-28,dl_xrank_l0 standalone,0.75,0.7973014716574284
+S4,notransfer,2024-04-28,dl_graph_placebo,0.65625,0.7693212956733285
+S4,notransfer,2024-04-28,dl_graph_placebo standalone,0.75,0.7955211376055824
+S4,notransfer,2024-04-28,dl_gru_c,0.65625,0.7710884448559796
+S4,notransfer,2024-04-28,dl_gru_c standalone,0.75,0.8014272055837544
+S4,notransfer,2024-04-28,kh_gru_c,0.65625,0.7710884448559796
+S4,notransfer,2024-04-28,kh_gru_c standalone,0.75,0.8014272055837544
+S4,notransfer,2024-04-28,zs_chronos,0.65625,0.7695473220023822
+S4,notransfer,2024-04-28,zs_chronos standalone,0.75,0.765329670702241
+S4,notransfer,2024-04-28,zs_timesfm,0.625,0.7912277674852083
+S4,notransfer,2024-04-28,zs_timesfm standalone,0.75,0.8370429276738349
+S4,notransfer,2024-04-28,blend,0.53125,0.7461502065503935
+S4,with_transfer,2024-05-05,ridge v2_final,0.6875,0.8131597257141919
+S4,with_transfer,2024-05-05,ridge standalone,0.65625,0.820615991845537
+S4,with_transfer,2024-05-05,dl_xrank,0.6875,0.78145949291345
+S4,with_transfer,2024-05-05,dl_xrank standalone,0.75,0.7963414254152287
+S4,with_transfer,2024-05-05,dl_graph,0.6875,0.7815505458605522
+S4,with_transfer,2024-05-05,dl_graph standalone,0.71875,0.791722354188874
+S4,with_transfer,2024-05-05,dl_xrank_l0,0.6875,0.78145949291345
+S4,with_transfer,2024-05-05,dl_xrank_l0 standalone,0.75,0.7963414254152287
+S4,with_transfer,2024-05-05,dl_graph_placebo,0.6875,0.7817177250421168
+S4,with_transfer,2024-05-05,dl_graph_placebo standalone,0.71875,0.7916966056095707
+S4,with_transfer,2024-05-05,dl_gru_c,0.6875,0.7826558689315218
+S4,with_transfer,2024-05-05,dl_gru_c standalone,0.75,0.7948256177466674
+S4,with_transfer,2024-05-05,kh_gru_c,0.6875,0.7826558689315218
+S4,with_transfer,2024-05-05,kh_gru_c standalone,0.75,0.7948256177466674
+S4,with_transfer,2024-05-05,zs_chronos,0.6875,0.7849045781906923
+S4,with_transfer,2024-05-05,zs_chronos standalone,0.65625,0.7973139007437049
+S4,with_transfer,2024-05-05,zs_timesfm,0.65625,0.8021841139102222
+S4,with_transfer,2024-05-05,zs_timesfm standalone,0.71875,0.8558288532982159
+S4,with_transfer,2024-05-05,blend,0.59375,0.8014926339471883
+S4,notransfer,2024-05-05,ridge v2_final,0.6875,0.8161761769756019
+S4,notransfer,2024-05-05,ridge standalone,0.65625,0.8247203489243782
+S4,notransfer,2024-05-05,dl_xrank,0.6875,0.7832821885978757
+S4,notransfer,2024-05-05,dl_xrank standalone,0.75,0.7974585599561206
+S4,notransfer,2024-05-05,dl_graph,0.6875,0.7834174276847595
+S4,notransfer,2024-05-05,dl_graph standalone,0.71875,0.7927703971809995
+S4,notransfer,2024-05-05,dl_xrank_l0,0.6875,0.7832821885978757
+S4,notransfer,2024-05-05,dl_xrank_l0 standalone,0.75,0.7974585599561206
+S4,notransfer,2024-05-05,dl_graph_placebo,0.6875,0.783585440589356
+S4,notransfer,2024-05-05,dl_graph_placebo standalone,0.71875,0.7927022125717349
+S4,notransfer,2024-05-05,dl_gru_c,0.6875,0.784506874590798
+S4,notransfer,2024-05-05,dl_gru_c standalone,0.75,0.7954537064174148
+S4,notransfer,2024-05-05,kh_gru_c,0.6875,0.784506874590798
+S4,notransfer,2024-05-05,kh_gru_c standalone,0.75,0.7954537064174148
+S4,notransfer,2024-05-05,zs_chronos,0.6875,0.7876584350389028
+S4,notransfer,2024-05-05,zs_chronos standalone,0.65625,0.800479778554471
+S4,notransfer,2024-05-05,zs_timesfm,0.65625,0.804241986801569
+S4,notransfer,2024-05-05,zs_timesfm standalone,0.71875,0.8576983437544027
+S4,notransfer,2024-05-05,blend,0.59375,0.8034456207022035
+S4,with_transfer,2024-05-12,ridge v2_final,0.71875,0.8453450766757241
+S4,with_transfer,2024-05-12,ridge standalone,0.6875,0.8362326917770048
+S4,with_transfer,2024-05-12,dl_xrank,0.71875,0.8088787445291267
+S4,with_transfer,2024-05-12,dl_xrank standalone,0.6875,0.8193009484619797
+S4,with_transfer,2024-05-12,dl_graph,0.71875,0.8081999522718364
+S4,with_transfer,2024-05-12,dl_graph standalone,0.71875,0.8143766259621433
+S4,with_transfer,2024-05-12,dl_xrank_l0,0.71875,0.8088787445291267
+S4,with_transfer,2024-05-12,dl_xrank_l0 standalone,0.6875,0.8193009484619797
+S4,with_transfer,2024-05-12,dl_graph_placebo,0.71875,0.8082913783867545
+S4,with_transfer,2024-05-12,dl_graph_placebo standalone,0.71875,0.8142717658058494
+S4,with_transfer,2024-05-12,dl_gru_c,0.71875,0.8132168203900388
+S4,with_transfer,2024-05-12,dl_gru_c standalone,0.71875,0.8254242591545996
+S4,with_transfer,2024-05-12,kh_gru_c,0.71875,0.8131716670843037
+S4,with_transfer,2024-05-12,kh_gru_c standalone,0.71875,0.8254272444971275
+S4,with_transfer,2024-05-12,zs_chronos,0.6875,0.8072864374582869
+S4,with_transfer,2024-05-12,zs_chronos standalone,0.625,0.7837123070185964
+S4,with_transfer,2024-05-12,zs_timesfm,0.6875,0.8346702381314443
+S4,with_transfer,2024-05-12,zs_timesfm standalone,0.75,0.8574237725437674
+S4,with_transfer,2024-05-12,blend,0.6875,0.8680866697179356
+S4,notransfer,2024-05-12,ridge v2_final,0.71875,0.8485552020336341
+S4,notransfer,2024-05-12,ridge standalone,0.6875,0.8383252503806659
+S4,notransfer,2024-05-12,dl_xrank,0.71875,0.8116477394730119
+S4,notransfer,2024-05-12,dl_xrank standalone,0.6875,0.820698587109417
+S4,notransfer,2024-05-12,dl_graph,0.71875,0.810840448767742
+S4,notransfer,2024-05-12,dl_graph standalone,0.71875,0.8153157700830043
+S4,notransfer,2024-05-12,dl_xrank_l0,0.71875,0.8116477394730119
+S4,notransfer,2024-05-12,dl_xrank_l0 standalone,0.6875,0.820698587109417
+S4,notransfer,2024-05-12,dl_graph_placebo,0.71875,0.8109323661415572
+S4,notransfer,2024-05-12,dl_graph_placebo standalone,0.71875,0.8152117979716397
+S4,notransfer,2024-05-12,dl_gru_c,0.71875,0.8157128230010419
+S4,notransfer,2024-05-12,dl_gru_c standalone,0.71875,0.8262177733543588
+S4,notransfer,2024-05-12,kh_gru_c,0.71875,0.8156664876035858
+S4,notransfer,2024-05-12,kh_gru_c standalone,0.71875,0.8262207870387461
+S4,notransfer,2024-05-12,zs_chronos,0.6875,0.8109835987761427
+S4,notransfer,2024-05-12,zs_chronos standalone,0.625,0.7875469287165696
+S4,notransfer,2024-05-12,zs_timesfm,0.6875,0.8381760730034906
+S4,notransfer,2024-05-12,zs_timesfm standalone,0.75,0.8605274399730575
+S4,notransfer,2024-05-12,blend,0.6875,0.872950600438943
+S4,with_transfer,2024-05-19,ridge v2_final,0.75,0.851970298080854
+S4,with_transfer,2024-05-19,ridge standalone,0.65625,0.8102367022115231
+S4,with_transfer,2024-05-19,dl_xrank,0.6875,0.8182258519841054
+S4,with_transfer,2024-05-19,dl_xrank standalone,0.6875,0.8005444145267515
+S4,with_transfer,2024-05-19,dl_graph,0.71875,0.8176459491980531
+S4,with_transfer,2024-05-19,dl_graph standalone,0.6875,0.7962869429140937
+S4,with_transfer,2024-05-19,dl_xrank_l0,0.6875,0.8182258519841054
+S4,with_transfer,2024-05-19,dl_xrank_l0 standalone,0.6875,0.8005444145267515
+S4,with_transfer,2024-05-19,dl_graph_placebo,0.71875,0.8176216932900137
+S4,with_transfer,2024-05-19,dl_graph_placebo standalone,0.6875,0.7963033622979974
+S4,with_transfer,2024-05-19,dl_gru_c,0.71875,0.8197185232480753
+S4,with_transfer,2024-05-19,dl_gru_c standalone,0.6875,0.7972784498011856
+S4,with_transfer,2024-05-19,kh_gru_c,0.71875,0.8197185232480753
+S4,with_transfer,2024-05-19,kh_gru_c standalone,0.6875,0.7972784498011856
+S4,with_transfer,2024-05-19,zs_chronos,0.6875,0.8117618390754843
+S4,with_transfer,2024-05-19,zs_chronos standalone,0.6875,0.7748040449152247
+S4,with_transfer,2024-05-19,zs_timesfm,0.71875,0.8253973910718481
+S4,with_transfer,2024-05-19,zs_timesfm standalone,0.75,0.8221665041209856
+S4,with_transfer,2024-05-19,blend,0.6875,0.8330059096721181
+S4,notransfer,2024-05-19,ridge v2_final,0.75,0.8558735578578428
+S4,notransfer,2024-05-19,ridge standalone,0.65625,0.8132973549645552
+S4,notransfer,2024-05-19,dl_xrank,0.6875,0.8216509113758296
+S4,notransfer,2024-05-19,dl_xrank standalone,0.6875,0.8020404903565865
+S4,notransfer,2024-05-19,dl_graph,0.71875,0.8210854688426471
+S4,notransfer,2024-05-19,dl_graph standalone,0.6875,0.7974939707476724
+S4,notransfer,2024-05-19,dl_xrank_l0,0.6875,0.8216509113758296
+S4,notransfer,2024-05-19,dl_xrank_l0 standalone,0.6875,0.8020404903565865
+S4,notransfer,2024-05-19,dl_graph_placebo,0.71875,0.8210673867363228
+S4,notransfer,2024-05-19,dl_graph_placebo standalone,0.6875,0.7975097925907061
+S4,notransfer,2024-05-19,dl_gru_c,0.71875,0.8230006652708285
+S4,notransfer,2024-05-19,dl_gru_c standalone,0.6875,0.7983219805331055
+S4,notransfer,2024-05-19,kh_gru_c,0.71875,0.8230006652708285
+S4,notransfer,2024-05-19,kh_gru_c standalone,0.6875,0.7983219805331055
+S4,notransfer,2024-05-19,zs_chronos,0.6875,0.816473024887759
+S4,notransfer,2024-05-19,zs_chronos standalone,0.6875,0.7792227557280722
+S4,notransfer,2024-05-19,zs_timesfm,0.71875,0.8292107386615774
+S4,notransfer,2024-05-19,zs_timesfm standalone,0.75,0.8257208921409891
+S4,notransfer,2024-05-19,blend,0.6875,0.837085872676355
+S4,with_transfer,2024-05-26,ridge v2_final,0.6875,0.8691617661958098
+S4,with_transfer,2024-05-26,ridge standalone,0.5625,0.7928478283219075
+S4,with_transfer,2024-05-26,dl_xrank,0.6875,0.8425646032787645
+S4,with_transfer,2024-05-26,dl_xrank standalone,0.65625,0.8222150159370646
+S4,with_transfer,2024-05-26,dl_graph,0.71875,0.8449853429011075
+S4,with_transfer,2024-05-26,dl_graph standalone,0.59375,0.822290022668079
+S4,with_transfer,2024-05-26,dl_xrank_l0,0.6875,0.8425646032787645
+S4,with_transfer,2024-05-26,dl_xrank_l0 standalone,0.65625,0.8222150159370646
+S4,with_transfer,2024-05-26,dl_graph_placebo,0.75,0.8473187612545082
+S4,with_transfer,2024-05-26,dl_graph_placebo standalone,0.59375,0.823329295035618
+S4,with_transfer,2024-05-26,dl_gru_c,0.6875,0.8467657265512073
+S4,with_transfer,2024-05-26,dl_gru_c standalone,0.65625,0.8336649240351607
+S4,with_transfer,2024-05-26,kh_gru_c,0.71875,0.8474878062751527
+S4,with_transfer,2024-05-26,kh_gru_c standalone,0.625,0.8407345883091375
+S4,with_transfer,2024-05-26,zs_chronos,0.71875,0.8557986267051205
+S4,with_transfer,2024-05-26,zs_chronos standalone,0.65625,0.8332189884950497
+S4,with_transfer,2024-05-26,zs_timesfm,0.6875,0.8553650057029373
+S4,with_transfer,2024-05-26,zs_timesfm standalone,0.6875,0.8649916158520944
+S4,with_transfer,2024-05-26,blend,0.71875,0.8333171316306558
+S4,notransfer,2024-05-26,ridge v2_final,0.6875,0.8719986528830788
+S4,notransfer,2024-05-26,ridge standalone,0.5625,0.7933211480027936
+S4,notransfer,2024-05-26,dl_xrank,0.6875,0.8461499051819548
+S4,notransfer,2024-05-26,dl_xrank standalone,0.65625,0.8244984664113573
+S4,notransfer,2024-05-26,dl_graph,0.71875,0.8474359949942702
+S4,notransfer,2024-05-26,dl_graph standalone,0.59375,0.8227573102565473
+S4,notransfer,2024-05-26,dl_xrank_l0,0.6875,0.8461499051819548
+S4,notransfer,2024-05-26,dl_xrank_l0 standalone,0.65625,0.8244984664113573
+S4,notransfer,2024-05-26,dl_graph_placebo,0.75,0.8498541000045957
+S4,notransfer,2024-05-26,dl_graph_placebo standalone,0.59375,0.8236184705702416
+S4,notransfer,2024-05-26,dl_gru_c,0.6875,0.8494619443236877
+S4,notransfer,2024-05-26,dl_gru_c standalone,0.65625,0.8353586548118368
+S4,notransfer,2024-05-26,kh_gru_c,0.71875,0.8503200909529947
+S4,notransfer,2024-05-26,kh_gru_c standalone,0.625,0.8422784508758142
+S4,notransfer,2024-05-26,zs_chronos,0.71875,0.8600851817892091
+S4,notransfer,2024-05-26,zs_chronos standalone,0.65625,0.8366360802815384
+S4,notransfer,2024-05-26,zs_timesfm,0.6875,0.8593423085877195
+S4,notransfer,2024-05-26,zs_timesfm standalone,0.6875,0.8681908626596215
+S4,notransfer,2024-05-26,blend,0.71875,0.8382796684043068
+S4,with_transfer,2024-06-02,ridge v2_final,0.6875,0.8516404177315167
+S4,with_transfer,2024-06-02,ridge standalone,0.46875,0.7476743715247581
+S4,with_transfer,2024-06-02,dl_xrank,0.65625,0.8361849262965576
+S4,with_transfer,2024-06-02,dl_xrank standalone,0.625,0.8035077401535473
+S4,with_transfer,2024-06-02,dl_graph,0.71875,0.8422194230489715
+S4,with_transfer,2024-06-02,dl_graph standalone,0.625,0.8204364981260447
+S4,with_transfer,2024-06-02,dl_xrank_l0,0.65625,0.8361849262965576
+S4,with_transfer,2024-06-02,dl_xrank_l0 standalone,0.625,0.8035077401535473
+S4,with_transfer,2024-06-02,dl_graph_placebo,0.6875,0.8128492500912863
+S4,with_transfer,2024-06-02,dl_graph_placebo standalone,0.5,0.6963462579384457
+S4,with_transfer,2024-06-02,dl_gru_c,0.71875,0.827972995337828
+S4,with_transfer,2024-06-02,dl_gru_c standalone,0.53125,0.7671667923931234
+S4,with_transfer,2024-06-02,kh_gru_c,0.71875,0.8280013560918434
+S4,with_transfer,2024-06-02,kh_gru_c standalone,0.5625,0.7700782476934964
+S4,with_transfer,2024-06-02,zs_chronos,0.65625,0.8334204991156856
+S4,with_transfer,2024-06-02,zs_chronos standalone,0.65625,0.798147930812448
+S4,with_transfer,2024-06-02,zs_timesfm,0.6875,0.8432926536877657
+S4,with_transfer,2024-06-02,zs_timesfm standalone,0.6875,0.8288185936088668
+S4,with_transfer,2024-06-02,blend,0.625,0.8356035308392415
+S4,notransfer,2024-06-02,ridge v2_final,0.6875,0.8575393719029683
+S4,notransfer,2024-06-02,ridge standalone,0.46875,0.7526627785115262
+S4,notransfer,2024-06-02,dl_xrank,0.65625,0.8416542414970778
+S4,notransfer,2024-06-02,dl_xrank standalone,0.625,0.8080844343954813
+S4,notransfer,2024-06-02,dl_graph,0.71875,0.8478168493587256
+S4,notransfer,2024-06-02,dl_graph standalone,0.625,0.8251535660550643
+S4,notransfer,2024-06-02,dl_xrank_l0,0.65625,0.8416542414970778
+S4,notransfer,2024-06-02,dl_xrank_l0 standalone,0.625,0.8080844343954813
+S4,notransfer,2024-06-02,dl_graph_placebo,0.6875,0.8168915503070565
+S4,notransfer,2024-06-02,dl_graph_placebo standalone,0.5,0.6985614930997928
+S4,notransfer,2024-06-02,dl_gru_c,0.71875,0.8327585986066229
+S4,notransfer,2024-06-02,dl_gru_c standalone,0.53125,0.7709012197134136
+S4,notransfer,2024-06-02,kh_gru_c,0.71875,0.8328520228226318
+S4,notransfer,2024-06-02,kh_gru_c standalone,0.5625,0.7739107602847629
+S4,notransfer,2024-06-02,zs_chronos,0.65625,0.8392135338538467
+S4,notransfer,2024-06-02,zs_chronos standalone,0.65625,0.8039583237586067
+S4,notransfer,2024-06-02,zs_timesfm,0.6875,0.8483634563644868
+S4,notransfer,2024-06-02,zs_timesfm standalone,0.6875,0.8331925691584058
+S4,notransfer,2024-06-02,blend,0.625,0.8417032138683725
+S4,with_transfer,2024-06-09,ridge v2_final,0.71875,0.836709600245843
+S4,with_transfer,2024-06-09,ridge standalone,0.5625,0.7142277133451715
+S4,with_transfer,2024-06-09,dl_xrank,0.71875,0.8104826198022621
+S4,with_transfer,2024-06-09,dl_xrank standalone,0.59375,0.734002995418059
+S4,with_transfer,2024-06-09,dl_graph,0.71875,0.8030569534318286
+S4,with_transfer,2024-06-09,dl_graph standalone,0.5625,0.7009392074176806
+S4,with_transfer,2024-06-09,dl_xrank_l0,0.71875,0.8104826198022621
+S4,with_transfer,2024-06-09,dl_xrank_l0 standalone,0.59375,0.734002995418059
+S4,with_transfer,2024-06-09,dl_graph_placebo,0.6875,0.7886011785759133
+S4,with_transfer,2024-06-09,dl_graph_placebo standalone,0.46875,0.6508645645252867
+S4,with_transfer,2024-06-09,dl_gru_c,0.75,0.8215694356153977
+S4,with_transfer,2024-06-09,dl_gru_c standalone,0.65625,0.7777002003351421
+S4,with_transfer,2024-06-09,kh_gru_c,0.75,0.8210876759649514
+S4,with_transfer,2024-06-09,kh_gru_c standalone,0.59375,0.7766441354158834
+S4,with_transfer,2024-06-09,zs_chronos,0.71875,0.8144505131897097
+S4,with_transfer,2024-06-09,zs_chronos standalone,0.71875,0.7407778571174019
+S4,with_transfer,2024-06-09,zs_timesfm,0.75,0.8221765796520174
+S4,with_transfer,2024-06-09,zs_timesfm standalone,0.6875,0.7877660290037223
+S4,with_transfer,2024-06-09,blend,0.65625,0.8010452057358133
+S4,notransfer,2024-06-09,ridge v2_final,0.71875,0.845417579875821
+S4,notransfer,2024-06-09,ridge standalone,0.5625,0.7226438450393624
+S4,notransfer,2024-06-09,dl_xrank,0.71875,0.8170750083441385
+S4,notransfer,2024-06-09,dl_xrank standalone,0.59375,0.7393874987851085
+S4,notransfer,2024-06-09,dl_graph,0.71875,0.8098395288405827
+S4,notransfer,2024-06-09,dl_graph standalone,0.5625,0.7068754949034829
+S4,notransfer,2024-06-09,dl_xrank_l0,0.71875,0.8170750083441385
+S4,notransfer,2024-06-09,dl_xrank_l0 standalone,0.59375,0.7393874987851085
+S4,notransfer,2024-06-09,dl_graph_placebo,0.6875,0.7944068278033479
+S4,notransfer,2024-06-09,dl_graph_placebo standalone,0.46875,0.6546042693359873
+S4,notransfer,2024-06-09,dl_gru_c,0.75,0.8299886459440705
+S4,notransfer,2024-06-09,dl_gru_c standalone,0.65625,0.7855594038630913
+S4,notransfer,2024-06-09,kh_gru_c,0.75,0.8297889893534063
+S4,notransfer,2024-06-09,kh_gru_c standalone,0.59375,0.7849174890885788
+S4,notransfer,2024-06-09,zs_chronos,0.71875,0.8231878904133945
+S4,notransfer,2024-06-09,zs_chronos standalone,0.71875,0.7493413216060827
+S4,notransfer,2024-06-09,zs_timesfm,0.75,0.8296100518429056
+S4,notransfer,2024-06-09,zs_timesfm standalone,0.6875,0.7952224061406832
+S4,notransfer,2024-06-09,blend,0.65625,0.8089576494467252
+S4,with_transfer,2024-09-22,ridge v2_final,0.53125,0.640875981594617
+S4,with_transfer,2024-09-22,ridge standalone,0.40625,0.49023000011754786
+S4,with_transfer,2024-09-22,dl_xrank,0.65625,0.6296566912068042
+S4,with_transfer,2024-09-22,dl_xrank standalone,0.59375,0.6252798058930289
+S4,with_transfer,2024-09-22,dl_graph,0.65625,0.6205222894069412
+S4,with_transfer,2024-09-22,dl_graph standalone,0.59375,0.5955689307193427
+S4,with_transfer,2024-09-22,dl_xrank_l0,0.65625,0.6296566912068042
+S4,with_transfer,2024-09-22,dl_xrank_l0 standalone,0.59375,0.6252798058930289
+S4,with_transfer,2024-09-22,dl_graph_placebo,0.625,0.6193953226026441
+S4,with_transfer,2024-09-22,dl_graph_placebo standalone,0.625,0.5929060051844205
+S4,with_transfer,2024-09-22,dl_gru_c,0.65625,0.6248320045138379
+S4,with_transfer,2024-09-22,dl_gru_c standalone,0.5625,0.6158360479737082
+S4,with_transfer,2024-09-22,kh_gru_c,0.65625,0.6253003301229085
+S4,with_transfer,2024-09-22,kh_gru_c standalone,0.5625,0.6153666028611897
+S4,with_transfer,2024-09-22,zs_chronos,0.59375,0.6123469288941787
+S4,with_transfer,2024-09-22,zs_chronos standalone,0.53125,0.5235128376259139
+S4,with_transfer,2024-09-22,zs_timesfm,0.65625,0.6261761549870427
+S4,with_transfer,2024-09-22,zs_timesfm standalone,0.625,0.5484758986767282
+S4,with_transfer,2024-09-22,blend,0.53125,0.5652561358584606
+S4,notransfer,2024-09-22,ridge v2_final,0.53125,0.6375765758367306
+S4,notransfer,2024-09-22,ridge standalone,0.40625,0.4864048930179713
+S4,notransfer,2024-09-22,dl_xrank,0.65625,0.6264259436034171
+S4,notransfer,2024-09-22,dl_xrank standalone,0.59375,0.6222681892804752
+S4,notransfer,2024-09-22,dl_graph,0.65625,0.6171841037189618
+S4,notransfer,2024-09-22,dl_graph standalone,0.59375,0.5921204208007509
+S4,notransfer,2024-09-22,dl_xrank_l0,0.65625,0.6264259436034171
+S4,notransfer,2024-09-22,dl_xrank_l0 standalone,0.59375,0.6222681892804752
+S4,notransfer,2024-09-22,dl_graph_placebo,0.625,0.6160878760230516
+S4,notransfer,2024-09-22,dl_graph_placebo standalone,0.625,0.5894344745904967
+S4,notransfer,2024-09-22,dl_gru_c,0.65625,0.6214032618612966
+S4,notransfer,2024-09-22,dl_gru_c standalone,0.5625,0.6124100509388002
+S4,notransfer,2024-09-22,kh_gru_c,0.65625,0.6218752801784703
+S4,notransfer,2024-09-22,kh_gru_c standalone,0.5625,0.6119357723583361
+S4,notransfer,2024-09-22,zs_chronos,0.59375,0.6089247249447929
+S4,notransfer,2024-09-22,zs_chronos standalone,0.53125,0.5201818909212004
+S4,notransfer,2024-09-22,zs_timesfm,0.65625,0.6228306181292704
+S4,notransfer,2024-09-22,zs_timesfm standalone,0.625,0.5443395849704545
+S4,notransfer,2024-09-22,blend,0.53125,0.5615273804527909
+S4,with_transfer,2024-09-29,ridge v2_final,0.40625,0.6257880604584106
+S4,with_transfer,2024-09-29,ridge standalone,0.28125,0.523359838821357
+S4,with_transfer,2024-09-29,dl_xrank,0.53125,0.6459559150737222
+S4,with_transfer,2024-09-29,dl_xrank standalone,0.46875,0.6553914633010911
+S4,with_transfer,2024-09-29,dl_graph,0.53125,0.6496416935922796
+S4,with_transfer,2024-09-29,dl_graph standalone,0.5625,0.651001517113756
+S4,with_transfer,2024-09-29,dl_xrank_l0,0.53125,0.6459559150737222
+S4,with_transfer,2024-09-29,dl_xrank_l0 standalone,0.46875,0.6553914633010911
+S4,with_transfer,2024-09-29,dl_graph_placebo,0.53125,0.6480131892432885
+S4,with_transfer,2024-09-29,dl_graph_placebo standalone,0.5625,0.6476019583100647
+S4,with_transfer,2024-09-29,dl_gru_c,0.5625,0.652284094897322
+S4,with_transfer,2024-09-29,dl_gru_c standalone,0.53125,0.6614763377086639
+S4,with_transfer,2024-09-29,kh_gru_c,0.53125,0.6529681115040361
+S4,with_transfer,2024-09-29,kh_gru_c standalone,0.53125,0.6611931033363255
+S4,with_transfer,2024-09-29,zs_chronos,0.46875,0.6734468149100694
+S4,with_transfer,2024-09-29,zs_chronos standalone,0.375,0.6416238098978659
+S4,with_transfer,2024-09-29,zs_timesfm,0.5,0.6537887075314036
+S4,with_transfer,2024-09-29,zs_timesfm standalone,0.40625,0.6149941813808293
+S4,with_transfer,2024-09-29,blend,0.40625,0.5725116377048016
+S4,notransfer,2024-09-29,ridge v2_final,0.40625,0.6222960658610586
+S4,notransfer,2024-09-29,ridge standalone,0.28125,0.5188909038717556
+S4,notransfer,2024-09-29,dl_xrank,0.53125,0.6426990858741831
+S4,notransfer,2024-09-29,dl_xrank standalone,0.46875,0.6523417457821602
+S4,notransfer,2024-09-29,dl_graph,0.53125,0.6463919793803713
+S4,notransfer,2024-09-29,dl_graph standalone,0.5625,0.6477357059065953
+S4,notransfer,2024-09-29,dl_xrank_l0,0.53125,0.6426990858741831
+S4,notransfer,2024-09-29,dl_xrank_l0 standalone,0.46875,0.6523417457821602
+S4,notransfer,2024-09-29,dl_graph_placebo,0.53125,0.6447506515208934
+S4,notransfer,2024-09-29,dl_graph_placebo standalone,0.5625,0.6443072632053998
+S4,notransfer,2024-09-29,dl_gru_c,0.5625,0.6490590900632044
+S4,notransfer,2024-09-29,dl_gru_c standalone,0.53125,0.6582952792894333
+S4,notransfer,2024-09-29,kh_gru_c,0.53125,0.6497480936562695
+S4,notransfer,2024-09-29,kh_gru_c standalone,0.53125,0.6580086025620837
+S4,notransfer,2024-09-29,zs_chronos,0.46875,0.6703952221047722
+S4,notransfer,2024-09-29,zs_chronos standalone,0.375,0.6382554082449884
+S4,notransfer,2024-09-29,zs_timesfm,0.5,0.6505614117303143
+S4,notransfer,2024-09-29,zs_timesfm standalone,0.40625,0.611379747588864
+S4,notransfer,2024-09-29,blend,0.40625,0.5684893680981918
+S4,with_transfer,2024-10-06,ridge v2_final,0.46875,0.6801806281496531
+S4,with_transfer,2024-10-06,ridge standalone,0.25,0.5943341184162236
+S4,with_transfer,2024-10-06,dl_xrank,0.5,0.6571102742615522
+S4,with_transfer,2024-10-06,dl_xrank standalone,0.4375,0.660828518380101
+S4,with_transfer,2024-10-06,dl_graph,0.5625,0.6642911425446948
+S4,with_transfer,2024-10-06,dl_graph standalone,0.53125,0.6697983531731113
+S4,with_transfer,2024-10-06,dl_xrank_l0,0.5,0.6571102742615522
+S4,with_transfer,2024-10-06,dl_xrank_l0 standalone,0.4375,0.660828518380101
+S4,with_transfer,2024-10-06,dl_graph_placebo,0.5625,0.6630746154645595
+S4,with_transfer,2024-10-06,dl_graph_placebo standalone,0.5,0.6625204612578107
+S4,with_transfer,2024-10-06,dl_gru_c,0.5625,0.6674529934495989
+S4,with_transfer,2024-10-06,dl_gru_c standalone,0.5,0.6736542962157613
+S4,with_transfer,2024-10-06,kh_gru_c,0.5625,0.6677515277023928
+S4,with_transfer,2024-10-06,kh_gru_c standalone,0.46875,0.6744439193144013
+S4,with_transfer,2024-10-06,zs_chronos,0.46875,0.6865200030077326
+S4,with_transfer,2024-10-06,zs_chronos standalone,0.40625,0.6523400700697208
+S4,with_transfer,2024-10-06,zs_timesfm,0.5,0.660481472311228
+S4,with_transfer,2024-10-06,zs_timesfm standalone,0.46875,0.6343115865434941
+S4,with_transfer,2024-10-06,blend,0.375,0.5877148676961497
+S4,notransfer,2024-10-06,ridge v2_final,0.46875,0.6771835461873501
+S4,notransfer,2024-10-06,ridge standalone,0.25,0.5905962499218326
+S4,notransfer,2024-10-06,dl_xrank,0.5,0.6539276971910201
+S4,notransfer,2024-10-06,dl_xrank standalone,0.4375,0.6577140149132171
+S4,notransfer,2024-10-06,dl_graph,0.5625,0.6611627999840275
+S4,notransfer,2024-10-06,dl_graph standalone,0.53125,0.6667415064956199
+S4,notransfer,2024-10-06,dl_xrank_l0,0.5,0.6539276971910201
+S4,notransfer,2024-10-06,dl_xrank_l0 standalone,0.4375,0.6577140149132171
+S4,notransfer,2024-10-06,dl_graph_placebo,0.5625,0.6599543125446872
+S4,notransfer,2024-10-06,dl_graph_placebo standalone,0.5,0.6594028083017962
+S4,notransfer,2024-10-06,dl_gru_c,0.5625,0.664351654776426
+S4,notransfer,2024-10-06,dl_gru_c standalone,0.5,0.6706107005384699
+S4,notransfer,2024-10-06,kh_gru_c,0.5625,0.6646530232151642
+S4,notransfer,2024-10-06,kh_gru_c standalone,0.46875,0.6714074433483841
+S4,notransfer,2024-10-06,zs_chronos,0.46875,0.6836271801181213
+S4,notransfer,2024-10-06,zs_chronos standalone,0.40625,0.6491913154657007
+S4,notransfer,2024-10-06,zs_timesfm,0.5,0.6573045305470816
+S4,notransfer,2024-10-06,zs_timesfm standalone,0.46875,0.6309012649186795
+S4,notransfer,2024-10-06,blend,0.375,0.5838425832097094
+S4,with_transfer,2024-10-13,ridge v2_final,0.5,0.6805153596805983
+S4,with_transfer,2024-10-13,ridge standalone,0.25,0.5882570805327866
+S4,with_transfer,2024-10-13,dl_xrank,0.5,0.6656711171282349
+S4,with_transfer,2024-10-13,dl_xrank standalone,0.40625,0.6681694756563042
+S4,with_transfer,2024-10-13,dl_graph,0.5625,0.6716910603358249
+S4,with_transfer,2024-10-13,dl_graph standalone,0.46875,0.6750051637096539
+S4,with_transfer,2024-10-13,dl_xrank_l0,0.5,0.6656711171282349
+S4,with_transfer,2024-10-13,dl_xrank_l0 standalone,0.40625,0.6681694756563042
+S4,with_transfer,2024-10-13,dl_graph_placebo,0.53125,0.6718597321886536
+S4,with_transfer,2024-10-13,dl_graph_placebo standalone,0.46875,0.6760179411622573
+S4,with_transfer,2024-10-13,dl_gru_c,0.5,0.6725392707815757
+S4,with_transfer,2024-10-13,dl_gru_c standalone,0.34375,0.6614110333408652
+S4,with_transfer,2024-10-13,kh_gru_c,0.5,0.6723579112230035
+S4,with_transfer,2024-10-13,kh_gru_c standalone,0.34375,0.6611677279248381
+S4,with_transfer,2024-10-13,zs_chronos,0.40625,0.6949700150330654
+S4,with_transfer,2024-10-13,zs_chronos standalone,0.375,0.6558806863078571
+S4,with_transfer,2024-10-13,zs_timesfm,0.46875,0.6654931160800065
+S4,with_transfer,2024-10-13,zs_timesfm standalone,0.40625,0.6318703226912715
+S4,with_transfer,2024-10-13,blend,0.28125,0.5976582973210843
+S4,notransfer,2024-10-13,ridge v2_final,0.5,0.6775203254176401
+S4,notransfer,2024-10-13,ridge standalone,0.25,0.5844875116686091
+S4,notransfer,2024-10-13,dl_xrank,0.5,0.6625577591448368
+S4,notransfer,2024-10-13,dl_xrank standalone,0.40625,0.6651084662682073
+S4,notransfer,2024-10-13,dl_graph,0.5625,0.6686276962115726
+S4,notransfer,2024-10-13,dl_graph standalone,0.46875,0.6719943583828267
+S4,notransfer,2024-10-13,dl_xrank_l0,0.5,0.6625577591448368
+S4,notransfer,2024-10-13,dl_xrank_l0 standalone,0.40625,0.6651084662682073
+S4,notransfer,2024-10-13,dl_graph_placebo,0.53125,0.6687987228005565
+S4,notransfer,2024-10-13,dl_graph_placebo standalone,0.46875,0.6730178809428914
+S4,notransfer,2024-10-13,dl_gru_c,0.5,0.6694677607345554
+S4,notransfer,2024-10-13,dl_gru_c standalone,0.34375,0.658202231783973
+S4,notransfer,2024-10-13,kh_gru_c,0.5,0.6692846794080218
+S4,notransfer,2024-10-13,kh_gru_c standalone,0.34375,0.6579566165064014
+S4,notransfer,2024-10-13,zs_chronos,0.40625,0.6921310440382163
+S4,notransfer,2024-10-13,zs_chronos standalone,0.375,0.6527241069888093
+S4,notransfer,2024-10-13,zs_timesfm,0.46875,0.6623581025541727
+S4,notransfer,2024-10-13,zs_timesfm standalone,0.40625,0.6284300437210261
+S4,notransfer,2024-10-13,blend,0.28125,0.5938721248509168
+S4,with_transfer,2024-10-20,ridge v2_final,0.46875,0.6617789768074338
+S4,with_transfer,2024-10-20,ridge standalone,0.34375,0.5853519690852855
+S4,with_transfer,2024-10-20,dl_xrank,0.53125,0.6682135094585914
+S4,with_transfer,2024-10-20,dl_xrank standalone,0.4375,0.678955891377566
+S4,with_transfer,2024-10-20,dl_graph,0.46875,0.6705693178809518
+S4,with_transfer,2024-10-20,dl_graph standalone,0.5,0.6949767320537534
+S4,with_transfer,2024-10-20,dl_xrank_l0,0.5,0.6640616443378594
+S4,with_transfer,2024-10-20,dl_xrank_l0 standalone,0.40625,0.6726213677010942
+S4,with_transfer,2024-10-20,dl_graph_placebo,0.46875,0.6707290337061964
+S4,with_transfer,2024-10-20,dl_graph_placebo standalone,0.40625,0.6943744391987415
+S4,with_transfer,2024-10-20,dl_gru_c,0.46875,0.6725008344965286
+S4,with_transfer,2024-10-20,dl_gru_c standalone,0.40625,0.6894579532230412
+S4,with_transfer,2024-10-20,kh_gru_c,0.46875,0.6719761605472433
+S4,with_transfer,2024-10-20,kh_gru_c standalone,0.40625,0.6884668195037652
+S4,with_transfer,2024-10-20,zs_chronos,0.4375,0.6900438266941493
+S4,with_transfer,2024-10-20,zs_chronos standalone,0.4375,0.6691143365663972
+S4,with_transfer,2024-10-20,zs_timesfm,0.4375,0.6542693476784018
+S4,with_transfer,2024-10-20,zs_timesfm standalone,0.40625,0.6168581546217115
+S4,with_transfer,2024-10-20,blend,0.25,0.5395918924813962
+S4,notransfer,2024-10-20,ridge v2_final,0.46875,0.658599661412559
+S4,notransfer,2024-10-20,ridge standalone,0.34375,0.581552936496396
+S4,notransfer,2024-10-20,dl_xrank,0.53125,0.6651069594260136
+S4,notransfer,2024-10-20,dl_xrank standalone,0.4375,0.6759275932189087
+S4,notransfer,2024-10-20,dl_graph,0.46875,0.6674934207502716
+S4,notransfer,2024-10-20,dl_graph standalone,0.5,0.6921427220652175
+S4,notransfer,2024-10-20,dl_xrank_l0,0.5,0.6609239654963274
+S4,notransfer,2024-10-20,dl_xrank_l0 standalone,0.40625,0.6695653287665968
+S4,notransfer,2024-10-20,dl_graph_placebo,0.46875,0.6676542761544483
+S4,notransfer,2024-10-20,dl_graph_placebo standalone,0.40625,0.6915313208451274
+S4,notransfer,2024-10-20,dl_gru_c,0.46875,0.6694361170484879
+S4,notransfer,2024-10-20,dl_gru_c standalone,0.40625,0.6865395293679776
+S4,notransfer,2024-10-20,kh_gru_c,0.46875,0.6689060853068569
+S4,notransfer,2024-10-20,kh_gru_c standalone,0.40625,0.6855389861513668
+S4,notransfer,2024-10-20,zs_chronos,0.4375,0.6871562045357457
+S4,notransfer,2024-10-20,zs_chronos standalone,0.4375,0.6660310304012945
+S4,notransfer,2024-10-20,zs_timesfm,0.4375,0.6510266492576164
+S4,notransfer,2024-10-20,zs_timesfm standalone,0.40625,0.6132568962516546
+S4,notransfer,2024-10-20,blend,0.25,0.5352819565441779
+S4,with_transfer,2024-10-27,ridge v2_final,0.46875,0.665861432714391
+S4,with_transfer,2024-10-27,ridge standalone,0.3125,0.6045081657514415
+S4,with_transfer,2024-10-27,dl_xrank,0.46875,0.6680172231873794
+S4,with_transfer,2024-10-27,dl_xrank standalone,0.4375,0.6860830234952056
+S4,with_transfer,2024-10-27,dl_graph,0.4375,0.6715223884829964
+S4,with_transfer,2024-10-27,dl_graph standalone,0.4375,0.6792622621544957
+S4,with_transfer,2024-10-27,dl_xrank_l0,0.46875,0.6680172231873794
+S4,with_transfer,2024-10-27,dl_xrank_l0 standalone,0.4375,0.6860830234952056
+S4,with_transfer,2024-10-27,dl_graph_placebo,0.4375,0.6722164806207424
+S4,with_transfer,2024-10-27,dl_graph_placebo standalone,0.40625,0.6827480227236811
+S4,with_transfer,2024-10-27,dl_gru_c,0.40625,0.6721795370069591
+S4,with_transfer,2024-10-27,dl_gru_c standalone,0.40625,0.6815072397355062
+S4,with_transfer,2024-10-27,kh_gru_c,0.40625,0.6716119487588347
+S4,with_transfer,2024-10-27,kh_gru_c standalone,0.40625,0.6800175538140644
+S4,with_transfer,2024-10-27,zs_chronos,0.40625,0.6831499244615049
+S4,with_transfer,2024-10-27,zs_chronos standalone,0.4375,0.6666480704705031
+S4,with_transfer,2024-10-27,zs_timesfm,0.40625,0.6541958336186513
+S4,with_transfer,2024-10-27,zs_timesfm standalone,0.40625,0.6336943669758425
+S4,with_transfer,2024-10-27,blend,0.3125,0.6126219535745653
+S4,notransfer,2024-10-27,ridge v2_final,0.46875,0.6627208748123039
+S4,notransfer,2024-10-27,ridge standalone,0.3125,0.6008472973655123
+S4,notransfer,2024-10-27,dl_xrank,0.46875,0.6649129534935758
+S4,notransfer,2024-10-27,dl_xrank standalone,0.4375,0.6831325591680423
+S4,notransfer,2024-10-27,dl_graph,0.4375,0.6684721147550741
+S4,notransfer,2024-10-27,dl_graph standalone,0.4375,0.6762990298196535
+S4,notransfer,2024-10-27,dl_xrank_l0,0.46875,0.6649129534935758
+S4,notransfer,2024-10-27,dl_xrank_l0 standalone,0.4375,0.6831325591680423
+S4,notransfer,2024-10-27,dl_graph_placebo,0.4375,0.6691724196645918
+S4,notransfer,2024-10-27,dl_graph_placebo standalone,0.40625,0.6797922667351776
+S4,notransfer,2024-10-27,dl_gru_c,0.40625,0.6691294746620716
+S4,notransfer,2024-10-27,dl_gru_c standalone,0.40625,0.6785287795557678
+S4,notransfer,2024-10-27,kh_gru_c,0.40625,0.6685568746284691
+S4,notransfer,2024-10-27,kh_gru_c standalone,0.40625,0.6770079990717851
+S4,notransfer,2024-10-27,zs_chronos,0.40625,0.6801994908380226
+S4,notransfer,2024-10-27,zs_chronos standalone,0.4375,0.6635820351259982
+S4,notransfer,2024-10-27,zs_timesfm,0.40625,0.6509460332002539
+S4,notransfer,2024-10-27,zs_timesfm standalone,0.40625,0.6302427748800364
+S4,notransfer,2024-10-27,blend,0.3125,0.6089902725802187
+S4,with_transfer,2024-11-03,ridge v2_final,0.5,0.6335305463046218
+S4,with_transfer,2024-11-03,ridge standalone,0.40625,0.6076524777689939
+S4,with_transfer,2024-11-03,dl_xrank,0.59375,0.61831276276845
+S4,with_transfer,2024-11-03,dl_xrank standalone,0.46875,0.6242166507852663
+S4,with_transfer,2024-11-03,dl_graph,0.625,0.6358210503591835
+S4,with_transfer,2024-11-03,dl_graph standalone,0.59375,0.6530916300511296
+S4,with_transfer,2024-11-03,dl_xrank_l0,0.625,0.6166562708332595
+S4,with_transfer,2024-11-03,dl_xrank_l0 standalone,0.46875,0.6188034784464801
+S4,with_transfer,2024-11-03,dl_graph_placebo,0.59375,0.6246062379851626
+S4,with_transfer,2024-11-03,dl_graph_placebo standalone,0.46875,0.628829004990933
+S4,with_transfer,2024-11-03,dl_gru_c,0.625,0.6469246587240386
+S4,with_transfer,2024-11-03,dl_gru_c standalone,0.5625,0.6624219449543888
+S4,with_transfer,2024-11-03,kh_gru_c,0.625,0.6444677218235443
+S4,with_transfer,2024-11-03,kh_gru_c standalone,0.53125,0.6577181646338041
+S4,with_transfer,2024-11-03,zs_chronos,0.53125,0.6532483605338465
+S4,with_transfer,2024-11-03,zs_chronos standalone,0.53125,0.6464164041586569
+S4,with_transfer,2024-11-03,zs_timesfm,0.5625,0.6285174098645794
+S4,with_transfer,2024-11-03,zs_timesfm standalone,0.4375,0.6062922810797015
+S4,with_transfer,2024-11-03,blend,0.40625,0.5478060624470219
+S4,notransfer,2024-11-03,ridge v2_final,0.5,0.6300551730269218
+S4,notransfer,2024-11-03,ridge standalone,0.40625,0.6039276595199652
+S4,notransfer,2024-11-03,dl_xrank,0.59375,0.6147027113365011
+S4,notransfer,2024-11-03,dl_xrank standalone,0.46875,0.6206521010277416
+S4,notransfer,2024-11-03,dl_graph,0.625,0.6324133810600483
+S4,notransfer,2024-11-03,dl_graph standalone,0.59375,0.6498061070807266
+S4,notransfer,2024-11-03,dl_xrank_l0,0.625,0.6130659040036043
+S4,notransfer,2024-11-03,dl_xrank_l0 standalone,0.46875,0.6151897980756118
+S4,notransfer,2024-11-03,dl_graph_placebo,0.59375,0.6210902153955573
+S4,notransfer,2024-11-03,dl_graph_placebo standalone,0.46875,0.6253097502484405
+S4,notransfer,2024-11-03,dl_gru_c,0.625,0.6435843556629766
+S4,notransfer,2024-11-03,dl_gru_c standalone,0.5625,0.6592216105280049
+S4,notransfer,2024-11-03,kh_gru_c,0.625,0.6411040934121612
+S4,notransfer,2024-11-03,kh_gru_c standalone,0.53125,0.6544731740651362
+S4,notransfer,2024-11-03,zs_chronos,0.53125,0.6499586748528379
+S4,notransfer,2024-11-03,zs_chronos standalone,0.53125,0.6430595978690237
+S4,notransfer,2024-11-03,zs_timesfm,0.5625,0.6250008475987339
+S4,notransfer,2024-11-03,zs_timesfm standalone,0.4375,0.6025568098342547
+S4,notransfer,2024-11-03,blend,0.40625,0.543554143476993
+S4,with_transfer,2024-11-10,ridge v2_final,0.53125,0.7058359154991336
+S4,with_transfer,2024-11-10,ridge standalone,0.5,0.6759522636266427
+S4,with_transfer,2024-11-10,dl_xrank,0.59375,0.6696509518857943
+S4,with_transfer,2024-11-10,dl_xrank standalone,0.4375,0.6501704723875409
+S4,with_transfer,2024-11-10,dl_graph,0.59375,0.6924432957509807
+S4,with_transfer,2024-11-10,dl_graph standalone,0.53125,0.6842910716428098
+S4,with_transfer,2024-11-10,dl_xrank_l0,0.59375,0.6897382022528515
+S4,with_transfer,2024-11-10,dl_xrank_l0 standalone,0.53125,0.7005634274269763
+S4,with_transfer,2024-11-10,dl_graph_placebo,0.59375,0.6900867409929885
+S4,with_transfer,2024-11-10,dl_graph_placebo standalone,0.5625,0.678259560232924
+S4,with_transfer,2024-11-10,dl_gru_c,0.625,0.6876044286810067
+S4,with_transfer,2024-11-10,dl_gru_c standalone,0.53125,0.6830428252983151
+S4,with_transfer,2024-11-10,kh_gru_c,0.625,0.6921507321832426
+S4,with_transfer,2024-11-10,kh_gru_c standalone,0.59375,0.6912338588593492
+S4,with_transfer,2024-11-10,zs_chronos,0.5625,0.716176395680284
+S4,with_transfer,2024-11-10,zs_chronos standalone,0.53125,0.6922660410383843
+S4,with_transfer,2024-11-10,zs_timesfm,0.5625,0.7161644543101723
+S4,with_transfer,2024-11-10,zs_timesfm standalone,0.5,0.6955014060030388
+S4,with_transfer,2024-11-10,blend,0.53125,0.6698726135684938
+S4,notransfer,2024-11-10,ridge v2_final,0.53125,0.7030473623104109
+S4,notransfer,2024-11-10,ridge standalone,0.5,0.6728762377766844
+S4,notransfer,2024-11-10,dl_xrank,0.59375,0.6665222609564379
+S4,notransfer,2024-11-10,dl_xrank standalone,0.4375,0.6468500594072534
+S4,notransfer,2024-11-10,dl_graph,0.59375,0.6895317412540994
+S4,notransfer,2024-11-10,dl_graph standalone,0.53125,0.6813228416934193
+S4,notransfer,2024-11-10,dl_xrank_l0,0.59375,0.6867994596463892
+S4,notransfer,2024-11-10,dl_xrank_l0 standalone,0.53125,0.6977218052873585
+S4,notransfer,2024-11-10,dl_graph_placebo,0.59375,0.6871520607197129
+S4,notransfer,2024-11-10,dl_graph_placebo standalone,0.5625,0.675232938967617
+S4,notransfer,2024-11-10,dl_gru_c,0.625,0.6846458054410565
+S4,notransfer,2024-11-10,dl_gru_c standalone,0.53125,0.6800348683283619
+S4,notransfer,2024-11-10,kh_gru_c,0.625,0.6892360234735876
+S4,notransfer,2024-11-10,kh_gru_c standalone,0.59375,0.6883036648662413
+S4,notransfer,2024-11-10,zs_chronos,0.5625,0.71348488147556
+S4,notransfer,2024-11-10,zs_chronos standalone,0.53125,0.6893490366381144
+S4,notransfer,2024-11-10,zs_timesfm,0.5625,0.7134754637118494
+S4,notransfer,2024-11-10,zs_timesfm standalone,0.5,0.6926124801191006
+S4,notransfer,2024-11-10,blend,0.53125,0.6667392462323294
+S4,with_transfer,2024-11-17,ridge v2_final,0.59375,0.7274441978841759
+S4,with_transfer,2024-11-17,ridge standalone,0.5625,0.7117778666331812
+S4,with_transfer,2024-11-17,dl_xrank,0.59375,0.7127981074421045
+S4,with_transfer,2024-11-17,dl_xrank standalone,0.625,0.7433008447213268
+S4,with_transfer,2024-11-17,dl_graph,0.5,0.6839679083141603
+S4,with_transfer,2024-11-17,dl_graph standalone,0.46875,0.6483285160478022
+S4,with_transfer,2024-11-17,dl_xrank_l0,0.59375,0.7127981074421045
+S4,with_transfer,2024-11-17,dl_xrank_l0 standalone,0.625,0.7433008447213268
+S4,with_transfer,2024-11-17,dl_graph_placebo,0.5625,0.6817725620526768
+S4,with_transfer,2024-11-17,dl_graph_placebo standalone,0.5625,0.6595791525321583
+S4,with_transfer,2024-11-17,dl_gru_c,0.53125,0.6721892393701749
+S4,with_transfer,2024-11-17,dl_gru_c standalone,0.46875,0.6311351820937663
+S4,with_transfer,2024-11-17,kh_gru_c,0.53125,0.6721892393701749
+S4,with_transfer,2024-11-17,kh_gru_c standalone,0.46875,0.6311351820937663
+S4,with_transfer,2024-11-17,zs_chronos,0.625,0.7040596366950095
+S4,with_transfer,2024-11-17,zs_chronos standalone,0.5,0.6523654454812083
+S4,with_transfer,2024-11-17,zs_timesfm,0.5625,0.7448625520312552
+S4,with_transfer,2024-11-17,zs_timesfm standalone,0.5,0.7323252329173571
+S4,with_transfer,2024-11-17,blend,0.5,0.7135959402326963
+S4,notransfer,2024-11-17,ridge v2_final,0.59375,0.7248573962218944
+S4,notransfer,2024-11-17,ridge standalone,0.5625,0.7090419572674621
+S4,notransfer,2024-11-17,dl_xrank,0.59375,0.7100786646967214
+S4,notransfer,2024-11-17,dl_xrank standalone,0.625,0.7408649575560223
+S4,notransfer,2024-11-17,dl_graph,0.5,0.6809743844361282
+S4,notransfer,2024-11-17,dl_graph standalone,0.46875,0.6449906161402387
+S4,notransfer,2024-11-17,dl_xrank_l0,0.59375,0.7100786646967214
+S4,notransfer,2024-11-17,dl_xrank_l0 standalone,0.625,0.7408649575560223
+S4,notransfer,2024-11-17,dl_graph_placebo,0.5625,0.678754429174273
+S4,notransfer,2024-11-17,dl_graph_placebo standalone,0.5625,0.6563495693068299
+S4,notransfer,2024-11-17,dl_gru_c,0.53125,0.6690801255802283
+S4,notransfer,2024-11-17,dl_gru_c standalone,0.46875,0.6276355611744026
+S4,notransfer,2024-11-17,kh_gru_c,0.53125,0.6690801255802283
+S4,notransfer,2024-11-17,kh_gru_c standalone,0.46875,0.6276355611744026
+S4,notransfer,2024-11-17,zs_chronos,0.625,0.7012504529944343
+S4,notransfer,2024-11-17,zs_chronos standalone,0.5,0.6490707680902055
+S4,notransfer,2024-11-17,zs_timesfm,0.5625,0.7424411144906232
+S4,notransfer,2024-11-17,zs_timesfm standalone,0.5,0.7297851469058125
+S4,notransfer,2024-11-17,blend,0.5,0.7108772910593778
+S4,with_transfer,2024-11-24,ridge v2_final,0.625,0.7281547094058255
+S4,with_transfer,2024-11-24,ridge standalone,0.59375,0.7331846383975877
+S4,with_transfer,2024-11-24,dl_xrank,0.5625,0.7222821674855524
+S4,with_transfer,2024-11-24,dl_xrank standalone,0.59375,0.7642572029318304
+S4,with_transfer,2024-11-24,dl_graph,0.5625,0.7060004825059862
+S4,with_transfer,2024-11-24,dl_graph standalone,0.71875,0.7323170232254053
+S4,with_transfer,2024-11-24,dl_xrank_l0,0.5625,0.7222821674855524
+S4,with_transfer,2024-11-24,dl_xrank_l0 standalone,0.59375,0.7642572029318304
+S4,with_transfer,2024-11-24,dl_graph_placebo,0.5625,0.69702281118884
+S4,with_transfer,2024-11-24,dl_graph_placebo standalone,0.625,0.7044100412742264
+S4,with_transfer,2024-11-24,dl_gru_c,0.5625,0.6694908628927335
+S4,with_transfer,2024-11-24,dl_gru_c standalone,0.40625,0.620881276845926
+S4,with_transfer,2024-11-24,kh_gru_c,0.5625,0.6695621379455882
+S4,with_transfer,2024-11-24,kh_gru_c standalone,0.40625,0.6206245373885232
+S4,with_transfer,2024-11-24,zs_chronos,0.65625,0.6977650419748489
+S4,with_transfer,2024-11-24,zs_chronos standalone,0.5,0.6585966016726501
+S4,with_transfer,2024-11-24,zs_timesfm,0.625,0.7459193632861456
+S4,with_transfer,2024-11-24,zs_timesfm standalone,0.625,0.7621846288818083
+S4,with_transfer,2024-11-24,blend,0.5625,0.7368260099460419
+S4,notransfer,2024-11-24,ridge v2_final,0.625,0.7255738996849944
+S4,notransfer,2024-11-24,ridge standalone,0.59375,0.7306515811671848
+S4,notransfer,2024-11-24,dl_xrank,0.5625,0.7196463592055625
+S4,notransfer,2024-11-24,dl_xrank standalone,0.59375,0.7620198918237989
+S4,notransfer,2024-11-24,dl_graph,0.5625,0.703210477977878
+S4,notransfer,2024-11-24,dl_graph standalone,0.71875,0.7297768592737471
+S4,notransfer,2024-11-24,dl_xrank_l0,0.5625,0.7196463592055625
+S4,notransfer,2024-11-24,dl_xrank_l0 standalone,0.59375,0.7620198918237989
+S4,notransfer,2024-11-24,dl_graph_placebo,0.5625,0.694147198893375
+S4,notransfer,2024-11-24,dl_graph_placebo standalone,0.625,0.7016060677521455
+S4,notransfer,2024-11-24,dl_gru_c,0.5625,0.6663538713412929
+S4,notransfer,2024-11-24,dl_gru_c standalone,0.40625,0.6172828018826485
+S4,notransfer,2024-11-24,kh_gru_c,0.5625,0.6664258230560417
+S4,notransfer,2024-11-24,kh_gru_c standalone,0.40625,0.6170236250253337
+S4,notransfer,2024-11-24,zs_chronos,0.65625,0.6948960994636395
+S4,notransfer,2024-11-24,zs_chronos standalone,0.5,0.6553637178016075
+S4,notransfer,2024-11-24,zs_timesfm,0.625,0.7435072053426596
+S4,notransfer,2024-11-24,zs_timesfm standalone,0.625,0.7599268880167619
+S4,notransfer,2024-11-24,blend,0.5625,0.734327522698694
+S4,with_transfer,2024-12-01,ridge v2_final,0.6875,0.7907267424558063
+S4,with_transfer,2024-12-01,ridge standalone,0.65625,0.8196569505584365
+S4,with_transfer,2024-12-01,dl_xrank,0.6875,0.7284107025275962
+S4,with_transfer,2024-12-01,dl_xrank standalone,0.6875,0.7717754149206301
+S4,with_transfer,2024-12-01,dl_graph,0.65625,0.7271695463716055
+S4,with_transfer,2024-12-01,dl_graph standalone,0.75,0.7700730233440725
+S4,with_transfer,2024-12-01,dl_xrank_l0,0.6875,0.7284107025275962
+S4,with_transfer,2024-12-01,dl_xrank_l0 standalone,0.6875,0.7717754149206301
+S4,with_transfer,2024-12-01,dl_graph_placebo,0.625,0.7139679885452408
+S4,with_transfer,2024-12-01,dl_graph_placebo standalone,0.6875,0.7380929146813362
+S4,with_transfer,2024-12-01,dl_gru_c,0.5625,0.6829181872477736
+S4,with_transfer,2024-12-01,dl_gru_c standalone,0.46875,0.6378966097517333
+S4,with_transfer,2024-12-01,kh_gru_c,0.5625,0.681316550981534
+S4,with_transfer,2024-12-01,kh_gru_c standalone,0.46875,0.6356695442258905
+S4,with_transfer,2024-12-01,zs_chronos,0.65625,0.7211462446536715
+S4,with_transfer,2024-12-01,zs_chronos standalone,0.5,0.7105796247760294
+S4,with_transfer,2024-12-01,zs_timesfm,0.65625,0.7716459256884808
+S4,with_transfer,2024-12-01,zs_timesfm standalone,0.65625,0.8192580341631405
+S4,with_transfer,2024-12-01,blend,0.5625,0.7681023241078164
+S4,notransfer,2024-12-01,ridge v2_final,0.6875,0.7887399710234246
+S4,notransfer,2024-12-01,ridge standalone,0.65625,0.817945209710995
+S4,notransfer,2024-12-01,dl_xrank,0.6875,0.7258330765423093
+S4,notransfer,2024-12-01,dl_xrank standalone,0.6875,0.7696098559534204
+S4,notransfer,2024-12-01,dl_graph,0.65625,0.7245846577848365
+S4,notransfer,2024-12-01,dl_graph standalone,0.75,0.7678954462475485
+S4,notransfer,2024-12-01,dl_xrank_l0,0.6875,0.7258330765423093
+S4,notransfer,2024-12-01,dl_xrank_l0 standalone,0.6875,0.7696098559534204
+S4,notransfer,2024-12-01,dl_graph_placebo,0.625,0.7112532481867038
+S4,notransfer,2024-12-01,dl_graph_placebo standalone,0.6875,0.7356087152738798
+S4,notransfer,2024-12-01,dl_gru_c,0.5625,0.6799079168735435
+S4,notransfer,2024-12-01,dl_gru_c standalone,0.46875,0.6344615563118228
+S4,notransfer,2024-12-01,kh_gru_c,0.5625,0.6782910751997129
+S4,notransfer,2024-12-01,kh_gru_c standalone,0.46875,0.6322133477588359
+S4,notransfer,2024-12-01,zs_chronos,0.65625,0.7185007824278089
+S4,notransfer,2024-12-01,zs_chronos standalone,0.5,0.707847784828962
+S4,notransfer,2024-12-01,zs_timesfm,0.65625,0.7694783839720208
+S4,notransfer,2024-12-01,zs_timesfm standalone,0.65625,0.8175432595558281
+S4,notransfer,2024-12-01,blend,0.5625,0.7659011406041983
+S4,with_transfer,2024-12-08,ridge v2_final,0.6875,0.7798597224862904
+S4,with_transfer,2024-12-08,ridge standalone,0.53125,0.7217996614994742
+S4,with_transfer,2024-12-08,dl_xrank,0.6875,0.7683415246778676
+S4,with_transfer,2024-12-08,dl_xrank standalone,0.71875,0.8042798243648357
+S4,with_transfer,2024-12-08,dl_graph,0.6875,0.7453655822472129
+S4,with_transfer,2024-12-08,dl_graph standalone,0.6875,0.7479710399384721
+S4,with_transfer,2024-12-08,dl_xrank_l0,0.6875,0.7683415246778676
+S4,with_transfer,2024-12-08,dl_xrank_l0 standalone,0.71875,0.8042798243648357
+S4,with_transfer,2024-12-08,dl_graph_placebo,0.71875,0.7573491203221784
+S4,with_transfer,2024-12-08,dl_graph_placebo standalone,0.71875,0.7756153117471922
+S4,with_transfer,2024-12-08,dl_gru_c,0.65625,0.7596676119629393
+S4,with_transfer,2024-12-08,dl_gru_c standalone,0.5625,0.7595579006250376
+S4,with_transfer,2024-12-08,kh_gru_c,0.65625,0.758894408248203
+S4,with_transfer,2024-12-08,kh_gru_c standalone,0.5625,0.7578349848186005
+S4,with_transfer,2024-12-08,zs_chronos,0.625,0.7292059231434763
+S4,with_transfer,2024-12-08,zs_chronos standalone,0.4375,0.6769016025505274
+S4,with_transfer,2024-12-08,zs_timesfm,0.71875,0.795633899236107
+S4,with_transfer,2024-12-08,zs_timesfm standalone,0.625,0.8119879787719757
+S4,with_transfer,2024-12-08,blend,0.6875,0.8199495141261745
+S4,notransfer,2024-12-08,ridge v2_final,0.6875,0.7777697831428055
+S4,notransfer,2024-12-08,ridge standalone,0.53125,0.7191596491770003
+S4,notransfer,2024-12-08,dl_xrank,0.6875,0.766142235355189
+S4,notransfer,2024-12-08,dl_xrank standalone,0.71875,0.8024220981421387
+S4,notransfer,2024-12-08,dl_graph,0.6875,0.7429523107048328
+S4,notransfer,2024-12-08,dl_graph standalone,0.6875,0.745584764017211
+S4,notransfer,2024-12-08,dl_xrank_l0,0.6875,0.766142235355189
+S4,notransfer,2024-12-08,dl_xrank_l0 standalone,0.71875,0.8024220981421387
+S4,notransfer,2024-12-08,dl_graph_placebo,0.71875,0.7550496165463326
+S4,notransfer,2024-12-08,dl_graph_placebo standalone,0.71875,0.7734899746021746
+S4,notransfer,2024-12-08,dl_gru_c,0.65625,0.7573859753676505
+S4,notransfer,2024-12-08,dl_gru_c standalone,0.5625,0.7572755991769627
+S4,notransfer,2024-12-08,kh_gru_c,0.65625,0.7566054311113186
+S4,notransfer,2024-12-08,kh_gru_c standalone,0.5625,0.7555363265748948
+S4,notransfer,2024-12-08,zs_chronos,0.625,0.7266362234315467
+S4,notransfer,2024-12-08,zs_chronos standalone,0.4375,0.673843630465034
+S4,notransfer,2024-12-08,zs_timesfm,0.71875,0.7936937147351838
+S4,notransfer,2024-12-08,zs_timesfm standalone,0.625,0.8102045613620045
+S4,notransfer,2024-12-08,blend,0.6875,0.8182443178864427
+S4,with_transfer,2025-03-23,ridge v2_final,0.5,0.5148963927546484
+S4,with_transfer,2025-03-23,ridge standalone,0.46875,0.5121125608473448
+S4,with_transfer,2025-03-23,dl_xrank,0.5,0.4710812668077117
+S4,with_transfer,2025-03-23,dl_xrank standalone,0.5,0.4707599693181422
+S4,with_transfer,2025-03-23,dl_graph,0.46875,0.47824758154603053
+S4,with_transfer,2025-03-23,dl_graph standalone,0.46875,0.47178543447648946
+S4,with_transfer,2025-03-23,dl_xrank_l0,0.5,0.4710812668077117
+S4,with_transfer,2025-03-23,dl_xrank_l0 standalone,0.5,0.4707599693181422
+S4,with_transfer,2025-03-23,dl_graph_placebo,0.46875,0.4713689791938419
+S4,with_transfer,2025-03-23,dl_graph_placebo standalone,0.46875,0.4627767902306159
+S4,with_transfer,2025-03-23,dl_gru_c,0.46875,0.46860082033480993
+S4,with_transfer,2025-03-23,dl_gru_c standalone,0.46875,0.4690732507898564
+S4,with_transfer,2025-03-23,kh_gru_c,0.46875,0.47625262640173494
+S4,with_transfer,2025-03-23,kh_gru_c standalone,0.46875,0.47119209764906145
+S4,with_transfer,2025-03-23,zs_chronos,0.53125,0.46385337937975407
+S4,with_transfer,2025-03-23,zs_chronos standalone,0.53125,0.47406325082530726
+S4,with_transfer,2025-03-23,zs_timesfm,0.5,0.49293360094441313
+S4,with_transfer,2025-03-23,zs_timesfm standalone,0.5,0.5278367331098184
+S4,with_transfer,2025-03-23,blend,0.46875,0.4382768304394481
+S4,notransfer,2025-03-23,ridge v2_final,0.53125,0.5209434737371528
+S4,notransfer,2025-03-23,ridge standalone,0.46875,0.5029562740197264
+S4,notransfer,2025-03-23,dl_xrank,0.53125,0.47726586885661304
+S4,notransfer,2025-03-23,dl_xrank standalone,0.5625,0.4756284001950373
+S4,notransfer,2025-03-23,dl_graph,0.5,0.4847916978611166
+S4,notransfer,2025-03-23,dl_graph standalone,0.5,0.47753846035713327
+S4,notransfer,2025-03-23,dl_xrank_l0,0.53125,0.47726586885661304
+S4,notransfer,2025-03-23,dl_xrank_l0 standalone,0.5625,0.4756284001950373
+S4,notransfer,2025-03-23,dl_graph_placebo,0.5,0.47728276185101154
+S4,notransfer,2025-03-23,dl_graph_placebo standalone,0.5,0.4667495959118954
+S4,notransfer,2025-03-23,dl_gru_c,0.53125,0.47486744758372595
+S4,notransfer,2025-03-23,dl_gru_c standalone,0.5,0.4740538963307649
+S4,notransfer,2025-03-23,kh_gru_c,0.5,0.4828532267538959
+S4,notransfer,2025-03-23,kh_gru_c standalone,0.5,0.47762945216787034
+S4,notransfer,2025-03-23,zs_chronos,0.5625,0.4698045403761763
+S4,notransfer,2025-03-23,zs_chronos standalone,0.59375,0.4791774647454725
+S4,notransfer,2025-03-23,zs_timesfm,0.53125,0.49883975843018014
+S4,notransfer,2025-03-23,zs_timesfm standalone,0.53125,0.5326537742404871
+S4,notransfer,2025-03-23,blend,0.5,0.44253617596357264
+S4,with_transfer,2025-03-30,ridge v2_final,0.59375,0.5259712671976721
+S4,with_transfer,2025-03-30,ridge standalone,0.53125,0.5607725245493114
+S4,with_transfer,2025-03-30,dl_xrank,0.53125,0.4721768875154655
+S4,with_transfer,2025-03-30,dl_xrank standalone,0.5625,0.47700120104061583
+S4,with_transfer,2025-03-30,dl_graph,0.53125,0.48391898601348377
+S4,with_transfer,2025-03-30,dl_graph standalone,0.53125,0.49428782694864976
+S4,with_transfer,2025-03-30,dl_xrank_l0,0.53125,0.4721768875154655
+S4,with_transfer,2025-03-30,dl_xrank_l0 standalone,0.5625,0.47700120104061583
+S4,with_transfer,2025-03-30,dl_graph_placebo,0.53125,0.48842498739159246
+S4,with_transfer,2025-03-30,dl_graph_placebo standalone,0.53125,0.49168386192865443
+S4,with_transfer,2025-03-30,dl_gru_c,0.53125,0.48487653462932023
+S4,with_transfer,2025-03-30,dl_gru_c standalone,0.53125,0.5026949246751434
+S4,with_transfer,2025-03-30,kh_gru_c,0.53125,0.4708387077273166
+S4,with_transfer,2025-03-30,kh_gru_c standalone,0.5625,0.4792353567549626
+S4,with_transfer,2025-03-30,zs_chronos,0.59375,0.4864307785829288
+S4,with_transfer,2025-03-30,zs_chronos standalone,0.5625,0.5194785203672195
+S4,with_transfer,2025-03-30,zs_timesfm,0.5625,0.5046827896309352
+S4,with_transfer,2025-03-30,zs_timesfm standalone,0.53125,0.5489878849202701
+S4,with_transfer,2025-03-30,blend,0.53125,0.4669353723720357
+S4,notransfer,2025-03-30,ridge v2_final,0.625,0.5319911081420394
+S4,notransfer,2025-03-30,ridge standalone,0.53125,0.5641737981978246
+S4,notransfer,2025-03-30,dl_xrank,0.5625,0.47805561634474003
+S4,notransfer,2025-03-30,dl_xrank standalone,0.59375,0.48147529591535076
+S4,notransfer,2025-03-30,dl_graph,0.5625,0.4897801223206367
+S4,notransfer,2025-03-30,dl_graph standalone,0.53125,0.4988259368893087
+S4,notransfer,2025-03-30,dl_xrank_l0,0.5625,0.47805561634474003
+S4,notransfer,2025-03-30,dl_xrank_l0 standalone,0.59375,0.48147529591535076
+S4,notransfer,2025-03-30,dl_graph_placebo,0.5625,0.49347124159669514
+S4,notransfer,2025-03-30,dl_graph_placebo standalone,0.53125,0.4957882693511171
+S4,notransfer,2025-03-30,dl_gru_c,0.5625,0.4902600369342287
+S4,notransfer,2025-03-30,dl_gru_c standalone,0.5625,0.5072735858835997
+S4,notransfer,2025-03-30,kh_gru_c,0.5625,0.4760764484782868
+S4,notransfer,2025-03-30,kh_gru_c standalone,0.5625,0.48271309168672716
+S4,notransfer,2025-03-30,zs_chronos,0.625,0.4926584582071158
+S4,notransfer,2025-03-30,zs_chronos standalone,0.59375,0.5263146780924739
+S4,notransfer,2025-03-30,zs_timesfm,0.59375,0.5101592164722053
+S4,notransfer,2025-03-30,zs_timesfm standalone,0.53125,0.5543820043537855
+S4,notransfer,2025-03-30,blend,0.5625,0.47138595501088454
+S4,with_transfer,2025-04-06,ridge v2_final,0.5625,0.5269004550594932
+S4,with_transfer,2025-04-06,ridge standalone,0.5,0.5318176873708257
+S4,with_transfer,2025-04-06,dl_xrank,0.53125,0.4777635828886884
+S4,with_transfer,2025-04-06,dl_xrank standalone,0.5625,0.49175439064587706
+S4,with_transfer,2025-04-06,dl_graph,0.53125,0.49238989543651224
+S4,with_transfer,2025-04-06,dl_graph standalone,0.53125,0.5093335801216491
+S4,with_transfer,2025-04-06,dl_xrank_l0,0.53125,0.4777635828886884
+S4,with_transfer,2025-04-06,dl_xrank_l0 standalone,0.5625,0.49175439064587706
+S4,with_transfer,2025-04-06,dl_graph_placebo,0.5625,0.5025314771717387
+S4,with_transfer,2025-04-06,dl_graph_placebo standalone,0.53125,0.5255007025817057
+S4,with_transfer,2025-04-06,dl_gru_c,0.5625,0.49168013025049456
+S4,with_transfer,2025-04-06,dl_gru_c standalone,0.5,0.5145870366351906
+S4,with_transfer,2025-04-06,kh_gru_c,0.53125,0.49006282093598336
+S4,with_transfer,2025-04-06,kh_gru_c standalone,0.53125,0.5098862416571339
+S4,with_transfer,2025-04-06,zs_chronos,0.59375,0.4917200592068057
+S4,with_transfer,2025-04-06,zs_chronos standalone,0.625,0.5280692166591816
+S4,with_transfer,2025-04-06,zs_timesfm,0.5625,0.5120383004519623
+S4,with_transfer,2025-04-06,zs_timesfm standalone,0.5625,0.5618868036478647
+S4,with_transfer,2025-04-06,blend,0.5625,0.48325026928722525
+S4,notransfer,2025-04-06,ridge v2_final,0.59375,0.5331244744934981
+S4,notransfer,2025-04-06,ridge standalone,0.5,0.5241650445552728
+S4,notransfer,2025-04-06,dl_xrank,0.53125,0.48319454202708256
+S4,notransfer,2025-04-06,dl_xrank standalone,0.5625,0.4957245366904321
+S4,notransfer,2025-04-06,dl_graph,0.5625,0.49800317127576665
+S4,notransfer,2025-04-06,dl_graph standalone,0.53125,0.5140096673999761
+S4,notransfer,2025-04-06,dl_xrank_l0,0.53125,0.48319454202708256
+S4,notransfer,2025-04-06,dl_xrank_l0 standalone,0.5625,0.4957245366904321
+S4,notransfer,2025-04-06,dl_graph_placebo,0.5625,0.5077323842541935
+S4,notransfer,2025-04-06,dl_graph_placebo standalone,0.5625,0.5301144500370494
+S4,notransfer,2025-04-06,dl_gru_c,0.5625,0.4970433420485828
+S4,notransfer,2025-04-06,dl_gru_c standalone,0.53125,0.5192887281494877
+S4,notransfer,2025-04-06,kh_gru_c,0.53125,0.4954780525448913
+S4,notransfer,2025-04-06,kh_gru_c standalone,0.53125,0.5144431262789725
+S4,notransfer,2025-04-06,zs_chronos,0.625,0.4974311130563651
+S4,notransfer,2025-04-06,zs_chronos standalone,0.65625,0.5334508164307408
+S4,notransfer,2025-04-06,zs_timesfm,0.5625,0.517170960942629
+S4,notransfer,2025-04-06,zs_timesfm standalone,0.5625,0.567178831542292
+S4,notransfer,2025-04-06,blend,0.5625,0.4876109082672011
+S4,with_transfer,2025-04-13,ridge v2_final,0.53125,0.559501888135857
+S4,with_transfer,2025-04-13,ridge standalone,0.3125,0.5582700611752659
+S4,with_transfer,2025-04-13,dl_xrank,0.625,0.5315672917662948
+S4,with_transfer,2025-04-13,dl_xrank standalone,0.5625,0.5715402818797732
+S4,with_transfer,2025-04-13,dl_graph,0.53125,0.5316508813570769
+S4,with_transfer,2025-04-13,dl_graph standalone,0.5625,0.5768433697128418
+S4,with_transfer,2025-04-13,dl_xrank_l0,0.5625,0.5304944342953165
+S4,with_transfer,2025-04-13,dl_xrank_l0 standalone,0.53125,0.5786819675422367
+S4,with_transfer,2025-04-13,dl_graph_placebo,0.5625,0.5314892996927524
+S4,with_transfer,2025-04-13,dl_graph_placebo standalone,0.53125,0.5733214118655051
+S4,with_transfer,2025-04-13,dl_gru_c,0.5625,0.5305310047412838
+S4,with_transfer,2025-04-13,dl_gru_c standalone,0.5,0.5767810506875711
+S4,with_transfer,2025-04-13,kh_gru_c,0.5625,0.5310247057618417
+S4,with_transfer,2025-04-13,kh_gru_c standalone,0.53125,0.5783002168664763
+S4,with_transfer,2025-04-13,zs_chronos,0.59375,0.5197886228223093
+S4,with_transfer,2025-04-13,zs_chronos standalone,0.59375,0.5600918664529411
+S4,with_transfer,2025-04-13,zs_timesfm,0.53125,0.5410054521683756
+S4,with_transfer,2025-04-13,zs_timesfm standalone,0.59375,0.6100941147890324
+S4,with_transfer,2025-04-13,blend,0.5625,0.5259783573861759
+S4,notransfer,2025-04-13,ridge v2_final,0.59375,0.5655213984327909
+S4,notransfer,2025-04-13,ridge standalone,0.34375,0.5482149096032833
+S4,notransfer,2025-04-13,dl_xrank,0.65625,0.5382426678645336
+S4,notransfer,2025-04-13,dl_xrank standalone,0.59375,0.579683102782353
+S4,notransfer,2025-04-13,dl_graph,0.5625,0.5374913135454941
+S4,notransfer,2025-04-13,dl_graph standalone,0.5625,0.5820773008066406
+S4,notransfer,2025-04-13,dl_xrank_l0,0.59375,0.5365261092746378
+S4,notransfer,2025-04-13,dl_xrank_l0 standalone,0.5625,0.5839574142968483
+S4,notransfer,2025-04-13,dl_graph_placebo,0.59375,0.5374314202017179
+S4,notransfer,2025-04-13,dl_graph_placebo standalone,0.5625,0.5786868000445362
+S4,notransfer,2025-04-13,dl_gru_c,0.59375,0.5363590989891079
+S4,notransfer,2025-04-13,dl_gru_c standalone,0.53125,0.5818718973520232
+S4,notransfer,2025-04-13,kh_gru_c,0.59375,0.5368670406161337
+S4,notransfer,2025-04-13,kh_gru_c standalone,0.5625,0.5834195259979345
+S4,notransfer,2025-04-13,zs_chronos,0.65625,0.5250469356492092
+S4,notransfer,2025-04-13,zs_chronos standalone,0.625,0.5625006238889977
+S4,notransfer,2025-04-13,zs_timesfm,0.59375,0.5466246645396852
+S4,notransfer,2025-04-13,zs_timesfm standalone,0.59375,0.6152812491601495
+S4,notransfer,2025-04-13,blend,0.5625,0.5310769667860694
+S4,with_transfer,2025-04-20,ridge v2_final,0.625,0.6192621016923349
+S4,with_transfer,2025-04-20,ridge standalone,0.40625,0.6353195128144895
+S4,with_transfer,2025-04-20,dl_xrank,0.65625,0.587842491089219
+S4,with_transfer,2025-04-20,dl_xrank standalone,0.625,0.6333193333207701
+S4,with_transfer,2025-04-20,dl_graph,0.59375,0.5815893179966337
+S4,with_transfer,2025-04-20,dl_graph standalone,0.5625,0.630614239822641
+S4,with_transfer,2025-04-20,dl_xrank_l0,0.59375,0.5706834885742545
+S4,with_transfer,2025-04-20,dl_xrank_l0 standalone,0.59375,0.6132145440663612
+S4,with_transfer,2025-04-20,dl_graph_placebo,0.59375,0.5766209616945104
+S4,with_transfer,2025-04-20,dl_graph_placebo standalone,0.59375,0.6296253451102609
+S4,with_transfer,2025-04-20,dl_gru_c,0.59375,0.594065064420893
+S4,with_transfer,2025-04-20,dl_gru_c standalone,0.625,0.6499999346956322
+S4,with_transfer,2025-04-20,kh_gru_c,0.59375,0.5939881918507987
+S4,with_transfer,2025-04-20,kh_gru_c standalone,0.625,0.6500282954496477
+S4,with_transfer,2025-04-20,zs_chronos,0.625,0.5812191355231692
+S4,with_transfer,2025-04-20,zs_chronos standalone,0.65625,0.6324737350497313
+S4,with_transfer,2025-04-20,zs_timesfm,0.59375,0.5957305123836674
+S4,with_transfer,2025-04-20,zs_timesfm standalone,0.59375,0.6621644591613539
+S4,with_transfer,2025-04-20,blend,0.625,0.6064538627440262
+S4,notransfer,2025-04-20,ridge v2_final,0.65625,0.6267454494496338
+S4,notransfer,2025-04-20,ridge standalone,0.4375,0.6264098931518104
+S4,notransfer,2025-04-20,dl_xrank,0.6875,0.5963296130352488
+S4,notransfer,2025-04-20,dl_xrank standalone,0.625,0.6432441460015436
+S4,notransfer,2025-04-20,dl_graph,0.65625,0.5886003002345823
+S4,notransfer,2025-04-20,dl_graph standalone,0.625,0.636999497049485
+S4,notransfer,2025-04-20,dl_xrank_l0,0.625,0.5779381332473326
+S4,notransfer,2025-04-20,dl_xrank_l0 standalone,0.625,0.618896349961415
+S4,notransfer,2025-04-20,dl_graph_placebo,0.625,0.5834878658389099
+S4,notransfer,2025-04-20,dl_graph_placebo standalone,0.59375,0.636048882182882
+S4,notransfer,2025-04-20,dl_gru_c,0.65625,0.6014071096470517
+S4,notransfer,2025-04-20,dl_gru_c standalone,0.65625,0.6545374966885893
+S4,notransfer,2025-04-20,kh_gru_c,0.65625,0.6013280197187316
+S4,notransfer,2025-04-20,kh_gru_c standalone,0.65625,0.6545666754970956
+S4,notransfer,2025-04-20,zs_chronos,0.65625,0.5882413241036155
+S4,notransfer,2025-04-20,zs_chronos standalone,0.6875,0.6364957786710589
+S4,notransfer,2025-04-20,zs_timesfm,0.65625,0.6026786914072249
+S4,notransfer,2025-04-20,zs_timesfm standalone,0.59375,0.6678557031133021
+S4,notransfer,2025-04-20,blend,0.65625,0.6137858352241968
+S4,with_transfer,2025-04-27,ridge v2_final,0.625,0.6647538706365255
+S4,with_transfer,2025-04-27,ridge standalone,0.5,0.6520527308514068
+S4,with_transfer,2025-04-27,dl_xrank,0.625,0.6397575976500877
+S4,with_transfer,2025-04-27,dl_xrank standalone,0.65625,0.7048623206672092
+S4,with_transfer,2025-04-27,dl_graph,0.59375,0.633765268860881
+S4,with_transfer,2025-04-27,dl_graph standalone,0.625,0.68981283581605
+S4,with_transfer,2025-04-27,dl_xrank_l0,0.625,0.6315023792247029
+S4,with_transfer,2025-04-27,dl_xrank_l0 standalone,0.65625,0.6793029374464388
+S4,with_transfer,2025-04-27,dl_graph_placebo,0.625,0.631944583086654
+S4,with_transfer,2025-04-27,dl_graph_placebo standalone,0.59375,0.6886418352094656
+S4,with_transfer,2025-04-27,dl_gru_c,0.59375,0.6560497313285018
+S4,with_transfer,2025-04-27,dl_gru_c standalone,0.625,0.72131678234558
+S4,with_transfer,2025-04-27,kh_gru_c,0.59375,0.6563859555307109
+S4,with_transfer,2025-04-27,kh_gru_c standalone,0.625,0.7215272489937997
+S4,with_transfer,2025-04-27,zs_chronos,0.625,0.6295040655700633
+S4,with_transfer,2025-04-27,zs_chronos standalone,0.59375,0.6691147097342132
+S4,with_transfer,2025-04-27,zs_timesfm,0.625,0.6464664086459998
+S4,with_transfer,2025-04-27,zs_timesfm standalone,0.65625,0.7188031239370549
+S4,with_transfer,2025-04-27,blend,0.71875,0.6980210350966198
+S4,notransfer,2025-04-27,ridge v2_final,0.625,0.6732403450778038
+S4,notransfer,2025-04-27,ridge standalone,0.5,0.6437655252377497
+S4,notransfer,2025-04-27,dl_xrank,0.65625,0.648592698387103
+S4,notransfer,2025-04-27,dl_xrank standalone,0.65625,0.715112319216165
+S4,notransfer,2025-04-27,dl_graph,0.625,0.6421395745269003
+S4,notransfer,2025-04-27,dl_graph standalone,0.625,0.6968993676645052
+S4,notransfer,2025-04-27,dl_xrank_l0,0.625,0.6398586363514204
+S4,notransfer,2025-04-27,dl_xrank_l0 standalone,0.65625,0.684717599044778
+S4,notransfer,2025-04-27,dl_graph_placebo,0.625,0.6404114979862783
+S4,notransfer,2025-04-27,dl_graph_placebo standalone,0.59375,0.6952415506233132
+S4,notransfer,2025-04-27,dl_gru_c,0.625,0.664588828355659
+S4,notransfer,2025-04-27,dl_gru_c standalone,0.625,0.7273152040788903
+S4,notransfer,2025-04-27,kh_gru_c,0.625,0.6649347508091361
+S4,notransfer,2025-04-27,kh_gru_c standalone,0.625,0.7275317415525431
+S4,notransfer,2025-04-27,zs_chronos,0.65625,0.6378268698433175
+S4,notransfer,2025-04-27,zs_chronos standalone,0.625,0.6771030818196826
+S4,notransfer,2025-04-27,zs_timesfm,0.625,0.6547970345116197
+S4,notransfer,2025-04-27,zs_timesfm standalone,0.65625,0.7262229184183551
+S4,notransfer,2025-04-27,blend,0.6875,0.7073879975274799
+S4,with_transfer,2025-05-04,ridge v2_final,0.625,0.7154084163149717
+S4,with_transfer,2025-05-04,ridge standalone,0.53125,0.7272781382060591
+S4,with_transfer,2025-05-04,dl_xrank,0.625,0.6578476538659533
+S4,with_transfer,2025-05-04,dl_xrank standalone,0.625,0.7167839128847198
+S4,with_transfer,2025-05-04,dl_graph,0.59375,0.6450591928118923
+S4,with_transfer,2025-05-04,dl_graph standalone,0.59375,0.7000611435466505
+S4,with_transfer,2025-05-04,dl_xrank_l0,0.625,0.6578476538659533
+S4,with_transfer,2025-05-04,dl_xrank_l0 standalone,0.625,0.7167839128847198
+S4,with_transfer,2025-05-04,dl_graph_placebo,0.625,0.6659995048063082
+S4,with_transfer,2025-05-04,dl_graph_placebo standalone,0.625,0.7431109023029866
+S4,with_transfer,2025-05-04,dl_gru_c,0.625,0.6848888864840297
+S4,with_transfer,2025-05-04,dl_gru_c standalone,0.625,0.7658409271429023
+S4,with_transfer,2025-05-04,kh_gru_c,0.625,0.6841772554589322
+S4,with_transfer,2025-05-04,kh_gru_c standalone,0.625,0.7656397896900824
+S4,with_transfer,2025-05-04,zs_chronos,0.65625,0.6714798473519732
+S4,with_transfer,2025-05-04,zs_chronos standalone,0.6875,0.7221302881844435
+S4,with_transfer,2025-05-04,zs_timesfm,0.65625,0.689311671439172
+S4,with_transfer,2025-05-04,zs_timesfm standalone,0.65625,0.7871906042314619
+S4,with_transfer,2025-05-04,blend,0.6875,0.7636799123204899
+S4,notransfer,2025-05-04,ridge v2_final,0.625,0.7251122040366579
+S4,notransfer,2025-05-04,ridge standalone,0.5625,0.7233346003079133
+S4,notransfer,2025-05-04,dl_xrank,0.625,0.6663641284942583
+S4,notransfer,2025-05-04,dl_xrank standalone,0.625,0.7231837151534
+S4,notransfer,2025-05-04,dl_graph,0.59375,0.6538068746808569
+S4,notransfer,2025-05-04,dl_graph standalone,0.59375,0.7092492983648351
+S4,notransfer,2025-05-04,dl_xrank_l0,0.625,0.6663641284942583
+S4,notransfer,2025-05-04,dl_xrank_l0 standalone,0.625,0.7231837151534
+S4,notransfer,2025-05-04,dl_graph_placebo,0.625,0.6750736189017251
+S4,notransfer,2025-05-04,dl_graph_placebo standalone,0.65625,0.752035797790857
+S4,notransfer,2025-05-04,dl_gru_c,0.625,0.6939903172427563
+S4,notransfer,2025-05-04,dl_gru_c standalone,0.625,0.7734250162211139
+S4,notransfer,2025-05-04,kh_gru_c,0.625,0.6932581595082603
+S4,notransfer,2025-05-04,kh_gru_c standalone,0.625,0.7732841132905633
+S4,notransfer,2025-05-04,zs_chronos,0.6875,0.6809477737720905
+S4,notransfer,2025-05-04,zs_chronos standalone,0.6875,0.7331148762012264
+S4,notransfer,2025-05-04,zs_timesfm,0.65625,0.6987694989307502
+S4,notransfer,2025-05-04,zs_timesfm standalone,0.65625,0.7983387275735901
+S4,notransfer,2025-05-04,blend,0.71875,0.7734092750217881
+S4,with_transfer,2025-05-11,ridge v2_final,0.6875,0.7723989783411535
+S4,with_transfer,2025-05-11,ridge standalone,0.625,0.7667574272989797
+S4,with_transfer,2025-05-11,dl_xrank,0.625,0.7196711122770533
+S4,with_transfer,2025-05-11,dl_xrank standalone,0.625,0.774793596216377
+S4,with_transfer,2025-05-11,dl_graph,0.65625,0.7072170095861215
+S4,with_transfer,2025-05-11,dl_graph standalone,0.6875,0.7313008872624578
+S4,with_transfer,2025-05-11,dl_xrank_l0,0.625,0.718695651606049
+S4,with_transfer,2025-05-11,dl_xrank_l0 standalone,0.6875,0.7512116292525506
+S4,with_transfer,2025-05-11,dl_graph_placebo,0.6875,0.714844559745007
+S4,with_transfer,2025-05-11,dl_graph_placebo standalone,0.6875,0.7407043430576513
+S4,with_transfer,2025-05-11,dl_gru_c,0.65625,0.7267295815165503
+S4,with_transfer,2025-05-11,dl_gru_c standalone,0.71875,0.7710089282265816
+S4,with_transfer,2025-05-11,kh_gru_c,0.65625,0.7469702038559803
+S4,with_transfer,2025-05-11,kh_gru_c standalone,0.75,0.7942871365881902
+S4,with_transfer,2025-05-11,zs_chronos,0.6875,0.7056135074808019
+S4,with_transfer,2025-05-11,zs_chronos standalone,0.71875,0.7016847967140335
+S4,with_transfer,2025-05-11,zs_timesfm,0.65625,0.7373872543412945
+S4,with_transfer,2025-05-11,zs_timesfm standalone,0.71875,0.7717403371459268
+S4,with_transfer,2025-05-11,blend,0.71875,0.7892598197711399
+S4,notransfer,2025-05-11,ridge v2_final,0.6875,0.7837623769978846
+S4,notransfer,2025-05-11,ridge standalone,0.625,0.7640375024475646
+S4,notransfer,2025-05-11,dl_xrank,0.625,0.7309280012900107
+S4,notransfer,2025-05-11,dl_xrank standalone,0.625,0.78790922319101
+S4,notransfer,2025-05-11,dl_graph,0.6875,0.7174788741587098
+S4,notransfer,2025-05-11,dl_graph standalone,0.71875,0.7416350882850923
+S4,notransfer,2025-05-11,dl_xrank_l0,0.65625,0.7289718693250098
+S4,notransfer,2025-05-11,dl_xrank_l0 standalone,0.6875,0.7588916659947863
+S4,notransfer,2025-05-11,dl_graph_placebo,0.6875,0.7251529007958903
+S4,notransfer,2025-05-11,dl_graph_placebo standalone,0.71875,0.7511231921616507
+S4,notransfer,2025-05-11,dl_gru_c,0.6875,0.7369929702107402
+S4,notransfer,2025-05-11,dl_gru_c standalone,0.71875,0.7808694517071524
+S4,notransfer,2025-05-11,kh_gru_c,0.65625,0.7579326046309841
+S4,notransfer,2025-05-11,kh_gru_c standalone,0.75,0.8036519582435894
+S4,notransfer,2025-05-11,zs_chronos,0.71875,0.7158302714780987
+S4,notransfer,2025-05-11,zs_chronos standalone,0.75,0.7113125472715894
+S4,notransfer,2025-05-11,zs_timesfm,0.6875,0.7482575260209705
+S4,notransfer,2025-05-11,zs_timesfm standalone,0.71875,0.7824934827595474
+S4,notransfer,2025-05-11,blend,0.71875,0.7987322575567355
+S4,with_transfer,2025-05-18,ridge v2_final,0.75,0.8063572495964657
+S4,with_transfer,2025-05-18,ridge standalone,0.8125,0.8319599202838913
+S4,with_transfer,2025-05-18,dl_xrank,0.65625,0.7404162575037052
+S4,with_transfer,2025-05-18,dl_xrank standalone,0.71875,0.7651020548672373
+S4,with_transfer,2025-05-18,dl_graph,0.65625,0.7608613758062992
+S4,with_transfer,2025-05-18,dl_graph standalone,0.71875,0.8073166640513824
+S4,with_transfer,2025-05-18,dl_xrank_l0,0.65625,0.7404162575037052
+S4,with_transfer,2025-05-18,dl_xrank_l0 standalone,0.71875,0.7651020548672373
+S4,with_transfer,2025-05-18,dl_graph_placebo,0.65625,0.7554616375088886
+S4,with_transfer,2025-05-18,dl_graph_placebo standalone,0.71875,0.800614570076158
+S4,with_transfer,2025-05-18,dl_gru_c,0.65625,0.7880022442312454
+S4,with_transfer,2025-05-18,dl_gru_c standalone,0.71875,0.8427060338810255
+S4,with_transfer,2025-05-18,kh_gru_c,0.6875,0.7884466871000924
+S4,with_transfer,2025-05-18,kh_gru_c standalone,0.71875,0.83439036226945
+S4,with_transfer,2025-05-18,zs_chronos,0.71875,0.7709831796472781
+S4,with_transfer,2025-05-18,zs_chronos standalone,0.71875,0.8031610672524905
+S4,with_transfer,2025-05-18,zs_timesfm,0.65625,0.779186900914056
+S4,with_transfer,2025-05-18,zs_timesfm standalone,0.71875,0.8365816036849576
+S4,with_transfer,2025-05-18,blend,0.78125,0.8428814227545421
+S4,notransfer,2025-05-18,ridge v2_final,0.78125,0.818580374179826
+S4,notransfer,2025-05-18,ridge standalone,0.8125,0.8420386004922006
+S4,notransfer,2025-05-18,dl_xrank,0.6875,0.7511742550765368
+S4,notransfer,2025-05-18,dl_xrank standalone,0.75,0.7739287345995401
+S4,notransfer,2025-05-18,dl_graph,0.6875,0.7720847106882744
+S4,notransfer,2025-05-18,dl_graph standalone,0.75,0.8187512237822647
+S4,notransfer,2025-05-18,dl_xrank_l0,0.6875,0.7511742550765368
+S4,notransfer,2025-05-18,dl_xrank_l0 standalone,0.75,0.7739287345995401
+S4,notransfer,2025-05-18,dl_graph_placebo,0.6875,0.7667046759040632
+S4,notransfer,2025-05-18,dl_graph_placebo standalone,0.78125,0.8118158817183247
+S4,notransfer,2025-05-18,dl_gru_c,0.6875,0.7998771418589204
+S4,notransfer,2025-05-18,dl_gru_c standalone,0.75,0.8520645926676726
+S4,notransfer,2025-05-18,kh_gru_c,0.71875,0.8004595662339756
+S4,notransfer,2025-05-18,kh_gru_c standalone,0.75,0.8434261296230176
+S4,notransfer,2025-05-18,zs_chronos,0.75,0.7826232516710627
+S4,notransfer,2025-05-18,zs_chronos standalone,0.75,0.814532966294637
+S4,notransfer,2025-05-18,zs_timesfm,0.6875,0.7909791409912349
+S4,notransfer,2025-05-18,zs_timesfm standalone,0.75,0.8484871171721128
+S4,notransfer,2025-05-18,blend,0.78125,0.8522688443272173
+S4,with_transfer,2025-05-25,ridge v2_final,0.8125,0.8105841214482121
+S4,with_transfer,2025-05-25,ridge standalone,0.71875,0.815630469823878
+S4,with_transfer,2025-05-25,dl_xrank,0.71875,0.7764829269193747
+S4,with_transfer,2025-05-25,dl_xrank standalone,0.78125,0.8152882749366129
+S4,with_transfer,2025-05-25,dl_graph,0.6875,0.7763112697240182
+S4,with_transfer,2025-05-25,dl_graph standalone,0.75,0.8072371793065759
+S4,with_transfer,2025-05-25,dl_xrank_l0,0.71875,0.7764829269193747
+S4,with_transfer,2025-05-25,dl_xrank_l0 standalone,0.78125,0.8152882749366129
+S4,with_transfer,2025-05-25,dl_graph_placebo,0.6875,0.7727273660192269
+S4,with_transfer,2025-05-25,dl_graph_placebo standalone,0.75,0.8004824686692968
+S4,with_transfer,2025-05-25,dl_gru_c,0.6875,0.8028498452939529
+S4,with_transfer,2025-05-25,dl_gru_c standalone,0.78125,0.8588989049203857
+S4,with_transfer,2025-05-25,kh_gru_c,0.6875,0.802496828540024
+S4,with_transfer,2025-05-25,kh_gru_c standalone,0.75,0.8595284390259649
+S4,with_transfer,2025-05-25,zs_chronos,0.8125,0.8026259446043573
+S4,with_transfer,2025-05-25,zs_chronos standalone,0.78125,0.8293596869420559
+S4,with_transfer,2025-05-25,zs_timesfm,0.75,0.8019609595562588
+S4,with_transfer,2025-05-25,zs_timesfm standalone,0.71875,0.8543996205629649
+S4,with_transfer,2025-05-25,blend,0.8125,0.857944341647077
+S4,notransfer,2025-05-25,ridge v2_final,0.8125,0.8232689479887739
+S4,notransfer,2025-05-25,ridge standalone,0.6875,0.8252600177376442
+S4,notransfer,2025-05-25,dl_xrank,0.75,0.787872749680377
+S4,notransfer,2025-05-25,dl_xrank standalone,0.78125,0.8238383186863393
+S4,notransfer,2025-05-25,dl_graph,0.71875,0.7882317258113437
+S4,notransfer,2025-05-25,dl_graph standalone,0.75,0.8176159377723516
+S4,notransfer,2025-05-25,dl_xrank_l0,0.75,0.787872749680377
+S4,notransfer,2025-05-25,dl_xrank_l0 standalone,0.78125,0.8238383186863393
+S4,notransfer,2025-05-25,dl_graph_placebo,0.75,0.7843613104356473
+S4,notransfer,2025-05-25,dl_graph_placebo standalone,0.75,0.8106160951843449
+S4,notransfer,2025-05-25,dl_gru_c,0.75,0.8149560590179796
+S4,notransfer,2025-05-25,dl_gru_c standalone,0.78125,0.8685548427223828
+S4,notransfer,2025-05-25,kh_gru_c,0.71875,0.8147191731647107
+S4,notransfer,2025-05-25,kh_gru_c standalone,0.78125,0.8694394213381555
+S4,notransfer,2025-05-25,zs_chronos,0.84375,0.8151553195655429
+S4,notransfer,2025-05-25,zs_chronos standalone,0.75,0.840716339748832
+S4,notransfer,2025-05-25,zs_timesfm,0.75,0.8142177583764297
+S4,notransfer,2025-05-25,zs_timesfm standalone,0.71875,0.8659648395357498
+S4,notransfer,2025-05-25,blend,0.8125,0.8669404099622595
+S4,with_transfer,2025-06-01,ridge v2_final,0.8125,0.8399404871967057
+S4,with_transfer,2025-06-01,ridge standalone,0.65625,0.8275826618022999
+S4,with_transfer,2025-06-01,dl_xrank,0.8125,0.8081865182304607
+S4,with_transfer,2025-06-01,dl_xrank standalone,0.8125,0.8443072969794492
+S4,with_transfer,2025-06-01,dl_graph,0.75,0.790498736920235
+S4,with_transfer,2025-06-01,dl_graph standalone,0.6875,0.7740737554993276
+S4,with_transfer,2025-06-01,dl_xrank_l0,0.8125,0.8081865182304607
+S4,with_transfer,2025-06-01,dl_xrank_l0 standalone,0.8125,0.8443072969794492
+S4,with_transfer,2025-06-01,dl_graph_placebo,0.75,0.7907815981247571
+S4,with_transfer,2025-06-01,dl_graph_placebo standalone,0.71875,0.8015706260207307
+S4,with_transfer,2025-06-01,dl_gru_c,0.75,0.8335861856259863
+S4,with_transfer,2025-06-01,dl_gru_c standalone,0.78125,0.8705857745816369
+S4,with_transfer,2025-06-01,kh_gru_c,0.75,0.8331861497272425
+S4,with_transfer,2025-06-01,kh_gru_c standalone,0.78125,0.8696625574048717
+S4,with_transfer,2025-06-01,zs_chronos,0.84375,0.8324487701228412
+S4,with_transfer,2025-06-01,zs_chronos standalone,0.8125,0.8334458745271731
+S4,with_transfer,2025-06-01,zs_timesfm,0.78125,0.8304814293969291
+S4,with_transfer,2025-06-01,zs_timesfm standalone,0.75,0.8594956002581576
+S4,with_transfer,2025-06-01,blend,0.78125,0.8611696310806997
+S4,notransfer,2025-06-01,ridge v2_final,0.8125,0.8521160395142496
+S4,notransfer,2025-06-01,ridge standalone,0.65625,0.8355689675692901
+S4,notransfer,2025-06-01,dl_xrank,0.8125,0.8198308396970012
+S4,notransfer,2025-06-01,dl_xrank standalone,0.8125,0.8523997650338053
+S4,notransfer,2025-06-01,dl_graph,0.75,0.8016762457623541
+S4,notransfer,2025-06-01,dl_graph standalone,0.65625,0.7811884989422682
+S4,notransfer,2025-06-01,dl_xrank_l0,0.8125,0.8198308396970012
+S4,notransfer,2025-06-01,dl_xrank_l0 standalone,0.8125,0.8523997650338053
+S4,notransfer,2025-06-01,dl_graph_placebo,0.75,0.8023577245136546
+S4,notransfer,2025-06-01,dl_graph_placebo standalone,0.71875,0.8091371903111
+S4,notransfer,2025-06-01,dl_gru_c,0.75,0.8451634205242204
+S4,notransfer,2025-06-01,dl_gru_c standalone,0.78125,0.8759524385421347
+S4,notransfer,2025-06-01,kh_gru_c,0.75,0.8447433992544048
+S4,notransfer,2025-06-01,kh_gru_c standalone,0.78125,0.8751719054145888
+S4,notransfer,2025-06-01,zs_chronos,0.84375,0.8443759766262386
+S4,notransfer,2025-06-01,zs_chronos standalone,0.78125,0.8420900473387776
+S4,notransfer,2025-06-01,zs_timesfm,0.78125,0.8429373845805356
+S4,notransfer,2025-06-01,zs_timesfm standalone,0.75,0.8695569044355629
+S4,notransfer,2025-06-01,blend,0.75,0.8674871286900636
+none,with_transfer,2024-03-31,ridge v2_final,0.75,0.7238449942989287
+none,with_transfer,2024-03-31,ridge standalone,0.78125,0.7256869506386675
+none,with_transfer,2024-03-31,dl_xrank,0.65625,0.6800903215381829
+none,with_transfer,2024-03-31,dl_xrank standalone,0.59375,0.6614472306190164
+none,with_transfer,2024-03-31,dl_graph,0.59375,0.6597840216631381
+none,with_transfer,2024-03-31,dl_graph standalone,0.5625,0.5984509057622522
+none,with_transfer,2024-03-31,blend,0.6875,0.6211
+none,notransfer,2024-03-31,ridge v2_final,0.75,0.7246317466033892
+none,notransfer,2024-03-31,ridge standalone,0.78125,0.7266219084307067
+none,notransfer,2024-03-31,dl_xrank,0.65625,0.6805317495417316
+none,notransfer,2024-03-31,dl_xrank standalone,0.59375,0.6622187196512563
+none,notransfer,2024-03-31,dl_graph,0.59375,0.6598812306982932
+none,notransfer,2024-03-31,dl_graph standalone,0.5625,0.5992353529288114
+none,notransfer,2024-03-31,blend,0.6875,0.621
+none,with_transfer,2024-04-07,ridge v2_final,0.5625,0.7357259112244962
+none,with_transfer,2024-04-07,ridge standalone,0.375,0.6440919418328399
+none,with_transfer,2024-04-07,dl_xrank,0.65625,0.7220407279086052
+none,with_transfer,2024-04-07,dl_xrank standalone,0.6875,0.6807123922874423
+none,with_transfer,2024-04-07,dl_graph,0.65625,0.7217254011040917
+none,with_transfer,2024-04-07,dl_graph standalone,0.71875,0.6782121679202929
+none,with_transfer,2024-04-07,blend,0.75,0.7483
+none,notransfer,2024-04-07,ridge v2_final,0.5625,0.7364069649259877
+none,notransfer,2024-04-07,ridge standalone,0.375,0.6450486295646958
+none,notransfer,2024-04-07,dl_xrank,0.65625,0.7219981631593657
+none,notransfer,2024-04-07,dl_xrank standalone,0.6875,0.6806737694184869
+none,notransfer,2024-04-07,dl_graph,0.65625,0.7217254247223078
+none,notransfer,2024-04-07,dl_graph standalone,0.71875,0.6786086421920333
+none,notransfer,2024-04-07,blend,0.75,0.7483
+none,with_transfer,2024-04-14,ridge v2_final,0.71875,0.7912088752740685
+none,with_transfer,2024-04-14,ridge standalone,0.6875,0.7597575454065933
+none,with_transfer,2024-04-14,dl_xrank,0.65625,0.7634489214423906
+none,with_transfer,2024-04-14,dl_xrank standalone,0.6875,0.7361703540933431
+none,with_transfer,2024-04-14,dl_graph,0.6875,0.7562486484328165
+none,with_transfer,2024-04-14,dl_graph standalone,0.75,0.7280468639070038
+none,with_transfer,2024-04-14,blend,0.6875,0.7656
+none,notransfer,2024-04-14,ridge v2_final,0.71875,0.7910951653721636
+none,notransfer,2024-04-14,ridge standalone,0.6875,0.759494801017721
+none,notransfer,2024-04-14,dl_xrank,0.65625,0.7634363234858683
+none,notransfer,2024-04-14,dl_xrank standalone,0.6875,0.736214842546292
+none,notransfer,2024-04-14,dl_graph,0.6875,0.7561725906911808
+none,notransfer,2024-04-14,dl_graph standalone,0.75,0.7281110452286217
+none,notransfer,2024-04-14,blend,0.6875,0.7654
+none,with_transfer,2024-04-21,ridge v2_final,0.65625,0.7902315487639842
+none,with_transfer,2024-04-21,ridge standalone,0.75,0.7630055980769916
+none,with_transfer,2024-04-21,dl_xrank,0.65625,0.7554452181249848
+none,with_transfer,2024-04-21,dl_xrank standalone,0.75,0.7683426441813156
+none,with_transfer,2024-04-21,dl_graph,0.65625,0.7566475648281124
+none,with_transfer,2024-04-21,dl_graph standalone,0.75,0.7674634608068374
+none,with_transfer,2024-04-21,blend,0.6875,0.7875
+none,notransfer,2024-04-21,ridge v2_final,0.65625,0.7917299226462559
+none,notransfer,2024-04-21,ridge standalone,0.75,0.7640040262823413
+none,notransfer,2024-04-21,dl_xrank,0.65625,0.7566039242691249
+none,notransfer,2024-04-21,dl_xrank standalone,0.75,0.7686759905038805
+none,notransfer,2024-04-21,dl_graph,0.65625,0.7577284052561668
+none,notransfer,2024-04-21,dl_graph standalone,0.75,0.7678295219015745
+none,notransfer,2024-04-21,blend,0.6875,0.7897
+none,with_transfer,2024-04-28,ridge v2_final,0.6875,0.808269734653427
+none,with_transfer,2024-04-28,ridge standalone,0.75,0.7992737781132973
+none,with_transfer,2024-04-28,dl_xrank,0.65625,0.765958848172756
+none,with_transfer,2024-04-28,dl_xrank standalone,0.75,0.7969392402564486
+none,with_transfer,2024-04-28,dl_graph,0.65625,0.7676168327792103
+none,with_transfer,2024-04-28,dl_graph standalone,0.75,0.7953051383902175
+none,with_transfer,2024-04-28,blend,0.5312,0.7446
+none,notransfer,2024-04-28,ridge v2_final,0.6875,0.8092902848609824
+none,notransfer,2024-04-28,ridge standalone,0.75,0.7992656404569046
+none,notransfer,2024-04-28,dl_xrank,0.65625,0.7675970914931977
+none,notransfer,2024-04-28,dl_xrank standalone,0.75,0.7973014716574284
+none,notransfer,2024-04-28,dl_graph,0.65625,0.769226364615126
+none,notransfer,2024-04-28,dl_graph standalone,0.75,0.7953941861507638
+none,notransfer,2024-04-28,blend,0.5312,0.7462
+none,with_transfer,2024-05-05,ridge v2_final,0.6875,0.8131026310383451
+none,with_transfer,2024-05-05,ridge standalone,0.65625,0.8203555207099742
+none,with_transfer,2024-05-05,dl_xrank,0.6875,0.78145949291345
+none,with_transfer,2024-05-05,dl_xrank standalone,0.75,0.7963414254152287
+none,with_transfer,2024-05-05,dl_graph,0.6875,0.7815505458605522
+none,with_transfer,2024-05-05,dl_graph standalone,0.71875,0.791722354188874
+none,with_transfer,2024-05-05,blend,0.5938,0.8015
+none,notransfer,2024-05-05,ridge v2_final,0.6875,0.81611929368279
+none,notransfer,2024-05-05,ridge standalone,0.65625,0.8244585350932245
+none,notransfer,2024-05-05,dl_xrank,0.6875,0.7832821885978757
+none,notransfer,2024-05-05,dl_xrank standalone,0.75,0.7974585599561206
+none,notransfer,2024-05-05,dl_graph,0.6875,0.7834174276847595
+none,notransfer,2024-05-05,dl_graph standalone,0.71875,0.7927703971809995
+none,notransfer,2024-05-05,blend,0.5938,0.8034
+none,with_transfer,2024-05-12,ridge v2_final,0.71875,0.845404410358467
+none,with_transfer,2024-05-12,ridge standalone,0.6875,0.8363711370367379
+none,with_transfer,2024-05-12,dl_xrank,0.71875,0.8088787445291267
+none,with_transfer,2024-05-12,dl_xrank standalone,0.6875,0.8193009484619797
+none,with_transfer,2024-05-12,dl_graph,0.71875,0.8081999522718364
+none,with_transfer,2024-05-12,dl_graph standalone,0.71875,0.8143766259621433
+none,with_transfer,2024-05-12,blend,0.6875,0.8681
+none,notransfer,2024-05-12,ridge v2_final,0.71875,0.8486147223002849
+none,notransfer,2024-05-12,ridge standalone,0.6875,0.838466140125776
+none,notransfer,2024-05-12,dl_xrank,0.71875,0.8116477394730119
+none,notransfer,2024-05-12,dl_xrank standalone,0.6875,0.820698587109417
+none,notransfer,2024-05-12,dl_graph,0.71875,0.810840448767742
+none,notransfer,2024-05-12,dl_graph standalone,0.71875,0.8153157700830043
+none,notransfer,2024-05-12,blend,0.6875,0.873
+none,with_transfer,2024-05-19,ridge v2_final,0.75,0.8519415641590227
+none,with_transfer,2024-05-19,ridge standalone,0.65625,0.8102766311678343
+none,with_transfer,2024-05-19,dl_xrank,0.6875,0.8182258519841054
+none,with_transfer,2024-05-19,dl_xrank standalone,0.6875,0.8005444145267515
+none,with_transfer,2024-05-19,dl_graph,0.71875,0.8176459491980531
+none,with_transfer,2024-05-19,dl_graph standalone,0.6875,0.7962869429140937
+none,with_transfer,2024-05-19,blend,0.6875,0.833
+none,notransfer,2024-05-19,ridge v2_final,0.75,0.8558445511456143
+none,notransfer,2024-05-19,ridge standalone,0.65625,0.813337286282688
+none,notransfer,2024-05-19,dl_xrank,0.6875,0.8216509113758296
+none,notransfer,2024-05-19,dl_xrank standalone,0.6875,0.8020404903565865
+none,notransfer,2024-05-19,dl_graph,0.71875,0.8210854688426471
+none,notransfer,2024-05-19,dl_graph standalone,0.6875,0.7974939707476724
+none,notransfer,2024-05-19,blend,0.6875,0.8371
+none,with_transfer,2024-05-26,ridge v2_final,0.6875,0.8690882521360593
+none,with_transfer,2024-05-26,ridge standalone,0.5625,0.7931930085517004
+none,with_transfer,2024-05-26,dl_xrank,0.6875,0.8425593789293405
+none,with_transfer,2024-05-26,dl_xrank standalone,0.65625,0.822595273941561
+none,with_transfer,2024-05-26,dl_graph,0.71875,0.8432952658624777
+none,with_transfer,2024-05-26,dl_graph standalone,0.59375,0.8178907472853442
+none,with_transfer,2024-05-26,blend,0.7188,0.8333
+none,notransfer,2024-05-26,ridge v2_final,0.6875,0.8719248176155878
+none,notransfer,2024-05-26,ridge standalone,0.5625,0.7936688518389878
+none,notransfer,2024-05-26,dl_xrank,0.6875,0.8461442545237285
+none,notransfer,2024-05-26,dl_xrank standalone,0.65625,0.8247418214256385
+none,notransfer,2024-05-26,dl_graph,0.71875,0.8457946671347921
+none,notransfer,2024-05-26,dl_graph standalone,0.59375,0.8183554474982274
+none,notransfer,2024-05-26,blend,0.7188,0.8383
+none,with_transfer,2024-06-02,ridge v2_final,0.6875,0.8515553354694705
+none,with_transfer,2024-06-02,ridge standalone,0.46875,0.7476945225868218
+none,with_transfer,2024-06-02,dl_xrank,0.65625,0.8374473530180601
+none,with_transfer,2024-06-02,dl_xrank standalone,0.625,0.805259389881816
+none,with_transfer,2024-06-02,dl_graph,0.71875,0.8417593071318528
+none,with_transfer,2024-06-02,dl_graph standalone,0.625,0.8204323932800687
+none,with_transfer,2024-06-02,blend,0.625,0.8356
+none,notransfer,2024-06-02,ridge v2_final,0.6875,0.8574538586084762
+none,notransfer,2024-06-02,ridge standalone,0.46875,0.7526834975916894
+none,notransfer,2024-06-02,dl_xrank,0.65625,0.8431275564519591
+none,notransfer,2024-06-02,dl_xrank standalone,0.625,0.8101510684641284
+none,notransfer,2024-06-02,dl_graph,0.71875,0.8473497282786813
+none,notransfer,2024-06-02,dl_graph standalone,0.625,0.8250902786829294
+none,notransfer,2024-06-02,blend,0.625,0.8417
+none,with_transfer,2024-06-09,ridge v2_final,0.71875,0.8365375698826706
+none,with_transfer,2024-06-09,ridge standalone,0.5625,0.713706771074046
+none,with_transfer,2024-06-09,dl_xrank,0.71875,0.8105333706252371
+none,with_transfer,2024-06-09,dl_xrank standalone,0.59375,0.7362464803278056
+none,with_transfer,2024-06-09,dl_graph,0.71875,0.804224222360253
+none,with_transfer,2024-06-09,dl_graph standalone,0.5625,0.7099161323991948
+none,with_transfer,2024-06-09,blend,0.6562,0.801
+none,notransfer,2024-06-09,ridge v2_final,0.71875,0.8452442930235466
+none,notransfer,2024-06-09,ridge standalone,0.5625,0.7221187105348611
+none,notransfer,2024-06-09,dl_xrank,0.71875,0.8174498353398192
+none,notransfer,2024-06-09,dl_xrank standalone,0.59375,0.7418218023490163
+none,notransfer,2024-06-09,dl_graph,0.71875,0.8112879808992682
+none,notransfer,2024-06-09,dl_graph standalone,0.5625,0.7161316497887783
+none,notransfer,2024-06-09,blend,0.6562,0.809
+none,with_transfer,2024-09-22,ridge v2_final,0.5,0.6150438127003562
+none,with_transfer,2024-09-22,ridge standalone,0.375,0.5336697192415962
+none,with_transfer,2024-09-22,dl_xrank,0.5625,0.6064415482060984
+none,with_transfer,2024-09-22,dl_xrank standalone,0.5625,0.6160465146219279
+none,with_transfer,2024-09-22,dl_graph,0.5,0.5909513521642521
+none,with_transfer,2024-09-22,dl_graph standalone,0.5,0.5698785655951589
+none,with_transfer,2024-09-22,blend,0.3438,0.532
+none,notransfer,2024-09-22,ridge v2_final,0.5,0.6113978296951884
+none,notransfer,2024-09-22,ridge standalone,0.375,0.52942749791114
+none,notransfer,2024-09-22,dl_xrank,0.5625,0.602743281555724
+none,notransfer,2024-09-22,dl_xrank standalone,0.5625,0.6126432347682739
+none,notransfer,2024-09-22,dl_graph,0.5,0.5870860610316293
+none,notransfer,2024-09-22,dl_graph standalone,0.5,0.5659213322895938
+none,notransfer,2024-09-22,blend,0.3438,0.5276
+none,with_transfer,2024-09-29,ridge v2_final,0.375,0.5811612945116904
+none,with_transfer,2024-09-29,ridge standalone,0.28125,0.5170947243586599
+none,with_transfer,2024-09-29,dl_xrank,0.5,0.6176970358720625
+none,with_transfer,2024-09-29,dl_xrank standalone,0.46875,0.636432299241779
+none,with_transfer,2024-09-29,dl_graph,0.40625,0.6079148147436365
+none,with_transfer,2024-09-29,dl_graph standalone,0.4375,0.6077584574287357
+none,with_transfer,2024-09-29,blend,0.2812,0.54
+none,notransfer,2024-09-29,ridge v2_final,0.375,0.5771861078190793
+none,notransfer,2024-09-29,ridge standalone,0.28125,0.5125113107342163
+none,notransfer,2024-09-29,dl_xrank,0.5,0.6140815156421521
+none,notransfer,2024-09-29,dl_xrank standalone,0.46875,0.6330161179375247
+none,notransfer,2024-09-29,dl_graph,0.40625,0.6041947472987969
+none,notransfer,2024-09-29,dl_graph standalone,0.4375,0.604036152157911
+none,notransfer,2024-09-29,blend,0.2812,0.5356
+none,with_transfer,2024-10-06,ridge v2_final,0.34375,0.6066859731255734
+none,with_transfer,2024-10-06,ridge standalone,0.25,0.5632902878038123
+none,with_transfer,2024-10-06,dl_xrank,0.3125,0.5976635216705082
+none,with_transfer,2024-10-06,dl_xrank standalone,0.3125,0.5875573908778009
+none,with_transfer,2024-10-06,dl_graph,0.375,0.6058724672867098
+none,with_transfer,2024-10-06,dl_graph standalone,0.40625,0.6099687304028589
+none,with_transfer,2024-10-06,blend,0.25,0.5543
+none,notransfer,2024-10-06,ridge v2_final,0.34375,0.6029564997261313
+none,notransfer,2024-10-06,ridge standalone,0.25,0.5592512953192206
+none,notransfer,2024-10-06,dl_xrank,0.3125,0.5938483920863661
+none,notransfer,2024-10-06,dl_xrank standalone,0.3125,0.5836436800401422
+none,notransfer,2024-10-06,dl_graph,0.375,0.6021390378360539
+none,notransfer,2024-10-06,dl_graph standalone,0.40625,0.6062677854467673
+none,notransfer,2024-10-06,blend,0.25,0.5501
+none,with_transfer,2024-10-13,ridge v2_final,0.34375,0.602667328915151
+none,with_transfer,2024-10-13,ridge standalone,0.25,0.55955002678412
+none,with_transfer,2024-10-13,dl_xrank,0.3125,0.5910640488446819
+none,with_transfer,2024-10-13,dl_xrank standalone,0.3125,0.577967724342427
+none,with_transfer,2024-10-13,dl_graph,0.34375,0.6032655169241867
+none,with_transfer,2024-10-13,dl_graph standalone,0.34375,0.6070192119852548
+none,with_transfer,2024-10-13,blend,0.2812,0.5591
+none,notransfer,2024-10-13,ridge v2_final,0.34375,0.5988963134352309
+none,notransfer,2024-10-13,ridge standalone,0.25,0.555460833780991
+none,notransfer,2024-10-13,dl_xrank,0.3125,0.587182875642574
+none,notransfer,2024-10-13,dl_xrank standalone,0.3125,0.5739610888140323
+none,notransfer,2024-10-13,dl_graph,0.34375,0.5995035708392884
+none,notransfer,2024-10-13,dl_graph standalone,0.34375,0.6032891351403887
+none,notransfer,2024-10-13,blend,0.2812,0.5549
+none,with_transfer,2024-10-20,ridge v2_final,0.375,0.5901370999897566
+none,with_transfer,2024-10-20,ridge standalone,0.25,0.5479646587688187
+none,with_transfer,2024-10-20,dl_xrank,0.34375,0.5944076324759742
+none,with_transfer,2024-10-20,dl_xrank standalone,0.34375,0.5954088417262818
+none,with_transfer,2024-10-20,dl_graph,0.375,0.5922645297087294
+none,with_transfer,2024-10-20,dl_graph standalone,0.3125,0.588192895668436
+none,with_transfer,2024-10-20,blend,0.1562,0.5193
+none,notransfer,2024-10-20,ridge v2_final,0.375,0.5862490101930339
+none,notransfer,2024-10-20,ridge standalone,0.25,0.5436739374313915
+none,notransfer,2024-10-20,dl_xrank,0.34375,0.5905600857091838
+none,notransfer,2024-10-20,dl_xrank standalone,0.34375,0.5915677864262147
+none,notransfer,2024-10-20,dl_graph,0.375,0.5883970137401405
+none,notransfer,2024-10-20,dl_graph standalone,0.3125,0.5842833345513639
+none,notransfer,2024-10-20,blend,0.1562,0.5147
+none,with_transfer,2024-10-27,ridge v2_final,0.34375,0.5871297405606735
+none,with_transfer,2024-10-27,ridge standalone,0.25,0.55915148355664
+none,with_transfer,2024-10-27,dl_xrank,0.28125,0.5866714904826348
+none,with_transfer,2024-10-27,dl_xrank standalone,0.28125,0.5849579038715975
+none,with_transfer,2024-10-27,dl_graph,0.3125,0.5971534012660464
+none,with_transfer,2024-10-27,dl_graph standalone,0.25,0.6077491282333359
+none,with_transfer,2024-10-27,blend,0.2812,0.5643
+none,notransfer,2024-10-27,ridge v2_final,0.34375,0.5832100861989076
+none,notransfer,2024-10-27,ridge standalone,0.25,0.5549665895414603
+none,notransfer,2024-10-27,dl_xrank,0.28125,0.5827474856454444
+none,notransfer,2024-10-27,dl_xrank standalone,0.28125,0.5810176308070872
+none,notransfer,2024-10-27,dl_graph,0.3125,0.5933319219244785
+none,notransfer,2024-10-27,dl_graph standalone,0.25,0.6040259809731034
+none,notransfer,2024-10-27,blend,0.2812,0.5602
+none,with_transfer,2024-11-03,ridge v2_final,0.40625,0.5196177119625848
+none,with_transfer,2024-11-03,ridge standalone,0.375,0.5146146510535741
+none,with_transfer,2024-11-03,dl_xrank,0.46875,0.5313512276008351
+none,with_transfer,2024-11-03,dl_xrank standalone,0.46875,0.571502965098174
+none,with_transfer,2024-11-03,dl_graph,0.40625,0.512398407394395
+none,with_transfer,2024-11-03,dl_graph standalone,0.34375,0.5124637117621936
+none,with_transfer,2024-11-03,blend,0.3438,0.4716
+none,notransfer,2024-11-03,ridge v2_final,0.40625,0.5150571206204573
+none,notransfer,2024-11-03,ridge standalone,0.375,0.5100069390083019
+none,notransfer,2024-11-03,dl_xrank,0.46875,0.526903160526159
+none,notransfer,2024-11-03,dl_xrank standalone,0.46875,0.5674364621153501
+none,notransfer,2024-11-03,dl_graph,0.40625,0.5077692783506706
+none,notransfer,2024-11-03,dl_graph standalone,0.34375,0.5078355794071931
+none,notransfer,2024-11-03,blend,0.3438,0.4666
+none,with_transfer,2024-11-10,ridge v2_final,0.5,0.6303996683284452
+none,with_transfer,2024-11-10,ridge standalone,0.5,0.6443822663936821
+none,with_transfer,2024-11-10,dl_xrank,0.46875,0.5942087340300503
+none,with_transfer,2024-11-10,dl_xrank standalone,0.4375,0.5845914530762929
+none,with_transfer,2024-11-10,dl_graph,0.4375,0.6001361316192741
+none,with_transfer,2024-11-10,dl_graph standalone,0.46875,0.601024644189152
+none,with_transfer,2024-11-10,blend,0.4375,0.5968
+none,notransfer,2024-11-10,ridge v2_final,0.5,0.6268908044201708
+none,notransfer,2024-11-10,ridge standalone,0.5,0.6410065253801197
+none,notransfer,2024-11-10,dl_xrank,0.46875,0.5903562853024872
+none,notransfer,2024-11-10,dl_xrank standalone,0.4375,0.5806477010485361
+none,notransfer,2024-11-10,dl_graph,0.4375,0.5963399556536342
+none,notransfer,2024-11-10,dl_graph standalone,0.46875,0.5972372801799772
+none,notransfer,2024-11-10,blend,0.4375,0.593
+none,with_transfer,2024-11-17,ridge v2_final,0.5,0.6395101873880847
+none,with_transfer,2024-11-17,ridge standalone,0.59375,0.6753622853095587
+none,with_transfer,2024-11-17,dl_xrank,0.4375,0.6218888299491055
+none,with_transfer,2024-11-17,dl_xrank standalone,0.5,0.6322125175785365
+none,with_transfer,2024-11-17,dl_graph,0.40625,0.5880555699121508
+none,with_transfer,2024-11-17,dl_graph standalone,0.375,0.5578375596765307
+none,with_transfer,2024-11-17,blend,0.5625,0.6523
+none,notransfer,2024-11-17,ridge v2_final,0.5,0.6360881924599122
+none,notransfer,2024-11-17,ridge standalone,0.59375,0.672280658399628
+none,notransfer,2024-11-17,dl_xrank,0.4375,0.6182995436528416
+none,notransfer,2024-11-17,dl_xrank standalone,0.5,0.628721240974957
+none,notransfer,2024-11-17,dl_graph,0.40625,0.584145081780093
+none,notransfer,2024-11-17,dl_graph standalone,0.375,0.5536401917004639
+none,notransfer,2024-11-17,blend,0.5625,0.649
+none,with_transfer,2024-11-24,ridge v2_final,0.46875,0.630161587261842
+none,with_transfer,2024-11-24,ridge standalone,0.53125,0.6669021977531939
+none,with_transfer,2024-11-24,dl_xrank,0.46875,0.6310142757213847
+none,with_transfer,2024-11-24,dl_xrank standalone,0.53125,0.658852967962237
+none,with_transfer,2024-11-24,dl_graph,0.375,0.5760821073682172
+none,with_transfer,2024-11-24,dl_graph standalone,0.34375,0.5418189580072391
+none,with_transfer,2024-11-24,blend,0.5,0.7113
+none,notransfer,2024-11-24,ridge v2_final,0.46875,0.626650463090277
+none,notransfer,2024-11-24,ridge standalone,0.53125,0.6637402535563359
+none,notransfer,2024-11-24,dl_xrank,0.46875,0.6275112466934231
+none,notransfer,2024-11-24,dl_xrank standalone,0.53125,0.6556142303163087
+none,notransfer,2024-11-24,dl_graph,0.375,0.5720579471234005
+none,notransfer,2024-11-24,dl_graph standalone,0.34375,0.5374695146988688
+none,notransfer,2024-11-24,blend,0.5,0.7085
+none,with_transfer,2024-12-01,ridge v2_final,0.59375,0.6466320951563005
+none,with_transfer,2024-12-01,ridge standalone,0.5625,0.6933314351530427
+none,with_transfer,2024-12-01,dl_xrank,0.5,0.6562807222066012
+none,with_transfer,2024-12-01,dl_xrank standalone,0.53125,0.6968433174693477
+none,with_transfer,2024-12-01,dl_graph,0.5,0.620239055034603
+none,with_transfer,2024-12-01,dl_graph standalone,0.59375,0.6268206158052617
+none,with_transfer,2024-12-01,blend,0.5625,0.7681
+none,notransfer,2024-12-01,ridge v2_final,0.59375,0.6432777132765605
+none,notransfer,2024-12-01,ridge standalone,0.5625,0.6904204014378287
+none,notransfer,2024-12-01,dl_xrank,0.5,0.6530179412165791
+none,notransfer,2024-12-01,dl_xrank standalone,0.53125,0.6939656244090352
+none,notransfer,2024-12-01,dl_graph,0.5,0.6166341063182645
+none,notransfer,2024-12-01,dl_graph standalone,0.59375,0.6232781502607967
+none,notransfer,2024-12-01,blend,0.5625,0.7659
+none,with_transfer,2024-12-08,ridge v2_final,0.59375,0.6658569547005991
+none,with_transfer,2024-12-08,ridge standalone,0.4375,0.6454472873405245
+none,with_transfer,2024-12-08,dl_xrank,0.59375,0.6794745946417953
+none,with_transfer,2024-12-08,dl_xrank standalone,0.5625,0.7012750584520738
+none,with_transfer,2024-12-08,dl_graph,0.53125,0.6491991165625125
+none,with_transfer,2024-12-08,dl_graph standalone,0.5625,0.6483415769213619
+none,with_transfer,2024-12-08,blend,0.6875,0.8199
+none,notransfer,2024-12-08,ridge v2_final,0.59375,0.6626850873102038
+none,notransfer,2024-12-08,ridge standalone,0.4375,0.6420820339958667
+none,notransfer,2024-12-08,dl_xrank,0.59375,0.6764320086432468
+none,notransfer,2024-12-08,dl_xrank standalone,0.5625,0.6984398155926522
+none,notransfer,2024-12-08,dl_graph,0.53125,0.6458694818497089
+none,notransfer,2024-12-08,dl_graph standalone,0.5625,0.6450075681149178
+none,notransfer,2024-12-08,blend,0.6875,0.8182
+none,with_transfer,2025-03-23,ridge v2_final,0.40625,0.4795536689020041
+none,with_transfer,2025-03-23,ridge standalone,0.4375,0.46991362471147136
+none,with_transfer,2025-03-23,dl_xrank,0.53125,0.46942813338286515
+none,with_transfer,2025-03-23,dl_xrank standalone,0.53125,0.4903001556669545
+none,with_transfer,2025-03-23,dl_graph,0.40625,0.39682385676774357
+none,with_transfer,2025-03-23,dl_graph standalone,0.40625,0.34961103785619574
+none,with_transfer,2025-03-23,blend,0.5312,0.4784
+none,notransfer,2025-03-23,ridge v2_final,0.4375,0.48307974645151136
+none,notransfer,2025-03-23,ridge standalone,0.4375,0.4572207952761045
+none,notransfer,2025-03-23,dl_xrank,0.59375,0.47541531810660254
+none,notransfer,2025-03-23,dl_xrank standalone,0.53125,0.49680607226362294
+none,notransfer,2025-03-23,dl_graph,0.4375,0.40037548519367444
+none,notransfer,2025-03-23,dl_graph standalone,0.40625,0.3494196872492446
+none,notransfer,2025-03-23,blend,0.5625,0.482
+none,with_transfer,2025-03-30,ridge v2_final,0.46875,0.4888892081546871
+none,with_transfer,2025-03-30,ridge standalone,0.5,0.49957598806907866
+none,with_transfer,2025-03-30,dl_xrank,0.5,0.4641220602072687
+none,with_transfer,2025-03-30,dl_xrank standalone,0.59375,0.49561406536668684
+none,with_transfer,2025-03-30,dl_graph,0.46875,0.41885269928140945
+none,with_transfer,2025-03-30,dl_graph standalone,0.5,0.3940202469661923
+none,with_transfer,2025-03-30,blend,0.625,0.4898
+none,notransfer,2025-03-30,ridge v2_final,0.5,0.4926584582071158
+none,notransfer,2025-03-30,ridge standalone,0.5,0.48846093303079524
+none,notransfer,2025-03-30,dl_xrank,0.5625,0.46915339222845476
+none,notransfer,2025-03-30,dl_xrank standalone,0.59375,0.5009210521264057
+none,notransfer,2025-03-30,dl_graph,0.5,0.4226776931848286
+none,notransfer,2025-03-30,dl_graph standalone,0.5,0.39400260305686413
+none,notransfer,2025-03-30,blend,0.625,0.4934
+none,with_transfer,2025-04-06,ridge v2_final,0.5,0.49275410722492086
+none,with_transfer,2025-04-06,ridge standalone,0.46875,0.48927431734079124
+none,with_transfer,2025-04-06,dl_xrank,0.59375,0.48910639182359467
+none,with_transfer,2025-04-06,dl_xrank standalone,0.5625,0.5130465998907738
+none,with_transfer,2025-04-06,dl_graph,0.5,0.43936573412651403
+none,with_transfer,2025-04-06,dl_graph standalone,0.5,0.44788664803688544
+none,with_transfer,2025-04-06,blend,0.625,0.488
+none,notransfer,2025-04-06,ridge v2_final,0.53125,0.4965073734081233
+none,notransfer,2025-04-06,ridge standalone,0.46875,0.4775353889036063
+none,notransfer,2025-04-06,dl_xrank,0.59375,0.4942598372897495
+none,notransfer,2025-04-06,dl_xrank standalone,0.5625,0.5187546791674825
+none,notransfer,2025-04-06,dl_graph,0.5,0.44301378698701926
+none,notransfer,2025-04-06,dl_graph standalone,0.5,0.4477657095249613
+none,notransfer,2025-04-06,blend,0.625,0.4914
+none,with_transfer,2025-04-13,ridge v2_final,0.53125,0.5157121376004079
+none,with_transfer,2025-04-13,ridge standalone,0.3125,0.4880637609457118
+none,with_transfer,2025-04-13,dl_xrank,0.59375,0.5116240841762106
+none,with_transfer,2025-04-13,dl_xrank standalone,0.5625,0.571748882688913
+none,with_transfer,2025-04-13,dl_graph,0.53125,0.4855396538383389
+none,with_transfer,2025-04-13,dl_graph standalone,0.53125,0.5381566890610894
+none,with_transfer,2025-04-13,blend,0.5938,0.522
+none,notransfer,2025-04-13,ridge v2_final,0.53125,0.5193290409770295
+none,notransfer,2025-04-13,ridge standalone,0.34375,0.47491313545493985
+none,notransfer,2025-04-13,dl_xrank,0.65625,0.5168807085843287
+none,notransfer,2025-04-13,dl_xrank standalone,0.59375,0.5785601025865479
+none,notransfer,2025-04-13,dl_graph,0.59375,0.489478735943301
+none,notransfer,2025-04-13,dl_graph standalone,0.53125,0.5393119176236164
+none,notransfer,2025-04-13,blend,0.625,0.5261
+none,with_transfer,2025-04-20,ridge v2_final,0.625,0.5728642812909144
+none,with_transfer,2025-04-20,ridge standalone,0.40625,0.5357258739077145
+none,with_transfer,2025-04-20,dl_xrank,0.65625,0.579941408921211
+none,with_transfer,2025-04-20,dl_xrank standalone,0.59375,0.640828962449802
+none,with_transfer,2025-04-20,dl_graph,0.65625,0.5513291397978065
+none,with_transfer,2025-04-20,dl_graph standalone,0.59375,0.6222459515490103
+none,with_transfer,2025-04-20,blend,0.625,0.589
+none,notransfer,2025-04-20,ridge v2_final,0.65625,0.5777258190222796
+none,notransfer,2025-04-20,ridge standalone,0.4375,0.5234367261376855
+none,notransfer,2025-04-20,dl_xrank,0.6875,0.5865220779918837
+none,notransfer,2025-04-20,dl_xrank standalone,0.625,0.648207230969466
+none,notransfer,2025-04-20,dl_graph,0.65625,0.5566007455953438
+none,notransfer,2025-04-20,dl_graph standalone,0.59375,0.6252592498742624
+none,notransfer,2025-04-20,blend,0.6562,0.5943
+none,with_transfer,2025-04-27,ridge v2_final,0.65625,0.6240091694795746
+none,with_transfer,2025-04-27,ridge standalone,0.46875,0.5566684249090263
+none,with_transfer,2025-04-27,dl_xrank,0.65625,0.6201946480644999
+none,with_transfer,2025-04-27,dl_xrank standalone,0.65625,0.6877395154303959
+none,with_transfer,2025-04-27,dl_graph,0.65625,0.6204114585655915
+none,with_transfer,2025-04-27,dl_graph standalone,0.625,0.6835671260797844
+none,with_transfer,2025-04-27,blend,0.7188,0.6695
+none,notransfer,2025-04-27,ridge v2_final,0.65625,0.6297804294659894
+none,notransfer,2025-04-27,ridge standalone,0.46875,0.5453035555913893
+none,notransfer,2025-04-27,dl_xrank,0.625,0.6271654707194496
+none,notransfer,2025-04-27,dl_xrank standalone,0.625,0.689502923639826
+none,notransfer,2025-04-27,dl_graph,0.625,0.6274768393207482
+none,notransfer,2025-04-27,dl_graph standalone,0.59375,0.6870975915965032
+none,notransfer,2025-04-27,blend,0.7188,0.6764
+none,with_transfer,2025-05-04,ridge v2_final,0.65625,0.700127940585713
+none,with_transfer,2025-05-04,ridge standalone,0.53125,0.6875529315223997
+none,with_transfer,2025-05-04,dl_xrank,0.65625,0.6285722655335302
+none,with_transfer,2025-05-04,dl_xrank standalone,0.625,0.6948032090193169
+none,with_transfer,2025-05-04,dl_graph,0.65625,0.6281666321175465
+none,with_transfer,2025-05-04,dl_graph standalone,0.65625,0.6832253043603354
+none,with_transfer,2025-05-04,blend,0.75,0.7427
+none,notransfer,2025-05-04,ridge v2_final,0.65625,0.708474908144343
+none,notransfer,2025-05-04,ridge standalone,0.5625,0.681392366670122
+none,notransfer,2025-05-04,dl_xrank,0.625,0.6356388431370291
+none,notransfer,2025-05-04,dl_xrank standalone,0.59375,0.6982799860248865
+none,notransfer,2025-05-04,dl_graph,0.65625,0.6353297781258759
+none,notransfer,2025-05-04,dl_graph standalone,0.65625,0.6907649071077274
+none,notransfer,2025-05-04,blend,0.7188,0.7504
+none,with_transfer,2025-05-11,ridge v2_final,0.6875,0.7455361199391215
+none,with_transfer,2025-05-11,ridge standalone,0.625,0.7174391955696026
+none,with_transfer,2025-05-11,dl_xrank,0.71875,0.7104736451162875
+none,with_transfer,2025-05-11,dl_xrank standalone,0.6875,0.7544309480011173
+none,with_transfer,2025-05-11,dl_graph,0.6875,0.6797320804348301
+none,with_transfer,2025-05-11,dl_graph standalone,0.6875,0.6764672352127123
+none,with_transfer,2025-05-11,blend,0.8125,0.7952
+none,notransfer,2025-05-11,ridge v2_final,0.6875,0.7547555698890053
+none,notransfer,2025-05-11,ridge standalone,0.625,0.7116730591293197
+none,notransfer,2025-05-11,dl_xrank,0.75,0.7204620233967973
+none,notransfer,2025-05-11,dl_xrank standalone,0.71875,0.7657740254853858
+none,notransfer,2025-05-11,dl_graph,0.6875,0.6890821345066287
+none,notransfer,2025-05-11,dl_graph standalone,0.71875,0.6860794047523066
+none,notransfer,2025-05-11,blend,0.8125,0.8035
+none,with_transfer,2025-05-18,ridge v2_final,0.71875,0.7320349083565149
+none,with_transfer,2025-05-18,ridge standalone,0.53125,0.6617842011568577
+none,with_transfer,2025-05-18,dl_xrank,0.65625,0.6914290256271133
+none,with_transfer,2025-05-18,dl_xrank standalone,0.625,0.6802690689220432
+none,with_transfer,2025-05-18,dl_graph,0.6875,0.7055478299451873
+none,with_transfer,2025-05-18,dl_graph standalone,0.75,0.7167074134824414
+none,with_transfer,2025-05-18,blend,0.8125,0.8319
+none,notransfer,2025-05-18,ridge v2_final,0.71875,0.7402855683916719
+none,notransfer,2025-05-18,ridge standalone,0.5625,0.6536817129496321
+none,notransfer,2025-05-18,dl_xrank,0.71875,0.7005908708722545
+none,notransfer,2025-05-18,dl_xrank standalone,0.6875,0.6886974349523733
+none,notransfer,2025-05-18,dl_graph,0.71875,0.7151146228063103
+none,notransfer,2025-05-18,dl_graph standalone,0.75,0.7263968394743208
+none,notransfer,2025-05-18,blend,0.8438,0.8401
+none,with_transfer,2025-05-25,ridge v2_final,0.71875,0.752475921813133
+none,with_transfer,2025-05-25,ridge standalone,0.53125,0.6701218896695768
+none,with_transfer,2025-05-25,dl_xrank,0.71875,0.7201413037252038
+none,with_transfer,2025-05-25,dl_xrank standalone,0.65625,0.7171111810593452
+none,with_transfer,2025-05-25,dl_graph,0.71875,0.7231117195405037
+none,with_transfer,2025-05-25,dl_graph standalone,0.71875,0.7144404190002872
+none,with_transfer,2025-05-25,blend,0.8125,0.8494
+none,notransfer,2025-05-25,ridge v2_final,0.75,0.7611184698018529
+none,notransfer,2025-05-25,ridge standalone,0.5625,0.662448409179039
+none,notransfer,2025-05-25,dl_xrank,0.71875,0.7300841194334705
+none,notransfer,2025-05-25,dl_xrank standalone,0.65625,0.7263380979256171
+none,notransfer,2025-05-25,dl_graph,0.71875,0.7330139021665265
+none,notransfer,2025-05-25,dl_graph standalone,0.71875,0.7237093176382059
+none,notransfer,2025-05-25,blend,0.8438,0.8587
+none,with_transfer,2025-06-01,ridge v2_final,0.78125,0.786247982328265
+none,with_transfer,2025-06-01,ridge standalone,0.53125,0.7059829436186345
+none,with_transfer,2025-06-01,dl_xrank,0.75,0.7299850975432683
+none,with_transfer,2025-06-01,dl_xrank standalone,0.6875,0.696916085193466
+none,with_transfer,2025-06-01,dl_graph,0.8125,0.7569091554671231
+none,with_transfer,2025-06-01,dl_graph standalone,0.78125,0.7411898343862575
+none,with_transfer,2025-06-01,blend,0.7812,0.8426
+none,notransfer,2025-06-01,ridge v2_final,0.75,0.794680242491256
+none,notransfer,2025-06-01,ridge standalone,0.5,0.6983329685982271
+none,notransfer,2025-06-01,dl_xrank,0.75,0.7403688815685914
+none,notransfer,2025-06-01,dl_xrank standalone,0.6875,0.7065514103730665
+none,notransfer,2025-06-01,dl_graph,0.78125,0.7673251095165148
+none,notransfer,2025-06-01,dl_graph standalone,0.75,0.748365410826106
+none,notransfer,2025-06-01,blend,0.7812,0.8497
+midterm /1.52,with_transfer,2024-03-31,ridge v2_final,0.75,0.7238449942989287
+midterm /1.52,with_transfer,2024-03-31,ridge standalone,0.78125,0.7256869506386675
+midterm /1.52,with_transfer,2024-03-31,dl_xrank,0.65625,0.6800903215381829
+midterm /1.52,with_transfer,2024-03-31,dl_xrank standalone,0.59375,0.6614472306190164
+midterm /1.52,with_transfer,2024-03-31,dl_graph,0.59375,0.6597840216631381
+midterm /1.52,with_transfer,2024-03-31,dl_graph standalone,0.5625,0.5984509057622522
+midterm /1.52,with_transfer,2024-03-31,blend,0.6875,0.6211
+midterm /1.52,notransfer,2024-03-31,ridge v2_final,0.75,0.7246317466033892
+midterm /1.52,notransfer,2024-03-31,ridge standalone,0.78125,0.7266219084307067
+midterm /1.52,notransfer,2024-03-31,dl_xrank,0.65625,0.6805317495417316
+midterm /1.52,notransfer,2024-03-31,dl_xrank standalone,0.59375,0.6622187196512563
+midterm /1.52,notransfer,2024-03-31,dl_graph,0.59375,0.6598812306982932
+midterm /1.52,notransfer,2024-03-31,dl_graph standalone,0.5625,0.5992353529288114
+midterm /1.52,notransfer,2024-03-31,blend,0.6875,0.621
+midterm /1.52,with_transfer,2024-04-07,ridge v2_final,0.5625,0.7357259112244962
+midterm /1.52,with_transfer,2024-04-07,ridge standalone,0.375,0.6440919418328399
+midterm /1.52,with_transfer,2024-04-07,dl_xrank,0.65625,0.7220407279086052
+midterm /1.52,with_transfer,2024-04-07,dl_xrank standalone,0.6875,0.6807123922874423
+midterm /1.52,with_transfer,2024-04-07,dl_graph,0.65625,0.7217254011040917
+midterm /1.52,with_transfer,2024-04-07,dl_graph standalone,0.71875,0.6782121679202929
+midterm /1.52,with_transfer,2024-04-07,blend,0.75,0.7483
+midterm /1.52,notransfer,2024-04-07,ridge v2_final,0.5625,0.7364069649259877
+midterm /1.52,notransfer,2024-04-07,ridge standalone,0.375,0.6450486295646958
+midterm /1.52,notransfer,2024-04-07,dl_xrank,0.65625,0.7219981631593657
+midterm /1.52,notransfer,2024-04-07,dl_xrank standalone,0.6875,0.6806737694184869
+midterm /1.52,notransfer,2024-04-07,dl_graph,0.65625,0.7217254247223078
+midterm /1.52,notransfer,2024-04-07,dl_graph standalone,0.71875,0.6786086421920333
+midterm /1.52,notransfer,2024-04-07,blend,0.75,0.7483
+midterm /1.52,with_transfer,2024-04-14,ridge v2_final,0.71875,0.7912088752740685
+midterm /1.52,with_transfer,2024-04-14,ridge standalone,0.6875,0.7597575454065933
+midterm /1.52,with_transfer,2024-04-14,dl_xrank,0.65625,0.7634489214423906
+midterm /1.52,with_transfer,2024-04-14,dl_xrank standalone,0.6875,0.7361703540933431
+midterm /1.52,with_transfer,2024-04-14,dl_graph,0.6875,0.7562486484328165
+midterm /1.52,with_transfer,2024-04-14,dl_graph standalone,0.75,0.7280468639070038
+midterm /1.52,with_transfer,2024-04-14,blend,0.6875,0.7656
+midterm /1.52,notransfer,2024-04-14,ridge v2_final,0.71875,0.7910951653721636
+midterm /1.52,notransfer,2024-04-14,ridge standalone,0.6875,0.759494801017721
+midterm /1.52,notransfer,2024-04-14,dl_xrank,0.65625,0.7634363234858683
+midterm /1.52,notransfer,2024-04-14,dl_xrank standalone,0.6875,0.736214842546292
+midterm /1.52,notransfer,2024-04-14,dl_graph,0.6875,0.7561725906911808
+midterm /1.52,notransfer,2024-04-14,dl_graph standalone,0.75,0.7281110452286217
+midterm /1.52,notransfer,2024-04-14,blend,0.6875,0.7654
+midterm /1.52,with_transfer,2024-04-21,ridge v2_final,0.65625,0.7902315487639842
+midterm /1.52,with_transfer,2024-04-21,ridge standalone,0.75,0.7630055980769916
+midterm /1.52,with_transfer,2024-04-21,dl_xrank,0.65625,0.7554452181249848
+midterm /1.52,with_transfer,2024-04-21,dl_xrank standalone,0.75,0.7683426441813156
+midterm /1.52,with_transfer,2024-04-21,dl_graph,0.65625,0.7566475648281124
+midterm /1.52,with_transfer,2024-04-21,dl_graph standalone,0.75,0.7674634608068374
+midterm /1.52,with_transfer,2024-04-21,blend,0.6875,0.7875
+midterm /1.52,notransfer,2024-04-21,ridge v2_final,0.65625,0.7917299226462559
+midterm /1.52,notransfer,2024-04-21,ridge standalone,0.75,0.7640040262823413
+midterm /1.52,notransfer,2024-04-21,dl_xrank,0.65625,0.7566039242691249
+midterm /1.52,notransfer,2024-04-21,dl_xrank standalone,0.75,0.7686759905038805
+midterm /1.52,notransfer,2024-04-21,dl_graph,0.65625,0.7577284052561668
+midterm /1.52,notransfer,2024-04-21,dl_graph standalone,0.75,0.7678295219015745
+midterm /1.52,notransfer,2024-04-21,blend,0.6875,0.7897
+midterm /1.52,with_transfer,2024-04-28,ridge v2_final,0.6875,0.808269734653427
+midterm /1.52,with_transfer,2024-04-28,ridge standalone,0.75,0.7992737781132973
+midterm /1.52,with_transfer,2024-04-28,dl_xrank,0.65625,0.765958848172756
+midterm /1.52,with_transfer,2024-04-28,dl_xrank standalone,0.75,0.7969392402564486
+midterm /1.52,with_transfer,2024-04-28,dl_graph,0.65625,0.7676168327792103
+midterm /1.52,with_transfer,2024-04-28,dl_graph standalone,0.75,0.7953051383902175
+midterm /1.52,with_transfer,2024-04-28,blend,0.5312,0.7446
+midterm /1.52,notransfer,2024-04-28,ridge v2_final,0.6875,0.8092902848609824
+midterm /1.52,notransfer,2024-04-28,ridge standalone,0.75,0.7992656404569046
+midterm /1.52,notransfer,2024-04-28,dl_xrank,0.65625,0.7675970914931977
+midterm /1.52,notransfer,2024-04-28,dl_xrank standalone,0.75,0.7973014716574284
+midterm /1.52,notransfer,2024-04-28,dl_graph,0.65625,0.769226364615126
+midterm /1.52,notransfer,2024-04-28,dl_graph standalone,0.75,0.7953941861507638
+midterm /1.52,notransfer,2024-04-28,blend,0.5312,0.7462
+midterm /1.52,with_transfer,2024-05-05,ridge v2_final,0.6875,0.8131026310383451
+midterm /1.52,with_transfer,2024-05-05,ridge standalone,0.65625,0.8203555207099742
+midterm /1.52,with_transfer,2024-05-05,dl_xrank,0.6875,0.78145949291345
+midterm /1.52,with_transfer,2024-05-05,dl_xrank standalone,0.75,0.7963414254152287
+midterm /1.52,with_transfer,2024-05-05,dl_graph,0.6875,0.7815505458605522
+midterm /1.52,with_transfer,2024-05-05,dl_graph standalone,0.71875,0.791722354188874
+midterm /1.52,with_transfer,2024-05-05,blend,0.5938,0.8015
+midterm /1.52,notransfer,2024-05-05,ridge v2_final,0.6875,0.81611929368279
+midterm /1.52,notransfer,2024-05-05,ridge standalone,0.65625,0.8244585350932245
+midterm /1.52,notransfer,2024-05-05,dl_xrank,0.6875,0.7832821885978757
+midterm /1.52,notransfer,2024-05-05,dl_xrank standalone,0.75,0.7974585599561206
+midterm /1.52,notransfer,2024-05-05,dl_graph,0.6875,0.7834174276847595
+midterm /1.52,notransfer,2024-05-05,dl_graph standalone,0.71875,0.7927703971809995
+midterm /1.52,notransfer,2024-05-05,blend,0.5938,0.8034
+midterm /1.52,with_transfer,2024-05-12,ridge v2_final,0.71875,0.845404410358467
+midterm /1.52,with_transfer,2024-05-12,ridge standalone,0.6875,0.8363711370367379
+midterm /1.52,with_transfer,2024-05-12,dl_xrank,0.71875,0.8088787445291267
+midterm /1.52,with_transfer,2024-05-12,dl_xrank standalone,0.6875,0.8193009484619797
+midterm /1.52,with_transfer,2024-05-12,dl_graph,0.71875,0.8081999522718364
+midterm /1.52,with_transfer,2024-05-12,dl_graph standalone,0.71875,0.8143766259621433
+midterm /1.52,with_transfer,2024-05-12,blend,0.6875,0.8681
+midterm /1.52,notransfer,2024-05-12,ridge v2_final,0.71875,0.8486147223002849
+midterm /1.52,notransfer,2024-05-12,ridge standalone,0.6875,0.838466140125776
+midterm /1.52,notransfer,2024-05-12,dl_xrank,0.71875,0.8116477394730119
+midterm /1.52,notransfer,2024-05-12,dl_xrank standalone,0.6875,0.820698587109417
+midterm /1.52,notransfer,2024-05-12,dl_graph,0.71875,0.810840448767742
+midterm /1.52,notransfer,2024-05-12,dl_graph standalone,0.71875,0.8153157700830043
+midterm /1.52,notransfer,2024-05-12,blend,0.6875,0.873
+midterm /1.52,with_transfer,2024-05-19,ridge v2_final,0.75,0.8519415641590227
+midterm /1.52,with_transfer,2024-05-19,ridge standalone,0.65625,0.8102766311678343
+midterm /1.52,with_transfer,2024-05-19,dl_xrank,0.6875,0.8182258519841054
+midterm /1.52,with_transfer,2024-05-19,dl_xrank standalone,0.6875,0.8005444145267515
+midterm /1.52,with_transfer,2024-05-19,dl_graph,0.71875,0.8176459491980531
+midterm /1.52,with_transfer,2024-05-19,dl_graph standalone,0.6875,0.7962869429140937
+midterm /1.52,with_transfer,2024-05-19,blend,0.6875,0.833
+midterm /1.52,notransfer,2024-05-19,ridge v2_final,0.75,0.8558445511456143
+midterm /1.52,notransfer,2024-05-19,ridge standalone,0.65625,0.813337286282688
+midterm /1.52,notransfer,2024-05-19,dl_xrank,0.6875,0.8216509113758296
+midterm /1.52,notransfer,2024-05-19,dl_xrank standalone,0.6875,0.8020404903565865
+midterm /1.52,notransfer,2024-05-19,dl_graph,0.71875,0.8210854688426471
+midterm /1.52,notransfer,2024-05-19,dl_graph standalone,0.6875,0.7974939707476724
+midterm /1.52,notransfer,2024-05-19,blend,0.6875,0.8371
+midterm /1.52,with_transfer,2024-05-26,ridge v2_final,0.6875,0.8690882521360593
+midterm /1.52,with_transfer,2024-05-26,ridge standalone,0.5625,0.7931930085517004
+midterm /1.52,with_transfer,2024-05-26,dl_xrank,0.6875,0.8425593789293405
+midterm /1.52,with_transfer,2024-05-26,dl_xrank standalone,0.65625,0.822595273941561
+midterm /1.52,with_transfer,2024-05-26,dl_graph,0.71875,0.8432952658624777
+midterm /1.52,with_transfer,2024-05-26,dl_graph standalone,0.59375,0.8178907472853442
+midterm /1.52,with_transfer,2024-05-26,blend,0.7188,0.8333
+midterm /1.52,notransfer,2024-05-26,ridge v2_final,0.6875,0.8719248176155878
+midterm /1.52,notransfer,2024-05-26,ridge standalone,0.5625,0.7936688518389878
+midterm /1.52,notransfer,2024-05-26,dl_xrank,0.6875,0.8461442545237285
+midterm /1.52,notransfer,2024-05-26,dl_xrank standalone,0.65625,0.8247418214256385
+midterm /1.52,notransfer,2024-05-26,dl_graph,0.71875,0.8457946671347921
+midterm /1.52,notransfer,2024-05-26,dl_graph standalone,0.59375,0.8183554474982274
+midterm /1.52,notransfer,2024-05-26,blend,0.7188,0.8383
+midterm /1.52,with_transfer,2024-06-02,ridge v2_final,0.6875,0.8515553354694705
+midterm /1.52,with_transfer,2024-06-02,ridge standalone,0.46875,0.7476945225868218
+midterm /1.52,with_transfer,2024-06-02,dl_xrank,0.65625,0.8374473530180601
+midterm /1.52,with_transfer,2024-06-02,dl_xrank standalone,0.625,0.805259389881816
+midterm /1.52,with_transfer,2024-06-02,dl_graph,0.71875,0.8417593071318528
+midterm /1.52,with_transfer,2024-06-02,dl_graph standalone,0.625,0.8204323932800687
+midterm /1.52,with_transfer,2024-06-02,blend,0.625,0.8356
+midterm /1.52,notransfer,2024-06-02,ridge v2_final,0.6875,0.8574538586084762
+midterm /1.52,notransfer,2024-06-02,ridge standalone,0.46875,0.7526834975916894
+midterm /1.52,notransfer,2024-06-02,dl_xrank,0.65625,0.8431275564519591
+midterm /1.52,notransfer,2024-06-02,dl_xrank standalone,0.625,0.8101510684641284
+midterm /1.52,notransfer,2024-06-02,dl_graph,0.71875,0.8473497282786813
+midterm /1.52,notransfer,2024-06-02,dl_graph standalone,0.625,0.8250902786829294
+midterm /1.52,notransfer,2024-06-02,blend,0.625,0.8417
+midterm /1.52,with_transfer,2024-06-09,ridge v2_final,0.71875,0.8365375698826706
+midterm /1.52,with_transfer,2024-06-09,ridge standalone,0.5625,0.713706771074046
+midterm /1.52,with_transfer,2024-06-09,dl_xrank,0.71875,0.8105333706252371
+midterm /1.52,with_transfer,2024-06-09,dl_xrank standalone,0.59375,0.7362464803278056
+midterm /1.52,with_transfer,2024-06-09,dl_graph,0.71875,0.804224222360253
+midterm /1.52,with_transfer,2024-06-09,dl_graph standalone,0.5625,0.7099161323991948
+midterm /1.52,with_transfer,2024-06-09,blend,0.6562,0.801
+midterm /1.52,notransfer,2024-06-09,ridge v2_final,0.71875,0.8452442930235466
+midterm /1.52,notransfer,2024-06-09,ridge standalone,0.5625,0.7221187105348611
+midterm /1.52,notransfer,2024-06-09,dl_xrank,0.71875,0.8174498353398192
+midterm /1.52,notransfer,2024-06-09,dl_xrank standalone,0.59375,0.7418218023490163
+midterm /1.52,notransfer,2024-06-09,dl_graph,0.71875,0.8112879808992682
+midterm /1.52,notransfer,2024-06-09,dl_graph standalone,0.5625,0.7161316497887783
+midterm /1.52,notransfer,2024-06-09,blend,0.6562,0.809
+midterm /1.52,with_transfer,2024-09-22,ridge v2_final,0.5,0.6232307414154145
+midterm /1.52,with_transfer,2024-09-22,ridge standalone,0.375,0.5342451440138566
+midterm /1.52,with_transfer,2024-09-22,dl_xrank,0.59375,0.6154360120749642
+midterm /1.52,with_transfer,2024-09-22,dl_xrank standalone,0.5625,0.6188818436878384
+midterm /1.52,with_transfer,2024-09-22,dl_graph,0.5625,0.6040555131906428
+midterm /1.52,with_transfer,2024-09-22,dl_graph standalone,0.53125,0.5851079173336264
+midterm /1.52,with_transfer,2024-09-22,blend,0.3438,0.532
+midterm /1.52,notransfer,2024-09-22,ridge v2_final,0.5,0.619663235838132
+midterm /1.52,notransfer,2024-09-22,ridge standalone,0.375,0.5300087622873562
+midterm /1.52,notransfer,2024-09-22,dl_xrank,0.59375,0.6118201222199702
+midterm /1.52,notransfer,2024-09-22,dl_xrank standalone,0.5625,0.6154482215118298
+midterm /1.52,notransfer,2024-09-22,dl_graph,0.5625,0.6003334641774637
+midterm /1.52,notransfer,2024-09-22,dl_graph standalone,0.53125,0.5814666697808072
+midterm /1.52,notransfer,2024-09-22,blend,0.3438,0.5276
+midterm /1.52,with_transfer,2024-09-29,ridge v2_final,0.375,0.5875223131030975
+midterm /1.52,with_transfer,2024-09-29,ridge standalone,0.28125,0.5157140034394878
+midterm /1.52,with_transfer,2024-09-29,dl_xrank,0.46875,0.6211723477424
+midterm /1.52,with_transfer,2024-09-29,dl_xrank standalone,0.46875,0.6429239265687836
+midterm /1.52,with_transfer,2024-09-29,dl_graph,0.5,0.6198673798898745
+midterm /1.52,with_transfer,2024-09-29,dl_graph standalone,0.5,0.6263761729364147
+midterm /1.52,with_transfer,2024-09-29,blend,0.2812,0.54
+midterm /1.52,notransfer,2024-09-29,ridge v2_final,0.375,0.5836093993802358
+midterm /1.52,notransfer,2024-09-29,ridge standalone,0.28125,0.5111174817050522
+midterm /1.52,notransfer,2024-09-29,dl_xrank,0.46875,0.6175932113745489
+midterm /1.52,notransfer,2024-09-29,dl_xrank standalone,0.46875,0.6396752303019937
+midterm /1.52,notransfer,2024-09-29,dl_graph,0.5,0.6162664368230039
+midterm /1.52,notransfer,2024-09-29,dl_graph standalone,0.5,0.6228381523402388
+midterm /1.52,notransfer,2024-09-29,blend,0.2812,0.5356
+midterm /1.52,with_transfer,2024-10-06,ridge v2_final,0.34375,0.6131895418226898
+midterm /1.52,with_transfer,2024-10-06,ridge standalone,0.25,0.5639683337254706
+midterm /1.52,with_transfer,2024-10-06,dl_xrank,0.40625,0.6195188411497375
+midterm /1.52,with_transfer,2024-10-06,dl_xrank standalone,0.4375,0.6350377711134153
+midterm /1.52,with_transfer,2024-10-06,dl_graph,0.34375,0.6182474584006512
+midterm /1.52,with_transfer,2024-10-06,dl_graph standalone,0.40625,0.6300880732020915
+midterm /1.52,with_transfer,2024-10-06,blend,0.25,0.5543
+midterm /1.52,notransfer,2024-10-06,ridge v2_final,0.34375,0.609521811164043
+midterm /1.52,notransfer,2024-10-06,ridge standalone,0.25,0.5598446144329865
+midterm /1.52,notransfer,2024-10-06,dl_xrank,0.40625,0.6159191096973581
+midterm /1.52,notransfer,2024-10-06,dl_xrank standalone,0.4375,0.6316102341708111
+midterm /1.52,notransfer,2024-10-06,dl_graph,0.34375,0.6146292527795587
+midterm /1.52,notransfer,2024-10-06,dl_graph standalone,0.40625,0.6266056345350147
+midterm /1.52,notransfer,2024-10-06,blend,0.25,0.5501
+midterm /1.52,with_transfer,2024-10-13,ridge v2_final,0.34375,0.6072457248495621
+midterm /1.52,with_transfer,2024-10-13,ridge standalone,0.25,0.5571229433089052
+midterm /1.52,with_transfer,2024-10-13,dl_xrank,0.375,0.6107699217037947
+midterm /1.52,with_transfer,2024-10-13,dl_xrank standalone,0.375,0.6070352582013424
+midterm /1.52,with_transfer,2024-10-13,dl_graph,0.375,0.6120845919195361
+midterm /1.52,with_transfer,2024-10-13,dl_graph standalone,0.375,0.6189691649567807
+midterm /1.52,with_transfer,2024-10-13,blend,0.2812,0.5591
+midterm /1.52,notransfer,2024-10-13,ridge v2_final,0.34375,0.6035185518643781
+midterm /1.52,notransfer,2024-10-13,ridge standalone,0.25,0.5529195444213311
+midterm /1.52,notransfer,2024-10-13,dl_xrank,0.375,0.6070762062836825
+midterm /1.52,notransfer,2024-10-13,dl_xrank standalone,0.375,0.6033215322475529
+midterm /1.52,notransfer,2024-10-13,dl_graph,0.375,0.6084063712301633
+midterm /1.52,notransfer,2024-10-13,dl_graph standalone,0.375,0.6153702424283063
+midterm /1.52,notransfer,2024-10-13,blend,0.2812,0.5549
+midterm /1.52,with_transfer,2024-10-20,ridge v2_final,0.40625,0.5915372256353603
+midterm /1.52,with_transfer,2024-10-20,ridge standalone,0.25,0.5492793289845601
+midterm /1.52,with_transfer,2024-10-20,dl_xrank,0.375,0.6002368869295921
+midterm /1.52,with_transfer,2024-10-20,dl_xrank standalone,0.34375,0.6026456851818233
+midterm /1.52,with_transfer,2024-10-20,dl_graph,0.34375,0.6042797870480542
+midterm /1.52,with_transfer,2024-10-20,dl_graph standalone,0.375,0.6200117958346636
+midterm /1.52,with_transfer,2024-10-20,blend,0.1562,0.5193
+midterm /1.52,notransfer,2024-10-20,ridge v2_final,0.40625,0.5876594144863287
+midterm /1.52,notransfer,2024-10-20,ridge standalone,0.25,0.5450010886934848
+midterm /1.52,notransfer,2024-10-20,dl_xrank,0.375,0.5964416675017082
+midterm /1.52,notransfer,2024-10-20,dl_xrank standalone,0.34375,0.5988733340917772
+midterm /1.52,notransfer,2024-10-20,dl_graph,0.34375,0.6005263399782561
+midterm /1.52,notransfer,2024-10-20,dl_graph standalone,0.375,0.6164050663048236
+midterm /1.52,notransfer,2024-10-20,blend,0.1562,0.5147
+midterm /1.52,with_transfer,2024-10-27,ridge v2_final,0.34375,0.5876223220777835
+midterm /1.52,with_transfer,2024-10-27,ridge standalone,0.25,0.5629059249533401
+midterm /1.52,with_transfer,2024-10-27,dl_xrank,0.34375,0.5921466086788759
+midterm /1.52,with_transfer,2024-10-27,dl_xrank standalone,0.3125,0.5975026863418155
+midterm /1.52,with_transfer,2024-10-27,dl_graph,0.34375,0.5993834521344173
+midterm /1.52,with_transfer,2024-10-27,dl_graph standalone,0.375,0.6246043721460826
+midterm /1.52,with_transfer,2024-10-27,blend,0.2812,0.5643
+midterm /1.52,notransfer,2024-10-27,ridge v2_final,0.34375,0.5837073441228257
+midterm /1.52,notransfer,2024-10-27,ridge standalone,0.25,0.5587566743691417
+midterm /1.52,notransfer,2024-10-27,dl_xrank,0.34375,0.588274582811903
+midterm /1.52,notransfer,2024-10-27,dl_xrank standalone,0.3125,0.5936815093134148
+midterm /1.52,notransfer,2024-10-27,dl_graph,0.34375,0.5955835208724013
+midterm /1.52,notransfer,2024-10-27,dl_graph standalone,0.375,0.6210416197348108
+midterm /1.52,notransfer,2024-10-27,blend,0.2812,0.5602
+midterm /1.52,with_transfer,2024-11-03,ridge v2_final,0.4375,0.52103537649554
+midterm /1.52,with_transfer,2024-11-03,ridge standalone,0.34375,0.5033002028726833
+midterm /1.52,with_transfer,2024-11-03,dl_xrank,0.4375,0.5219026184999065
+midterm /1.52,with_transfer,2024-11-03,dl_xrank standalone,0.40625,0.5323356442994233
+midterm /1.52,with_transfer,2024-11-03,dl_graph,0.40625,0.5205685435577335
+midterm /1.52,with_transfer,2024-11-03,dl_graph standalone,0.375,0.5369644178889934
+midterm /1.52,with_transfer,2024-11-03,blend,0.375,0.4857
+midterm /1.52,notransfer,2024-11-03,ridge v2_final,0.4375,0.5164882439939152
+midterm /1.52,notransfer,2024-11-03,ridge standalone,0.34375,0.4985858286012209
+midterm /1.52,notransfer,2024-11-03,dl_xrank,0.4375,0.5173637193084497
+midterm /1.52,notransfer,2024-11-03,dl_xrank standalone,0.40625,0.5278969229528984
+midterm /1.52,notransfer,2024-11-03,dl_graph,0.40625,0.5160169790978384
+midterm /1.52,notransfer,2024-11-03,dl_graph standalone,0.375,0.5325688871744372
+midterm /1.52,notransfer,2024-11-03,blend,0.375,0.4808
+midterm /1.52,with_transfer,2024-11-10,ridge v2_final,0.5,0.6132246195973929
+midterm /1.52,with_transfer,2024-11-10,ridge standalone,0.4375,0.5941023812024923
+midterm /1.52,with_transfer,2024-11-10,dl_xrank,0.46875,0.5942038828484423
+midterm /1.52,with_transfer,2024-11-10,dl_xrank standalone,0.40625,0.5747831102007476
+midterm /1.52,with_transfer,2024-11-10,dl_graph,0.4375,0.6168018062814965
+midterm /1.52,with_transfer,2024-11-10,dl_graph standalone,0.5,0.6216858266572057
+midterm /1.52,with_transfer,2024-11-10,blend,0.5,0.6275
+midterm /1.52,notransfer,2024-11-10,ridge v2_final,0.5,0.6095527014290137
+midterm /1.52,notransfer,2024-11-10,ridge standalone,0.4375,0.590250052927832
+midterm /1.52,notransfer,2024-11-10,dl_xrank,0.46875,0.5903513880653577
+midterm /1.52,notransfer,2024-11-10,dl_xrank standalone,0.40625,0.5707466177043409
+midterm /1.52,notransfer,2024-11-10,dl_graph,0.4375,0.6131638487461941
+midterm /1.52,notransfer,2024-11-10,dl_graph standalone,0.5,0.6180946131144996
+midterm /1.52,notransfer,2024-11-10,blend,0.5,0.6239
+midterm /1.52,with_transfer,2024-11-17,ridge v2_final,0.46875,0.6336697378999869
+midterm /1.52,with_transfer,2024-11-17,ridge standalone,0.53125,0.6370636991864382
+midterm /1.52,with_transfer,2024-11-17,dl_xrank,0.46875,0.6197595343910527
+midterm /1.52,with_transfer,2024-11-17,dl_xrank standalone,0.5,0.6212439959630707
+midterm /1.52,with_transfer,2024-11-17,dl_graph,0.46875,0.6240121548221026
+midterm /1.52,with_transfer,2024-11-17,dl_graph standalone,0.5625,0.6204405656552389
+midterm /1.52,with_transfer,2024-11-17,blend,0.5938,0.69
+midterm /1.52,notransfer,2024-11-17,ridge v2_final,0.46875,0.6301922956665478
+midterm /1.52,notransfer,2024-11-17,ridge standalone,0.53125,0.6336192315255496
+midterm /1.52,notransfer,2024-11-17,dl_xrank,0.46875,0.6161500332635413
+midterm /1.52,notransfer,2024-11-17,dl_xrank standalone,0.5,0.6176485878251671
+midterm /1.52,notransfer,2024-11-17,dl_graph,0.46875,0.620443026673367
+midterm /1.52,notransfer,2024-11-17,dl_graph standalone,0.5625,0.6168375300144129
+midterm /1.52,notransfer,2024-11-17,blend,0.5938,0.6871
+midterm /1.52,with_transfer,2024-11-24,ridge v2_final,0.5,0.6301253899836907
+midterm /1.52,with_transfer,2024-11-24,ridge standalone,0.46875,0.6181235666857418
+midterm /1.52,with_transfer,2024-11-24,dl_xrank,0.53125,0.6553004103539889
+midterm /1.52,with_transfer,2024-11-24,dl_xrank standalone,0.625,0.7345862567144553
+midterm /1.52,with_transfer,2024-11-24,dl_graph,0.5,0.6324569424980115
+midterm /1.52,with_transfer,2024-11-24,dl_graph standalone,0.59375,0.6554235557332664
+midterm /1.52,with_transfer,2024-11-24,blend,0.5312,0.738
+midterm /1.52,notransfer,2024-11-24,ridge v2_final,0.5,0.62661392216708
+midterm /1.52,notransfer,2024-11-24,ridge standalone,0.46875,0.6144989109298045
+midterm /1.52,notransfer,2024-11-24,dl_xrank,0.53125,0.6520279458953242
+midterm /1.52,notransfer,2024-11-24,dl_xrank standalone,0.625,0.7320676361187058
+midterm /1.52,notransfer,2024-11-24,dl_graph,0.5,0.6289679863841738
+midterm /1.52,notransfer,2024-11-24,dl_graph standalone,0.59375,0.652152637086852
+midterm /1.52,notransfer,2024-11-24,blend,0.5312,0.7355
+midterm /1.52,with_transfer,2024-12-01,ridge v2_final,0.625,0.7379611864422908
+midterm /1.52,with_transfer,2024-12-01,ridge standalone,0.71875,0.8116483960594226
+midterm /1.52,with_transfer,2024-12-01,dl_xrank,0.59375,0.6797548436716057
+midterm /1.52,with_transfer,2024-12-01,dl_xrank standalone,0.65625,0.7582186013334405
+midterm /1.52,with_transfer,2024-12-01,dl_graph,0.5625,0.6764176038931852
+midterm /1.52,with_transfer,2024-12-01,dl_graph standalone,0.75,0.75360475445651
+midterm /1.52,with_transfer,2024-12-01,blend,0.5625,0.7681
+midterm /1.52,notransfer,2024-12-01,ridge v2_final,0.625,0.7354738528975444
+midterm /1.52,notransfer,2024-12-01,ridge standalone,0.71875,0.8098606246312944
+midterm /1.52,notransfer,2024-12-01,dl_xrank,0.59375,0.6767149182651122
+midterm /1.52,notransfer,2024-12-01,dl_xrank standalone,0.65625,0.7559235850186735
+midterm /1.52,notransfer,2024-12-01,dl_graph,0.5625,0.673346372541116
+midterm /1.52,notransfer,2024-12-01,dl_graph standalone,0.75,0.7512704563245556
+midterm /1.52,notransfer,2024-12-01,blend,0.5625,0.7659
+midterm /1.52,with_transfer,2024-12-08,ridge v2_final,0.5625,0.6915290346017993
+midterm /1.52,with_transfer,2024-12-08,ridge standalone,0.4375,0.6503309345484176
+midterm /1.52,with_transfer,2024-12-08,dl_xrank,0.59375,0.7203902066584708
+midterm /1.52,with_transfer,2024-12-08,dl_xrank standalone,0.71875,0.779390650541588
+midterm /1.52,with_transfer,2024-12-08,dl_graph,0.5625,0.7011817664980758
+midterm /1.52,with_transfer,2024-12-08,dl_graph standalone,0.71875,0.7273124696451304
+midterm /1.52,with_transfer,2024-12-08,blend,0.6875,0.8199
+midterm /1.52,notransfer,2024-12-08,ridge v2_final,0.5625,0.6886008894889469
+midterm /1.52,notransfer,2024-12-08,ridge standalone,0.4375,0.6470120449430752
+midterm /1.52,notransfer,2024-12-08,dl_xrank,0.59375,0.7177360600145108
+midterm /1.52,notransfer,2024-12-08,dl_xrank standalone,0.71875,0.7772970114045349
+midterm /1.52,notransfer,2024-12-08,dl_graph,0.5625,0.6983490283504824
+midterm /1.52,notransfer,2024-12-08,dl_graph standalone,0.71875,0.7247296913459792
+midterm /1.52,notransfer,2024-12-08,blend,0.6875,0.8182
+midterm /1.52,with_transfer,2025-03-23,ridge v2_final,0.40625,0.4795947173617633
+midterm /1.52,with_transfer,2025-03-23,ridge standalone,0.4375,0.47929655627678536
+midterm /1.52,with_transfer,2025-03-23,dl_xrank,0.46875,0.44453298887456133
+midterm /1.52,with_transfer,2025-03-23,dl_xrank standalone,0.46875,0.45772185899518225
+midterm /1.52,with_transfer,2025-03-23,dl_graph,0.4375,0.445536063963949
+midterm /1.52,with_transfer,2025-03-23,dl_graph standalone,0.53125,0.43085340307591036
+midterm /1.52,with_transfer,2025-03-23,blend,0.5312,0.4784
+midterm /1.52,notransfer,2025-03-23,ridge v2_final,0.46875,0.4832256404940433
+midterm /1.52,notransfer,2025-03-23,ridge standalone,0.4375,0.46690969542698973
+midterm /1.52,notransfer,2025-03-23,dl_xrank,0.5,0.4489624246054142
+midterm /1.52,notransfer,2025-03-23,dl_xrank standalone,0.5,0.46023888229806154
+midterm /1.52,notransfer,2025-03-23,dl_graph,0.46875,0.4496988055885097
+midterm /1.52,notransfer,2025-03-23,dl_graph standalone,0.53125,0.43370920245869854
+midterm /1.52,notransfer,2025-03-23,blend,0.5625,0.482
+midterm /1.52,with_transfer,2025-03-30,ridge v2_final,0.46875,0.48888025212710323
+midterm /1.52,with_transfer,2025-03-30,ridge standalone,0.5,0.49986780530118474
+midterm /1.52,with_transfer,2025-03-30,dl_xrank,0.46875,0.4458387030627189
+midterm /1.52,with_transfer,2025-03-30,dl_xrank standalone,0.5,0.46386979876365775
+midterm /1.52,with_transfer,2025-03-30,dl_graph,0.53125,0.45474808466953853
+midterm /1.52,with_transfer,2025-03-30,dl_graph standalone,0.53125,0.45506751632002806
+midterm /1.52,with_transfer,2025-03-30,blend,0.625,0.4898
+midterm /1.52,notransfer,2025-03-30,ridge v2_final,0.5,0.49278400387003146
+midterm /1.52,notransfer,2025-03-30,ridge standalone,0.5,0.4887304530777884
+midterm /1.52,notransfer,2025-03-30,dl_xrank,0.5,0.45013610378441477
+midterm /1.52,notransfer,2025-03-30,dl_xrank standalone,0.5,0.46515013648771614
+midterm /1.52,notransfer,2025-03-30,dl_graph,0.5625,0.45899225609779515
+midterm /1.52,notransfer,2025-03-30,dl_graph standalone,0.5625,0.45794028326480163
+midterm /1.52,notransfer,2025-03-30,blend,0.625,0.4934
+midterm /1.52,with_transfer,2025-04-06,ridge v2_final,0.5,0.49580550045629096
+midterm /1.52,with_transfer,2025-04-06,ridge standalone,0.46875,0.4968276071042943
+midterm /1.52,with_transfer,2025-04-06,dl_xrank,0.5625,0.4897605550050294
+midterm /1.52,with_transfer,2025-04-06,dl_xrank standalone,0.5625,0.5280580216247018
+midterm /1.52,with_transfer,2025-04-06,dl_graph,0.53125,0.4580868171192229
+midterm /1.52,with_transfer,2025-04-06,dl_graph standalone,0.5,0.4797921231364233
+midterm /1.52,with_transfer,2025-04-06,blend,0.625,0.488
+midterm /1.52,notransfer,2025-04-06,ridge v2_final,0.53125,0.49947170999335805
+midterm /1.52,notransfer,2025-04-06,ridge standalone,0.46875,0.48517946886889884
+midterm /1.52,notransfer,2025-04-06,dl_xrank,0.5625,0.4947888951597732
+midterm /1.52,notransfer,2025-04-06,dl_xrank standalone,0.5625,0.5339034718942806
+midterm /1.52,notransfer,2025-04-06,dl_graph,0.53125,0.46157342885553804
+midterm /1.52,notransfer,2025-04-06,dl_graph standalone,0.5,0.48219132851882995
+midterm /1.52,notransfer,2025-04-06,blend,0.625,0.4914
+midterm /1.52,with_transfer,2025-04-13,ridge v2_final,0.5625,0.5279501761258799
+midterm /1.52,with_transfer,2025-04-13,ridge standalone,0.375,0.5128902425758729
+midterm /1.52,with_transfer,2025-04-13,dl_xrank,0.625,0.5258216269034591
+midterm /1.52,with_transfer,2025-04-13,dl_xrank standalone,0.5625,0.5849496941796457
+midterm /1.52,with_transfer,2025-04-13,dl_graph,0.5625,0.4876062572033051
+midterm /1.52,with_transfer,2025-04-13,dl_graph standalone,0.53125,0.5364740753787794
+midterm /1.52,with_transfer,2025-04-13,blend,0.5938,0.522
+midterm /1.52,notransfer,2025-04-13,ridge v2_final,0.5625,0.5319254558229001
+midterm /1.52,notransfer,2025-04-13,ridge standalone,0.40625,0.5003405474098049
+midterm /1.52,notransfer,2025-04-13,dl_xrank,0.65625,0.5311410833784455
+midterm /1.52,notransfer,2025-04-13,dl_xrank standalone,0.59375,0.5919328273113649
+midterm /1.52,notransfer,2025-04-13,dl_graph,0.59375,0.49137612635959815
+midterm /1.52,notransfer,2025-04-13,dl_graph standalone,0.5625,0.5372813029105862
+midterm /1.52,notransfer,2025-04-13,blend,0.625,0.5261
+midterm /1.52,with_transfer,2025-04-20,ridge v2_final,0.65625,0.5847511689015377
+midterm /1.52,with_transfer,2025-04-20,ridge standalone,0.46875,0.5653886104331378
+midterm /1.52,with_transfer,2025-04-20,dl_xrank,0.65625,0.5889631140406444
+midterm /1.52,with_transfer,2025-04-20,dl_xrank standalone,0.625,0.6427179379343557
+midterm /1.52,with_transfer,2025-04-20,dl_graph,0.625,0.5615438624249677
+midterm /1.52,with_transfer,2025-04-20,dl_graph standalone,0.59375,0.6332883603920427
+midterm /1.52,with_transfer,2025-04-20,blend,0.625,0.589
+midterm /1.52,notransfer,2025-04-20,ridge v2_final,0.65625,0.5900043384281068
+midterm /1.52,notransfer,2025-04-20,ridge standalone,0.46875,0.5536433197805447
+midterm /1.52,notransfer,2025-04-20,dl_xrank,0.6875,0.5955325708449952
+midterm /1.52,notransfer,2025-04-20,dl_xrank standalone,0.65625,0.6497471809815599
+midterm /1.52,notransfer,2025-04-20,dl_graph,0.6875,0.5671527241873126
+midterm /1.52,notransfer,2025-04-20,dl_graph standalone,0.59375,0.6357647727316357
+midterm /1.52,notransfer,2025-04-20,blend,0.6562,0.5943
+midterm /1.52,with_transfer,2025-04-27,ridge v2_final,0.6875,0.637515605411605
+midterm /1.52,with_transfer,2025-04-27,ridge standalone,0.5625,0.5818050089942773
+midterm /1.52,with_transfer,2025-04-27,dl_xrank,0.71875,0.652282602226058
+midterm /1.52,with_transfer,2025-04-27,dl_xrank standalone,0.6875,0.7233109911542436
+midterm /1.52,with_transfer,2025-04-27,dl_graph,0.65625,0.6228825758430935
+midterm /1.52,with_transfer,2025-04-27,dl_graph standalone,0.625,0.6853594510999962
+midterm /1.52,with_transfer,2025-04-27,blend,0.7188,0.6695
+midterm /1.52,notransfer,2025-04-27,ridge v2_final,0.65625,0.6438519098681963
+midterm /1.52,notransfer,2025-04-27,ridge standalone,0.5625,0.5707240567758185
+midterm /1.52,notransfer,2025-04-27,dl_xrank,0.6875,0.6605448758556879
+midterm /1.52,notransfer,2025-04-27,dl_xrank standalone,0.6875,0.732058680119633
+midterm /1.52,notransfer,2025-04-27,dl_graph,0.625,0.6299140376944136
+midterm /1.52,notransfer,2025-04-27,dl_graph standalone,0.59375,0.6886636489635765
+midterm /1.52,notransfer,2025-04-27,blend,0.7188,0.6764
+midterm /1.52,with_transfer,2025-05-04,ridge v2_final,0.6875,0.689460565397753
+midterm /1.52,with_transfer,2025-05-04,ridge standalone,0.5625,0.6869349656191163
+midterm /1.52,with_transfer,2025-05-04,dl_xrank,0.65625,0.6374226866254229
+midterm /1.52,with_transfer,2025-05-04,dl_xrank standalone,0.65625,0.6979019945633183
+midterm /1.52,with_transfer,2025-05-04,dl_graph,0.65625,0.6306414810732083
+midterm /1.52,with_transfer,2025-05-04,dl_graph standalone,0.65625,0.6854538625574422
+midterm /1.52,with_transfer,2025-05-04,blend,0.75,0.7415
+midterm /1.52,notransfer,2025-05-04,ridge v2_final,0.65625,0.6975178816185025
+midterm /1.52,notransfer,2025-05-04,ridge standalone,0.59375,0.6803983675224505
+midterm /1.52,notransfer,2025-05-04,dl_xrank,0.625,0.6447441671177865
+midterm /1.52,notransfer,2025-05-04,dl_xrank standalone,0.625,0.7015572269381832
+midterm /1.52,notransfer,2025-05-04,dl_graph,0.65625,0.6377059313606923
+midterm /1.52,notransfer,2025-05-04,dl_graph standalone,0.625,0.6909518818411828
+midterm /1.52,notransfer,2025-05-04,blend,0.7188,0.7492
+midterm /1.52,with_transfer,2025-05-11,ridge v2_final,0.6875,0.7537723068058907
+midterm /1.52,with_transfer,2025-05-11,ridge standalone,0.59375,0.7437796190292449
+midterm /1.52,with_transfer,2025-05-11,dl_xrank,0.6875,0.7284532436586194
+midterm /1.52,with_transfer,2025-05-11,dl_xrank standalone,0.6875,0.7922563573335593
+midterm /1.52,with_transfer,2025-05-11,dl_graph,0.71875,0.7270519985095678
+midterm /1.52,with_transfer,2025-05-11,dl_graph standalone,0.75,0.7912435798809558
+midterm /1.52,with_transfer,2025-05-11,blend,0.8125,0.7949
+midterm /1.52,notransfer,2025-05-11,ridge v2_final,0.71875,0.7635422305663376
+midterm /1.52,notransfer,2025-05-11,ridge standalone,0.59375,0.7394232578139697
+midterm /1.52,notransfer,2025-05-11,dl_xrank,0.71875,0.7390251206505338
+midterm /1.52,notransfer,2025-05-11,dl_xrank standalone,0.71875,0.8049358258178706
+midterm /1.52,notransfer,2025-05-11,dl_graph,0.71875,0.7371273463025458
+midterm /1.52,notransfer,2025-05-11,dl_graph standalone,0.75,0.8010634907837197
+midterm /1.52,notransfer,2025-05-11,blend,0.8125,0.8032
+midterm /1.52,with_transfer,2025-05-18,ridge v2_final,0.78125,0.7938475449009511
+midterm /1.52,with_transfer,2025-05-18,ridge standalone,0.8125,0.8288230716226589
+midterm /1.52,with_transfer,2025-05-18,dl_xrank,0.71875,0.7520505105029015
+midterm /1.52,with_transfer,2025-05-18,dl_xrank standalone,0.75,0.8045813439601577
+midterm /1.52,with_transfer,2025-05-18,dl_graph,0.71875,0.77454282744403
+midterm /1.52,with_transfer,2025-05-18,dl_graph standalone,0.8125,0.8096859065151183
+midterm /1.52,with_transfer,2025-05-18,blend,0.8125,0.8343
+midterm /1.52,notransfer,2025-05-18,ridge v2_final,0.8125,0.8051757831246664
+midterm /1.52,notransfer,2025-05-18,ridge standalone,0.84375,0.8385429024467967
+midterm /1.52,notransfer,2025-05-18,dl_xrank,0.71875,0.7631928527276427
+midterm /1.52,notransfer,2025-05-18,dl_xrank standalone,0.78125,0.8172147291553887
+midterm /1.52,notransfer,2025-05-18,dl_graph,0.78125,0.7859484840457187
+midterm /1.52,notransfer,2025-05-18,dl_graph standalone,0.8125,0.8200492968291082
+midterm /1.52,notransfer,2025-05-18,blend,0.8125,0.8429
+midterm /1.52,with_transfer,2025-05-25,ridge v2_final,0.8125,0.8004339568532176
+midterm /1.52,with_transfer,2025-05-25,ridge standalone,0.71875,0.8105594923723567
+midterm /1.52,with_transfer,2025-05-25,dl_xrank,0.75,0.7636758074745141
+midterm /1.52,with_transfer,2025-05-25,dl_xrank standalone,0.71875,0.7961667828773441
+midterm /1.52,with_transfer,2025-05-25,dl_graph,0.71875,0.7672257529080502
+midterm /1.52,with_transfer,2025-05-25,dl_graph standalone,0.78125,0.7780132881327598
+midterm /1.52,with_transfer,2025-05-25,blend,0.8125,0.8529
+midterm /1.52,notransfer,2025-05-25,ridge v2_final,0.84375,0.8119587043073296
+midterm /1.52,notransfer,2025-05-25,ridge standalone,0.6875,0.8200231894741288
+midterm /1.52,notransfer,2025-05-25,dl_xrank,0.78125,0.7751004941200862
+midterm /1.52,notransfer,2025-05-25,dl_xrank standalone,0.71875,0.8081815843325156
+midterm /1.52,notransfer,2025-05-25,dl_graph,0.78125,0.7785478167724398
+midterm /1.52,notransfer,2025-05-25,dl_graph standalone,0.8125,0.7881775914429304
+midterm /1.52,notransfer,2025-05-25,blend,0.8438,0.8626
+midterm /1.52,with_transfer,2025-06-01,ridge v2_final,0.8125,0.8312445575806338
+midterm /1.52,with_transfer,2025-06-01,ridge standalone,0.6875,0.8286939555583254
+midterm /1.52,with_transfer,2025-06-01,dl_xrank,0.78125,0.7805956094194275
+midterm /1.52,with_transfer,2025-06-01,dl_xrank standalone,0.71875,0.7884022801299894
+midterm /1.52,with_transfer,2025-06-01,dl_graph,0.78125,0.7698237472429895
+midterm /1.52,with_transfer,2025-06-01,dl_graph standalone,0.75,0.7547649331964306
+midterm /1.52,with_transfer,2025-06-01,blend,0.7812,0.8488
+midterm /1.52,notransfer,2025-06-01,ridge v2_final,0.84375,0.8427392758280448
+midterm /1.52,notransfer,2025-06-01,ridge standalone,0.65625,0.8367645308546704
+midterm /1.52,notransfer,2025-06-01,dl_xrank,0.8125,0.7923140714804022
+midterm /1.52,notransfer,2025-06-01,dl_xrank standalone,0.75,0.799305083639519
+midterm /1.52,notransfer,2025-06-01,dl_graph,0.78125,0.780135758245893
+midterm /1.52,notransfer,2025-06-01,dl_graph standalone,0.71875,0.7612539976887313
+midterm /1.52,notransfer,2025-06-01,blend,0.7812,0.8565
+per-dong,with_transfer,2024-03-31,ridge v2_final,0.75,0.7237901386299779
+per-dong,with_transfer,2024-03-31,ridge standalone,0.78125,0.7257138187214189
+per-dong,with_transfer,2024-03-31,dl_xrank,0.65625,0.6800903215381829
+per-dong,with_transfer,2024-03-31,dl_xrank standalone,0.59375,0.6614472306190164
+per-dong,with_transfer,2024-03-31,dl_graph,0.59375,0.6597840216631381
+per-dong,with_transfer,2024-03-31,dl_graph standalone,0.5625,0.5984509057622522
+per-dong,with_transfer,2024-03-31,blend,0.6875,0.6211
+per-dong,notransfer,2024-03-31,ridge v2_final,0.75,0.7245763701527712
+per-dong,notransfer,2024-03-31,ridge standalone,0.78125,0.7266494083007414
+per-dong,notransfer,2024-03-31,dl_xrank,0.65625,0.6805317495417316
+per-dong,notransfer,2024-03-31,dl_xrank standalone,0.59375,0.6622187196512563
+per-dong,notransfer,2024-03-31,dl_graph,0.59375,0.6598812306982932
+per-dong,notransfer,2024-03-31,dl_graph standalone,0.5625,0.5992353529288114
+per-dong,notransfer,2024-03-31,blend,0.6875,0.621
+per-dong,with_transfer,2024-04-07,ridge v2_final,0.5625,0.7357094918405924
+per-dong,with_transfer,2024-04-07,ridge standalone,0.375,0.6441270196075433
+per-dong,with_transfer,2024-04-07,dl_xrank,0.65625,0.7220407279086052
+per-dong,with_transfer,2024-04-07,dl_xrank standalone,0.6875,0.6807123922874423
+per-dong,with_transfer,2024-04-07,dl_graph,0.65625,0.7217254011040917
+per-dong,with_transfer,2024-04-07,dl_graph standalone,0.71875,0.6782121679202929
+per-dong,with_transfer,2024-04-07,blend,0.75,0.7483
+per-dong,notransfer,2024-04-07,ridge v2_final,0.5625,0.736390389661857
+per-dong,notransfer,2024-04-07,ridge standalone,0.375,0.6450840403562476
+per-dong,notransfer,2024-04-07,dl_xrank,0.65625,0.7219981631593657
+per-dong,notransfer,2024-04-07,dl_xrank standalone,0.6875,0.6806737694184869
+per-dong,notransfer,2024-04-07,dl_graph,0.65625,0.7217254247223078
+per-dong,notransfer,2024-04-07,dl_graph standalone,0.71875,0.6786086421920333
+per-dong,notransfer,2024-04-07,blend,0.75,0.7483
+per-dong,with_transfer,2024-04-14,ridge v2_final,0.71875,0.7912469383912998
+per-dong,with_transfer,2024-04-14,ridge standalone,0.6875,0.7599056930295425
+per-dong,with_transfer,2024-04-14,dl_xrank,0.65625,0.7634489214423906
+per-dong,with_transfer,2024-04-14,dl_xrank standalone,0.6875,0.7361703540933431
+per-dong,with_transfer,2024-04-14,dl_graph,0.6875,0.7562486484328165
+per-dong,with_transfer,2024-04-14,dl_graph standalone,0.75,0.7280468639070038
+per-dong,with_transfer,2024-04-14,blend,0.6875,0.7656
+per-dong,notransfer,2024-04-14,ridge v2_final,0.71875,0.7911335898481028
+per-dong,notransfer,2024-04-14,ridge standalone,0.6875,0.7596439783948965
+per-dong,notransfer,2024-04-14,dl_xrank,0.65625,0.7634363234858683
+per-dong,notransfer,2024-04-14,dl_xrank standalone,0.6875,0.736214842546292
+per-dong,notransfer,2024-04-14,dl_graph,0.6875,0.7561725906911808
+per-dong,notransfer,2024-04-14,dl_graph standalone,0.75,0.7281110452286217
+per-dong,notransfer,2024-04-14,blend,0.6875,0.7654
+per-dong,with_transfer,2024-04-21,ridge v2_final,0.65625,0.7900524282123079
+per-dong,with_transfer,2024-04-21,ridge standalone,0.75,0.7633287614056412
+per-dong,with_transfer,2024-04-21,dl_xrank,0.65625,0.7554452181249848
+per-dong,with_transfer,2024-04-21,dl_xrank standalone,0.75,0.7683426441813156
+per-dong,with_transfer,2024-04-21,dl_graph,0.65625,0.7566475648281124
+per-dong,with_transfer,2024-04-21,dl_graph standalone,0.75,0.7674634608068374
+per-dong,with_transfer,2024-04-21,blend,0.6875,0.7875
+per-dong,notransfer,2024-04-21,ridge v2_final,0.65625,0.7915502317146582
+per-dong,notransfer,2024-04-21,ridge standalone,0.75,0.764327997353985
+per-dong,notransfer,2024-04-21,dl_xrank,0.65625,0.7566039242691249
+per-dong,notransfer,2024-04-21,dl_xrank standalone,0.75,0.7686759905038805
+per-dong,notransfer,2024-04-21,dl_graph,0.65625,0.7577284052561668
+per-dong,notransfer,2024-04-21,dl_graph standalone,0.75,0.7678295219015745
+per-dong,notransfer,2024-04-21,blend,0.6875,0.7897
+per-dong,with_transfer,2024-04-28,ridge v2_final,0.6875,0.8083316805108818
+per-dong,with_transfer,2024-04-28,ridge standalone,0.75,0.799529398067252
+per-dong,with_transfer,2024-04-28,dl_xrank,0.65625,0.765958848172756
+per-dong,with_transfer,2024-04-28,dl_xrank standalone,0.75,0.7969392402564486
+per-dong,with_transfer,2024-04-28,dl_graph,0.65625,0.7676168327792103
+per-dong,with_transfer,2024-04-28,dl_graph standalone,0.75,0.7953051383902175
+per-dong,with_transfer,2024-04-28,blend,0.5312,0.7446
+per-dong,notransfer,2024-04-28,ridge v2_final,0.6875,0.809353195522569
+per-dong,notransfer,2024-04-28,ridge standalone,0.75,0.7995236871825742
+per-dong,notransfer,2024-04-28,dl_xrank,0.65625,0.7675970914931977
+per-dong,notransfer,2024-04-28,dl_xrank standalone,0.75,0.7973014716574284
+per-dong,notransfer,2024-04-28,dl_graph,0.65625,0.769226364615126
+per-dong,notransfer,2024-04-28,dl_graph standalone,0.75,0.7953941861507638
+per-dong,notransfer,2024-04-28,blend,0.5312,0.7462
+per-dong,with_transfer,2024-05-05,ridge v2_final,0.6875,0.8131216625969608
+per-dong,with_transfer,2024-05-05,ridge standalone,0.65625,0.8205480753030264
+per-dong,with_transfer,2024-05-05,dl_xrank,0.6875,0.78145949291345
+per-dong,with_transfer,2024-05-05,dl_xrank standalone,0.75,0.7963414254152287
+per-dong,with_transfer,2024-05-05,dl_graph,0.6875,0.7815505458605522
+per-dong,with_transfer,2024-05-05,dl_graph standalone,0.71875,0.791722354188874
+per-dong,with_transfer,2024-05-05,blend,0.5938,0.8015
+per-dong,notransfer,2024-05-05,ridge v2_final,0.6875,0.8161381292102111
+per-dong,notransfer,2024-05-05,ridge standalone,0.65625,0.8246521643151138
+per-dong,notransfer,2024-05-05,dl_xrank,0.6875,0.7832821885978757
+per-dong,notransfer,2024-05-05,dl_xrank standalone,0.75,0.7974585599561206
+per-dong,notransfer,2024-05-05,dl_graph,0.6875,0.7834174276847595
+per-dong,notransfer,2024-05-05,dl_graph standalone,0.71875,0.7927703971809995
+per-dong,notransfer,2024-05-05,blend,0.5938,0.8034
+per-dong,with_transfer,2024-05-12,ridge v2_final,0.71875,0.8454749390756894
+per-dong,with_transfer,2024-05-12,ridge standalone,0.6875,0.836421141524081
+per-dong,with_transfer,2024-05-12,dl_xrank,0.71875,0.8088787445291267
+per-dong,with_transfer,2024-05-12,dl_xrank standalone,0.6875,0.8193009484619797
+per-dong,with_transfer,2024-05-12,dl_graph,0.71875,0.8081999522718364
+per-dong,with_transfer,2024-05-12,dl_graph standalone,0.71875,0.8143766259621433
+per-dong,with_transfer,2024-05-12,blend,0.6875,0.8681
+per-dong,notransfer,2024-05-12,ridge v2_final,0.71875,0.8486855438833882
+per-dong,notransfer,2024-05-12,ridge standalone,0.6875,0.8385162426287163
+per-dong,notransfer,2024-05-12,dl_xrank,0.71875,0.8116477394730119
+per-dong,notransfer,2024-05-12,dl_xrank standalone,0.6875,0.820698587109417
+per-dong,notransfer,2024-05-12,dl_graph,0.71875,0.810840448767742
+per-dong,notransfer,2024-05-12,dl_graph standalone,0.71875,0.8153157700830043
+per-dong,notransfer,2024-05-12,blend,0.6875,0.873
+per-dong,with_transfer,2024-05-19,ridge v2_final,0.75,0.8519094717268473
+per-dong,with_transfer,2024-05-19,ridge standalone,0.65625,0.8102549874345069
+per-dong,with_transfer,2024-05-19,dl_xrank,0.6875,0.8182258519841054
+per-dong,with_transfer,2024-05-19,dl_xrank standalone,0.6875,0.8005444145267515
+per-dong,with_transfer,2024-05-19,dl_graph,0.71875,0.8176459491980531
+per-dong,with_transfer,2024-05-19,dl_graph standalone,0.6875,0.7962869429140937
+per-dong,with_transfer,2024-05-19,blend,0.6875,0.833
+per-dong,notransfer,2024-05-19,ridge v2_final,0.75,0.8558121540384499
+per-dong,notransfer,2024-05-19,ridge standalone,0.65625,0.8133158137814278
+per-dong,notransfer,2024-05-19,dl_xrank,0.6875,0.8216509113758296
+per-dong,notransfer,2024-05-19,dl_xrank standalone,0.6875,0.8020404903565865
+per-dong,notransfer,2024-05-19,dl_graph,0.71875,0.8210854688426471
+per-dong,notransfer,2024-05-19,dl_graph standalone,0.6875,0.7974939707476724
+per-dong,notransfer,2024-05-19,blend,0.6875,0.8371
+per-dong,with_transfer,2024-05-26,ridge v2_final,0.6875,0.8691080300303069
+per-dong,with_transfer,2024-05-26,ridge standalone,0.5625,0.7931952475585963
+per-dong,with_transfer,2024-05-26,dl_xrank,0.6875,0.8425593789293405
+per-dong,with_transfer,2024-05-26,dl_xrank standalone,0.65625,0.822595273941561
+per-dong,with_transfer,2024-05-26,dl_graph,0.71875,0.8432952658624777
+per-dong,with_transfer,2024-05-26,dl_graph standalone,0.59375,0.8178907472853442
+per-dong,with_transfer,2024-05-26,blend,0.7188,0.8333
+per-dong,notransfer,2024-05-26,ridge v2_final,0.6875,0.8719447832746542
+per-dong,notransfer,2024-05-26,ridge standalone,0.5625,0.7936707353917299
+per-dong,notransfer,2024-05-26,dl_xrank,0.6875,0.8461442545237285
+per-dong,notransfer,2024-05-26,dl_xrank standalone,0.65625,0.8247418214256385
+per-dong,notransfer,2024-05-26,dl_graph,0.71875,0.8457946671347921
+per-dong,notransfer,2024-05-26,dl_graph standalone,0.59375,0.8183554474982274
+per-dong,notransfer,2024-05-26,blend,0.7188,0.8383
+per-dong,with_transfer,2024-06-02,ridge v2_final,0.6875,0.8517046025958672
+per-dong,with_transfer,2024-06-02,ridge standalone,0.46875,0.7479934300074318
+per-dong,with_transfer,2024-06-02,dl_xrank,0.65625,0.8374473530180601
+per-dong,with_transfer,2024-06-02,dl_xrank standalone,0.625,0.805259389881816
+per-dong,with_transfer,2024-06-02,dl_graph,0.71875,0.8417593071318528
+per-dong,with_transfer,2024-06-02,dl_graph standalone,0.625,0.8204323932800687
+per-dong,with_transfer,2024-06-02,blend,0.625,0.8356
+per-dong,notransfer,2024-06-02,ridge v2_final,0.6875,0.8576045428278454
+per-dong,notransfer,2024-06-02,ridge standalone,0.46875,0.7529841126093306
+per-dong,notransfer,2024-06-02,dl_xrank,0.65625,0.8431275564519591
+per-dong,notransfer,2024-06-02,dl_xrank standalone,0.625,0.8101510684641284
+per-dong,notransfer,2024-06-02,dl_graph,0.71875,0.8473497282786813
+per-dong,notransfer,2024-06-02,dl_graph standalone,0.625,0.8250902786829294
+per-dong,notransfer,2024-06-02,blend,0.625,0.8417
+per-dong,with_transfer,2024-06-09,ridge v2_final,0.71875,0.836514806645895
+per-dong,with_transfer,2024-06-09,ridge standalone,0.5625,0.7136989345499102
+per-dong,with_transfer,2024-06-09,dl_xrank,0.71875,0.8105333706252371
+per-dong,with_transfer,2024-06-09,dl_xrank standalone,0.59375,0.7362464803278056
+per-dong,with_transfer,2024-06-09,dl_graph,0.71875,0.804224222360253
+per-dong,with_transfer,2024-06-09,dl_graph standalone,0.5625,0.7099161323991948
+per-dong,with_transfer,2024-06-09,blend,0.6562,0.801
+per-dong,notransfer,2024-06-09,ridge v2_final,0.71875,0.8452213136800928
+per-dong,notransfer,2024-06-09,ridge standalone,0.5625,0.7221107996133441
+per-dong,notransfer,2024-06-09,dl_xrank,0.71875,0.8174498353398192
+per-dong,notransfer,2024-06-09,dl_xrank standalone,0.59375,0.7418218023490163
+per-dong,notransfer,2024-06-09,dl_graph,0.71875,0.8112879808992682
+per-dong,notransfer,2024-06-09,dl_graph standalone,0.5625,0.7161316497887783
+per-dong,notransfer,2024-06-09,blend,0.6562,0.809
+per-dong,with_transfer,2024-09-22,ridge v2_final,0.5,0.5630365336889374
+per-dong,with_transfer,2024-09-22,ridge standalone,0.34375,0.3962238029196277
+per-dong,with_transfer,2024-09-22,dl_xrank,0.5625,0.5846093651314606
+per-dong,with_transfer,2024-09-22,dl_xrank standalone,0.5,0.5535927757696166
+per-dong,with_transfer,2024-09-22,dl_graph,0.5625,0.5791775344018745
+per-dong,with_transfer,2024-09-22,dl_graph standalone,0.53125,0.5327151559682874
+per-dong,with_transfer,2024-09-22,blend,0.5,0.4248
+per-dong,notransfer,2024-09-22,ridge v2_final,0.5,0.5596524920532909
+per-dong,notransfer,2024-09-22,ridge standalone,0.34375,0.39388817272027954
+per-dong,notransfer,2024-09-22,dl_xrank,0.5625,0.5812579721369808
+per-dong,notransfer,2024-09-22,dl_xrank standalone,0.5,0.5505873294160458
+per-dong,notransfer,2024-09-22,dl_graph,0.5625,0.5757139229958432
+per-dong,notransfer,2024-09-22,dl_graph standalone,0.53125,0.5290997597340121
+per-dong,notransfer,2024-09-22,blend,0.5,0.4243
+per-dong,with_transfer,2024-09-29,ridge v2_final,0.34375,0.5853553275956294
+per-dong,with_transfer,2024-09-29,ridge standalone,0.28125,0.46312122412477696
+per-dong,with_transfer,2024-09-29,dl_xrank,0.5,0.5792644825030008
+per-dong,with_transfer,2024-09-29,dl_xrank standalone,0.40625,0.5505522044049103
+per-dong,with_transfer,2024-09-29,dl_graph,0.5,0.5868797181239586
+per-dong,with_transfer,2024-09-29,dl_graph standalone,0.5,0.5543544112820573
+per-dong,with_transfer,2024-09-29,blend,0.4062,0.488
+per-dong,notransfer,2024-09-29,ridge v2_final,0.34375,0.5815962582094646
+per-dong,notransfer,2024-09-29,ridge standalone,0.28125,0.45842208006003254
+per-dong,notransfer,2024-09-29,dl_xrank,0.5,0.5757666624726224
+per-dong,notransfer,2024-09-29,dl_xrank standalone,0.40625,0.546973168414478
+per-dong,notransfer,2024-09-29,dl_graph,0.5,0.5833016268621743
+per-dong,notransfer,2024-09-29,dl_graph standalone,0.5,0.5507225685029296
+per-dong,notransfer,2024-09-29,blend,0.4062,0.4839
+per-dong,with_transfer,2024-10-06,ridge v2_final,0.4375,0.6484919635512068
+per-dong,with_transfer,2024-10-06,ridge standalone,0.28125,0.5257843101218598
+per-dong,with_transfer,2024-10-06,dl_xrank,0.46875,0.5927123310879204
+per-dong,with_transfer,2024-10-06,dl_xrank standalone,0.4375,0.5726523219714307
+per-dong,with_transfer,2024-10-06,dl_graph,0.53125,0.5961447286594189
+per-dong,with_transfer,2024-10-06,dl_graph standalone,0.4375,0.5702368066985115
+per-dong,with_transfer,2024-10-06,blend,0.4062,0.5201
+per-dong,notransfer,2024-10-06,ridge v2_final,0.4375,0.6454735590633167
+per-dong,notransfer,2024-10-06,ridge standalone,0.28125,0.5220515053730225
+per-dong,notransfer,2024-10-06,dl_xrank,0.46875,0.5893316326107774
+per-dong,notransfer,2024-10-06,dl_xrank standalone,0.4375,0.5693362134110461
+per-dong,notransfer,2024-10-06,dl_graph,0.53125,0.5927649725491022
+per-dong,notransfer,2024-10-06,dl_graph standalone,0.4375,0.5668258143163569
+per-dong,notransfer,2024-10-06,blend,0.4062,0.5162
+per-dong,with_transfer,2024-10-13,ridge v2_final,0.4375,0.6368995053474016
+per-dong,with_transfer,2024-10-13,ridge standalone,0.28125,0.5042626026701277
+per-dong,with_transfer,2024-10-13,dl_xrank,0.40625,0.6047708758939002
+per-dong,with_transfer,2024-10-13,dl_xrank standalone,0.40625,0.5834674716145236
+per-dong,with_transfer,2024-10-13,dl_graph,0.53125,0.613079457316972
+per-dong,with_transfer,2024-10-13,dl_graph standalone,0.4375,0.589428081139371
+per-dong,with_transfer,2024-10-13,blend,0.3125,0.556
+per-dong,notransfer,2024-10-13,ridge v2_final,0.4375,0.633782723903565
+per-dong,notransfer,2024-10-13,ridge standalone,0.28125,0.5003590051526468
+per-dong,notransfer,2024-10-13,dl_xrank,0.40625,0.6015543830649018
+per-dong,notransfer,2024-10-13,dl_xrank standalone,0.40625,0.5801609910199739
+per-dong,notransfer,2024-10-13,dl_graph,0.53125,0.6098977682913689
+per-dong,notransfer,2024-10-13,dl_graph standalone,0.4375,0.5863315098031384
+per-dong,notransfer,2024-10-13,blend,0.3125,0.5523
+per-dong,with_transfer,2024-10-20,ridge v2_final,0.46875,0.6340287253389717
+per-dong,with_transfer,2024-10-20,ridge standalone,0.3125,0.5293032826266686
+per-dong,with_transfer,2024-10-20,dl_xrank,0.46875,0.5992621725942199
+per-dong,with_transfer,2024-10-20,dl_xrank standalone,0.4375,0.5977366625624427
+per-dong,with_transfer,2024-10-20,dl_graph,0.5,0.6160950264380068
+per-dong,with_transfer,2024-10-20,dl_graph standalone,0.46875,0.6184183692603759
+per-dong,with_transfer,2024-10-20,blend,0.3125,0.5061
+per-dong,notransfer,2024-10-20,ridge v2_final,0.46875,0.6308696212326119
+per-dong,notransfer,2024-10-20,ridge standalone,0.3125,0.525533440972094
+per-dong,notransfer,2024-10-20,dl_xrank,0.46875,0.5960374570832506
+per-dong,notransfer,2024-10-20,dl_xrank standalone,0.4375,0.5943716430381253
+per-dong,notransfer,2024-10-20,dl_graph,0.5,0.6130267261065683
+per-dong,notransfer,2024-10-20,dl_graph standalone,0.46875,0.6155465429649681
+per-dong,notransfer,2024-10-20,blend,0.3125,0.5019
+per-dong,with_transfer,2024-10-27,ridge v2_final,0.46875,0.6386332430205025
+per-dong,with_transfer,2024-10-27,ridge standalone,0.3125,0.5617935116938666
+per-dong,with_transfer,2024-10-27,dl_xrank,0.46875,0.6057489487396164
+per-dong,with_transfer,2024-10-27,dl_xrank standalone,0.40625,0.6109393398922552
+per-dong,with_transfer,2024-10-27,dl_graph,0.46875,0.599156566102294
+per-dong,with_transfer,2024-10-27,dl_graph standalone,0.40625,0.5906255766608908
+per-dong,with_transfer,2024-10-27,blend,0.375,0.589
+per-dong,notransfer,2024-10-27,ridge v2_final,0.46875,0.6355668250608952
+per-dong,notransfer,2024-10-27,ridge standalone,0.3125,0.5581407526224704
+per-dong,notransfer,2024-10-27,dl_xrank,0.46875,0.6025014333836366
+per-dong,notransfer,2024-10-27,dl_xrank standalone,0.40625,0.6075825052607626
+per-dong,notransfer,2024-10-27,dl_graph,0.46875,0.5960566693212203
+per-dong,notransfer,2024-10-27,dl_graph standalone,0.40625,0.5875302027682198
+per-dong,notransfer,2024-10-27,blend,0.375,0.586
+per-dong,with_transfer,2024-11-03,ridge v2_final,0.5,0.6881608218946514
+per-dong,with_transfer,2024-11-03,ridge standalone,0.34375,0.6212652665285822
+per-dong,with_transfer,2024-11-03,dl_xrank,0.46875,0.650560805923069
+per-dong,with_transfer,2024-11-03,dl_xrank standalone,0.375,0.6438180366559014
+per-dong,with_transfer,2024-11-03,dl_graph,0.53125,0.6625301636210265
+per-dong,with_transfer,2024-11-03,dl_graph standalone,0.5,0.6665857514452324
+per-dong,with_transfer,2024-11-03,blend,0.4688,0.5683
+per-dong,notransfer,2024-11-03,ridge v2_final,0.5,0.6854090210121608
+per-dong,notransfer,2024-11-03,ridge standalone,0.34375,0.6179831067921665
+per-dong,notransfer,2024-11-03,dl_xrank,0.46875,0.6475993366880662
+per-dong,notransfer,2024-11-03,dl_xrank standalone,0.375,0.640711937731253
+per-dong,notransfer,2024-11-03,dl_graph,0.53125,0.6597117109515029
+per-dong,notransfer,2024-11-03,dl_graph standalone,0.5,0.6636419321031974
+per-dong,notransfer,2024-11-03,blend,0.4688,0.5645
+per-dong,with_transfer,2024-11-10,ridge v2_final,0.53125,0.7409308559219586
+per-dong,with_transfer,2024-11-10,ridge standalone,0.4375,0.6066721659163817
+per-dong,with_transfer,2024-11-10,dl_xrank,0.5,0.7181467217487242
+per-dong,with_transfer,2024-11-10,dl_xrank standalone,0.4375,0.698996495767624
+per-dong,with_transfer,2024-11-10,dl_graph,0.53125,0.7379220038216118
+per-dong,with_transfer,2024-11-10,dl_graph standalone,0.5625,0.7154222235241634
+per-dong,with_transfer,2024-11-10,blend,0.5,0.6586
+per-dong,notransfer,2024-11-10,ridge v2_final,0.53125,0.7385233247870265
+per-dong,notransfer,2024-11-10,ridge standalone,0.4375,0.6030356089413
+per-dong,notransfer,2024-11-10,dl_xrank,0.5,0.7156129193636002
+per-dong,notransfer,2024-11-10,dl_xrank standalone,0.4375,0.6961852029603421
+per-dong,notransfer,2024-11-10,dl_graph,0.53125,0.7355280992165174
+per-dong,notransfer,2024-11-10,dl_graph standalone,0.5625,0.7127502959061357
+per-dong,notransfer,2024-11-10,blend,0.5,0.6555
+per-dong,with_transfer,2024-11-17,ridge v2_final,0.5625,0.7567699638717579
+per-dong,with_transfer,2024-11-17,ridge standalone,0.40625,0.6242222483025063
+per-dong,with_transfer,2024-11-17,dl_xrank,0.5625,0.7657308426371844
+per-dong,with_transfer,2024-11-17,dl_xrank standalone,0.5625,0.7741286111682785
+per-dong,with_transfer,2024-11-17,dl_graph,0.53125,0.7620831272358584
+per-dong,with_transfer,2024-11-17,dl_graph standalone,0.59375,0.7334085390871831
+per-dong,with_transfer,2024-11-17,blend,0.5,0.7016
+per-dong,notransfer,2024-11-17,ridge v2_final,0.5625,0.754467222038471
+per-dong,notransfer,2024-11-17,ridge standalone,0.40625,0.6206558681332258
+per-dong,notransfer,2024-11-17,dl_xrank,0.5625,0.7635681721778164
+per-dong,notransfer,2024-11-17,dl_xrank standalone,0.5625,0.7719880296456133
+per-dong,notransfer,2024-11-17,dl_graph,0.53125,0.7598334638007532
+per-dong,notransfer,2024-11-17,dl_graph standalone,0.59375,0.7308794910489805
+per-dong,notransfer,2024-11-17,blend,0.5,0.6988
+per-dong,with_transfer,2024-11-24,ridge v2_final,0.625,0.7881298676243149
+per-dong,with_transfer,2024-11-24,ridge standalone,0.5,0.711238265971256
+per-dong,with_transfer,2024-11-24,dl_xrank,0.53125,0.7824200268718146
+per-dong,with_transfer,2024-11-24,dl_xrank standalone,0.625,0.7918891602026228
+per-dong,with_transfer,2024-11-24,dl_graph,0.5625,0.7416283065700486
+per-dong,with_transfer,2024-11-24,dl_graph standalone,0.53125,0.6881679120831553
+per-dong,with_transfer,2024-11-24,blend,0.5312,0.7296
+per-dong,notransfer,2024-11-24,ridge v2_final,0.625,0.7861191957380474
+per-dong,notransfer,2024-11-24,ridge standalone,0.5,0.7084968571038943
+per-dong,notransfer,2024-11-24,dl_xrank,0.53125,0.7803585380315667
+per-dong,notransfer,2024-11-24,dl_xrank standalone,0.625,0.7899156846450519
+per-dong,notransfer,2024-11-24,dl_graph,0.5625,0.7391810614045726
+per-dong,notransfer,2024-11-24,dl_graph standalone,0.53125,0.6852116246847874
+per-dong,notransfer,2024-11-24,blend,0.5312,0.727
+per-dong,with_transfer,2024-12-01,ridge v2_final,0.6875,0.8434053503681954
+per-dong,with_transfer,2024-12-01,ridge standalone,0.65625,0.8131895791394714
+per-dong,with_transfer,2024-12-01,dl_xrank,0.625,0.8004932905359604
+per-dong,with_transfer,2024-12-01,dl_xrank standalone,0.6875,0.8228617157621794
+per-dong,with_transfer,2024-12-01,dl_graph,0.6875,0.7855270221077675
+per-dong,with_transfer,2024-12-01,dl_graph standalone,0.6875,0.7806568089412501
+per-dong,with_transfer,2024-12-01,blend,0.5625,0.7681
+per-dong,notransfer,2024-12-01,ridge v2_final,0.6875,0.8419186923020704
+per-dong,notransfer,2024-12-01,ridge standalone,0.65625,0.8114164391962804
+per-dong,notransfer,2024-12-01,dl_xrank,0.625,0.7985992394967447
+per-dong,notransfer,2024-12-01,dl_xrank standalone,0.6875,0.8211800231903013
+per-dong,notransfer,2024-12-01,dl_graph,0.6875,0.7834916396627987
+per-dong,notransfer,2024-12-01,dl_graph standalone,0.6875,0.7785748135847851
+per-dong,notransfer,2024-12-01,blend,0.5625,0.7659
+per-dong,with_transfer,2024-12-08,ridge v2_final,0.6875,0.8334969985179642
+per-dong,with_transfer,2024-12-08,ridge standalone,0.5625,0.7314244058095513
+per-dong,with_transfer,2024-12-08,dl_xrank,0.75,0.825897809113094
+per-dong,with_transfer,2024-12-08,dl_xrank standalone,0.8125,0.8344239473728894
+per-dong,with_transfer,2024-12-08,dl_graph,0.71875,0.8048929390865115
+per-dong,with_transfer,2024-12-08,dl_graph standalone,0.6875,0.764870317653506
+per-dong,with_transfer,2024-12-08,blend,0.6875,0.8199
+per-dong,notransfer,2024-12-08,ridge v2_final,0.6875,0.8319162738203496
+per-dong,notransfer,2024-12-08,ridge standalone,0.5625,0.7288761443524684
+per-dong,notransfer,2024-12-08,dl_xrank,0.75,0.8242449402122688
+per-dong,notransfer,2024-12-08,dl_xrank standalone,0.8125,0.8328520228226318
+per-dong,notransfer,2024-12-08,dl_graph,0.71875,0.8030485677841658
+per-dong,notransfer,2024-12-08,dl_graph standalone,0.6875,0.7626456080447291
+per-dong,notransfer,2024-12-08,blend,0.6875,0.8182
+per-dong,with_transfer,2025-03-23,ridge v2_final,0.5,0.5766567858048456
+per-dong,with_transfer,2025-03-23,ridge standalone,0.4375,0.5609105966412286
+per-dong,with_transfer,2025-03-23,dl_xrank,0.5,0.49339371686153183
+per-dong,with_transfer,2025-03-23,dl_xrank standalone,0.5,0.4716641549362919
+per-dong,with_transfer,2025-03-23,dl_graph,0.5,0.48518477124533005
+per-dong,with_transfer,2025-03-23,dl_graph standalone,0.46875,0.4620491129894306
+per-dong,with_transfer,2025-03-23,blend,0.4062,0.3738
+per-dong,notransfer,2025-03-23,ridge v2_final,0.53125,0.5831730418523937
+per-dong,notransfer,2025-03-23,ridge standalone,0.4375,0.5516422678077116
+per-dong,notransfer,2025-03-23,dl_xrank,0.5625,0.49887891946264923
+per-dong,notransfer,2025-03-23,dl_xrank standalone,0.53125,0.4756763916563965
+per-dong,notransfer,2025-03-23,dl_graph,0.5625,0.49024775112012076
+per-dong,notransfer,2025-03-23,dl_graph standalone,0.5,0.46590379439690094
+per-dong,notransfer,2025-03-23,blend,0.4375,0.3798
+per-dong,with_transfer,2025-03-30,ridge v2_final,0.5625,0.5563956392355359
+per-dong,with_transfer,2025-03-30,ridge standalone,0.59375,0.5587189820579049
+per-dong,with_transfer,2025-03-30,dl_xrank,0.5625,0.5007212400963594
+per-dong,with_transfer,2025-03-30,dl_xrank standalone,0.53125,0.48845446764905587
+per-dong,with_transfer,2025-03-30,dl_graph,0.5625,0.49699963746746684
+per-dong,with_transfer,2025-03-30,dl_graph standalone,0.53125,0.479514486281325
+per-dong,with_transfer,2025-03-30,blend,0.4375,0.3771
+per-dong,notransfer,2025-03-30,ridge v2_final,0.59375,0.5630177798766044
+per-dong,notransfer,2025-03-30,ridge standalone,0.59375,0.5642064323915489
+per-dong,notransfer,2025-03-30,dl_xrank,0.59375,0.5064289361636778
+per-dong,notransfer,2025-03-30,dl_xrank standalone,0.5625,0.4929064780794202
+per-dong,notransfer,2025-03-30,dl_graph,0.59375,0.5027109416692582
+per-dong,notransfer,2025-03-30,dl_graph standalone,0.53125,0.48389598522630856
+per-dong,notransfer,2025-03-30,blend,0.4688,0.3822
+per-dong,with_transfer,2025-04-06,ridge v2_final,0.5625,0.5678037525382409
+per-dong,with_transfer,2025-04-06,ridge standalone,0.5,0.5657446125295946
+per-dong,with_transfer,2025-04-06,dl_xrank,0.5625,0.5132227350999223
+per-dong,with_transfer,2025-04-06,dl_xrank standalone,0.5625,0.5225336452767496
+per-dong,with_transfer,2025-04-06,dl_graph,0.5625,0.5106777305948538
+per-dong,with_transfer,2025-04-06,dl_graph standalone,0.5625,0.5139881022905228
+per-dong,with_transfer,2025-04-06,blend,0.5625,0.415
+per-dong,notransfer,2025-04-06,ridge v2_final,0.5625,0.5745341948760477
+per-dong,notransfer,2025-04-06,ridge standalone,0.5,0.5641530658865175
+per-dong,notransfer,2025-04-06,dl_xrank,0.59375,0.5190272706680028
+per-dong,notransfer,2025-04-06,dl_xrank standalone,0.5625,0.5274991073588188
+per-dong,notransfer,2025-04-06,dl_graph,0.59375,0.5162011494914824
+per-dong,notransfer,2025-04-06,dl_graph standalone,0.59375,0.518568088365718
+per-dong,notransfer,2025-04-06,blend,0.5625,0.4203
+per-dong,with_transfer,2025-04-13,ridge v2_final,0.53125,0.5874857426571303
+per-dong,with_transfer,2025-04-13,ridge standalone,0.375,0.571257047507435
+per-dong,with_transfer,2025-04-13,dl_xrank,0.53125,0.5494035938672855
+per-dong,with_transfer,2025-04-13,dl_xrank standalone,0.53125,0.5772478836253776
+per-dong,with_transfer,2025-04-13,dl_graph,0.53125,0.5341093109288353
+per-dong,with_transfer,2025-04-13,dl_graph standalone,0.46875,0.5444176986778105
+per-dong,with_transfer,2025-04-13,blend,0.5312,0.4612
+per-dong,notransfer,2025-04-13,ridge v2_final,0.5625,0.5945765809347202
+per-dong,notransfer,2025-04-13,ridge standalone,0.40625,0.5609526113113956
+per-dong,notransfer,2025-04-13,dl_xrank,0.59375,0.5568103722985607
+per-dong,notransfer,2025-04-13,dl_xrank standalone,0.5625,0.5859615377232082
+per-dong,notransfer,2025-04-13,dl_graph,0.59375,0.5403585154129378
+per-dong,notransfer,2025-04-13,dl_graph standalone,0.53125,0.5497441095280328
+per-dong,notransfer,2025-04-13,blend,0.5625,0.4666
+per-dong,with_transfer,2025-04-20,ridge v2_final,0.5625,0.6007574560329015
+per-dong,with_transfer,2025-04-20,ridge standalone,0.40625,0.6257772385917468
+per-dong,with_transfer,2025-04-20,dl_xrank,0.53125,0.5684836642989791
+per-dong,with_transfer,2025-04-20,dl_xrank standalone,0.5625,0.6228008520913911
+per-dong,with_transfer,2025-04-20,dl_graph,0.53125,0.5510731466760357
+per-dong,with_transfer,2025-04-20,dl_graph standalone,0.53125,0.5789439313490633
+per-dong,with_transfer,2025-04-20,blend,0.5625,0.5539
+per-dong,notransfer,2025-04-20,ridge v2_final,0.59375,0.608283710162288
+per-dong,notransfer,2025-04-20,ridge standalone,0.4375,0.6168726460188204
+per-dong,notransfer,2025-04-20,dl_xrank,0.5625,0.5763183254435371
+per-dong,notransfer,2025-04-20,dl_xrank standalone,0.59375,0.6323696647892407
+per-dong,notransfer,2025-04-20,dl_graph,0.59375,0.5577145314305679
+per-dong,notransfer,2025-04-20,dl_graph standalone,0.59375,0.5848446804344571
+per-dong,notransfer,2025-04-20,blend,0.5938,0.5614
+per-dong,with_transfer,2025-04-27,ridge v2_final,0.53125,0.6041111151952256
+per-dong,with_transfer,2025-04-27,ridge standalone,0.46875,0.6383597110113801
+per-dong,with_transfer,2025-04-27,dl_xrank,0.53125,0.5766496956163417
+per-dong,with_transfer,2025-04-27,dl_xrank standalone,0.5625,0.6357016366580658
+per-dong,with_transfer,2025-04-27,dl_graph,0.53125,0.5496700356879041
+per-dong,with_transfer,2025-04-27,dl_graph standalone,0.5,0.5928810029407491
+per-dong,with_transfer,2025-04-27,blend,0.5938,0.6357
+per-dong,notransfer,2025-04-27,ridge v2_final,0.5625,0.6117079969131892
+per-dong,notransfer,2025-04-27,ridge standalone,0.46875,0.630103699949705
+per-dong,notransfer,2025-04-27,dl_xrank,0.53125,0.5845482851691027
+per-dong,notransfer,2025-04-27,dl_xrank standalone,0.5625,0.6455830578623452
+per-dong,notransfer,2025-04-27,dl_graph,0.53125,0.5563573329033299
+per-dong,notransfer,2025-04-27,dl_graph standalone,0.53125,0.5995888091590744
+per-dong,notransfer,2025-04-27,blend,0.625,0.6458
+per-dong,with_transfer,2025-05-04,ridge v2_final,0.625,0.7129955132167645
+per-dong,with_transfer,2025-05-04,ridge standalone,0.5,0.7383679393617227
+per-dong,with_transfer,2025-05-04,dl_xrank,0.59375,0.6289525235380264
+per-dong,with_transfer,2025-05-04,dl_xrank standalone,0.65625,0.7018863073346695
+per-dong,with_transfer,2025-05-04,dl_graph,0.59375,0.6105269894555836
+per-dong,with_transfer,2025-05-04,dl_graph standalone,0.59375,0.6804683405357832
+per-dong,with_transfer,2025-05-04,blend,0.625,0.7071
+per-dong,notransfer,2025-05-04,ridge v2_final,0.65625,0.7235757094097819
+per-dong,notransfer,2025-05-04,ridge standalone,0.53125,0.7347147195570966
+per-dong,notransfer,2025-05-04,dl_xrank,0.59375,0.6375558140695609
+per-dong,notransfer,2025-05-04,dl_xrank standalone,0.65625,0.7093541117164435
+per-dong,notransfer,2025-05-04,dl_graph,0.59375,0.6186037940129692
+per-dong,notransfer,2025-05-04,dl_graph standalone,0.625,0.6889546691852586
+per-dong,notransfer,2025-05-04,blend,0.625,0.7172
+per-dong,with_transfer,2025-05-11,ridge v2_final,0.71875,0.7679355180940679
+per-dong,with_transfer,2025-05-11,ridge standalone,0.6875,0.7842604905402892
+per-dong,with_transfer,2025-05-11,dl_xrank,0.65625,0.7038988013663167
+per-dong,with_transfer,2025-05-11,dl_xrank standalone,0.6875,0.738696327039796
+per-dong,with_transfer,2025-05-11,dl_graph,0.625,0.692133193295891
+per-dong,with_transfer,2025-05-11,dl_graph standalone,0.6875,0.7199498686355996
+per-dong,with_transfer,2025-05-11,blend,0.625,0.7444
+per-dong,notransfer,2025-05-11,ridge v2_final,0.71875,0.7788058188687068
+per-dong,notransfer,2025-05-11,ridge standalone,0.6875,0.7861519678418817
+per-dong,notransfer,2025-05-11,dl_xrank,0.65625,0.7137812280439066
+per-dong,notransfer,2025-05-11,dl_xrank standalone,0.6875,0.7462591615699735
+per-dong,notransfer,2025-05-11,dl_graph,0.6875,0.7020425165954474
+per-dong,notransfer,2025-05-11,dl_graph standalone,0.71875,0.7290931917393259
+per-dong,notransfer,2025-05-11,blend,0.625,0.7539
+per-dong,with_transfer,2025-05-18,ridge v2_final,0.71875,0.8227225241668144
+per-dong,with_transfer,2025-05-18,ridge standalone,0.75,0.842339209917905
+per-dong,with_transfer,2025-05-18,dl_xrank,0.71875,0.7649867460120956
+per-dong,with_transfer,2025-05-18,dl_xrank standalone,0.8125,0.8016310792069214
+per-dong,with_transfer,2025-05-18,dl_graph,0.6875,0.7455245517368257
+per-dong,with_transfer,2025-05-18,dl_graph standalone,0.71875,0.7594690866848314
+per-dong,with_transfer,2025-05-18,blend,0.75,0.8316
+per-dong,notransfer,2025-05-18,ridge v2_final,0.78125,0.8345381109792946
+per-dong,notransfer,2025-05-18,ridge standalone,0.78125,0.8502317027754422
+per-dong,notransfer,2025-05-18,dl_xrank,0.75,0.7756978918310855
+per-dong,notransfer,2025-05-18,dl_xrank standalone,0.84375,0.810533549870807
+per-dong,notransfer,2025-05-18,dl_graph,0.71875,0.7558351858037419
+per-dong,notransfer,2025-05-18,dl_graph standalone,0.71875,0.7693576438879994
+per-dong,notransfer,2025-05-18,blend,0.7812,0.8405
+per-dong,with_transfer,2025-05-25,ridge v2_final,0.8125,0.8390456307739557
+per-dong,with_transfer,2025-05-25,ridge standalone,0.71875,0.8291115303444209
+per-dong,with_transfer,2025-05-25,dl_xrank,0.78125,0.8024695872894565
+per-dong,with_transfer,2025-05-25,dl_xrank standalone,0.8125,0.8346463553912209
+per-dong,with_transfer,2025-05-25,dl_graph,0.75,0.784665004452825
+per-dong,with_transfer,2025-05-25,dl_graph standalone,0.78125,0.7906312114949122
+per-dong,with_transfer,2025-05-25,blend,0.7812,0.8567
+per-dong,notransfer,2025-05-25,ridge v2_final,0.8125,0.851337809976849
+per-dong,notransfer,2025-05-25,ridge standalone,0.6875,0.8386223763068076
+per-dong,notransfer,2025-05-25,dl_xrank,0.8125,0.8132537059006462
+per-dong,notransfer,2025-05-25,dl_xrank standalone,0.8125,0.8433670041426231
+per-dong,notransfer,2025-05-25,dl_graph,0.78125,0.795709563354488
+per-dong,notransfer,2025-05-25,dl_graph standalone,0.8125,0.8007636401331476
+per-dong,notransfer,2025-05-25,blend,0.8125,0.8641
+per-dong,with_transfer,2025-06-01,ridge v2_final,0.84375,0.8667212486792193
+per-dong,with_transfer,2025-06-01,ridge standalone,0.65625,0.838935546268238
+per-dong,with_transfer,2025-06-01,dl_xrank,0.84375,0.8377749943605014
+per-dong,with_transfer,2025-06-01,dl_xrank standalone,0.78125,0.8497040499343319
+per-dong,with_transfer,2025-06-01,dl_graph,0.78125,0.8350628106738684
+per-dong,with_transfer,2025-06-01,dl_graph standalone,0.75,0.8127014756361534
+per-dong,with_transfer,2025-06-01,blend,0.7812,0.8672
+per-dong,notransfer,2025-06-01,ridge v2_final,0.8125,0.8787271128720779
+per-dong,notransfer,2025-06-01,ridge standalone,0.625,0.8465724498297265
+per-dong,notransfer,2025-06-01,dl_xrank,0.8125,0.8490019695695743
+per-dong,notransfer,2025-06-01,dl_xrank standalone,0.78125,0.8565569773825842
+per-dong,notransfer,2025-06-01,dl_graph,0.78125,0.8464338504893211
+per-dong,notransfer,2025-06-01,dl_graph standalone,0.71875,0.8209557595512608
+per-dong,notransfer,2025-06-01,blend,0.75,0.8716
