@@ -1,0 +1,130 @@
+{
+ "gap_week_wape_all": {
+  "avg_ly_subway": 6.42,
+  "lastyear": 7.99,
+  "recent": 7.72,
+  "subway": 8.08,
+  "subway_yoy": 8.38
+ },
+ "by_weeks_after_known": {
+  "1": {
+   "avg_ly_subway": 6.2,
+   "lastyear": 7.99,
+   "recent": 7.33,
+   "subway": 7.97,
+   "subway_yoy": 8.76
+  },
+  "2": {
+   "avg_ly_subway": 6.78,
+   "lastyear": 8.71,
+   "recent": 7.38,
+   "subway": 8.55,
+   "subway_yoy": 8.1
+  },
+  "3": {
+   "avg_ly_subway": 5.67,
+   "lastyear": 7.1,
+   "recent": 7.3,
+   "subway": 6.9,
+   "subway_yoy": 7.53
+  },
+  "4": {
+   "avg_ly_subway": 6.04,
+   "lastyear": 7.15,
+   "recent": 7.62,
+   "subway": 6.93,
+   "subway_yoy": 6.96
+  },
+  "5": {
+   "avg_ly_subway": 7.78,
+   "lastyear": 8.96,
+   "recent": 9.86,
+   "subway": 11.15,
+   "subway_yoy": 12.05
+  },
+  "6": {
+   "avg_ly_subway": 7.9,
+   "lastyear": 9.48,
+   "recent": 9.78,
+   "subway": 9.48,
+   "subway_yoy": 9.84
+  }
+ },
+ "by_subway_kind": {
+  "near1km": {
+   "avg_ly_subway": 7.24,
+   "lastyear": 8.3,
+   "recent": 8.11,
+   "subway": 9.02,
+   "subway_yoy": 9.39
+  },
+  "none": {
+   "avg_ly_subway": 8.75,
+   "lastyear": 8.75,
+   "recent": 8.18,
+   "subway": 8.75,
+   "subway_yoy": 8.75
+  },
+  "own": {
+   "avg_ly_subway": 6.08,
+   "lastyear": 7.86,
+   "recent": 7.57,
+   "subway": 7.72,
+   "subway_yoy": 7.99
+  }
+ },
+ "blend_P@10_34_origins": {
+  "oracle": 0.5892,
+  "stale": 0.5239,
+  "recent": 0.4945,
+  "lastyear": 0.5165,
+  "subway": 0.5092,
+  "subway_yoy": 0.5092,
+  "avg_ly_subway": 0.5368
+ },
+ "blend_P@10_23_later_origins": {
+  "oracle": 0.553,
+  "stale": 0.5068,
+  "recent": 0.4592,
+  "lastyear": 0.5,
+  "subway": 0.4701,
+  "subway_yoy": 0.4878,
+  "avg_ly_subway": 0.5068
+ },
+ "nowcast_rank_corr_current_4w": {
+  "rho4_stale": 0.7694,
+  "rho4_recent": 0.7648,
+  "rho4_lastyear": 0.7832,
+  "rho4_subway": 0.7884,
+  "rho4_subway_yoy": 0.7995,
+  "rho4_avg_ly_subway": 0.8092
+ },
+ "vs_stale_better_equal_worse": {
+  "recent": [
+   7,
+   7,
+   20
+  ],
+  "lastyear": [
+   12,
+   9,
+   13
+  ],
+  "subway": [
+   11,
+   4,
+   19
+  ],
+  "subway_yoy": [
+   10,
+   7,
+   17
+  ],
+  "avg_ly_subway": [
+   11,
+   16,
+   7
+  ]
+ },
+ "mean_gap_weeks": 4.03
+}
