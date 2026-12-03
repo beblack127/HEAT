@@ -70,3 +70,7 @@ amendments_before_results:   # 2026-12-03, after a 2-origin smoke test that only
      lead13_hol_week) enter as history inputs"
   - "compute: server CPU (16 threads per process, nice 10), GPU left to its owner's job; refit every 4 origins as planned"
   - "dong id embedding dropped (neuralforecast TFT/TimeXer static inputs only): static inputs are size and 4 dong types"
+  - "TimeXer light (2026-12-03, user's choice, before any TimeXer score): on CPU the full TimeXer took about 20 s per
+     training step (neuralforecast builds tokens for every dong's exogenous inputs), about 100 hours in all. Light run:
+     history inputs only lead13_ly_log and lead13_hol_week, no static inputs, max_steps 100, refit every 8 origins
+     (about 3 s per step). TFT keeps the planned setting."

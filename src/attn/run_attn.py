@@ -18,6 +18,7 @@ ap.add_argument("--model", required=True); ap.add_argument("--panel", required=T
 ap.add_argument("--seeds", default="0,1,2"); ap.add_argument("--out", required=True); ap.add_argument("--threads", type=int, default=16)
 ap.add_argument("--refit-every", type=int, default=4); ap.add_argument("--origins", default="2024-03-25,2025-05-26")
 ap.add_argument("--max-steps", type=int, default=300); ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--light", action="store_true", help="TimeXer light (CPU): only the two lead13 inputs, no static inputs")
 a = ap.parse_args()
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 import torch
@@ -51,10 +52,11 @@ def make(seed):
         return TFT(hidden_size=32, n_head=4, dropout=0.1, futr_exog_list=FUTR, hist_exog_list=HIST, stat_exog_list=STAT,
                    batch_size=64, windows_batch_size=256, **common)
     return TimeXer(n_series=N, patch_len=13, hidden_size=32, n_heads=4, e_layers=1, d_ff=64, dropout=0.1,
-                   hist_exog_list=HIST + LEAD, stat_exog_list=STAT, batch_size=N, **common)
+                   hist_exog_list=LEAD if a.light else HIST + LEAD, stat_exog_list=None if a.light else STAT, batch_size=N, windows_batch_size=32,
+                   inference_windows_batch_size=32, **common)
 
 
-cols = ["unique_id", "ds", "y", "available_mask"] + (FUTR + HIST if a.model == "tft" else HIST + LEAD)
+cols = ["unique_id", "ds", "y", "available_mask"] + (FUTR + HIST if a.model == "tft" else LEAD if a.light else HIST + LEAD)
 for seed in map(int, a.seeds.split(",")):
     path = os.path.join(a.out, f"{a.model}_seed{seed}.csv")
     done = set(pd.read_csv(path, usecols=["origin"]).origin) if os.path.exists(path) else set()
@@ -66,14 +68,14 @@ for seed in map(int, a.seeds.split(",")):
             r = origins[(k // a.refit_every) * a.refit_every]
             t0 = time.time()
             nf = NeuralForecast(models=[make(seed)], freq="W-MON")
-            nf.fit(df=df.loc[df.ds <= r, cols], static_df=st, val_size=26)
+            nf.fit(df=df.loc[df.ds <= r, cols], static_df=None if (a.light and a.model == "timexer") else st, val_size=26)
             print(f"{a.model} seed {seed} fit at {r.date()} ({time.time() - t0:.0f}s)", flush=True)
         hist = df.loc[df.ds <= o, cols]
         kw = {}
         if a.model == "tft":
             fut = df.loc[(df.ds > o) & (df.ds <= o + pd.Timedelta(weeks=H)), ["unique_id", "ds"] + FUTR]
             kw["futr_df"] = fut
-        p = nf.predict(df=hist, static_df=st, **kw).reset_index()
+        p = nf.predict(df=hist, static_df=None if (a.light and a.model == "timexer") else st, **kw).reset_index()
         qc = [c for c in p.columns if c not in ("unique_id", "ds", "cutoff", "index")]
         qc = sorted(qc, key=lambda c: p[c].mean())          # the three quantile columns, low to high
         if len(qc) != 3:
