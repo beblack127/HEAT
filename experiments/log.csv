@@ -71,3 +71,4 @@ time,step,git,spec_version,plan,seed,note,extra
 2026-12-03 10:00:00,search_v2/plan,c047c51,,search_plan,42,"검색량 피처 재설계 실험 계획 사전 커밋 (결과 보기 전). 판정: ridge v2_final 대비, 조건 5 개정안","config/search_plan.yaml; V0 재수집 진행 중 (주 단위 19~39세, 문래 기준)"
 2026-12-03 11:23:06,search_v2_leading_signals,f31f67f,,search_v2,42,사후 점검: 검색 52주 시차·나우캐스팅·개업·역 개통·이상 구간 교차 확인,open_yoy resid 0.071; nowcast blend P@10 0.553->0.507
 2026-12-03 13:09:48,search_v2_final,cef3382,,search_v2,42,V0 최종 판정: 챔피언 교체 안 됨 (조건 2·5 실패) / 위약도 같은 개선,S4 P@10 0.637 vs 0.631 boot 0.814; placebo 0.633; WAPE 7.16 vs 7.38
+2026-12-03 15:18:14,extra_R_O_s4,c0718d0,,extra,42,챔피언+rev_yoy26/39(R)·open_yoy(O) S4 34시점,R P@10 0.630 boot 0.39; O 0.627 boot 0.00; 교체 안 함

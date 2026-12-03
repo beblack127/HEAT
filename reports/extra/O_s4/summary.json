@@ -1,0 +1,244 @@
+{
+ "name": "O_s4",
+ "candidate_column": "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp+open_yoy|blend_aligned_level",
+ "emerging": {
+  "notransfer": {
+   "by_correction": {
+    "S4": {
+     "origins": 34,
+     "P@10": [
+      0.6268,
+      0.6305
+     ],
+     "spearman": [
+      0.7273,
+      0.7261
+     ],
+     "origins_better_equal_worse": [
+      1,
+      28,
+      5
+     ],
+     "blocks_better_equal_worse": [
+      0,
+      3,
+      2
+     ],
+     "bootstrap_95": [
+      -0.0074,
+      -0.0009
+     ],
+     "bootstrap_share_above_0": 0.001
+    }
+   },
+   "checks": {
+    "1_mean_P@10_higher": false,
+    "2_bootstrap_share>=0.90": false,
+    "3_blocks_won>=lost": false,
+    "4_spearman_not_lower_by_0.01": true,
+    "5_revised_bootstrap>=0.80_in_>=3_of_4": null
+   },
+   "replaces_champion": "incomplete (S4 only)",
+   "reference": {
+    "5_original_same_sign_>=3_of_4": null
+   },
+   "S4_11_clean_origins_vs_champion": {
+    "origins": 11,
+    "P@10": [
+     0.6903,
+     0.6932
+    ],
+    "spearman": [
+     0.8142,
+     0.8135
+    ],
+    "origins_better_equal_worse": [
+     0,
+     10,
+     1
+    ],
+    "blocks_better_equal_worse": [
+     0,
+     0,
+     1
+    ],
+    "bootstrap_95": [
+     -0.0028,
+     -0.0028
+    ],
+    "bootstrap_share_above_0": 0.0
+   },
+   "S4_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.6268,
+     0.5892
+    ],
+    "spearman": [
+     0.7273,
+     0.6993
+    ],
+    "origins_better_equal_worse": [
+     19,
+     9,
+     6
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     2,
+     0
+    ],
+    "bootstrap_95": [
+     0.0,
+     0.08
+    ],
+    "bootstrap_share_above_0": 0.974
+   },
+   "S4_champion_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.6305,
+     0.5892
+    ],
+    "spearman": [
+     0.7261,
+     0.6993
+    ],
+    "origins_better_equal_worse": [
+     21,
+     7,
+     6
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     2,
+     0
+    ],
+    "bootstrap_95": [
+     0.0018,
+     0.0855
+    ],
+    "bootstrap_share_above_0": 0.98
+   }
+  },
+  "with_transfer": {
+   "by_correction": {
+    "S4": {
+     "origins": 34,
+     "P@10": [
+      0.6204,
+      0.6241
+     ],
+     "spearman": [
+      0.7245,
+      0.7233
+     ],
+     "origins_better_equal_worse": [
+      1,
+      28,
+      5
+     ],
+     "blocks_better_equal_worse": [
+      0,
+      3,
+      2
+     ],
+     "bootstrap_95": [
+      -0.0074,
+      -0.0009
+     ],
+     "bootstrap_share_above_0": 0.0
+    }
+   },
+   "checks": {
+    "1_mean_P@10_higher": false,
+    "2_bootstrap_share>=0.90": false,
+    "3_blocks_won>=lost": false,
+    "4_spearman_not_lower_by_0.01": true,
+    "5_revised_bootstrap>=0.80_in_>=3_of_4": null
+   },
+   "replaces_champion": "incomplete (S4 only)",
+   "reference": {
+    "5_original_same_sign_>=3_of_4": null
+   },
+   "S4_11_clean_origins_vs_champion": {
+    "origins": 11,
+    "P@10": [
+     0.6903,
+     0.6932
+    ],
+    "spearman": [
+     0.8114,
+     0.8106
+    ],
+    "origins_better_equal_worse": [
+     0,
+     10,
+     1
+    ],
+    "blocks_better_equal_worse": [
+     0,
+     0,
+     1
+    ],
+    "bootstrap_95": [
+     -0.0028,
+     -0.0028
+    ],
+    "bootstrap_share_above_0": 0.0
+   },
+   "S4_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.6204,
+     0.5873
+    ],
+    "spearman": [
+     0.7245,
+     0.6972
+    ],
+    "origins_better_equal_worse": [
+     18,
+     7,
+     9
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     1,
+     1
+    ],
+    "bootstrap_95": [
+     -0.0092,
+     0.079
+    ],
+    "bootstrap_share_above_0": 0.919
+   },
+   "S4_champion_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.6241,
+     0.5873
+    ],
+    "spearman": [
+     0.7233,
+     0.6972
+    ],
+    "origins_better_equal_worse": [
+     19,
+     7,
+     8
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     1,
+     1
+    ],
+    "bootstrap_95": [
+     -0.0064,
+     0.0836
+    ],
+    "bootstrap_share_above_0": 0.938
+   }
+  }
+ }
+}
