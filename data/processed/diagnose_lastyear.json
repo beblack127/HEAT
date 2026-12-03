@@ -1,0 +1,110 @@
+{
+ "A_dong_level": {
+  "명절": {
+   "weeks": 0
+  },
+  "평일 공휴일": {
+   "weeks": 7,
+   "slope": 0.562,
+   "corr": 0.398,
+   "typical_dev_%": 8.0
+  },
+  "학기 시작·종강": {
+   "weeks": 9,
+   "slope": 0.511,
+   "corr": 0.497,
+   "typical_dev_%": 6.3
+  },
+  "보통 주": {
+   "weeks": 15,
+   "slope": 0.441,
+   "corr": 0.428,
+   "typical_dev_%": 7.0
+  }
+ },
+ "A_seoul_total": {
+  "평일 공휴일": {
+   "slope": -0.612,
+   "corr": -0.365,
+   "typical_dev_%": 2.8
+  },
+  "학기 시작·종강": {
+   "slope": 0.288,
+   "corr": 0.431,
+   "typical_dev_%": 1.9
+  },
+  "보통 주": {
+   "slope": 0.374,
+   "corr": 0.42,
+   "typical_dev_%": 3.0
+  }
+ },
+ "B_wape_by_k_and_week_type": {
+  "0.0": {
+   "보통 주": 6.88,
+   "평일 공휴일": 8.51,
+   "학기 시작·종강": 6.54,
+   "명절": 11.19
+  },
+  "0.3": {
+   "보통 주": 6.53,
+   "평일 공휴일": 7.98,
+   "학기 시작·종강": 6.08,
+   "명절": 9.74
+  },
+  "0.5": {
+   "보통 주": 6.51,
+   "평일 공휴일": 7.82,
+   "학기 시작·종강": 6.03,
+   "명절": 9.19
+  },
+  "0.7": {
+   "보통 주": 6.69,
+   "평일 공휴일": 7.84,
+   "학기 시작·종강": 6.17,
+   "명절": 9.08
+  },
+  "1.0": {
+   "보통 주": 7.29,
+   "평일 공휴일": 8.17,
+   "학기 시작·종강": 6.7,
+   "명절": 9.76
+  }
+ },
+ "C_dong_specific_k": {
+  "global_k_from_early": 0.377,
+  "tau(sd of true k across dongs)": 0.332,
+  "shrunk_k_quantiles_10_50_90": [
+   0.069,
+   0.378,
+   0.652
+  ],
+  "late_origins": 40,
+  "late_WAPE": {
+   "champion(k=0.5)": 7.173,
+   "global_k": 7.22,
+   "dong_k(EB)": 7.31
+  }
+ },
+ "C_dong_k_better_worse_origins": [
+  "2",
+  "38"
+ ],
+ "D_peaks": {
+  "peaks(>=+25%, 명절 제외)": 192,
+  "share_of_dong_weeks_%": 0.54,
+  "by_week_type": {
+   "보통 주": 114,
+   "학기 시작·종강": 42,
+   "평일 공휴일": 36
+  },
+  "repeated_next_year(+15%)": {
+   "false": 41,
+   "true": 13
+  },
+  "share_of_champion_abs_error_in_peak_weeks_%": 2.57,
+  "share_of_error_at_copied_one_off_peaks_%": 0.45,
+  "median_overforecast_at_copied_one_off_peaks_%": 21.0,
+  "copied_cases": 127
+ }
+}
