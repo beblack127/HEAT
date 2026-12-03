@@ -51,7 +51,9 @@ def call_api(body, env, tries=6):
             msg = e.read().decode("utf-8", "ignore")[:300]
             if e.code == 401:
                 sys.exit(f"인증 실패 401: Client ID/Secret 또는 Application에 '검색어 트렌드' 선택 여부를 확인하세요. {msg}")
-            if e.code in (400, 403):
+            if e.code == 400 and '"errorCode":500' in msg.replace(" ", ""):
+                pass  # 서버 쪽 일시 오류(errorCode 500): 아래에서 기다렸다가 다시 시도
+            elif e.code in (400, 403):
                 sys.exit(f"요청 오류 {e.code}: {msg}")
             wait = 2 ** i + random.random()
             print(f"  HTTP {e.code}, {wait:.1f}초 후 재시도: {msg}", flush=True)

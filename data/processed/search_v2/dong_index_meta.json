@@ -1,0 +1,10 @@
+{
+ "excluded_monthly_rule": 160,
+ "V0_groups_used": 406,
+ "versions": [
+  "V0",
+  "V2a"
+ ],
+ "placebo_seed": 42,
+ "placebo_perm_note": "placebo는 선택된 버전에 대해 features.py에서 318개 동 사이 무작위 배정"
+}
