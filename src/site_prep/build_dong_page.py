@@ -1,8 +1,9 @@
 """Build maps/HEAT_forecast.html: the dong forecast page, in the style of maps/HEAT_system.html.
 
 Takes Leaflet (CSS and JS), the page style, dong and gu boundaries, gu labels and the Han river from
-maps/HEAT_system.html (midterm page), and the forecast data from data/processed/site/dongs.json
-(src/site_prep/make_dong_json.py). Template: src/site_prep/dong_page.html. One self-contained file, no network.
+maps/HEAT_system.html (midterm page), and the forecast data for two origins
+(src/site_prep/make_dong_json.py): data/processed/site/dongs.json (main tab, origin 2025-05-26) and
+data/processed/site/origin_2025-08-25/dongs.json (latest tab). Template: src/site_prep/dong_page.html. One self-contained file, no network.
 Usage: python src/site_prep/build_dong_page.py [out_html] [artifact_dir]
   artifact_dir: also write a claude.ai Artifact build there (page + data.json)
 """
@@ -16,7 +17,10 @@ scripts = re.findall(r"<script([^>]*)>(.*?)</script>", src, re.S)
 leaflet_css, base_style = styles[0], styles[1]
 leaflet_js = next(b for a, b in scripts if "Leaflet 1.9.4" in b[:200])
 old = json.loads(next(b for a, b in scripts if 'id="data"' in a))
-fc = json.load(open(os.path.join(HEAT, "data", "processed", "site", "dongs.json"), encoding="utf-8"))
+SITE = os.path.join(HEAT, "data", "processed", "site")
+fcs = {"main": json.load(open(os.path.join(SITE, "dongs.json"), encoding="utf-8")),
+       "latest": json.load(open(os.path.join(SITE, "origin_2025-08-25", "dongs.json"), encoding="utf-8"))}
+fc = fcs["main"]
 for f in old["dongs"]["features"]:
     f["properties"] = {k: f["properties"][k] for k in ("dong_code8", "gu", "dong_name")}
 # 신설동 + 용두동 have one series (old 용신동 11230536, panel.CODE_MERGE): draw them as one feature
@@ -26,7 +30,7 @@ if len(parts) == 2 and "11230536" in fc["dongs"]:
     merged = {"type": "Feature", "properties": {"dong_code8": "11230536", "gu": parts[0]["properties"]["gu"], "dong_name": "신설동·용두동"},
               "geometry": {"type": "MultiPolygon", "coordinates": polys}}
     old["dongs"]["features"] = [f for f in old["dongs"]["features"] if f not in parts] + [merged]
-data = {"geo": {k: old[k] for k in ("dongs", "gus", "gu_labels", "river")}, "forecast": fc}
+data = {"geo": {k: old[k] for k in ("dongs", "gus", "gu_labels", "river")}, "forecasts": fcs}
 missing = [f["properties"]["dong_code8"] for f in old["dongs"]["features"] if f["properties"]["dong_code8"] not in fc["dongs"]]
 tpl = open(os.path.join(HEAT, "src", "site_prep", "dong_page.html"), encoding="utf-8").read()
 html = (tpl.replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{BASE_STYLE}}", base_style).replace("{{LEAFLET_JS}}", leaflet_js)

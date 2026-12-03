@@ -1,13 +1,21 @@
 """Draft data files for the final dong page (schema: data/processed/site/SCHEMA.md).
 
-Writes, for one forecast origin (default: the last clean week, P.DATA_END = 2025-08-25):
+Writes, for one forecast origin (default: the last clean week, P.DATA_END = 2025-08-25; team choice 2026-12-02: the page's
+main origin is 2025-05-26, whose year-earlier weeks are clean and whose 13 target weeks can be compared with actual data):
   index.json  one row per dong for the map (forecast mean, range, emerging probability group, reliability)
   dongs.json  full record per dong: history, 13-week forecast with 80% range and its parts, emerging score and
               parts, reliability, holidays in the forecast weeks, last year's one-day peaks in the same weeks
 Rules are the ones checked in reports/partial_pool and reports/site_prep (run_uncertainty.py, range variant C,
 rank-group probabilities at 13 weeks); they are re-implemented here for a single origin.
-Model: baseline only (per-dong w, lam=4). Other models are added under "models" in the same shape.
-Usage: python src/site_prep/make_dong_json.py <codex_root> <out_dir>
+Model: baseline only (per-dong w, lam=4). 준혁 ridge emerging values are attached under "models" from
+data/processed/site/models/junhyeok_ridge_<origin>.json (branch junhyeok-common) when the file exists.
+Everything fitted from the backtest (w, range errors, reliability, rank-group rates) uses only origins whose 13 target
+weeks ended by the origin. When the target weeks are inside the data (origin <= DATA_END - 13 weeks), each dong also
+gets "actual": the weekly values and the emerging truth (masked weeks, as reports/masked).
+Data issues: count transfers (not ranked) and non-seasonal level steps (data/processed/steps/steps.csv; ranked, flagged)
+in the weeks the emerging score reads. Correction sensitivity: whether the blend rank is in the top 10% under all four
+input corrections (none, /1.52, per-dong, S4).
+Usage: python src/site_prep/make_dong_json.py <codex_root> <out_dir> [origin YYYY-MM-DD]
 """
 import csv, json, math, os, sys
 from datetime import timedelta
@@ -18,11 +26,14 @@ sys.path.insert(0, os.path.join(HERE, "gt_refine"))
 import panel as P
 
 ROOT, OUT = sys.argv[1], sys.argv[2]
+from datetime import date
+ORIGIN = date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else P.DATA_END
 os.makedirs(OUT, exist_ok=True)
 LAG, H, LAM, K = P.LAG, 13, 4, 52
 weeks, dongs, W, C = P.load_weekly_extended(ROOT, merge=True)   # 용신동, 개포3동 joined across code changes
 n, N = W.shape
-O = n - 1                                     # forecast origin = last week of data
+O = weeks.index(ORIGIN)                       # forecast origin
+HAS_ACTUAL = O + H <= n - 1
 keep = P.size_floor(weeks, W)
 mask = P.anomaly_mask(weeks)
 ok = np.array([not mask[t] and (t < LAG or not mask[t - LAG]) for t in range(n)])
@@ -54,7 +65,7 @@ def fit_w(o):
     return pool((D * E).sum(0), (D ** 2).sum(0), LAM)
 
 
-ev = [o for o in L if sum(p + H <= o for p in L) >= 10]
+ev = [o for o in L if sum(p + H <= o for p in L) >= 10 and o + H <= O]   # only targets ended by the origin
 R, steps = [], []
 for o in ev:
     M, LY, Y, st = L[o]
@@ -89,7 +100,7 @@ def blend_parts(o):
 TR = P.load_transfers()                       # clear count transfers between nearby dongs (find_transfers.py)
 KD = np.array(dongs)[keep]
 hits = {k: [] for k in range(6)}
-for o in range(12 + LAG, n - H):
+for o in range(12 + LAG, O - H + 1):
     S = [t for t in range(o + 1, o + H + 1) if ok[t]]
     if len(S) < math.ceil(H / 2):
         continue
@@ -112,6 +123,36 @@ for w, up, dn in TR:
     issues.setdefault(up, []).append({"week": str(w), "partner": dn, "partner_name": names.get(dn, ""), "direction": "in"})
     issues.setdefault(dn, []).append({"week": str(w), "partner": up, "partner_name": names.get(up, ""), "direction": "out"})
 band = lambda k: "high" if k == 0 else ("middle" if k <= 3 else "low")
+# non-seasonal level steps (find_steps.py) in the weeks the emerging score reads: ranked, but flagged on the page
+steps = {}
+with open(os.path.join(os.path.dirname(HERE), "data", "processed", "steps", "steps.csv"), encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        if row["kind"] != "seasonal":
+            steps.setdefault(row["dong"], []).append(row)
+lo_w, hi_w = weeks[max(0, O - LAG - 12)], weeks[min(n - 1, O + H)] if O + H < n else weeks[O] + timedelta(weeks=H)
+step_now = {c: [{"week": r_["week"], "ratio": float(r_["ratio"]), "kind": r_["kind"],
+                 "pair_with": r_["pair_with"]} for r_ in rs if lo_w <= date.fromisoformat(r_["week"]) <= hi_w] for c, rs in steps.items()}
+step_now = {c: v for c, v in step_now.items() if v}
+# correction sensitivity of the blend rank (top 10% under all four input corrections)
+dates_d, dd_d, Y_d, _ = P.load_daily(ROOT, merge=True)
+win1 = np.array([P.DAY_ANOMALIES[0][0] <= x <= P.DAY_ANOMALIES[0][1] for x in dates_d]); Ym = Y_d.copy(); Ym[win1] /= 1.52
+in_top = []
+for Yc in (Y_d, Ym, P.correct_s4_daily(dates_d, Y_d, pull=0.0), P.correct_s4_daily(dates_d, Y_d)):
+    _, X = P.weekly(dates_d, Yc)
+    X = X[:, [dd_d.index(c) for c in dongs]]
+    sc = ((lsh(X, r(O - 3, O)) - lsh(X, r(O - 3 - LAG, O - LAG))) + 0.25 * (lsh(X, r(O - 3 - LAG, O - LAG)) - lsh(X, r(O + 1 - LAG, O + H - LAG))))[keep]
+    sc[excl] = -np.inf
+    in_top.append(np.isin(np.arange(len(sc)), np.argsort(-sc)[:int(round(len(ok_i) * 0.1))]))
+robust_top = np.all(in_top, axis=0); some_top = np.any(in_top, axis=0)
+# actual (target weeks inside the data): weekly values and the emerging truth on masked weeks
+if HAS_ACTUAL:
+    S_now = [t for t in range(O + 1, O + H + 1) if ok[t]]
+    g_now = (lsh(W, S_now) - lsh(W, [t - LAG for t in S_now]))[keep]
+    g_rank = np.zeros(len(g_now), int); g_rank[ok_i[np.argsort(-g_now[ok_i])]] = np.arange(1, len(ok_i) + 1)
+    g_top = set(ok_i[np.argsort(-g_now[ok_i])[:int(round(len(ok_i) * 0.1))]])
+# 준혁 ridge emerging values for this origin (junhyeok-common, heat_ml/common/site_ridge.py)
+ridge_p = os.path.join(os.path.dirname(HERE), "data", "processed", "site", "models", f"junhyeok_ridge_{weeks[O]}.json")
+ridge = json.load(open(ridge_p, encoding="utf-8")) if os.path.exists(ridge_p) else None
 
 # ---- context: holidays and last year's one-day peaks in the forecast weeks ----
 hol_weeks = {}
@@ -151,7 +192,13 @@ meta = {"schema_version": "0.1-draft", "origin_week": str(weeks[O]), "data_end":
         "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
         "emerging_probability_by_rank_13w": dict(zip(GROUPS, [round(x, 3) for x in rate])),
         "reliability_cut_points_wape": [round(float(x), 4) for x in cut],
-        "notes": ["draft: forecast origin and model to be decided by the team",
+        "forecast_scored": [bool(ok[O + s]) if O + s < n else bool(not mask[O + s - LAG]) for s in range(1, H + 1)],
+        "has_actual": HAS_ACTUAL,
+        "emerging_representative": "junhyeok_ridge" if ridge else "blend",
+        "models": {"junhyeok_ridge": ridge["meta"]} if ridge else {},
+        "notes": ["page origin chosen by the team on 2026-12-02 (main 2025-05-26, latest 2025-08-25 with data caution)",
+                  "emerging representative: 준혁 ridge v2_final (config/selection_rule.yaml); blend kept for comparison",
+                  "forecast_scored = false: the week a year earlier is in an anomaly window, so the emerging score leaves it out",
                   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
                   "peak event names are candidates matched by date and place from Seoul culture events and KOPIS "
                   "(src/site_prep/match_peak_events.py); confirm before relying on them",
@@ -163,7 +210,10 @@ for j, c in enumerate(dongs):
         i = kidx[j]; k = int(np.searchsorted(EDGES, rank[i]))
         em = {"horizon_weeks": H, "score": round(float(score[i]), 4), "rank": int(rank[i]), "of": int(len(ok_i)),
               "rank_group": GROUPS[k], "probability": round(rate[k], 3), "band": band(k),
-              "parts": {"change_4w": round(float(yo4[i]), 4), "base_step_x0.25": round(float(0.25 * bs[i]), 4)}}
+              "parts": {"change_4w": round(float(yo4[i]), 4), "base_step_x0.25": round(float(0.25 * bs[i]), 4)},
+              "correction": "robust_top" if robust_top[i] else ("some_top" if some_top[i] else "not_top")}
+        if HAS_ACTUAL:
+            em["actual"] = {"share_change": round(float(g_now[i]), 4), "rank": int(g_rank[i]), "in_true_top10pct": bool(i in g_top)}
     rel = {"past_wape": round(float(past_wape[j]), 4), "label": ["small", "middle", "large"][label[j]], "warn": bool(label[j] == 2)}
     fc = {"y_hat": [round(float(x), 1) for x in F[:, j]], "lo80": [round(float(x), 1) for x in LO[:, j]],
           "hi80": [round(float(x), 1) for x in HI[:, j]],
@@ -172,7 +222,11 @@ for j, c in enumerate(dongs):
     full[c] = {"code": c, "name": names.get(c, ""), "size_2023": round(float(m23[j]), 1), "in_emerging_set": bool(keep[j]),
                "history": {"y": [round(float(x), 1) for x in W[:, j]], "y_corrected": [round(float(x), 1) for x in C[:, j]]},
                "forecast": fc, "emerging": em, "reliability": rel,
-               "data_issue": {"count_transfers": issues[c], "emerging_excluded": bool(keep[j] and excl[kidx[j]])} if c in issues else None,
+               "data_issue": ({"count_transfers": issues.get(c, []), "level_steps": step_now.get(c, []),
+                               "emerging_excluded": bool(keep[j] and excl[kidx[j]]),
+                               "flag": bool(c in step_now or (keep[j] and excl[kidx[j]]))} if c in issues or c in step_now else None),
+               "actual": {"y": [round(float(x), 1) for x in W[O + 1:O + H + 1, j]]} if HAS_ACTUAL else None,
+               "models": {"junhyeok_ridge": {"emerging": ridge["dongs"][c]}} if ridge and ridge["dongs"].get(c) else {},
                "context": {"holiday_weeks": {w: sorted(v) for w, v in hol_weeks.items() if w in meta["forecast_weeks"]},
                            "last_year_peaks": peaks.get(c, [])}}
     index.append({"code": c, "name": names.get(c, ""), "y_hat_mean": round(float(F[:, j].mean()), 1),

@@ -19,6 +19,9 @@
 .parts tr.sum td{border-top:2px solid var(--line);font-weight:800}
 .foot{font-size:12px;color:var(--faint);margin:18px 0 0}
 .legend .keys span b{display:inline;font-size:12px;color:var(--ink);margin:0}
+.hit{font-size:11px;font-weight:700;margin-left:4px}.hit.y{color:var(--c5)}.hit.n{color:var(--faint)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;color:var(--muted);vertical-align:2px}
+.drv{list-style:none;margin:6px 0 0;padding:0;font-size:13px}.drv li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -27,6 +30,7 @@
   <div class="gutter" id="gutter" title="끌어서 너비 조절, 두 번 누르면 넓게"></div>
   <aside>
     <div class="brand"><b>HEAT</b><span>다음 13주 동네 예측</span></div>
+    <div class="seg" id="tab"><button data-v="main" class="on">2025.5.26 시점 · 실제와 비교</button><button data-v="latest">2025.8.25 시점 · 최신(자료 주의)</button></div>
     <div class="seg" id="mode"><button data-v="em" class="on">떠오를 확률</button><button data-v="chg">방문 변화</button></div>
     <p class="sub2" id="period"></p>
     <div class="top10"><div class="tt" id="tt"><button data-v="em" class="on">떠오를 가능성 높은 곳 10</button><button data-v="up">방문이 가장 늘 곳 10</button></div><ol id="top"></ol><p class="sub2" id="topnote"></p></div>
@@ -35,7 +39,9 @@
     <div id="panel"><p class="empty">지도에서 동을 눌러 보세요.</p>
       <details class="help"><summary>이 지도 보는 법</summary>
         <p><b>숫자의 뜻</b>: 20~39세가 쇼핑·여가·식사 목적으로 그 동에 도착한 이동의 하루 평균 건수예요(서울시 생활이동). 한 사람이 하루에 두 번 오면 두 번 세져서, 사람 수나 동 인구와는 달라요.</p>
-        <p><b>떠오를 확률</b>: 다음 13주에 서울 안 비중이 1년 전 같은 13주보다 가장 많이 늘어난 상위 10%(32개 동)에 들 확률이에요. 과거 34개 시점에서 같은 순위의 동이 실제로 상위 10%에 든 비율로 정했어요. 규모가 작은 동은 판정하지 않아요(회색).</p>
+        <p><b>두 시점</b>: 기본 화면은 2025-05-26 시점에서 한 예측이에요. 1년 전 비교 기간이 깨끗하고, 예측한 13주(2025-06~08)의 실제 값과 바로 비교할 수 있어요. 2025-08-25 시점은 가장 최근 예측이지만 1년 전 비교 기간이 자료 이상 구간(2024-08~10)이라 순위가 보정 방식에 따라 달라질 수 있어요.</p>
+        <p><b>떠오를 확률</b>: 다음 13주에 서울 안 비중이 1년 전 같은 13주보다 가장 많이 늘어난 상위 10%(32개 동)에 들 확률이에요. 떠오름 순위는 준혁 ridge 모델(팀 선택 규칙으로 고른 대표 모델)로 매기고, 확률은 그 시점 전에 끝난 과거 시점에서 같은 순위의 동이 실제로 상위 10%에 든 비율이에요. 규모가 작은 동은 판정하지 않아요(회색).</p>
+        <p><b>자료 급변</b>: 한 동의 비중이 어느 주에 한 번에 1.5배 넘게 바뀌고 그대로 유지된 동이에요. 실제 변화(새 시설 등)인지 자료 집계 변화인지 자료만으로는 알 수 없어서, 순위는 보여 주되 추천 목록에서는 뺐어요.</p>
         <p><b>방문 변화</b>: 다음 13주 예측 평균이 최근 13주 평균보다 얼마나 많거나 적은지예요.</p>
         <p><b>80% 범위</b>: 과거 예측 오차로 만든 범위예요. 과거 시험(2025년 상반기 18개 시점)에서 실제 값의 79%가 범위 안에 들었어요.</p>
       </details>
@@ -47,7 +53,12 @@
 <script>
 window.addEventListener('error', e => { const p = document.getElementById('panel'); if (p) p.innerHTML = '<p class="empty">지도를 그리지 못했어요: ' + (e.message || e) + '</p>'; });
 const D = JSON.parse(document.getElementById('data').textContent);
-const M = D.forecast.meta, AX = D.forecast.history_axis, R = D.forecast.dongs;
+let TAB = 'main', M, AX, R, FW, W_MED, OI, PROB;
+function setTab(k){ TAB = k; const F = D.forecasts[k]; M = F.meta; AX = F.history_axis; R = F.dongs; FW = M.forecast_weeks;
+  OI = AX.weeks.indexOf(M.origin_week);
+  PROB = (M.models && M.models.junhyeok_ridge && M.models.junhyeok_ridge.emerging_probability_by_rank_13w) || M.emerging_probability_by_rank_13w;
+  W_MED = (a => a[a.length >> 1])(Object.values(R).map(r => r.forecast.parts.w_last_year).sort((a, b) => a - b));
+  document.getElementById('period').textContent = `${ymd(FW[0])} ~ ${ymd(addDays(FW[FW.length - 1], 6))} 예측 · ${ymd(addDays(M.origin_week, 6))}까지 자료로 예측` + (M.has_actual ? ' · 실제 값과 비교' : ' · 1년 전 비교 기간이 자료 이상 구간'); }
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtn = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
@@ -59,9 +70,10 @@ const ymd = s => `${s.slice(0, 4)}.${md(s)}`;
 const addDays = (s, k) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
 const HOL = {seollal: '설', chuseok: '추석'};
 const BANDLAB = {high: '높음', middle: '중간', low: '낮음'};
-const FW = M.forecast_weeks;
-const W_MED = (a => a[a.length >> 1])(Object.values(R).map(r => r.forecast.parts.w_last_year).sort((a, b) => a - b));
-document.getElementById('period').textContent = `${ymd(FW[0])} ~ ${ymd(addDays(FW[FW.length - 1], 6))} 예측 · 자료 ${ymd(M.data_end)}까지 · 초안`;
+const ISSUE_NOTE = {'11740570': '가설: 2025-04-17 이웃 고덕2동에 이케아 강동점이 문을 열었어요. 2025-09 원천 자료 변경 뒤 이 동의 증가분이 고덕2동으로 옮겨 가서, 실제 방문은 늘었지만 동 배정이 잘못됐을 수 있어요(확인 안 됨).'};
+const flagged = c => { const r = rec(c); return !!(r && r.data_issue && r.data_issue.flag); };
+const repE = r => (r.models && r.models.junhyeok_ridge && r.models.junhyeok_ridge.emerging) || r.emerging;
+setTab('main');
 
 let MODE = 'em', TT = 'em', selected = null;
 const rec = c => R[c] || null;
@@ -69,7 +81,7 @@ const chgOf = c => { const r = rec(c); if (!r) return null; const f = r.forecast
 const CC = ['--c1','--c2','--c3','--c4','--c5'], DB = [-0.1, -0.03, 0.03, 0.1];
 function fill(c){
   const r = rec(c); if (!r) return css('--na');
-  if (MODE === 'em') { const e = r.emerging; if (!e) return css('--na');
+  if (MODE === 'em') { const e = repE(r); if (!e) return css('--na');
     return css(e.band === 'high' ? '--h6' : e.rank_group === '11-20' ? '--h5' : e.rank_group === '21-32' ? '--h4' : e.rank_group === '33-48' ? '--h3' : e.rank_group === '49-80' ? '--h2' : '--h1'); }
   const v = chgOf(c); let k = 0; while (k < 4 && v >= DB[k]) k++; return css(CC[k]);
 }
@@ -98,7 +110,7 @@ legend.addTo(map);
 function drawLegend(){
   const el = document.getElementById('legend'); if (!el) return;
   if (MODE === 'em') {
-    const P = M.emerging_probability_by_rank_13w;
+    const P = PROB;
     const rows = [['--h6', '1~10위', P['1-10']], ['--h5', '11~20위', P['11-20']], ['--h4', '21~32위', P['21-32']], ['--h3', '33~48위', P['33-48']], ['--h2', '49~80위', P['49-80']], ['--h1', '81위~', P['81+']]];
     el.innerHTML = '<b>다음 13주 떠오를 확률</b><div class="keys">' + rows.map(r => `<span><i style="background:var(${r[0]})"></i>${r[1]} <b>${Math.round(r[2] * 100)}%</b></span>`).join('')
       + `<span><i style="background:var(--na)"></i>판정 안 함(작은 동, 자료 집계 변경)</span></div>`;
@@ -111,14 +123,20 @@ function redraw(){ dongLayer.setStyle(style); drawLegend(); drawTop(); }
 // ---------- 목록, 검색 ----------
 const props = D.geo.dongs.features.map(f => f.properties).filter(p => rec(p.dong_code8));
 function drawTop(){
-  const list = TT === 'em' ? props.filter(p => rec(p.dong_code8).emerging).sort((a, b) => rec(a.dong_code8).emerging.rank - rec(b.dong_code8).emerging.rank)
-    : props.slice().sort((a, b) => chgOf(b.dong_code8) - chgOf(a.dong_code8));
-  document.getElementById('top').innerHTML = list.slice(0, 10).map((p, i) => { const r = rec(p.dong_code8);
-    const v = TT === 'em' ? fmtp(Math.expm1(r.emerging.score)) : fmtp(chgOf(p.dong_code8));
-    return `<li tabindex="0" data-c="${p.dong_code8}"><span class="r">${i + 1}</span><span>${esc(p.dong_name)}<span class="g">${esc(p.gu)}</span></span><span class="v up">${v}</span></li>`; }).join('');
+  const ranked = props.filter(p => repE(rec(p.dong_code8))).sort((a, b) => repE(rec(a.dong_code8)).rank - repE(rec(b.dong_code8)).rank);
+  const skipped = TT === 'em' ? ranked.slice(0, 10 + ranked.filter(p => flagged(p.dong_code8)).length).filter(p => flagged(p.dong_code8)) : [];
+  const list = TT === 'em' ? ranked.filter(p => !flagged(p.dong_code8))
+    : props.filter(p => !flagged(p.dong_code8)).sort((a, b) => chgOf(b.dong_code8) - chgOf(a.dong_code8));
+  let hits = 0;
+  document.getElementById('top').innerHTML = list.slice(0, 10).map((p, i) => { const r = rec(p.dong_code8), e = repE(r);
+    const v = TT === 'em' ? fmtp(Math.expm1(e.score)) : fmtp(chgOf(p.dong_code8));
+    const a = TT === 'em' && e.actual ? e.actual.in_true_top10pct : null; if (a) hits++;
+    const mk = a == null ? '' : a ? '<span class="hit y" title="실제로 상위 10%에 들었어요">✓</span>' : '<span class="hit n" title="실제로는 상위 10%에 못 들었어요">✗</span>';
+    return `<li tabindex="0" data-c="${p.dong_code8}"><span class="r">${i + 1}</span><span>${esc(p.dong_name)}<span class="g">${esc(p.gu)}</span>${mk}</span><span class="v up">${v}</span></li>`; }).join('');
+  const sk = skipped.length ? ` 자료 급변이 있는 ${skipped.map(p => p.dong_name).join(', ')}(${skipped.map(p => repE(rec(p.dong_code8)).rank + '위').join(', ')})은 목록에서 뺐어요.` : '';
   document.getElementById('topnote').textContent = TT === 'em'
-    ? `숫자는 서울 안 비중이 1년 전 같은 13주보다 늘 것으로 보는 정도예요. 1~10위는 과거에 ${Math.round(M.emerging_probability_by_rank_13w['1-10'] * 100)}%가 실제로 상위 10%에 들었어요.`
-    : '숫자는 다음 13주 예측 평균이 최근 13주보다 많은 정도예요.';
+    ? (M.has_actual ? `실제로 상위 10%에 든 곳: 10곳 중 ${hits}곳(✓). 이 시점도 과거 시험 34개 시점 중 하나라 새 시험은 아니에요(34개 평균은 상위 32곳 중 63%). ` : '') + `숫자는 서울 안 비중이 1년 전 같은 13주보다 늘 것으로 보는 정도예요. 1~10위는 과거에 ${Math.round(PROB['1-10'] * 100)}%가 실제로 상위 10%에 들었어요.` + sk
+    : '숫자는 다음 13주 예측 평균이 최근 13주보다 많은 정도예요. 자료 급변이 있는 동은 뺐어요.';
 }
 document.getElementById('top').addEventListener('click', e => { const li = e.target.closest('li'); if (li) select(li.dataset.c, true); });
 document.getElementById('top').addEventListener('keydown', e => { const li = e.target.closest('li'); if (li && e.key === 'Enter') select(li.dataset.c, true); });
@@ -128,6 +146,7 @@ document.getElementById('q').addEventListener('change', e => { const v = e.targe
   if (p) select(p.dong_code8, true); });
 const segs = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
+segs('tab', v => { setTab(v); redraw(); if (selected) select(selected, false); });
 segs('mode', v => { MODE = v; TT = v === 'em' ? 'em' : 'up'; document.querySelectorAll('#tt button').forEach(x => x.classList.toggle('on', x.dataset.v === TT)); redraw(); });
 segs('tt', v => { TT = v; drawTop(); });
 document.getElementById('warnon').addEventListener('change', redraw);
@@ -136,9 +155,9 @@ document.getElementById('warnon').addEventListener('change', redraw);
 const CH = {};
 function chart(r, W){
   const H = 240, ml = 46, mr = 10, mt = 10, mb = 22, pw = W - ml - mr, ph = H - mt - mb;
-  const nh = 52, wk = AX.weeks.slice(-nh), yc = r.history.y_corrected.slice(-nh);
-  const f = r.forecast, weeks = wk.concat(FW), n = weeks.length;
-  const vals = yc.concat(f.lo80, f.hi80).filter(v => v != null);
+  const nh = 52, wk = AX.weeks.slice(OI - nh + 1, OI + 1), yc = r.history.y_corrected.slice(OI - nh + 1, OI + 1);
+  const f = r.forecast, weeks = wk.concat(FW), n = weeks.length, act = r.actual ? r.actual.y : null;
+  const vals = yc.concat(f.lo80, f.hi80, act || []).filter(v => v != null);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .08; lo = Math.max(0, lo - pad); hi += pad;
   const X = i => ml + i / (n - 1) * pw, Yv = v => mt + ph - (v - lo) / (hi - lo) * ph;
   const step = (() => { const raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / p; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 5 ? 5 : 10) * p; })();
@@ -146,6 +165,7 @@ function chart(r, W){
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
     g += `<line x1="${ml}" x2="${W - mr}" y1="${Yv(v).toFixed(1)}" y2="${Yv(v).toFixed(1)}" stroke="${css('--line')}"/><text x="${ml - 6}" y="${(Yv(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${css('--muted')}">${v >= 10000 ? +(v / 10000).toFixed(1) + '만' : v >= 1000 ? +(v / 1000).toFixed(1) + '천' : v}</text>`;
   g += `<rect x="${X(nh - 0.5).toFixed(1)}" y="${mt}" width="${(X(n - 1) - X(nh - 0.5) + 4).toFixed(1)}" height="${ph}" fill="${css('--sta')}" opacity=".06"/>`;
+  M.forecast_scored.forEach((sc, k) => { if (!sc) g += `<rect x="${(X(nh + k) - pw / n / 2).toFixed(1)}" y="${mt}" width="${(pw / n).toFixed(1)}" height="${ph}" fill="${css('--na')}" opacity=".45"/>`; });
   Object.keys(r.context.holiday_weeks).forEach(w => { const i = weeks.indexOf(w); if (i >= 0)
     g += `<rect x="${(X(i) - pw / n / 2).toFixed(1)}" y="${mt}" width="${(pw / n).toFixed(1)}" height="${ph}" fill="${css('--h3')}" opacity=".35"/>`; });
   weeks.forEach((w, i) => { if (i % 13 === 0 || i === nh) g += `<text x="${X(i).toFixed(1)}" y="${H - 6}" font-size="10.5" fill="${css('--muted')}" text-anchor="${i === 0 ? 'start' : 'middle'}">${w.slice(2, 4)}.${+w.slice(5, 7)}</text>`; });
@@ -154,6 +174,7 @@ function chart(r, W){
   g += `<path d="${path(f.hi80, nh)}${f.lo80.slice().reverse().map((v, k) => 'L' + X(n - 1 - k).toFixed(1) + ',' + Yv(v).toFixed(1)).join('')}Z" fill="${css('--c4')}" opacity=".35"/>`;
   g += `<path d="${path(yc, 0)}" fill="none" stroke="${css('--ink')}" stroke-width="1.8" stroke-linejoin="round"/>`;
   g += `<path d="M${X(nh - 1).toFixed(1)},${Yv(yc[nh - 1]).toFixed(1)}${f.y_hat.map((v, i) => 'L' + X(nh + i).toFixed(1) + ',' + Yv(v).toFixed(1)).join('')}" fill="none" stroke="${css('--c5')}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  if (act) g += `<path d="M${X(nh - 1).toFixed(1)},${Yv(yc[nh - 1]).toFixed(1)}${act.map((v, i) => 'L' + X(nh + i).toFixed(1) + ',' + Yv(v).toFixed(1)).join('')}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   g += `<line x1="${X(nh - 0.5).toFixed(1)}" x2="${X(nh - 0.5).toFixed(1)}" y1="${mt}" y2="${mt + ph}" stroke="${css('--ink')}" stroke-dasharray="3 3" opacity=".45"/>`;
   const id = 'c' + Math.random().toString(36).slice(2);
   CH[id] = {ml, pw, n, weeks, nh, r};
@@ -170,28 +191,35 @@ document.addEventListener('mousemove', e => {
   const hv = sv.querySelector('.hv'), hx = c.ml + i / (c.n - 1) * c.pw; hv.setAttribute('x1', hx); hv.setAttribute('x2', hx); hv.style.display = '';
   const w = c.weeks[i], h = c.r.context.holiday_weeks[w];
   let t = `<b>${ymd(w)} 주</b>${h ? ' · ' + h.map(x => HOL[x.split('_')[0]] || x).join(', ') : ''}`;
-  if (i < c.nh) { const k = AX.weeks.length - c.nh + i, raw = c.r.history.y[k], cor = c.r.history.y_corrected[k];
+  if (i < c.nh) { const k = OI - c.nh + 1 + i, raw = c.r.history.y[k], cor = c.r.history.y_corrected[k];
     t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(cor)}건` + (Math.abs(raw - cor) > 1 ? ` <span style="color:${css('--muted')}">(원자료 ${fmtn(raw)}, 자료 이상 구간 보정)</span>` : ''); }
   else { const k = i - c.nh, f = c.r.forecast;
-    t += `<br><i style="background:${css('--c5')}"></i>예측 ${fmtn(f.y_hat[k])}건<br><i style="background:${css('--c4')}"></i>80% 범위 ${fmtn(f.lo80[k])} ~ ${fmtn(f.hi80[k])}`; }
+    t += `<br><i style="background:${css('--c5')}"></i>예측 ${fmtn(f.y_hat[k])}건<br><i style="background:${css('--c4')}"></i>80% 범위 ${fmtn(f.lo80[k])} ~ ${fmtn(f.hi80[k])}`;
+    if (c.r.actual) t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(c.r.actual.y[k])}건`;
+    if (!M.forecast_scored[k]) t += `<br><span style="color:${css('--muted')}">1년 전 같은 주가 자료 이상 구간이라 떠오름 채점에서 뺀 주</span>`; }
   tip.innerHTML = t; tip.style.display = 'block';
   tip.style.left = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 
 // ---------- 상세 패널 ----------
 function panelHTML(code){
-  const r = rec(code), f = r.forecast, e = r.emerging, W = Math.max(280, document.getElementById('panel').clientWidth);
+  const r = rec(code), f = r.forecast, e = repE(r), eb = r.emerging, W = Math.max(280, document.getElementById('panel').clientWidth);
   const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
   const fm = mean(f.y_hat), ch = fm / f.parts.recent_13w_mean - 1;
   let h = '';
   if (CODE_NOTE[code]) h += `<p class="note" style="margin:0 0 10px">${CODE_NOTE[code]}</p>`;
-  if (r.data_issue) h +=r.data_issue.count_transfers.map(t => `<div class="warnbox">${ymd(t.week)} 주부터 이 동과 ${esc(t.partner_name.split(' ').pop())} 사이에 하루 수천 건이 ${t.direction === 'in' ? '이 동으로' : '그 동으로'} 옮겨 집계됐어요. 두 동을 더하면 그대로여서 실제 방문 변화가 아니라 자료 집계가 바뀐 것으로 봐요.${r.data_issue.emerging_excluded ? ' 그래서 이번 떠오름은 판정하지 않아요.' : ''}${t.week > addDays(FW[0], -364) ? ` 방문 예측에 쓰는 작년 값은 바뀌기 전 집계라 예측이 ${t.direction === 'in' ? '낮게' : '높게'} 나올 수 있어요.` : ''}</div>`).join('');
+  if (r.data_issue) h += (r.data_issue.level_steps || []).map(s => `<div class="warnbox"><b>자료 급변 있음.</b> ${ymd(s.week)} 주에 이 동의 서울 비중이 한 번에 ${s.ratio >= 1 ? s.ratio.toFixed(1) + '배로 늘고' : Math.round((1 - s.ratio) * 100) + '% 줄고'} 그대로 유지됐어요.${s.kind === 'pair' ? ` 같은 때 이웃 ${esc(s.pair_with.split(';')[0].split(' ').pop())}이 반대로 움직여 집계 이동일 가능성이 커요.` : ' 실제 변화(새 시설 등)인지 자료 집계 변화인지 자료만으로는 알 수 없어요.'} 그래서 추천 목록에서는 뺐어요.${ISSUE_NOTE[code] ? ' ' + ISSUE_NOTE[code] : ''}</div>`).join('')
+    + r.data_issue.count_transfers.map(t => `<div class="warnbox">${ymd(t.week)} 주부터 이 동과 ${esc(t.partner_name.split(' ').pop())} 사이에 하루 수천 건이 ${t.direction === 'in' ? '이 동으로' : '그 동으로'} 옮겨 집계됐어요. 두 동을 더하면 그대로여서 실제 방문 변화가 아니라 자료 집계가 바뀐 것으로 봐요.${r.data_issue.emerging_excluded ? ' 그래서 이번 떠오름은 판정하지 않아요.' : ''}${t.week > addDays(FW[0], -364) ? ` 방문 예측에 쓰는 작년 값은 바뀌기 전 집계라 예측이 ${t.direction === 'in' ? '낮게' : '높게'} 나올 수 있어요.` : ''}</div>`).join('');
   if (r.reliability.warn) h +=`<div class="warnbox">이 동은 과거 예측 오차가 큰 편이에요(과거 오차 ${Math.round(r.reliability.past_wape * 100)}%). 범위를 넉넉히 보세요.</div>`;
   h += `<div class="kpis"><div class="kpi"><small>다음 13주 하루 평균 도착</small><b>${fmtn(fm)}</b><span class="sub">80% 범위 ${fmtn(mean(f.lo80))} ~ ${fmtn(mean(f.hi80))}건</span></div>`
     + `<div class="kpi"><small>최근 13주보다</small><b class="${ch > 0.03 ? 'up' : ch < -0.03 ? 'down' : ''}">${fmtp(ch)}</b><span class="sub">최근 13주 ${fmtn(f.parts.recent_13w_mean)}건</span></div></div>`;
-  h += e ? `<div class="kpi" style="margin:0 0 12px"><small>다음 13주 떠오를 확률</small><b>${Math.round(e.probability * 100)}%</b><span class="band ${e.band}">${BANDLAB[e.band]}</span><span class="sub">${e.of}개 동 중 ${e.rank}위 · 같은 순위대의 동이 과거에 실제로 떠오른 비율</span></div>`
-    : `<p class="note">${r.data_issue && r.data_issue.emerging_excluded ? '자료 집계가 바뀐 동이라' : '규모가 작은 동이라'} 떠오름은 판정하지 않아요.</p>`;
-  h += `<div class="ch"><div class="chh"><b>주별 하루 평균 도착(건)</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span></span></div>${chart(r, W)}</div>`;
+  if (r.actual) { const am = mean(r.actual.y), d = am / fm - 1;
+    h += `<div class="kpi" style="margin:0 0 12px"><small>실제(${ymd(FW[0])}~${ymd(addDays(FW[FW.length - 1], 6))}) 하루 평균 도착</small><b>${fmtn(am)}</b><span class="sub">예측보다 ${fmtp(d)} · ${am >= mean(f.lo80) && am <= mean(f.hi80) ? '80% 범위 안' : '80% 범위 밖'}</span></div>`; }
+  const cor = TAB === 'latest' && eb && eb.correction ? (eb.correction === 'robust_top' ? '<span class="tag">보정 방식과 상관없이 상위 10%</span>' : eb.correction === 'some_top' ? '<span class="tag">보정 방식에 따라 상위 10% 여부가 바뀜</span>' : '') : '';
+  h += e ? `<div class="kpi" style="margin:0 0 12px"><small>다음 13주 떠오를 확률</small><b>${Math.round(e.probability * 100)}%</b><span class="band ${e.band}">${BANDLAB[e.band]}</span>${cor}<span class="sub">${e.of}개 동 중 ${e.rank}위 · 같은 순위대의 동이 과거에 실제로 떠오른 비율</span>`
+      + (e.actual ? `<span class="sub" style="color:var(--ink);font-weight:700">실제로는 ${e.actual.rank}위 · ${e.actual.in_true_top10pct ? '상위 10%에 들었어요 ✓' : '상위 10%에 못 들었어요'} (서울 비중 ${fmtp(Math.expm1(e.actual.share_change))})</span>` : '') + `</div>`
+    : `<p class="note">${r.data_issue && r.data_issue.emerging_excluded ? '이웃 동과 집계가 옮겨진 동이라' : '규모가 작은 동이라'} 떠오름은 판정하지 않아요.</p>`;
+  h += `<div class="ch"><div class="chh"><b>주별 하루 평균 도착(건)</b><span><span class="key"><i style="background:var(--ink)"></i>실제</span><span class="key"><i style="background:var(--c5)"></i>예측</span><span class="key"><i style="background:var(--c4);height:8px;opacity:.6"></i>80% 범위</span>${M.forecast_scored.some(x => !x) ? '<span class="key"><i style="background:var(--na);height:8px"></i>떠오름 채점 제외 주</span>' : ''}</span></div>${chart(r, W)}</div>`;
   // 이 시기에 있는 일
   const hol = Object.entries(r.context.holiday_weeks).map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x.split('_')[0]] || x).join(', ')} 연휴. 작년 ${ns.map(x => HOL[x.split('_')[0]]).join(', ')} 주에 맞춰 예측했어요.</span></li>`);
   const pk = r.context.last_year_peaks.slice().sort((a, b) => b.extra_people - a.extra_people).slice(0, 5).map(p => `<li><span>작년 ${md(p.date)}</span><span>하루 동안 평소의 ${p.ratio_to_usual.toFixed(1)}배(약 ${fmtn(p.extra_people)}건 더). ${!p.event ? '<em>짝지어지는 행사를 못 찾았어요</em>' : p.event.candidate ? `그날 근처 행사: <b>${esc(p.event.name)}</b> <em>(${esc(p.event.source)}, 날짜·장소로 짝지은 후보)</em>` : `그날은 <b>${esc(p.event.name)}</b>이었어요.`}</span></li>`);
@@ -202,12 +230,15 @@ function panelHTML(code){
     <p><b>도착 건수</b>는 두 값을 섞어요. 최근 13주 평균과 작년 같은 주(설·추석은 작년 명절 주에 맞춤)예요. 이 동은 과거 자료로 보면 작년 값을 <b>${Math.round(w * 100)}%</b> 믿는 게 가장 잘 맞았어요(서울 동 중앙값 ${Math.round(W_MED * 100)}%).</p>
     <table class="parts"><tr><td>최근 13주 평균</td><td>${fmtn(f.parts.recent_13w_mean)}건</td></tr><tr><td>작년 같은 13주 평균</td><td>${fmtn(ly)}건</td></tr>
     <tr class="sum"><td>예측 = ${100 - Math.round(w * 100)}% × 최근 + ${Math.round(w * 100)}% × 작년</td><td>${fmtn(fm)}건</td></tr></table>`
-    + (e ? `<p style="margin-top:12px"><b>떠오름</b>은 서울 안 비중이 1년 전보다 얼마나 늘지를 두 조각으로 봐요.</p>
-    <table class="parts"><tr><td>최근 4주에 1년 전보다 늘어난 정도</td><td>${fmtp(Math.expm1(e.parts.change_4w))}</td></tr>
-    <tr><td>작년에 지금 시기에서 예측 기간으로 넘어가며 줄어든 만큼(기저 효과, 25%만 반영)</td><td>${fmtp(Math.expm1(e.parts['base_step_x0.25']))}</td></tr>
-    <tr class="sum"><td>떠오름 점수 → ${e.of}개 동 중 ${e.rank}위</td><td>${fmtp(Math.expm1(e.score))}</td></tr></table>` : '')
+    + (e && e.parts && e.parts.drivers ? `<p style="margin-top:12px"><b>떠오름</b> 순위는 준혁 ridge 모델로 매겨요. 최근 흐름·작년 같은 시기·명절·학기를 함께 보고, 작년 같은 주와 반씩 섞어요. 이 동의 순위를 가장 크게 움직인 요인이에요.</p>
+    <ul class="drv">${e.parts.drivers.map(d => `<li><span>${esc(d.label)}</span><b>${d.direction === 'up' ? '올림' : '내림'} ${fmtp(Math.expm1(Math.abs(d.value)) * (d.direction === 'up' ? 1 : -1))}</b></li>`).join('')}</ul>
+    <p class="note" style="margin-top:6px">떠오름 점수 ${fmtp(Math.expm1(e.score))} → ${e.of}개 동 중 ${e.rank}위.${eb ? ` 단순 규칙(최근 4주 변화 + 기저 효과 25%)으로는 ${eb.rank}위예요.` : ''}</p>`
+    : eb ? `<p style="margin-top:12px"><b>떠오름</b>은 서울 안 비중이 1년 전보다 얼마나 늘지를 두 조각으로 봐요.</p>
+    <table class="parts"><tr><td>최근 4주에 1년 전보다 늘어난 정도</td><td>${fmtp(Math.expm1(eb.parts.change_4w))}</td></tr>
+    <tr><td>작년에 지금 시기에서 예측 기간으로 넘어가며 줄어든 만큼(기저 효과, 25%만 반영)</td><td>${fmtp(Math.expm1(eb.parts['base_step_x0.25']))}</td></tr>
+    <tr class="sum"><td>떠오름 점수 → ${eb.of}개 동 중 ${eb.rank}위</td><td>${fmtp(Math.expm1(eb.score))}</td></tr></table>` : '')
     + `<p style="margin-top:12px">이 동의 과거 예측 오차(WAPE)는 <b>${Math.round(r.reliability.past_wape * 100)}%</b>예요. 서울 동 가운데 ${r.reliability.label === 'large' ? '큰 편' : r.reliability.label === 'small' ? '작은 편' : '보통'}이에요.</p></div></details>`;
-  h += `<p class="foot">숫자는 20~39세가 쇼핑·여가·식사 목적으로 도착한 이동의 하루 평균 건수예요(서울시 생활이동, 사람 수 아님). 자료 ${ymd(M.data_end)}까지. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요. 공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 행사 정보: 서울시 문화행사 정보(서울 열린데이터광장).</p>`;
+  h += `<p class="foot">숫자는 20~39세가 쇼핑·여가·식사 목적으로 도착한 이동의 하루 평균 건수예요(서울시 생활이동, 사람 수 아님). ${ymd(addDays(M.origin_week, 6))}까지 자료로 예측${r.actual ? ', 점선은 그 뒤 실제 값' : ''}. 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 초안이라 숫자가 바뀔 수 있어요. 공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 행사 정보: 서울시 문화행사 정보(서울 열린데이터광장).</p>`;
   return h;
 }
 function select(code, fly, at){
@@ -221,7 +252,7 @@ function select(code, fly, at){
   lay.closeTooltip();
   L.popup({maxWidth: 260, autoPanPadding: [20, 20]}).setLatLng(at || lay.getCenter()).setContent(`<div class="pop"><b>${esc(p.dong_name)}</b><div class="g">${esc(p.gu)}</div>
     <div class="r"><span>13주 하루 평균 도착</span><span>${fmtn(fm)}건</span></div><div class="r"><span>최근보다</span><span>${fmtp(chgOf(code))}</span></div>
-    <div class="r"><span>떠오를 확률</span><span>${r.emerging ? Math.round(r.emerging.probability * 100) + '% (' + BANDLAB[r.emerging.band] + ')' : '–'}</span></div></div>`).openOn(map);
+    <div class="r"><span>떠오를 확률</span><span>${repE(r) ? Math.round(repE(r).probability * 100) + '% (' + BANDLAB[repE(r).band] + ')' : '–'}</span></div></div>`).openOn(map);
   if (window.innerWidth <= 760) document.getElementById('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
   else document.querySelector('aside').scrollTop = 0;
 }

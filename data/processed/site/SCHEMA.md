@@ -69,3 +69,19 @@ code, name, y_hat_mean(13주 평균 예측), change_vs_recent(최근 13주 대�
 4. `event` 이름은 사람이 확인해서 채워야 한다. 미래 공연·행사 일정(KOPIS, 서울시 문화행사)은 아직 연결하지 않았다.
 5. 신뢰도 경고는 3등분이라 늘 동의 3분의 1(142개)이 경고를 받는다. 경고 동이 너무 많으면 기준을 "과거 WAPE 상위 15%"처럼 바꿀 수 있다.
 6. 동 경계 지도(GeoJSON)는 기존 `maps/HEAT_system.html`에 있는 것을 쓰는 것으로 가정했다. 아직 확인하지 않았다.
+
+## 2026-12-03 additions (two page origins)
+
+- Main origin is 2025-05-26 (`data/processed/site/`); the latest-tab origin 2025-08-25 is in `origin_2025-08-25/`.
+  Build: `python src/site_prep/make_dong_json.py <codex_root> <out_dir> <origin>`.
+- `meta.forecast_scored`: per forecast week, false when the week a year earlier is in an anomaly window (left out of the
+  emerging score). `meta.has_actual`: the 13 target weeks are inside the data.
+- `meta.emerging_representative`: `junhyeok_ridge` when `models/junhyeok_ridge_<origin>.json` exists (copied from
+  branch junhyeok-common); `meta.models.junhyeok_ridge` is that file's meta. Per dong: `models.junhyeok_ridge.emerging`.
+- `actual.y`: weekly actual values for the 13 target weeks (main origin only). `emerging.actual`: share change, rank and
+  whether the dong was in the true top 10% (masked weeks, as reports/masked).
+- `emerging.correction`: blend rank under the four input corrections: `robust_top` (top 10% under all four),
+  `some_top`, `not_top`.
+- `data_issue.level_steps`: non-seasonal level steps (data/processed/steps/steps.csv) in the weeks the emerging score
+  reads; `data_issue.flag`: step or count transfer; the page keeps the rank but leaves flagged dongs out of the top-10 list.
+- Fitted parts (w, range errors, reliability, rank-group rates) use only origins whose 13 target weeks ended by the origin.
