@@ -135,12 +135,15 @@ def main():
     pk["blossom_window"] = pk.date.isin(set(blossom))
     pk["holiday"] = pk.date.isin(hol)
     pk["holiday_eve"] = pk.date.isin(set(ev[ev.category == "holiday_eve"].date))
+    step = {u for u, v in json.load(open(ROOT / "data/processed/diagnose_source_change.json"))["2025-09_step_dongs_over_20pct"].items() if abs(v) > 0.2}
+    pk["source_step"] = pk.unit.isin(step) & pk.date.between(pd.Timestamp("2025-08-25"), pd.Timestamp("2025-09-07"))
     names = local.groupby(["date", "unit"]).event.agg(lambda s: " / ".join(sorted(set(s)))[:200])
     pk["event_name"] = [names.get((d, u), "") or " / ".join(names.get((d, v), "") for v in nb.get(u, ()) if (d, v) in names.index)[:200]
                         for d, u in zip(pk.date, pk.unit)]
     def why(r):
         return ("같은 동 행사" if r.same_dong_event else "이웃 동 행사" if r.neighbor_event else "공휴일" if r.holiday
-                else "공휴일 전날·연말" if r.holiday_eve else "벚꽃 기간" if r.blossom_window else "설명 안 됨")
+                else "공휴일 전날·연말" if r.holiday_eve else "벚꽃 기간" if r.blossom_window
+                else "2025-09 자료 변경 전후(행사 아님)" if r.source_step else "설명 안 됨")
     pk["explained_by"] = pk.apply(why, axis=1)
     pk["size"] = pd.cut(pk.ratio, [1.5, 2, 3, 1e9], labels=["1.5~2배", "2~3배", "3배+"], right=False)
     res["B_peaks"] = {"total": len(pk), "by_reason": pk.explained_by.value_counts().to_dict(),

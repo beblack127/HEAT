@@ -185,18 +185,34 @@ def manual(D, fac):
 
 
 def holiday_eves():
-    """공휴일 전날·연말(달력 규칙, 미리 알 수 있음): 12-24, 12-31, 근로자의 날(05-01), 평일 공휴일의 전날(전날이 평일·토요일일 때)."""
+    """공휴일 전날·연말(달력 규칙, 미리 알 수 있음): 12-24, 12-31, 근로자의 날(05-01)과 그 전날, 평일 공휴일의 전날(전날이 평일·토요일일 때)."""
     from heat_ml.kr_calendar import HOLIDAYS
     hol = set(pd.DatetimeIndex(HOLIDAYS).normalize())
     days = set()
     for y in range(2023, 2027):
-        days |= {pd.Timestamp(y, 12, 24), pd.Timestamp(y, 12, 31), pd.Timestamp(y, 5, 1)}
+        days |= {pd.Timestamp(y, 12, 24), pd.Timestamp(y, 12, 31), pd.Timestamp(y, 4, 30), pd.Timestamp(y, 5, 1)}
     for h in hol:
         e = h - pd.Timedelta(days=1)
         if e not in hol and e.weekday() != 6:
             days.add(e)
     return pd.DataFrame([{"date": d.date(), "unit": "ALL", "event": "공휴일 전날·연말·근로자의 날", "category": "holiday_eve", "seats": np.nan,
                           "shows": 1, "announce": "calendar", "source": "달력 규칙"} for d in sorted(days)])
+
+
+# 개강(학사 일정 규칙, 미리 알 수 있음): 3월·9월 첫 평일. 기숙사 입주 주말부터 둘째 주까지 = 시작 −3일 ~ +10일
+TERM_STARTS = ["2023-03-02", "2023-09-01", "2024-03-04", "2024-09-02", "2025-03-04", "2025-09-01", "2026-03-03", "2026-09-01"]
+TERM_EXTRA = {"국민대학교": "11290640", "서울과학기술대학교": "11350600", "명지대학교": "11410700"}
+
+
+def term_starts():
+    units = sorted(set(UNIV_DONG.values()) | set(TERM_EXTRA.values()))
+    rows = []
+    for s in TERM_STARTS:
+        for day in pd.date_range(pd.Timestamp(s) - pd.Timedelta(days=3), pd.Timestamp(s) + pd.Timedelta(days=10)):
+            for u in units:
+                rows.append({"date": day.date(), "unit": u, "event": f"대학 개강({s})", "category": "univ_term", "seats": np.nan,
+                             "shows": 1, "announce": "calendar", "source": "학사 일정 규칙(3·9월 첫 평일)"})
+    return pd.DataFrame(rows)
 
 
 def main():
@@ -210,7 +226,7 @@ def main():
     b = kbo(fac)
     kl = kleague(D)
     m = manual(D, fac)
-    ev = pd.concat([k, b, kl, m, holiday_eves()], ignore_index=True)
+    ev = pd.concat([k, b, kl, m, holiday_eves(), term_starts()], ignore_index=True)
     ev = ev[(pd.to_datetime(ev.date) >= "2023-01-01") & (pd.to_datetime(ev.date) <= "2026-12-31")]
     ev.sort_values(["date", "unit"]).to_csv(OUT / "event_days.csv", index=False, encoding="utf-8-sig")
     fac[["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"]].to_csv(OUT / "kopis_facility_unit.csv", index=False, encoding="utf-8-sig")

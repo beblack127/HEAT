@@ -25,12 +25,12 @@
    "neighbor_median_ratio": 1.021
   },
   "festival": {
-   "event_days": 61.0,
-   "median_ratio": 1.267,
-   "share_ge_1.2": 0.541,
-   "share_ge_1.5": 0.344,
-   "share_peak": 0.328,
-   "neighbor_median_ratio": 1.055
+   "event_days": 79.0,
+   "median_ratio": 1.176,
+   "share_ge_1.2": 0.468,
+   "share_ge_1.5": 0.291,
+   "share_peak": 0.278,
+   "neighbor_median_ratio": 1.067
   },
   "football": {
    "event_days": 108.0,
@@ -41,12 +41,12 @@
    "neighbor_median_ratio": 1.028
   },
   "football_special": {
-   "event_days": 12.0,
-   "median_ratio": 5.997,
-   "share_ge_1.2": 1.0,
-   "share_ge_1.5": 1.0,
-   "share_peak": 1.0,
-   "neighbor_median_ratio": 0.969
+   "event_days": 13.0,
+   "median_ratio": 5.829,
+   "share_ge_1.2": 0.923,
+   "share_ge_1.5": 0.923,
+   "share_peak": 0.923,
+   "neighbor_median_ratio": 0.973
   },
   "rally": {
    "event_days": 2.0,
@@ -60,33 +60,42 @@
    "event_days": 84.0,
    "median_ratio": 1.132,
    "share_ge_1.2": 0.333,
-   "share_ge_1.5": 0.06,
-   "share_peak": 0.036,
+   "share_ge_1.5": 0.071,
+   "share_peak": 0.048,
    "neighbor_median_ratio": 1.008
   },
+  "univ_term": {
+   "event_days": 1423.0,
+   "median_ratio": 1.057,
+   "share_ge_1.2": 0.257,
+   "share_ge_1.5": 0.105,
+   "share_peak": 0.039,
+   "neighbor_median_ratio": 1.004
+  },
   "공연(KOPIS)": {
-   "event_days": 525.0,
+   "event_days": 509.0,
    "median_ratio": 1.121,
-   "share_ge_1.2": 0.373,
-   "share_ge_1.5": 0.204,
-   "share_peak": 0.147,
+   "share_ge_1.2": 0.379,
+   "share_ge_1.5": 0.2,
+   "share_peak": 0.153,
    "neighbor_median_ratio": 1.015
   }
  },
  "B_peaks": {
-  "total": 1780,
+  "total": 1820,
   "by_reason": {
-   "공휴일": 874,
-   "설명 안 됨": 287,
-   "같은 동 행사": 279,
-   "공휴일 전날·연말": 143,
-   "이웃 동 행사": 110,
-   "벚꽃 기간": 87
+   "공휴일": 865,
+   "같은 동 행사": 336,
+   "설명 안 됨": 243,
+   "공휴일 전날·연말": 146,
+   "이웃 동 행사": 128,
+   "벚꽃 기간": 86,
+   "2025-09 자료 변경 전후(행사 아님)": 16
   },
   "by_size_share_explained_by_event": {
-   "1.5~2배": 0.141,
-   "2~3배": 0.357,
-   "3배+": 0.718
+   "1.5~2배": 0.18,
+   "2~3배": 0.393,
+   "3배+": 0.741
   }
  },
  "B_top_peak_dongs": {
@@ -104,11 +113,11 @@
   },
   "11710566": {
    "peaks": 51,
-   "explained_by_event": 0.549
+   "explained_by_event": 0.588
   },
   "11350580": {
    "peaks": 42,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.024
   },
   "11305645": {
    "peaks": 40,
@@ -116,7 +125,7 @@
   },
   "11170650": {
    "peaks": 39,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.051
   },
   "11500640": {
    "peaks": 34,
@@ -136,7 +145,7 @@
   },
   "11170520": {
    "peaks": 31,
-   "explained_by_event": 0.032
+   "explained_by_event": 0.129
   },
   "11170690": {
    "peaks": 30,
@@ -168,7 +177,7 @@
   },
   "11215840": {
    "peaks": 23,
-   "explained_by_event": 0.609
+   "explained_by_event": 0.696
   },
   "11170660": {
    "peaks": 22,
@@ -180,7 +189,7 @@
   },
   "11440690": {
    "peaks": 21,
-   "explained_by_event": 0.0
+   "explained_by_event": 0.048
   },
   "11200650": {
    "peaks": 20,
@@ -198,9 +207,9 @@
    2025
   ],
   "median_dong_ratio_by_year": {
-   "2023": 1.018,
-   "2024": 1.04,
-   "2025": 0.986
+   "2023": 1.016,
+   "2024": 1.043,
+   "2025": 0.987
   },
   "dongs_ratio_ge_1.2_by_year": {
    "2023": 12,
@@ -210,41 +219,41 @@
   "rank_corr_between_years": {
    "2023": {
     "2023": 1.0,
-    "2024": 0.549,
-    "2025": 0.41
+    "2024": 0.539,
+    "2025": 0.407
    },
    "2024": {
-    "2023": 0.549,
+    "2023": 0.539,
     "2024": 1.0,
-    "2025": 0.528
+    "2025": 0.522
    },
    "2025": {
-    "2023": 0.41,
-    "2024": 0.528,
+    "2023": 0.407,
+    "2024": 0.522,
     "2025": 1.0
    }
   }
  },
  "D_weekly": {
-  "train_rows": 240,
-  "test_rows": 99,
+  "train_rows": 444,
+  "test_rows": 153,
   "beta(const, log1p(seat-days/daily size), event days)": [
-   0.0846,
-   0.0551,
-   0.0009
+   0.0864,
+   0.0498,
+   0.0063
   ],
-  "test_R2": 0.051,
-  "test_MAE_no_event_term": 0.1409,
-  "test_MAE_with_event_term": 0.115
+  "test_R2": 0.049,
+  "test_MAE_no_event_term": 0.1119,
+  "test_MAE_with_event_term": 0.1013
  },
  "D2_dong_history": {
-  "test_MAE_no_event_term": 0.1409,
-  "test_MAE_dong_history": 0.0886,
+  "test_MAE_no_event_term": 0.1119,
+  "test_MAE_dong_history": 0.0774,
   "test_weeks_better_worse": [
-   69,
-   29
+   97,
+   56
   ],
-  "dongs_with_history": 12
+  "dongs_with_history": 29
  },
  "D3_effect_table": {
   "daily_effect_by_cat_seat(2023-24)": {
@@ -254,20 +263,20 @@
    "football|2만+": 2.25,
    "football|3천~5천": 1.058,
    "football|5천~1만": 1.086,
-   "공연(KOPIS)|1만~2만": 1.807,
+   "공연(KOPIS)|1만~2만": 1.832,
    "공연(KOPIS)|2만+": 2.58,
-   "공연(KOPIS)|3천~5천": 1.063,
+   "공연(KOPIS)|3천~5천": 1.064,
    "공연(KOPIS)|5천~1만": 1.154
   },
-  "test_MAE_no_event_term": 0.1409,
-  "test_MAE_effect_table": 0.1005,
+  "test_MAE_no_event_term": 0.1119,
+  "test_MAE_effect_table": 0.0863,
   "test_weeks_better_worse": [
-   58,
+   55,
    21
   ],
   "test_MAE_weeks_with_10k+_seats": [
-   0.1754,
-   0.0842
+   0.1785,
+   0.0865
   ]
  }
 }
