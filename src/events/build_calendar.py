@@ -4,6 +4,7 @@
   KOPIS (재현 맥에서 src/events/kopis_fetch_seoul.py로 받음, git 제외): data/raw/kopis_jh/{facilities,halls,performances,details}.csv
     출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)
   KBO 일정 (재현 맥에서 kbo_fetch.py로 받음, git 제외): data/raw/kbo/games_raw.csv
+  K리그 일정·관중 (재현 맥에서 kleague_fetch.py로 받음, kleague.com, git 제외): data/raw/kleague/kleague_games.csv
   직접 모은 행사: data/external/events/manual_events.csv (출처 열 있음)
 규칙
   - 공연장 좌표 → 행정동(2025-12-31 경계, 팀 단위 코드 = 행안부 코드 앞 8자리, 11230515·11230533 → 11230536)
@@ -11,6 +12,7 @@
     좌석: 상세의 '시설 (공연장)' 이름으로 공연장 좌석을 찾는다. 못 찾으면 그 시설의 가장 큰 공연장 좌석.
     좌석 MIN_SEATS(3,000) 이상 공연만 남긴다.
   - 야구: 구장 '잠실' → 잠실종합운동장 동, '고척' → 고척스카이돔 동. 우천취소 등 비고가 있는 경기는 뺀다.
+  - K리그: 서울 구장('서울 월드컵' → 성산2동, '목동 종합' → 목1동). 좌석 대신 실제 관중 수(audienceQty). 2026 미래 경기는 관중이 없어 구장 좌석 66,704/15,000의 1/3로 둔다.
   - 대학 축제: 대학 이름이 들어간 KOPIS 시설 좌표로 동을 찾는다. 없으면 UNIV_DONG 표.
   - announce: 'annual'(매년 같은 시기), 'season'(정규 시즌 일정), 'forecast'(기상청·민간 예보), 'listing'(공연, 발표일 모름), 'sudden'(돌발)
 출력: data/processed/events/event_days.csv (date, unit, event, category, seats, shows, announce, registered, source)
@@ -26,6 +28,8 @@ import pandas as pd
 ROOT = Path("/home/claude/heat")
 KOPIS = ROOT / "data/raw/kopis_jh"
 KBO = ROOT / "data/raw/kbo/games_raw.csv"
+KLEAGUE = ROOT / "data/raw/kleague/kleague_games.csv"
+KL_FIELDS = {"서울 월드컵": ("성산2동", 66704), "목동 종합": ("목1동", 15000)}
 MANUAL = ROOT / "data/external/events/manual_events.csv"
 OUT = ROOT / "data/processed/events"
 MERGE = {"11230515": "11230536", "11230533": "11230536"}
@@ -136,6 +140,23 @@ def kbo(fac):
     return pd.DataFrame(rows).drop_duplicates()
 
 
+def kleague(D):
+    if not KLEAGUE.exists():
+        return pd.DataFrame()
+    g = pd.read_csv(KLEAGUE, dtype=str)
+    name2unit = D.groupby("emdnm").unit.first()
+    rows = []
+    for r in g.itertuples():
+        f = KL_FIELDS.get(str(r.fieldName).strip())
+        if f is None:
+            continue
+        aud = pd.to_numeric(r.audienceQty, errors="coerce")
+        rows.append({"date": pd.to_datetime(str(r.gameDate).replace(".", "-")).date(), "unit": name2unit.get(f[0]),
+                     "event": f"{r.league} {r.homeTeamName}-{r.awayTeamName} @ {r.fieldName}", "category": "football",
+                     "seats": float(aud) if aud and aud > 0 else f[1] / 3, "shows": 1, "announce": "season", "source": "kleague.com"})
+    return pd.DataFrame(rows)
+
+
 def manual(D, fac):
     m = pd.read_csv(MANUAL, dtype=str)
     name2unit = D.groupby("emdnm").unit.first()
@@ -167,8 +188,9 @@ def main():
         print("  KOPIS 파일 없음: 직접 모은 행사만")
         k, fac = pd.DataFrame(), pd.DataFrame(columns=["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"])
     b = kbo(fac)
+    kl = kleague(D)
     m = manual(D, fac)
-    ev = pd.concat([k, b, m], ignore_index=True)
+    ev = pd.concat([k, b, kl, m], ignore_index=True)
     ev = ev[(pd.to_datetime(ev.date) >= "2023-01-01") & (pd.to_datetime(ev.date) <= "2026-12-31")]
     ev.sort_values(["date", "unit"]).to_csv(OUT / "event_days.csv", index=False, encoding="utf-8-sig")
     fac[["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"]].to_csv(OUT / "kopis_facility_unit.csv", index=False, encoding="utf-8-sig")

@@ -8,13 +8,29 @@
   "2024-09-17"
  ],
  "A_by_category": {
+  "baseball": {
+   "event_days": 228.0,
+   "median_ratio": 1.834,
+   "share_ge_1.2": 0.93,
+   "share_ge_1.5": 0.689,
+   "share_peak": 0.539,
+   "neighbor_median_ratio": 1.017
+  },
   "festival": {
    "event_days": 43.0,
    "median_ratio": 1.148,
    "share_ge_1.2": 0.442,
    "share_ge_1.5": 0.279,
    "share_peak": 0.256,
-   "neighbor_median_ratio": 1.048
+   "neighbor_median_ratio": 1.043
+  },
+  "football": {
+   "event_days": 109.0,
+   "median_ratio": 1.282,
+   "share_ge_1.2": 0.55,
+   "share_ge_1.5": 0.44,
+   "share_peak": 0.367,
+   "neighbor_median_ratio": 1.027
   },
   "rally": {
    "event_days": 2.0,
@@ -33,45 +49,45 @@
    "neighbor_median_ratio": 1.008
   },
   "공연(KOPIS)": {
-   "event_days": 607.0,
-   "median_ratio": 1.111,
-   "share_ge_1.2": 0.371,
-   "share_ge_1.5": 0.194,
-   "share_peak": 0.12,
+   "event_days": 525.0,
+   "median_ratio": 1.121,
+   "share_ge_1.2": 0.373,
+   "share_ge_1.5": 0.204,
+   "share_peak": 0.147,
    "neighbor_median_ratio": 1.015
   }
  },
  "B_peaks": {
-  "total": 1724,
+  "total": 1780,
   "by_reason": {
-   "공휴일": 906,
-   "설명 안 됨": 558,
-   "벚꽃 기간": 102,
-   "같은 동 행사": 89,
-   "이웃 동 행사": 69
+   "공휴일": 874,
+   "설명 안 됨": 452,
+   "같은 동 행사": 254,
+   "이웃 동 행사": 110,
+   "벚꽃 기간": 90
   },
   "by_size_share_explained_by_event": {
-   "1.5~2배": 0.061,
-   "2~3배": 0.131,
-   "3배+": 0.364
+   "1.5~2배": 0.138,
+   "2~3배": 0.345,
+   "3배+": 0.529
   }
  },
  "B_top_peak_dongs": {
   "11530720": {
-   "peaks": 81,
-   "explained_by_event": 0.148
+   "peaks": 122,
+   "explained_by_event": 0.885
   },
   "11440730": {
-   "peaks": 73,
-   "explained_by_event": 0.096
+   "peaks": 81,
+   "explained_by_event": 0.617
+  },
+  "11710670": {
+   "peaks": 53,
+   "explained_by_event": 0.774
   },
   "11710566": {
    "peaks": 51,
    "explained_by_event": 0.549
-  },
-  "11710670": {
-   "peaks": 48,
-   "explained_by_event": 0.312
   },
   "11350580": {
    "peaks": 42,
@@ -119,7 +135,7 @@
   },
   "11710680": {
    "peaks": 24,
-   "explained_by_event": 0.083
+   "explained_by_event": 0.583
   },
   "11260580": {
    "peaks": 23,
@@ -127,7 +143,7 @@
   },
   "11440710": {
    "peaks": 23,
-   "explained_by_event": 0.043
+   "explained_by_event": 0.087
   },
   "11560535": {
    "peaks": 23,
@@ -135,7 +151,7 @@
   },
   "11215840": {
    "peaks": 23,
-   "explained_by_event": 0.13
+   "explained_by_event": 0.609
   },
   "11170660": {
    "peaks": 22,
@@ -172,72 +188,69 @@
   "dongs_ratio_ge_1.2_by_year": {
    "2023": 12,
    "2024": 22,
-   "2025": 4
+   "2025": 5
   },
   "rank_corr_between_years": {
    "2023": {
     "2023": 1.0,
-    "2024": 0.54,
-    "2025": 0.4
+    "2024": 0.548,
+    "2025": 0.41
    },
    "2024": {
-    "2023": 0.54,
+    "2023": 0.548,
     "2024": 1.0,
-    "2025": 0.526
+    "2025": 0.527
    },
    "2025": {
-    "2023": 0.4,
-    "2024": 0.526,
+    "2023": 0.41,
+    "2024": 0.527,
     "2025": 1.0
    }
   }
  },
  "D_weekly": {
-  "train_rows": 163,
-  "test_rows": 73,
+  "train_rows": 231,
+  "test_rows": 96,
   "beta(const, log1p(seat-days/daily size), event days)": [
-   0.0621,
-   0.0714,
-   -0.0039
+   0.0212,
+   0.104,
+   -0.0001
   ],
-  "test_R2": -0.417,
-  "test_MAE_no_event_term": 0.117,
-  "test_MAE_with_event_term": 0.1322
+  "test_R2": 0.211,
+  "test_MAE_no_event_term": 0.1231,
+  "test_MAE_with_event_term": 0.0864
  },
  "D2_dong_history": {
-  "test_MAE_no_event_term": 0.117,
-  "test_MAE_dong_history": 0.1276,
+  "test_MAE_no_event_term": 0.1231,
+  "test_MAE_dong_history": 0.0761,
   "test_weeks_better_worse": [
-   43,
+   66,
    29
   ],
   "dongs_with_history": 12
  },
  "D3_effect_table": {
   "daily_effect_by_cat_seat(2023-24)": {
-   "공연(KOPIS)|1만~2만": 1.444,
-   "공연(KOPIS)|2만+": 2.206,
+   "baseball|1만~2만": 1.658,
+   "baseball|2만+": 2.402,
+   "football|1만~2만": 1.671,
+   "football|2만+": 2.25,
+   "football|3천~5천": 1.058,
+   "football|5천~1만": 1.086,
+   "공연(KOPIS)|1만~2만": 1.807,
+   "공연(KOPIS)|2만+": 2.58,
    "공연(KOPIS)|3천~5천": 1.063,
-   "공연(KOPIS)|5천~1만": 1.139
+   "공연(KOPIS)|5천~1만": 1.154
   },
-  "test_MAE_no_event_term": 0.117,
-  "test_MAE_effect_table": 0.1243,
+  "test_MAE_no_event_term": 0.1231,
+  "test_MAE_effect_table": 0.0791,
   "test_weeks_better_worse": [
-   33,
-   25
+   60,
+   21
   ],
   "test_MAE_weeks_with_10k+_seats": [
-   0.1279,
-   0.1437
-  ],
-  "excl_baseball_dongs": {
-   "weeks": 54,
-   "MAE_no": 0.1011,
-   "MAE_table": 0.0881,
-   "better_worse": [
-    28,
-    11
-   ]
-  }
+   0.1725,
+   0.0803
+  ]
  }
 }

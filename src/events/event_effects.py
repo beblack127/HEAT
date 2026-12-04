@@ -120,7 +120,7 @@ def main():
                              "share_ge_1.5": round((x.ratio >= 1.5).mean(), 3), "share_peak": round(x.is_peak.mean(), 3),
                              "neighbor_median_ratio": round(x.nb_ratio.median(), 3)})
     A1 = a.dropna(subset=["ratio"]).groupby("cat").apply(g)
-    A2 = a.dropna(subset=["ratio"])[a.cat.isin(["공연(KOPIS)", "baseball"])].groupby(["cat", "seat_bin"], observed=True).apply(g)
+    A2 = a.dropna(subset=["ratio"])[a.cat.isin(["공연(KOPIS)", "baseball", "football"])].groupby(["cat", "seat_bin"], observed=True).apply(g)
     A1.to_csv(OUT / "A_event_response_by_category.csv", encoding="utf-8-sig"); A2.to_csv(OUT / "A_event_response_by_seats.csv", encoding="utf-8-sig")
     a.to_csv(OUT / "A_event_days_with_ratio.csv", index=False, encoding="utf-8-sig")
     res["A_by_category"] = A1.to_dict(orient="index")
