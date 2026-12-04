@@ -134,8 +134,13 @@ def main():
     blossom = ev[ev.category == "blossom_city"].date
     pk["blossom_window"] = pk.date.isin(set(blossom))
     pk["holiday"] = pk.date.isin(hol)
+    pk["holiday_eve"] = pk.date.isin(set(ev[ev.category == "holiday_eve"].date))
+    names = local.groupby(["date", "unit"]).event.agg(lambda s: " / ".join(sorted(set(s)))[:200])
+    pk["event_name"] = [names.get((d, u), "") or " / ".join(names.get((d, v), "") for v in nb.get(u, ()) if (d, v) in names.index)[:200]
+                        for d, u in zip(pk.date, pk.unit)]
     def why(r):
-        return "같은 동 행사" if r.same_dong_event else "이웃 동 행사" if r.neighbor_event else "공휴일" if r.holiday else "벚꽃 기간" if r.blossom_window else "설명 안 됨"
+        return ("같은 동 행사" if r.same_dong_event else "이웃 동 행사" if r.neighbor_event else "공휴일" if r.holiday
+                else "공휴일 전날·연말" if r.holiday_eve else "벚꽃 기간" if r.blossom_window else "설명 안 됨")
     pk["explained_by"] = pk.apply(why, axis=1)
     pk["size"] = pd.cut(pk.ratio, [1.5, 2, 3, 1e9], labels=["1.5~2배", "2~3배", "3배+"], right=False)
     res["B_peaks"] = {"total": len(pk), "by_reason": pk.explained_by.value_counts().to_dict(),

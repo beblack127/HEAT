@@ -118,6 +118,11 @@ def kopis(D):
     return pd.DataFrame(rows), fac
 
 
+def teams(cells):
+    m = re.search(r"([A-Za-z가-힣]+)\s*\d*\s*vs\s*\d*\s*([A-Za-z가-힣]+)", cells)
+    return f"{m.group(1)}-{m.group(2)}" if m else ""
+
+
 def kbo(fac):
     if not KBO.exists():
         return pd.DataFrame()
@@ -135,7 +140,7 @@ def kbo(fac):
                 md = re.match(r"(\d{2})\.(\d{2})", str(r.day or ""))
                 if md:
                     rows.append({"date": pd.Timestamp(int(r.year), int(md.group(1)), int(md.group(2))).date(), "unit": u,
-                                 "event": f"KBO @ {k}", "category": "baseball", "seats": 23750 if k == "잠실" else 16000,
+                                 "event": f"KBO {teams(cells)} @ {k}", "category": "baseball", "seats": 23750 if k == "잠실" else 16000,
                                  "shows": 1, "announce": "season", "source": "KBO"})
     return pd.DataFrame(rows).drop_duplicates()
 
@@ -179,6 +184,21 @@ def manual(D, fac):
     return pd.DataFrame(rows)
 
 
+def holiday_eves():
+    """공휴일 전날·연말(달력 규칙, 미리 알 수 있음): 12-24, 12-31, 근로자의 날(05-01), 평일 공휴일의 전날(전날이 평일·토요일일 때)."""
+    from heat_ml.kr_calendar import HOLIDAYS
+    hol = set(pd.DatetimeIndex(HOLIDAYS).normalize())
+    days = set()
+    for y in range(2023, 2027):
+        days |= {pd.Timestamp(y, 12, 24), pd.Timestamp(y, 12, 31), pd.Timestamp(y, 5, 1)}
+    for h in hol:
+        e = h - pd.Timedelta(days=1)
+        if e not in hol and e.weekday() != 6:
+            days.add(e)
+    return pd.DataFrame([{"date": d.date(), "unit": "ALL", "event": "공휴일 전날·연말·근로자의 날", "category": "holiday_eve", "seats": np.nan,
+                          "shows": 1, "announce": "calendar", "source": "달력 규칙"} for d in sorted(days)])
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     D = dongs()
@@ -190,7 +210,7 @@ def main():
     b = kbo(fac)
     kl = kleague(D)
     m = manual(D, fac)
-    ev = pd.concat([k, b, kl, m], ignore_index=True)
+    ev = pd.concat([k, b, kl, m, holiday_eves()], ignore_index=True)
     ev = ev[(pd.to_datetime(ev.date) >= "2023-01-01") & (pd.to_datetime(ev.date) <= "2026-12-31")]
     ev.sort_values(["date", "unit"]).to_csv(OUT / "event_days.csv", index=False, encoding="utf-8-sig")
     fac[["mt10id", "fcltynm", "unit", "la", "lo", "seatscale"]].to_csv(OUT / "kopis_facility_unit.csv", index=False, encoding="utf-8-sig")
