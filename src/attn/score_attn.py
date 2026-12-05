@@ -127,5 +127,5 @@ for model in MODELS:
         res["level"] = {"origins": len(lv), "wape": round(lv.wape.mean(), 4), "wape_baseline_v2": round(lv.wape_v2.mean(), 4),
                         "bootstrap_share_better": round(mbb(dl), 3) if len(dl) >= 13 else None, "coverage80": round(lv.coverage80.mean(), 3)}
     summary[model] = res
-json.dump(summary, open(os.path.join(OUT, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(json.dumps(summary, ensure_ascii=False, indent=1))
+json.dump(summary, open(os.path.join(OUT, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x))
+print(json.dumps(summary, ensure_ascii=False, indent=1, default=lambda x: x.item() if hasattr(x, "item") else str(x)))
