@@ -54,3 +54,16 @@ F = M + w(LY − M). When a dong's level moved during the past year, LY carries 
 - The gate uses no future data, but the thresholds were tried after seeing these results and the "hard" set is defined by v2 itself
   (the all-424 column is not affected by that). It must be re-run as a pre-committed experiment: threshold chosen walk-forward,
   release lag on, masked and clean truth, bootstrap, against ridge level as well.
+
+## 4. The 42 by cause (added 2026-12-05, `src/review/hard_dongs_trend.py`, `hard_dongs_trend_out.txt`)
+
+| cause | dongs | what goes wrong |
+|---|---|---|
+| step in `steps.csv` / transfer | 둔촌1 (x3.4 from 2024-10, reconstruction move-in), 우장산 (x0.45 2024-04), 신수 (x0.39 2025-05), 암사1 (x2.1 2025-04), 염리 (x1.95 2025-05), 상봉1, 월계3 (x1.5 2024-11), 개봉3, 월곡1, 장위3, 청운효자, 잠실7, 길음2, 쌍문1 | level pulled back to last year |
+| gradual level move, not detected as a step | up: 등촌2 (+88% share by 2025Q3), 화곡8 (+58%), 화곡2, 신월3, 조원, 신당5, 삼양, 돈암1, 가락1, 장위2, 효창, 옥수, 천연, 노량진2; down: 하계2 (−46% from 2024Q4), 화곡4 (−45% 2025Q2), 황학 (−36%), 망우본 (−32%) | same; most hard dongs are under-forecast for this reason |
+| event venue | 잠실2, 오륜, 고척1, 성산2 | spike weeks; event calendar |
+| summer park / seasonal, different each year | 이촌2, 반포본, 반포2 (Han river parks), 삼청, 신대방2 | 2Q-3Q peaks of changing size |
+
+- Many level moves start in 2024Q4 (2024-10..11), right after the first anomaly window. Some are real (둔촌1 move-in); whether
+  others are a data change is not checked.
+- 17 of the 42 are below the size floor (out of emerging scoring, still in level).
