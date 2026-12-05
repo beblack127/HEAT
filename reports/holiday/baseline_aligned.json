@@ -1,0 +1,55 @@
+{
+ "weeks_moved": [
+  "2024-01-15 <- 2023-01-09",
+  "2024-01-22 <- 2023-01-30",
+  "2024-02-05 <- 2023-01-16",
+  "2024-02-12 <- 2023-01-23",
+  "2024-09-16 <- 2023-09-25",
+  "2024-09-23 <- 2023-09-18",
+  "2024-09-30 <- 2023-10-09",
+  "2025-01-27 <- 2024-02-05",
+  "2025-02-03 <- 2024-01-29",
+  "2025-02-10 <- 2024-02-19"
+ ],
+ "origins": 40,
+ "range": [
+  "2024-08-26",
+  "2025-05-26"
+ ],
+ "results": {
+  "t-52": {
+   "1:1": {
+    "WAPE": 0.0791,
+    "WAPE_holiday_related_weeks": 0.1206,
+    "holiday_related_target_weeks": 39
+   },
+   "per-dong w (lam=4)": {
+    "WAPE": 0.0763,
+    "WAPE_holiday_related_weeks": 0.1133,
+    "holiday_related_target_weeks": 39
+   }
+  },
+  "aligned": {
+   "1:1": {
+    "WAPE": 0.0762,
+    "WAPE_holiday_related_weeks": 0.0977,
+    "holiday_related_target_weeks": 39,
+    "origins_better_equal_worse_vs_t-52": [
+     15,
+     25,
+     0
+    ]
+   },
+   "per-dong w (lam=4)": {
+    "WAPE": 0.074,
+    "WAPE_holiday_related_weeks": 0.0968,
+    "holiday_related_target_weeks": 39,
+    "origins_better_equal_worse_vs_t-52": [
+     31,
+     9,
+     0
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,2417 @@
+correction,h,group,origin,fitted_available,old_clean_test,method,spearman,emerging_P@10,top10_in_top20
+none,4,to_2025_08,2024-03-25,False,False,momentum,0.6351,0.5625,0.6562
+none,4,to_2025_08,2024-03-25,False,False,change_4w,0.5594,0.5625,0.6875
+none,4,to_2025_08,2024-03-25,False,False,blend,0.5863,0.5938,0.7188
+none,4,to_2025_08,2024-04-01,False,False,momentum,0.7130,0.5938,0.8438
+none,4,to_2025_08,2024-04-01,False,False,change_4w,0.7335,0.6562,0.8750
+none,4,to_2025_08,2024-04-01,False,False,blend,0.7770,0.6562,0.8750
+none,4,to_2025_08,2024-04-08,False,False,momentum,0.7535,0.6562,0.9375
+none,4,to_2025_08,2024-04-08,False,False,change_4w,0.7865,0.7188,1.0000
+none,4,to_2025_08,2024-04-08,False,False,blend,0.8024,0.7188,0.9688
+none,4,to_2025_08,2024-04-15,False,False,momentum,0.7542,0.6250,0.8125
+none,4,to_2025_08,2024-04-15,False,False,change_4w,0.8276,0.6562,0.9688
+none,4,to_2025_08,2024-04-15,False,False,blend,0.8386,0.6562,0.9375
+none,4,to_2025_08,2024-04-22,False,False,momentum,0.7533,0.5312,0.7812
+none,4,to_2025_08,2024-04-22,False,False,change_4w,0.7939,0.5312,0.7812
+none,4,to_2025_08,2024-04-22,False,False,blend,0.8108,0.5625,0.8125
+none,4,to_2025_08,2024-04-29,False,False,momentum,0.7557,0.5312,0.7500
+none,4,to_2025_08,2024-04-29,False,False,change_4w,0.8497,0.6562,0.7812
+none,4,to_2025_08,2024-04-29,False,False,blend,0.8686,0.6562,0.8125
+none,4,to_2025_08,2024-05-06,False,False,momentum,0.7531,0.5938,0.7500
+none,4,to_2025_08,2024-05-06,False,False,change_4w,0.8444,0.6562,0.8125
+none,4,to_2025_08,2024-05-06,False,False,blend,0.8695,0.6875,0.8125
+none,4,to_2025_08,2024-05-13,False,False,momentum,0.7448,0.6562,0.7812
+none,4,to_2025_08,2024-05-13,False,False,change_4w,0.8330,0.6250,0.9375
+none,4,to_2025_08,2024-05-13,False,False,blend,0.8577,0.6875,0.9688
+none,4,to_2025_08,2024-05-20,False,False,momentum,0.7637,0.6250,0.7812
+none,4,to_2025_08,2024-05-20,False,False,change_4w,0.8234,0.6562,0.8750
+none,4,to_2025_08,2024-05-20,False,False,blend,0.8644,0.6875,0.9062
+none,4,to_2025_08,2024-05-27,False,False,momentum,0.8014,0.6562,0.7812
+none,4,to_2025_08,2024-05-27,False,False,change_4w,0.8374,0.6562,0.8125
+none,4,to_2025_08,2024-05-27,False,False,blend,0.8785,0.6250,0.8438
+none,4,to_2025_08,2024-06-03,False,False,momentum,0.7894,0.6875,0.7500
+none,4,to_2025_08,2024-06-03,False,False,change_4w,0.8057,0.6562,0.7812
+none,4,to_2025_08,2024-06-03,False,False,blend,0.8222,0.6562,0.8125
+none,4,to_2025_08,2024-06-10,False,False,momentum,0.8017,0.7188,0.8125
+none,4,to_2025_08,2024-06-10,False,False,change_4w,0.8598,0.7188,0.8438
+none,4,to_2025_08,2024-06-10,False,False,blend,0.8444,0.7188,0.8750
+none,4,to_2025_08,2024-06-17,False,False,momentum,0.8254,0.6562,0.8438
+none,4,to_2025_08,2024-06-17,False,False,change_4w,0.8662,0.6875,0.9062
+none,4,to_2025_08,2024-06-17,False,False,blend,0.8477,0.7500,0.9375
+none,4,to_2025_08,2024-06-24,True,False,momentum,0.7674,0.5938,0.8125
+none,4,to_2025_08,2024-06-24,True,False,change_4w,0.8286,0.7500,0.9062
+none,4,to_2025_08,2024-06-24,True,False,blend,0.8319,0.7812,0.9062
+none,4,to_2025_08,2024-06-24,True,False,linear,0.8417,0.7188,0.9375
+none,4,to_2025_08,2024-06-24,True,False,logistic,0.8412,0.6875,0.9062
+none,4,to_2025_08,2024-07-01,True,False,momentum,0.7677,0.6250,0.7812
+none,4,to_2025_08,2024-07-01,True,False,change_4w,0.7908,0.7188,0.9062
+none,4,to_2025_08,2024-07-01,True,False,blend,0.8121,0.7188,0.9062
+none,4,to_2025_08,2024-07-01,True,False,linear,0.8438,0.7188,0.9062
+none,4,to_2025_08,2024-07-01,True,False,logistic,0.8602,0.7188,0.9375
+none,4,to_2025_08,2024-07-08,True,False,momentum,0.7310,0.5312,0.7188
+none,4,to_2025_08,2024-07-08,True,False,change_4w,0.7966,0.6250,0.8125
+none,4,to_2025_08,2024-07-08,True,False,blend,0.8245,0.6250,0.8125
+none,4,to_2025_08,2024-07-08,True,False,linear,0.8436,0.6250,0.8125
+none,4,to_2025_08,2024-07-08,True,False,logistic,0.8292,0.6250,0.8438
+none,4,to_2025_08,2024-10-14,True,False,momentum,0.4979,0.3125,0.5000
+none,4,to_2025_08,2024-10-14,True,False,change_4w,0.4424,0.1562,0.4062
+none,4,to_2025_08,2024-10-14,True,False,blend,0.4742,0.1875,0.4688
+none,4,to_2025_08,2024-10-14,True,False,linear,0.5488,0.3125,0.5000
+none,4,to_2025_08,2024-10-14,True,False,logistic,0.5601,0.3750,0.5312
+none,4,to_2025_08,2024-10-21,True,False,momentum,0.5137,0.3125,0.4688
+none,4,to_2025_08,2024-10-21,True,False,change_4w,0.5300,0.3438,0.5312
+none,4,to_2025_08,2024-10-21,True,False,blend,0.5551,0.3438,0.5312
+none,4,to_2025_08,2024-10-21,True,False,linear,0.5995,0.3750,0.5625
+none,4,to_2025_08,2024-10-21,True,False,logistic,0.5938,0.3750,0.5625
+none,4,to_2025_08,2024-10-28,True,False,momentum,0.5279,0.3125,0.4688
+none,4,to_2025_08,2024-10-28,True,False,change_4w,0.5606,0.3438,0.5625
+none,4,to_2025_08,2024-10-28,True,False,blend,0.5827,0.3750,0.5625
+none,4,to_2025_08,2024-10-28,True,False,linear,0.6140,0.3125,0.5938
+none,4,to_2025_08,2024-10-28,True,False,logistic,0.6082,0.3438,0.5938
+none,4,to_2025_08,2024-11-04,True,False,momentum,0.5559,0.3125,0.5312
+none,4,to_2025_08,2024-11-04,True,False,change_4w,0.6113,0.4062,0.5625
+none,4,to_2025_08,2024-11-04,True,False,blend,0.6210,0.4062,0.5938
+none,4,to_2025_08,2024-11-04,True,False,linear,0.6166,0.3750,0.5938
+none,4,to_2025_08,2024-11-04,True,False,logistic,0.6040,0.3438,0.5312
+none,4,to_2025_08,2024-11-11,True,False,momentum,0.5607,0.4062,0.5625
+none,4,to_2025_08,2024-11-11,True,False,change_4w,0.6843,0.4688,0.6875
+none,4,to_2025_08,2024-11-11,True,False,blend,0.6831,0.5000,0.6875
+none,4,to_2025_08,2024-11-11,True,False,linear,0.6717,0.4062,0.7500
+none,4,to_2025_08,2024-11-11,True,False,logistic,0.6361,0.4062,0.6250
+none,4,to_2025_08,2024-11-18,True,False,momentum,0.5600,0.3750,0.5625
+none,4,to_2025_08,2024-11-18,True,False,change_4w,0.7781,0.6250,0.9375
+none,4,to_2025_08,2024-11-18,True,False,blend,0.7805,0.6562,0.9375
+none,4,to_2025_08,2024-11-18,True,False,linear,0.7645,0.5000,0.9062
+none,4,to_2025_08,2024-11-18,True,False,logistic,0.7150,0.5312,0.8750
+none,4,to_2025_08,2024-11-25,True,False,momentum,0.6259,0.4375,0.6250
+none,4,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+none,4,to_2025_08,2024-11-25,True,False,blend,0.8473,0.7188,0.9375
+none,4,to_2025_08,2024-11-25,True,False,linear,0.8257,0.6562,0.9062
+none,4,to_2025_08,2024-11-25,True,False,logistic,0.8080,0.7188,0.9688
+none,4,to_2025_08,2024-12-02,True,False,momentum,0.6685,0.4375,0.6562
+none,4,to_2025_08,2024-12-02,True,False,change_4w,0.8704,0.7188,0.9688
+none,4,to_2025_08,2024-12-02,True,False,blend,0.8820,0.7812,0.9688
+none,4,to_2025_08,2024-12-02,True,False,linear,0.8773,0.8125,0.9688
+none,4,to_2025_08,2024-12-02,True,False,logistic,0.8597,0.7500,0.9688
+none,4,to_2025_08,2024-12-09,True,False,momentum,0.7003,0.4375,0.6250
+none,4,to_2025_08,2024-12-09,True,False,change_4w,0.8391,0.7188,0.9062
+none,4,to_2025_08,2024-12-09,True,False,blend,0.8460,0.7500,0.9062
+none,4,to_2025_08,2024-12-09,True,False,linear,0.8570,0.7812,0.9062
+none,4,to_2025_08,2024-12-09,True,False,logistic,0.8569,0.7500,0.9062
+none,4,to_2025_08,2025-01-06,True,False,momentum,0.5798,0.6562,0.7812
+none,4,to_2025_08,2025-01-06,True,False,change_4w,0.6914,0.5625,0.7812
+none,4,to_2025_08,2025-01-06,True,False,blend,0.7118,0.5625,0.7812
+none,4,to_2025_08,2025-01-06,True,False,linear,0.7053,0.6250,0.8438
+none,4,to_2025_08,2025-01-06,True,False,logistic,0.6790,0.5938,0.8750
+none,4,to_2025_08,2025-01-13,True,False,momentum,0.6842,0.6250,0.8125
+none,4,to_2025_08,2025-01-13,True,False,change_4w,0.7499,0.4688,0.8125
+none,4,to_2025_08,2025-01-13,True,False,blend,0.7594,0.4688,0.8438
+none,4,to_2025_08,2025-01-13,True,False,linear,0.7369,0.5312,0.8125
+none,4,to_2025_08,2025-01-13,True,False,logistic,0.7193,0.5312,0.8125
+none,4,to_2025_08,2025-01-20,True,False,momentum,0.7206,0.5625,0.8438
+none,4,to_2025_08,2025-01-20,True,False,change_4w,0.7323,0.3750,0.7500
+none,4,to_2025_08,2025-01-20,True,False,blend,0.7375,0.3750,0.7500
+none,4,to_2025_08,2025-01-20,True,False,linear,0.7025,0.4375,0.7812
+none,4,to_2025_08,2025-01-20,True,False,logistic,0.6944,0.4375,0.7812
+none,4,to_2025_08,2025-01-27,True,False,momentum,0.7033,0.4688,0.7812
+none,4,to_2025_08,2025-01-27,True,False,change_4w,0.6219,0.4688,0.6875
+none,4,to_2025_08,2025-01-27,True,False,blend,0.6816,0.4688,0.6875
+none,4,to_2025_08,2025-01-27,True,False,linear,0.8071,0.4688,0.7188
+none,4,to_2025_08,2025-01-27,True,False,logistic,0.8262,0.5000,0.7188
+none,4,to_2025_08,2025-02-03,True,False,momentum,0.7283,0.5938,0.8125
+none,4,to_2025_08,2025-02-03,True,False,change_4w,0.7222,0.5000,0.7500
+none,4,to_2025_08,2025-02-03,True,False,blend,0.7284,0.5000,0.7812
+none,4,to_2025_08,2025-02-03,True,False,linear,0.7242,0.5312,0.7500
+none,4,to_2025_08,2025-02-03,True,False,logistic,0.7304,0.5312,0.8125
+none,4,to_2025_08,2025-04-14,True,False,momentum,0.5487,0.6875,0.7812
+none,4,to_2025_08,2025-04-14,True,False,change_4w,0.5896,0.7188,0.8125
+none,4,to_2025_08,2025-04-14,True,False,blend,0.6167,0.7188,0.8438
+none,4,to_2025_08,2025-04-14,True,False,linear,0.6185,0.6875,0.8438
+none,4,to_2025_08,2025-04-14,True,False,logistic,0.6139,0.6875,0.8125
+none,4,to_2025_08,2025-04-21,True,False,momentum,0.6039,0.6562,0.7500
+none,4,to_2025_08,2025-04-21,True,False,change_4w,0.6587,0.7188,0.8125
+none,4,to_2025_08,2025-04-21,True,False,blend,0.6931,0.7500,0.8125
+none,4,to_2025_08,2025-04-21,True,False,linear,0.6917,0.7500,0.8125
+none,4,to_2025_08,2025-04-21,True,False,logistic,0.6853,0.7188,0.8125
+none,4,to_2025_08,2025-04-28,True,True,momentum,0.6139,0.6250,0.7812
+none,4,to_2025_08,2025-04-28,True,True,change_4w,0.7531,0.6875,0.8438
+none,4,to_2025_08,2025-04-28,True,True,blend,0.7791,0.7188,0.8125
+none,4,to_2025_08,2025-04-28,True,True,linear,0.7757,0.7500,0.8125
+none,4,to_2025_08,2025-04-28,True,True,logistic,0.7447,0.7812,0.8438
+none,4,to_2025_08,2025-05-05,True,True,momentum,0.6271,0.6562,0.8125
+none,4,to_2025_08,2025-05-05,True,True,change_4w,0.7669,0.7188,0.8750
+none,4,to_2025_08,2025-05-05,True,True,blend,0.7852,0.7188,0.8750
+none,4,to_2025_08,2025-05-05,True,True,linear,0.7880,0.7812,0.8438
+none,4,to_2025_08,2025-05-05,True,True,logistic,0.7490,0.7500,0.8438
+none,4,to_2025_08,2025-05-12,True,True,momentum,0.6421,0.7188,0.8438
+none,4,to_2025_08,2025-05-12,True,True,change_4w,0.8253,0.7812,0.8750
+none,4,to_2025_08,2025-05-12,True,True,blend,0.8404,0.7812,0.8750
+none,4,to_2025_08,2025-05-12,True,True,linear,0.8181,0.7812,0.9062
+none,4,to_2025_08,2025-05-12,True,True,logistic,0.7739,0.7500,0.9062
+none,4,to_2025_08,2025-05-19,True,True,momentum,0.6738,0.7188,0.8438
+none,4,to_2025_08,2025-05-19,True,True,change_4w,0.8689,0.8438,0.9688
+none,4,to_2025_08,2025-05-19,True,True,blend,0.8874,0.8750,1.0000
+none,4,to_2025_08,2025-05-19,True,True,linear,0.8779,0.8438,1.0000
+none,4,to_2025_08,2025-05-19,True,True,logistic,0.8410,0.8125,0.9688
+none,4,to_2025_08,2025-05-26,True,True,momentum,0.6933,0.7500,0.9375
+none,4,to_2025_08,2025-05-26,True,True,change_4w,0.8838,0.7812,1.0000
+none,4,to_2025_08,2025-05-26,True,True,blend,0.9109,0.8125,1.0000
+none,4,to_2025_08,2025-05-26,True,True,linear,0.9077,0.8750,1.0000
+none,4,to_2025_08,2025-05-26,True,True,logistic,0.8808,0.8750,1.0000
+none,4,to_2025_08,2025-06-02,True,True,momentum,0.7490,0.7812,0.9375
+none,4,to_2025_08,2025-06-02,True,True,change_4w,0.8912,0.7812,0.9688
+none,4,to_2025_08,2025-06-02,True,True,blend,0.9076,0.7812,1.0000
+none,4,to_2025_08,2025-06-02,True,True,linear,0.9112,0.8750,1.0000
+none,4,to_2025_08,2025-06-02,True,True,logistic,0.9003,0.8750,1.0000
+none,4,to_2025_08,2025-06-09,True,True,momentum,0.7576,0.7500,0.8750
+none,4,to_2025_08,2025-06-09,True,True,change_4w,0.8527,0.7812,1.0000
+none,4,to_2025_08,2025-06-09,True,True,blend,0.8514,0.7812,0.9688
+none,4,to_2025_08,2025-06-09,True,True,linear,0.8598,0.8125,0.9688
+none,4,to_2025_08,2025-06-09,True,True,logistic,0.8620,0.8438,0.9688
+none,4,to_2025_08,2025-06-16,True,True,momentum,0.7656,0.7812,0.9375
+none,4,to_2025_08,2025-06-16,True,True,change_4w,0.8358,0.8750,0.9375
+none,4,to_2025_08,2025-06-16,True,True,blend,0.8256,0.8125,0.9688
+none,4,to_2025_08,2025-06-16,True,True,linear,0.8310,0.8438,0.9688
+none,4,to_2025_08,2025-06-16,True,True,logistic,0.8319,0.8438,0.9688
+none,4,to_2025_08,2025-06-23,True,True,momentum,0.7681,0.8125,0.9375
+none,4,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+none,4,to_2025_08,2025-06-23,True,True,blend,0.8098,0.8438,0.9375
+none,4,to_2025_08,2025-06-23,True,True,linear,0.8117,0.8750,0.9375
+none,4,to_2025_08,2025-06-23,True,True,logistic,0.8125,0.8750,0.9375
+none,4,to_2025_08,2025-06-30,True,True,momentum,0.7639,0.7500,0.9375
+none,4,to_2025_08,2025-06-30,True,True,change_4w,0.8084,0.8125,0.9375
+none,4,to_2025_08,2025-06-30,True,True,blend,0.7849,0.8125,0.9375
+none,4,to_2025_08,2025-06-30,True,True,linear,0.7821,0.8125,0.9375
+none,4,to_2025_08,2025-06-30,True,True,logistic,0.7828,0.8125,0.9375
+none,4,to_2025_08,2025-07-07,True,True,momentum,0.7525,0.7188,0.9062
+none,4,to_2025_08,2025-07-07,True,True,change_4w,0.7931,0.7812,0.9375
+none,4,to_2025_08,2025-07-07,True,True,blend,0.7685,0.7500,0.9062
+none,4,to_2025_08,2025-07-07,True,True,linear,0.7585,0.7812,0.9062
+none,4,to_2025_08,2025-07-07,True,True,logistic,0.7603,0.7500,0.9062
+none,4,touches_2025_09,2025-10-13,True,False,momentum,0.4025,0.5000,0.6875
+none,4,touches_2025_09,2025-10-13,True,False,change_4w,0.3242,0.5000,0.5938
+none,4,touches_2025_09,2025-10-13,True,False,blend,0.3663,0.5625,0.5938
+none,4,touches_2025_09,2025-10-13,True,False,linear,0.4346,0.5938,0.6562
+none,4,touches_2025_09,2025-10-13,True,False,logistic,0.4604,0.5938,0.6562
+none,4,touches_2025_09,2025-10-20,True,False,momentum,0.4129,0.4688,0.6875
+none,4,touches_2025_09,2025-10-20,True,False,change_4w,0.3494,0.5312,0.6250
+none,4,touches_2025_09,2025-10-20,True,False,blend,0.4088,0.5625,0.6250
+none,4,touches_2025_09,2025-10-20,True,False,linear,0.4785,0.5938,0.6250
+none,4,touches_2025_09,2025-10-20,True,False,logistic,0.5029,0.5938,0.6562
+none,4,touches_2025_09,2025-10-27,True,False,momentum,0.4227,0.5938,0.7188
+none,4,touches_2025_09,2025-10-27,True,False,change_4w,0.4170,0.5625,0.6250
+none,4,touches_2025_09,2025-10-27,True,False,blend,0.5101,0.6250,0.6875
+none,4,touches_2025_09,2025-10-27,True,False,linear,0.5702,0.6562,0.7500
+none,4,touches_2025_09,2025-10-27,True,False,logistic,0.5726,0.6562,0.7188
+none,4,touches_2025_09,2025-11-03,True,False,momentum,0.4400,0.5938,0.6250
+none,4,touches_2025_09,2025-11-03,True,False,change_4w,0.5654,0.6250,0.6875
+none,4,touches_2025_09,2025-11-03,True,False,blend,0.6795,0.6562,0.7812
+none,4,touches_2025_09,2025-11-03,True,False,linear,0.7043,0.6562,0.8125
+none,4,touches_2025_09,2025-11-03,True,False,logistic,0.6660,0.6562,0.7812
+none,4,touches_2025_09,2025-11-10,True,False,momentum,0.4816,0.6875,0.6875
+none,4,touches_2025_09,2025-11-10,True,False,change_4w,0.7136,0.7188,0.7812
+none,4,touches_2025_09,2025-11-10,True,False,blend,0.8133,0.7812,0.8438
+none,4,touches_2025_09,2025-11-10,True,False,linear,0.8074,0.7500,0.9375
+none,4,touches_2025_09,2025-11-10,True,False,logistic,0.7505,0.7188,0.8438
+none,4,touches_2025_09,2025-11-17,True,False,momentum,0.5063,0.6562,0.7500
+none,4,touches_2025_09,2025-11-17,True,False,change_4w,0.8750,0.7812,0.9375
+none,4,touches_2025_09,2025-11-17,True,False,blend,0.8984,0.7812,0.9688
+none,4,touches_2025_09,2025-11-17,True,False,linear,0.8638,0.7500,0.9688
+none,4,touches_2025_09,2025-11-17,True,False,logistic,0.7942,0.7500,0.8750
+none,4,touches_2025_09,2025-11-24,True,False,momentum,0.5666,0.6562,0.8438
+none,4,touches_2025_09,2025-11-24,True,False,change_4w,0.9116,0.8125,0.9688
+none,4,touches_2025_09,2025-11-24,True,False,blend,0.9095,0.7500,0.9688
+none,4,touches_2025_09,2025-11-24,True,False,linear,0.8721,0.8125,0.9375
+none,4,touches_2025_09,2025-11-24,True,False,logistic,0.8085,0.7500,0.9375
+none,8,to_2025_08,2024-03-25,False,False,momentum,0.6466,0.5625,0.7188
+none,8,to_2025_08,2024-03-25,False,False,change_4w,0.5825,0.5938,0.7812
+none,8,to_2025_08,2024-03-25,False,False,blend,0.6064,0.5938,0.8125
+none,8,to_2025_08,2024-04-01,False,False,momentum,0.6891,0.5625,0.8438
+none,8,to_2025_08,2024-04-01,False,False,change_4w,0.7074,0.6250,0.9062
+none,8,to_2025_08,2024-04-01,False,False,blend,0.7484,0.6562,0.9062
+none,8,to_2025_08,2024-04-08,False,False,momentum,0.7311,0.5625,0.8750
+none,8,to_2025_08,2024-04-08,False,False,change_4w,0.7758,0.6562,0.9375
+none,8,to_2025_08,2024-04-08,False,False,blend,0.8032,0.6562,0.9375
+none,8,to_2025_08,2024-04-15,False,False,momentum,0.7181,0.5938,0.8125
+none,8,to_2025_08,2024-04-15,False,False,change_4w,0.7863,0.6562,0.8438
+none,8,to_2025_08,2024-04-15,False,False,blend,0.8151,0.6562,0.8438
+none,8,to_2025_08,2024-04-22,False,False,momentum,0.7145,0.5938,0.8438
+none,8,to_2025_08,2024-04-22,False,False,change_4w,0.7476,0.5625,0.8438
+none,8,to_2025_08,2024-04-22,False,False,blend,0.7781,0.6250,0.8438
+none,8,to_2025_08,2024-04-29,False,False,momentum,0.7248,0.5938,0.8125
+none,8,to_2025_08,2024-04-29,False,False,change_4w,0.8067,0.6250,0.8750
+none,8,to_2025_08,2024-04-29,False,False,blend,0.8338,0.6562,0.9062
+none,8,to_2025_08,2024-05-06,False,False,momentum,0.7369,0.6562,0.8125
+none,8,to_2025_08,2024-05-06,False,False,change_4w,0.8430,0.6250,0.8750
+none,8,to_2025_08,2024-05-06,False,False,blend,0.8833,0.6562,0.9062
+none,8,to_2025_08,2024-05-13,False,False,momentum,0.7430,0.6875,0.7812
+none,8,to_2025_08,2024-05-13,False,False,change_4w,0.8202,0.5625,0.9062
+none,8,to_2025_08,2024-05-13,False,False,blend,0.8558,0.6875,0.9375
+none,8,to_2025_08,2024-05-20,False,False,momentum,0.7668,0.6562,0.8125
+none,8,to_2025_08,2024-05-20,False,False,change_4w,0.8178,0.6562,0.9375
+none,8,to_2025_08,2024-05-20,False,False,blend,0.8533,0.7188,0.9062
+none,8,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+none,8,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+none,8,to_2025_08,2024-05-27,False,False,blend,0.8396,0.5938,0.7812
+none,8,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+none,8,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+none,8,to_2025_08,2024-06-03,False,False,blend,0.8002,0.6562,0.7812
+none,8,to_2025_08,2024-06-10,False,False,momentum,0.7769,0.7188,0.8125
+none,8,to_2025_08,2024-06-10,False,False,change_4w,0.8278,0.7188,0.8438
+none,8,to_2025_08,2024-06-10,False,False,blend,0.8046,0.7500,0.8438
+none,8,to_2025_08,2024-06-17,False,False,momentum,0.8040,0.6562,0.8438
+none,8,to_2025_08,2024-06-17,False,False,change_4w,0.8428,0.6875,0.8750
+none,8,to_2025_08,2024-06-17,False,False,blend,0.8205,0.7188,0.8750
+none,8,to_2025_08,2024-06-24,False,False,momentum,0.7674,0.5938,0.8125
+none,8,to_2025_08,2024-06-24,False,False,change_4w,0.8286,0.7500,0.9062
+none,8,to_2025_08,2024-06-24,False,False,blend,0.8247,0.7500,0.9062
+none,8,to_2025_08,2024-09-30,True,False,momentum,0.5381,0.3438,0.5312
+none,8,to_2025_08,2024-09-30,True,False,change_4w,0.4980,0.2500,0.5312
+none,8,to_2025_08,2024-09-30,True,False,blend,0.5204,0.2812,0.5312
+none,8,to_2025_08,2024-09-30,True,False,linear,0.5650,0.4062,0.5000
+none,8,to_2025_08,2024-09-30,True,False,logistic,0.5913,0.4688,0.5312
+none,8,to_2025_08,2024-10-07,True,False,momentum,0.5534,0.3438,0.5625
+none,8,to_2025_08,2024-10-07,True,False,change_4w,0.5136,0.2812,0.4375
+none,8,to_2025_08,2024-10-07,True,False,blend,0.5346,0.3125,0.4688
+none,8,to_2025_08,2024-10-07,True,False,linear,0.5661,0.3125,0.4688
+none,8,to_2025_08,2024-10-07,True,False,logistic,0.5902,0.3438,0.5000
+none,8,to_2025_08,2024-10-14,True,False,momentum,0.5434,0.3438,0.5625
+none,8,to_2025_08,2024-10-14,True,False,change_4w,0.4661,0.1875,0.3750
+none,8,to_2025_08,2024-10-14,True,False,blend,0.4920,0.2812,0.4062
+none,8,to_2025_08,2024-10-14,True,False,linear,0.5395,0.2500,0.4688
+none,8,to_2025_08,2024-10-14,True,False,logistic,0.5783,0.3438,0.5000
+none,8,to_2025_08,2024-10-21,True,False,momentum,0.5431,0.3125,0.5625
+none,8,to_2025_08,2024-10-21,True,False,change_4w,0.5286,0.3125,0.5312
+none,8,to_2025_08,2024-10-21,True,False,blend,0.5451,0.3125,0.5000
+none,8,to_2025_08,2024-10-21,True,False,linear,0.5700,0.2812,0.5312
+none,8,to_2025_08,2024-10-21,True,False,logistic,0.5846,0.2812,0.5312
+none,8,to_2025_08,2024-10-28,True,False,momentum,0.5723,0.3125,0.5312
+none,8,to_2025_08,2024-10-28,True,False,change_4w,0.5901,0.2812,0.5312
+none,8,to_2025_08,2024-10-28,True,False,blend,0.5986,0.3438,0.5312
+none,8,to_2025_08,2024-10-28,True,False,linear,0.6058,0.2812,0.5312
+none,8,to_2025_08,2024-10-28,True,False,logistic,0.6112,0.3125,0.5312
+none,8,to_2025_08,2024-11-04,True,False,momentum,0.5852,0.3750,0.5625
+none,8,to_2025_08,2024-11-04,True,False,change_4w,0.6439,0.4375,0.5938
+none,8,to_2025_08,2024-11-04,True,False,blend,0.6402,0.4375,0.5938
+none,8,to_2025_08,2024-11-04,True,False,linear,0.6253,0.4375,0.6562
+none,8,to_2025_08,2024-11-04,True,False,logistic,0.6155,0.4375,0.6250
+none,8,to_2025_08,2024-11-11,True,False,momentum,0.6008,0.4062,0.5625
+none,8,to_2025_08,2024-11-11,True,False,change_4w,0.7243,0.5000,0.7188
+none,8,to_2025_08,2024-11-11,True,False,blend,0.7124,0.5625,0.7500
+none,8,to_2025_08,2024-11-11,True,False,linear,0.6864,0.5000,0.8125
+none,8,to_2025_08,2024-11-11,True,False,logistic,0.6503,0.4688,0.7500
+none,8,to_2025_08,2024-11-18,True,False,momentum,0.6088,0.4062,0.5938
+none,8,to_2025_08,2024-11-18,True,False,change_4w,0.8068,0.6250,0.9375
+none,8,to_2025_08,2024-11-18,True,False,blend,0.7901,0.6250,0.9375
+none,8,to_2025_08,2024-11-18,True,False,linear,0.7607,0.5938,0.9375
+none,8,to_2025_08,2024-11-18,True,False,logistic,0.7070,0.5625,0.8125
+none,8,to_2025_08,2024-11-25,True,False,momentum,0.6259,0.4375,0.6250
+none,8,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+none,8,to_2025_08,2024-11-25,True,False,blend,0.8372,0.7188,0.9375
+none,8,to_2025_08,2024-11-25,True,False,linear,0.8223,0.6875,0.9688
+none,8,to_2025_08,2024-11-25,True,False,logistic,0.7791,0.6562,0.9375
+none,8,to_2025_08,2024-12-02,True,False,momentum,0.4431,0.4688,0.6250
+none,8,to_2025_08,2024-12-02,True,False,change_4w,0.8096,0.7188,0.9688
+none,8,to_2025_08,2024-12-02,True,False,blend,0.7818,0.7188,0.9688
+none,8,to_2025_08,2024-12-02,True,False,linear,0.7561,0.7500,0.9688
+none,8,to_2025_08,2024-12-02,True,False,logistic,0.6357,0.6562,0.8750
+none,8,to_2025_08,2024-12-09,True,False,momentum,0.6375,0.5000,0.6875
+none,8,to_2025_08,2024-12-09,True,False,change_4w,0.8349,0.7812,0.9062
+none,8,to_2025_08,2024-12-09,True,False,blend,0.8123,0.6875,0.9375
+none,8,to_2025_08,2024-12-09,True,False,linear,0.8105,0.8125,0.9375
+none,8,to_2025_08,2024-12-09,True,False,logistic,0.7439,0.7500,0.9062
+none,8,to_2025_08,2024-12-16,True,False,momentum,0.6090,0.4375,0.6562
+none,8,to_2025_08,2024-12-16,True,False,change_4w,0.8114,0.7188,0.8438
+none,8,to_2025_08,2024-12-16,True,False,blend,0.8046,0.6562,0.8750
+none,8,to_2025_08,2024-12-16,True,False,linear,0.7984,0.7188,0.8750
+none,8,to_2025_08,2024-12-16,True,False,logistic,0.7070,0.6250,0.8125
+none,8,to_2025_08,2024-12-23,True,False,momentum,0.5698,0.5938,0.7188
+none,8,to_2025_08,2024-12-23,True,False,change_4w,0.7692,0.6250,0.8438
+none,8,to_2025_08,2024-12-23,True,False,blend,0.7740,0.5938,0.9062
+none,8,to_2025_08,2024-12-23,True,False,linear,0.7390,0.6875,0.8750
+none,8,to_2025_08,2024-12-23,True,False,logistic,0.6491,0.6250,0.8125
+none,8,to_2025_08,2024-12-30,True,False,momentum,0.6056,0.5938,0.7500
+none,8,to_2025_08,2024-12-30,True,False,change_4w,0.7561,0.6250,0.7500
+none,8,to_2025_08,2024-12-30,True,False,blend,0.7871,0.6562,0.7812
+none,8,to_2025_08,2024-12-30,True,False,linear,0.7550,0.6562,0.8750
+none,8,to_2025_08,2024-12-30,True,False,logistic,0.6672,0.6250,0.8438
+none,8,to_2025_08,2025-01-06,True,False,momentum,0.6560,0.6250,0.8125
+none,8,to_2025_08,2025-01-06,True,False,change_4w,0.7536,0.5312,0.8125
+none,8,to_2025_08,2025-01-06,True,False,blend,0.7745,0.5312,0.7812
+none,8,to_2025_08,2025-01-06,True,False,linear,0.7474,0.5000,0.7812
+none,8,to_2025_08,2025-01-06,True,False,logistic,0.6856,0.5625,0.7500
+none,8,to_2025_08,2025-01-13,True,False,momentum,0.6902,0.5938,0.8125
+none,8,to_2025_08,2025-01-13,True,False,change_4w,0.7455,0.4062,0.8125
+none,8,to_2025_08,2025-01-13,True,False,blend,0.7585,0.4062,0.7500
+none,8,to_2025_08,2025-01-13,True,False,linear,0.7208,0.4688,0.7500
+none,8,to_2025_08,2025-01-13,True,False,logistic,0.6763,0.4688,0.7500
+none,8,to_2025_08,2025-01-20,True,False,momentum,0.7206,0.5625,0.8438
+none,8,to_2025_08,2025-01-20,True,False,change_4w,0.7323,0.3750,0.7500
+none,8,to_2025_08,2025-01-20,True,False,blend,0.7374,0.3750,0.7812
+none,8,to_2025_08,2025-01-20,True,False,linear,0.7053,0.4062,0.7500
+none,8,to_2025_08,2025-01-20,True,False,logistic,0.6815,0.4375,0.7500
+none,8,to_2025_08,2025-03-31,True,False,momentum,0.4742,0.4688,0.7500
+none,8,to_2025_08,2025-03-31,True,False,change_4w,0.4957,0.6250,0.7812
+none,8,to_2025_08,2025-03-31,True,False,blend,0.5279,0.6250,0.7500
+none,8,to_2025_08,2025-03-31,True,False,linear,0.5317,0.5625,0.7500
+none,8,to_2025_08,2025-03-31,True,False,logistic,0.5228,0.5312,0.7500
+none,8,to_2025_08,2025-04-07,True,False,momentum,0.4660,0.5312,0.6875
+none,8,to_2025_08,2025-04-07,True,False,change_4w,0.4750,0.6250,0.7188
+none,8,to_2025_08,2025-04-07,True,False,blend,0.5112,0.5938,0.7500
+none,8,to_2025_08,2025-04-07,True,False,linear,0.5104,0.5938,0.7500
+none,8,to_2025_08,2025-04-07,True,False,logistic,0.5106,0.5312,0.7188
+none,8,to_2025_08,2025-04-14,True,False,momentum,0.5075,0.6250,0.7500
+none,8,to_2025_08,2025-04-14,True,False,change_4w,0.5482,0.6562,0.7812
+none,8,to_2025_08,2025-04-14,True,False,blend,0.5764,0.6562,0.8125
+none,8,to_2025_08,2025-04-14,True,False,linear,0.5699,0.6250,0.8125
+none,8,to_2025_08,2025-04-14,True,False,logistic,0.5565,0.5938,0.8125
+none,8,to_2025_08,2025-04-21,True,False,momentum,0.5636,0.6250,0.7500
+none,8,to_2025_08,2025-04-21,True,False,change_4w,0.6259,0.6875,0.8125
+none,8,to_2025_08,2025-04-21,True,False,blend,0.6585,0.6875,0.8125
+none,8,to_2025_08,2025-04-21,True,False,linear,0.6432,0.7188,0.8125
+none,8,to_2025_08,2025-04-21,True,False,logistic,0.6351,0.7188,0.8125
+none,8,to_2025_08,2025-04-28,True,True,momentum,0.5714,0.6250,0.7812
+none,8,to_2025_08,2025-04-28,True,True,change_4w,0.7228,0.7500,0.9062
+none,8,to_2025_08,2025-04-28,True,True,blend,0.7491,0.7188,0.8750
+none,8,to_2025_08,2025-04-28,True,True,linear,0.7406,0.7500,0.8750
+none,8,to_2025_08,2025-04-28,True,True,logistic,0.6971,0.7188,0.8750
+none,8,to_2025_08,2025-05-05,True,True,momentum,0.6292,0.6875,0.8125
+none,8,to_2025_08,2025-05-05,True,True,change_4w,0.7825,0.7500,0.9375
+none,8,to_2025_08,2025-05-05,True,True,blend,0.8031,0.7812,0.9375
+none,8,to_2025_08,2025-05-05,True,True,linear,0.8157,0.7500,0.9375
+none,8,to_2025_08,2025-05-05,True,True,logistic,0.7721,0.7188,0.9375
+none,8,to_2025_08,2025-05-12,True,True,momentum,0.6558,0.7500,0.8438
+none,8,to_2025_08,2025-05-12,True,True,change_4w,0.8260,0.8125,0.9688
+none,8,to_2025_08,2025-05-12,True,True,blend,0.8463,0.8125,0.9688
+none,8,to_2025_08,2025-05-12,True,True,linear,0.8488,0.8125,0.9688
+none,8,to_2025_08,2025-05-12,True,True,logistic,0.8057,0.7500,0.9375
+none,8,to_2025_08,2025-05-19,True,True,momentum,0.6799,0.7188,0.8438
+none,8,to_2025_08,2025-05-19,True,True,change_4w,0.8515,0.8438,1.0000
+none,8,to_2025_08,2025-05-19,True,True,blend,0.8678,0.8438,1.0000
+none,8,to_2025_08,2025-05-19,True,True,linear,0.8626,0.8438,1.0000
+none,8,to_2025_08,2025-05-19,True,True,logistic,0.8244,0.7500,0.9688
+none,8,to_2025_08,2025-05-26,True,True,momentum,0.7042,0.7188,0.8438
+none,8,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+none,8,to_2025_08,2025-05-26,True,True,blend,0.8697,0.8125,1.0000
+none,8,to_2025_08,2025-05-26,True,True,linear,0.8678,0.8125,1.0000
+none,8,to_2025_08,2025-05-26,True,True,logistic,0.8321,0.8125,0.9375
+none,8,to_2025_08,2025-06-02,True,True,momentum,0.7527,0.7500,0.9062
+none,8,to_2025_08,2025-06-02,True,True,change_4w,0.8707,0.7500,0.9688
+none,8,to_2025_08,2025-06-02,True,True,blend,0.8567,0.7188,1.0000
+none,8,to_2025_08,2025-06-02,True,True,linear,0.8706,0.7812,0.9688
+none,8,to_2025_08,2025-06-02,True,True,logistic,0.8510,0.8125,0.9375
+none,8,to_2025_08,2025-06-09,True,True,momentum,0.7675,0.7812,0.8750
+none,8,to_2025_08,2025-06-09,True,True,change_4w,0.8539,0.8125,1.0000
+none,8,to_2025_08,2025-06-09,True,True,blend,0.8241,0.7812,1.0000
+none,8,to_2025_08,2025-06-09,True,True,linear,0.8503,0.8125,1.0000
+none,8,to_2025_08,2025-06-09,True,True,logistic,0.8459,0.8125,0.9375
+none,8,to_2025_08,2025-06-16,True,True,momentum,0.7796,0.7812,0.9375
+none,8,to_2025_08,2025-06-16,True,True,change_4w,0.8407,0.8750,0.9375
+none,8,to_2025_08,2025-06-16,True,True,blend,0.7919,0.7812,0.9688
+none,8,to_2025_08,2025-06-16,True,True,linear,0.8113,0.7812,0.9375
+none,8,to_2025_08,2025-06-16,True,True,logistic,0.8112,0.8125,0.9375
+none,8,to_2025_08,2025-06-23,True,True,momentum,0.7681,0.8125,0.9375
+none,8,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+none,8,to_2025_08,2025-06-23,True,True,blend,0.7666,0.8125,0.9375
+none,8,to_2025_08,2025-06-23,True,True,linear,0.7676,0.8438,0.9062
+none,8,to_2025_08,2025-06-23,True,True,logistic,0.7669,0.7812,0.9062
+none,8,touches_2025_09,2025-09-29,True,False,momentum,0.3979,0.5000,0.6875
+none,8,touches_2025_09,2025-09-29,True,False,change_4w,0.4516,0.5938,0.7500
+none,8,touches_2025_09,2025-09-29,True,False,blend,0.4952,0.5938,0.7188
+none,8,touches_2025_09,2025-09-29,True,False,linear,0.5242,0.5938,0.7188
+none,8,touches_2025_09,2025-09-29,True,False,logistic,0.5163,0.5938,0.7500
+none,8,touches_2025_09,2025-10-06,True,False,momentum,0.3877,0.4688,0.6562
+none,8,touches_2025_09,2025-10-06,True,False,change_4w,0.3733,0.5312,0.6250
+none,8,touches_2025_09,2025-10-06,True,False,blend,0.4189,0.5312,0.6562
+none,8,touches_2025_09,2025-10-06,True,False,linear,0.4405,0.5625,0.6562
+none,8,touches_2025_09,2025-10-06,True,False,logistic,0.4490,0.5625,0.6562
+none,8,touches_2025_09,2025-10-13,True,False,momentum,0.4012,0.4688,0.6250
+none,8,touches_2025_09,2025-10-13,True,False,change_4w,0.3253,0.4688,0.5625
+none,8,touches_2025_09,2025-10-13,True,False,blend,0.3831,0.5312,0.5938
+none,8,touches_2025_09,2025-10-13,True,False,linear,0.4076,0.5312,0.6250
+none,8,touches_2025_09,2025-10-13,True,False,logistic,0.4312,0.5000,0.6562
+none,8,touches_2025_09,2025-10-20,True,False,momentum,0.4170,0.5000,0.6562
+none,8,touches_2025_09,2025-10-20,True,False,change_4w,0.3609,0.5000,0.5938
+none,8,touches_2025_09,2025-10-20,True,False,blend,0.4291,0.5312,0.6250
+none,8,touches_2025_09,2025-10-20,True,False,linear,0.4332,0.5312,0.6250
+none,8,touches_2025_09,2025-10-20,True,False,logistic,0.4419,0.5312,0.6562
+none,8,touches_2025_09,2025-10-27,True,False,momentum,0.4368,0.5938,0.6875
+none,8,touches_2025_09,2025-10-27,True,False,change_4w,0.4356,0.5625,0.6562
+none,8,touches_2025_09,2025-10-27,True,False,blend,0.5254,0.6250,0.6875
+none,8,touches_2025_09,2025-10-27,True,False,linear,0.5295,0.6250,0.6875
+none,8,touches_2025_09,2025-10-27,True,False,logistic,0.5148,0.6250,0.6875
+none,13,to_2025_08,2024-03-25,False,False,momentum,0.6344,0.5625,0.7500
+none,13,to_2025_08,2024-03-25,False,False,change_4w,0.5810,0.5938,0.8125
+none,13,to_2025_08,2024-03-25,False,False,blend,0.6211,0.6875,0.8438
+none,13,to_2025_08,2024-04-01,False,False,momentum,0.6810,0.5938,0.8125
+none,13,to_2025_08,2024-04-01,False,False,change_4w,0.6984,0.6562,0.9062
+none,13,to_2025_08,2024-04-01,False,False,blend,0.7483,0.7500,0.9062
+none,13,to_2025_08,2024-04-08,False,False,momentum,0.6984,0.5938,0.8438
+none,13,to_2025_08,2024-04-08,False,False,change_4w,0.7370,0.6875,0.8750
+none,13,to_2025_08,2024-04-08,False,False,blend,0.7656,0.6875,0.8750
+none,13,to_2025_08,2024-04-15,False,False,momentum,0.6905,0.5938,0.7812
+none,13,to_2025_08,2024-04-15,False,False,change_4w,0.7562,0.6250,0.8125
+none,13,to_2025_08,2024-04-15,False,False,blend,0.7875,0.6875,0.8125
+none,13,to_2025_08,2024-04-22,False,False,momentum,0.6862,0.5625,0.7812
+none,13,to_2025_08,2024-04-22,False,False,change_4w,0.7151,0.4688,0.8125
+none,13,to_2025_08,2024-04-22,False,False,blend,0.7446,0.5312,0.8438
+none,13,to_2025_08,2024-04-29,False,False,momentum,0.7079,0.5938,0.7812
+none,13,to_2025_08,2024-04-29,False,False,change_4w,0.7778,0.5625,0.8438
+none,13,to_2025_08,2024-04-29,False,False,blend,0.8015,0.5938,0.8750
+none,13,to_2025_08,2024-05-06,False,False,momentum,0.7299,0.6562,0.8125
+none,13,to_2025_08,2024-05-06,False,False,change_4w,0.8256,0.6250,0.9375
+none,13,to_2025_08,2024-05-06,False,False,blend,0.8681,0.6875,0.9375
+none,13,to_2025_08,2024-05-13,False,False,momentum,0.7300,0.6875,0.8125
+none,13,to_2025_08,2024-05-13,False,False,change_4w,0.7970,0.5625,0.9375
+none,13,to_2025_08,2024-05-13,False,False,blend,0.8330,0.6875,0.9375
+none,13,to_2025_08,2024-05-20,False,False,momentum,0.7517,0.6562,0.8125
+none,13,to_2025_08,2024-05-20,False,False,change_4w,0.7995,0.6562,0.9062
+none,13,to_2025_08,2024-05-20,False,False,blend,0.8333,0.7188,0.9062
+none,13,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+none,13,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+none,13,to_2025_08,2024-05-27,False,False,blend,0.8356,0.6250,0.8125
+none,13,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+none,13,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+none,13,to_2025_08,2024-06-03,False,False,blend,0.8010,0.6562,0.8125
+none,13,to_2025_08,2024-09-16,True,False,momentum,0.5780,0.4375,0.6250
+none,13,to_2025_08,2024-09-16,True,False,change_4w,0.5216,0.3125,0.5938
+none,13,to_2025_08,2024-09-16,True,False,blend,0.5320,0.3438,0.5938
+none,13,to_2025_08,2024-09-16,True,False,linear,0.5483,0.4375,0.6250
+none,13,to_2025_08,2024-09-16,True,False,logistic,0.5735,0.5312,0.6250
+none,13,to_2025_08,2024-09-23,True,False,momentum,0.5873,0.3438,0.5938
+none,13,to_2025_08,2024-09-23,True,False,change_4w,0.5266,0.2812,0.5312
+none,13,to_2025_08,2024-09-23,True,False,blend,0.5400,0.2812,0.5312
+none,13,to_2025_08,2024-09-23,True,False,linear,0.5696,0.3438,0.5312
+none,13,to_2025_08,2024-09-23,True,False,logistic,0.6071,0.4062,0.6250
+none,13,to_2025_08,2024-09-30,True,False,momentum,0.5851,0.3125,0.5625
+none,13,to_2025_08,2024-09-30,True,False,change_4w,0.5383,0.2500,0.5000
+none,13,to_2025_08,2024-09-30,True,False,blend,0.5543,0.2500,0.4688
+none,13,to_2025_08,2024-09-30,True,False,linear,0.5824,0.3750,0.5312
+none,13,to_2025_08,2024-09-30,True,False,logistic,0.6163,0.4062,0.5312
+none,13,to_2025_08,2024-10-07,True,False,momentum,0.5823,0.3125,0.5625
+none,13,to_2025_08,2024-10-07,True,False,change_4w,0.5443,0.2500,0.4688
+none,13,to_2025_08,2024-10-07,True,False,blend,0.5591,0.2812,0.5000
+none,13,to_2025_08,2024-10-07,True,False,linear,0.5838,0.2812,0.5625
+none,13,to_2025_08,2024-10-07,True,False,logistic,0.6120,0.3750,0.5625
+none,13,to_2025_08,2024-10-14,True,False,momentum,0.5753,0.2812,0.5312
+none,13,to_2025_08,2024-10-14,True,False,change_4w,0.5039,0.1562,0.3750
+none,13,to_2025_08,2024-10-14,True,False,blend,0.5193,0.1562,0.4062
+none,13,to_2025_08,2024-10-14,True,False,linear,0.5526,0.2500,0.4375
+none,13,to_2025_08,2024-10-14,True,False,logistic,0.5979,0.3750,0.5312
+none,13,to_2025_08,2024-10-21,True,False,momentum,0.5717,0.3125,0.5312
+none,13,to_2025_08,2024-10-21,True,False,change_4w,0.5570,0.2812,0.5312
+none,13,to_2025_08,2024-10-21,True,False,blend,0.5643,0.2812,0.5000
+none,13,to_2025_08,2024-10-21,True,False,linear,0.5798,0.2812,0.5625
+none,13,to_2025_08,2024-10-21,True,False,logistic,0.5960,0.3438,0.5625
+none,13,to_2025_08,2024-10-28,True,False,momentum,0.4699,0.3750,0.5938
+none,13,to_2025_08,2024-10-28,True,False,change_4w,0.4728,0.3438,0.5625
+none,13,to_2025_08,2024-10-28,True,False,blend,0.4716,0.3438,0.5625
+none,13,to_2025_08,2024-10-28,True,False,linear,0.4782,0.3438,0.5938
+none,13,to_2025_08,2024-10-28,True,False,logistic,0.4883,0.3750,0.6250
+none,13,to_2025_08,2024-11-04,True,False,momentum,0.5810,0.4062,0.5938
+none,13,to_2025_08,2024-11-04,True,False,change_4w,0.6134,0.4688,0.6250
+none,13,to_2025_08,2024-11-04,True,False,blend,0.5968,0.4375,0.6562
+none,13,to_2025_08,2024-11-04,True,False,linear,0.5749,0.4688,0.6562
+none,13,to_2025_08,2024-11-04,True,False,logistic,0.5627,0.3750,0.6562
+none,13,to_2025_08,2024-11-11,True,False,momentum,0.5881,0.4375,0.5938
+none,13,to_2025_08,2024-11-11,True,False,change_4w,0.6783,0.5000,0.7188
+none,13,to_2025_08,2024-11-11,True,False,blend,0.6523,0.5625,0.6875
+none,13,to_2025_08,2024-11-11,True,False,linear,0.6183,0.5000,0.7188
+none,13,to_2025_08,2024-11-11,True,False,logistic,0.5783,0.4688,0.6875
+none,13,to_2025_08,2024-11-18,True,False,momentum,0.5827,0.4375,0.5938
+none,13,to_2025_08,2024-11-18,True,False,change_4w,0.7327,0.5312,0.8750
+none,13,to_2025_08,2024-11-18,True,False,blend,0.7113,0.5000,0.8438
+none,13,to_2025_08,2024-11-18,True,False,linear,0.6878,0.4688,0.8438
+none,13,to_2025_08,2024-11-18,True,False,logistic,0.6259,0.5312,0.7188
+none,13,to_2025_08,2024-11-25,True,False,momentum,0.5914,0.5000,0.6250
+none,13,to_2025_08,2024-11-25,True,False,change_4w,0.7704,0.5625,0.8125
+none,13,to_2025_08,2024-11-25,True,False,blend,0.7681,0.5625,0.8125
+none,13,to_2025_08,2024-11-25,True,False,linear,0.7571,0.5625,0.9062
+none,13,to_2025_08,2024-11-25,True,False,logistic,0.6858,0.5938,0.8438
+none,13,to_2025_08,2024-12-02,True,False,momentum,0.6239,0.4375,0.6250
+none,13,to_2025_08,2024-12-02,True,False,change_4w,0.8193,0.6875,0.9375
+none,13,to_2025_08,2024-12-02,True,False,blend,0.8199,0.6875,0.9375
+none,13,to_2025_08,2024-12-02,True,False,linear,0.8104,0.6562,0.9062
+none,13,to_2025_08,2024-12-02,True,False,logistic,0.7287,0.5625,0.9062
+none,13,to_2025_08,2025-03-17,True,False,momentum,0.4177,0.3438,0.7188
+none,13,to_2025_08,2025-03-17,True,False,change_4w,0.4661,0.4688,0.6562
+none,13,to_2025_08,2025-03-17,True,False,blend,0.4784,0.5312,0.6875
+none,13,to_2025_08,2025-03-17,True,False,linear,0.4315,0.5000,0.7188
+none,13,to_2025_08,2025-03-17,True,False,logistic,0.4103,0.4375,0.6562
+none,13,to_2025_08,2025-03-24,True,False,momentum,0.4245,0.4062,0.6875
+none,13,to_2025_08,2025-03-24,True,False,change_4w,0.4660,0.6250,0.7812
+none,13,to_2025_08,2025-03-24,True,False,blend,0.4898,0.6250,0.7812
+none,13,to_2025_08,2025-03-24,True,False,linear,0.4623,0.5312,0.7500
+none,13,to_2025_08,2025-03-24,True,False,logistic,0.4456,0.4375,0.7188
+none,13,to_2025_08,2025-03-31,True,False,momentum,0.4344,0.4688,0.7188
+none,13,to_2025_08,2025-03-31,True,False,change_4w,0.4530,0.6250,0.7812
+none,13,to_2025_08,2025-03-31,True,False,blend,0.4880,0.6250,0.7812
+none,13,to_2025_08,2025-03-31,True,False,linear,0.4734,0.5000,0.7812
+none,13,to_2025_08,2025-03-31,True,False,logistic,0.4675,0.5312,0.7188
+none,13,to_2025_08,2025-04-07,True,False,momentum,0.4669,0.5312,0.6875
+none,13,to_2025_08,2025-04-07,True,False,change_4w,0.4757,0.6250,0.7500
+none,13,to_2025_08,2025-04-07,True,False,blend,0.5220,0.5938,0.7500
+none,13,to_2025_08,2025-04-07,True,False,linear,0.5180,0.5625,0.7812
+none,13,to_2025_08,2025-04-07,True,False,logistic,0.5171,0.5312,0.7812
+none,13,to_2025_08,2025-04-14,True,False,momentum,0.5194,0.6250,0.7500
+none,13,to_2025_08,2025-04-14,True,False,change_4w,0.5448,0.6562,0.7812
+none,13,to_2025_08,2025-04-14,True,False,blend,0.5890,0.6250,0.8125
+none,13,to_2025_08,2025-04-14,True,False,linear,0.5819,0.6562,0.8125
+none,13,to_2025_08,2025-04-14,True,False,logistic,0.5737,0.5625,0.8125
+none,13,to_2025_08,2025-04-21,True,False,momentum,0.5767,0.6250,0.7500
+none,13,to_2025_08,2025-04-21,True,False,change_4w,0.6219,0.7188,0.8125
+none,13,to_2025_08,2025-04-21,True,False,blend,0.6695,0.7188,0.8125
+none,13,to_2025_08,2025-04-21,True,False,linear,0.6650,0.7500,0.8125
+none,13,to_2025_08,2025-04-21,True,False,logistic,0.6557,0.7188,0.8125
+none,13,to_2025_08,2025-04-28,True,True,momentum,0.5834,0.6562,0.7500
+none,13,to_2025_08,2025-04-28,True,True,change_4w,0.7106,0.7500,0.8750
+none,13,to_2025_08,2025-04-28,True,True,blend,0.7427,0.7500,0.8438
+none,13,to_2025_08,2025-04-28,True,True,linear,0.7260,0.7188,0.8438
+none,13,to_2025_08,2025-04-28,True,True,logistic,0.6980,0.6875,0.8438
+none,13,to_2025_08,2025-05-05,True,True,momentum,0.6395,0.6875,0.8125
+none,13,to_2025_08,2025-05-05,True,True,change_4w,0.7725,0.7812,0.9375
+none,13,to_2025_08,2025-05-05,True,True,blend,0.7952,0.8125,0.9062
+none,13,to_2025_08,2025-05-05,True,True,linear,0.8038,0.7812,0.9062
+none,13,to_2025_08,2025-05-05,True,True,logistic,0.7717,0.7500,0.8438
+none,13,to_2025_08,2025-05-12,True,True,momentum,0.6631,0.6875,0.7812
+none,13,to_2025_08,2025-05-12,True,True,change_4w,0.8190,0.7812,0.9688
+none,13,to_2025_08,2025-05-12,True,True,blend,0.8319,0.8125,0.9688
+none,13,to_2025_08,2025-05-12,True,True,linear,0.8140,0.7812,0.9375
+none,13,to_2025_08,2025-05-12,True,True,logistic,0.7838,0.7500,0.9062
+none,13,to_2025_08,2025-05-19,True,True,momentum,0.6871,0.7188,0.8125
+none,13,to_2025_08,2025-05-19,True,True,change_4w,0.8479,0.8438,1.0000
+none,13,to_2025_08,2025-05-19,True,True,blend,0.8494,0.8125,1.0000
+none,13,to_2025_08,2025-05-19,True,True,linear,0.8342,0.7812,0.9688
+none,13,to_2025_08,2025-05-19,True,True,logistic,0.8030,0.7500,0.9375
+none,13,to_2025_08,2025-05-26,True,True,momentum,0.7042,0.7188,0.8438
+none,13,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+none,13,to_2025_08,2025-05-26,True,True,blend,0.8426,0.7812,1.0000
+none,13,to_2025_08,2025-05-26,True,True,linear,0.8261,0.7500,0.9062
+none,13,to_2025_08,2025-05-26,True,True,logistic,0.7902,0.7188,0.8438
+none,13,touches_2025_09,2025-06-02,True,False,momentum,0.7527,0.7500,0.9062
+none,13,touches_2025_09,2025-06-02,True,False,change_4w,0.8707,0.7500,0.9688
+none,13,touches_2025_09,2025-06-02,True,False,blend,0.8295,0.7188,1.0000
+none,13,touches_2025_09,2025-06-02,True,False,linear,0.8322,0.7188,0.9688
+none,13,touches_2025_09,2025-06-02,True,False,logistic,0.8082,0.6875,0.8438
+none,13,touches_2025_09,2025-09-15,True,False,momentum,0.4203,0.4062,0.5938
+none,13,touches_2025_09,2025-09-15,True,False,change_4w,0.4881,0.5312,0.6875
+none,13,touches_2025_09,2025-09-15,True,False,blend,0.5148,0.5625,0.6875
+none,13,touches_2025_09,2025-09-15,True,False,linear,0.5005,0.5625,0.6250
+none,13,touches_2025_09,2025-09-15,True,False,logistic,0.5055,0.5625,0.6250
+none,13,touches_2025_09,2025-09-22,True,False,momentum,0.4123,0.4375,0.6562
+none,13,touches_2025_09,2025-09-22,True,False,change_4w,0.4804,0.6250,0.7188
+none,13,touches_2025_09,2025-09-22,True,False,blend,0.5371,0.6250,0.7188
+none,13,touches_2025_09,2025-09-22,True,False,linear,0.5718,0.5625,0.6875
+none,13,touches_2025_09,2025-09-22,True,False,logistic,0.5686,0.5312,0.7500
+midterm /1.52,4,to_2025_08,2024-03-25,False,False,momentum,0.6351,0.5625,0.6562
+midterm /1.52,4,to_2025_08,2024-03-25,False,False,change_4w,0.5594,0.5625,0.6875
+midterm /1.52,4,to_2025_08,2024-03-25,False,False,blend,0.5863,0.5938,0.7188
+midterm /1.52,4,to_2025_08,2024-04-01,False,False,momentum,0.7130,0.5938,0.8438
+midterm /1.52,4,to_2025_08,2024-04-01,False,False,change_4w,0.7335,0.6562,0.8750
+midterm /1.52,4,to_2025_08,2024-04-01,False,False,blend,0.7770,0.6562,0.8750
+midterm /1.52,4,to_2025_08,2024-04-08,False,False,momentum,0.7535,0.6562,0.9375
+midterm /1.52,4,to_2025_08,2024-04-08,False,False,change_4w,0.7865,0.7188,1.0000
+midterm /1.52,4,to_2025_08,2024-04-08,False,False,blend,0.8024,0.7188,0.9688
+midterm /1.52,4,to_2025_08,2024-04-15,False,False,momentum,0.7542,0.6250,0.8125
+midterm /1.52,4,to_2025_08,2024-04-15,False,False,change_4w,0.8276,0.6562,0.9688
+midterm /1.52,4,to_2025_08,2024-04-15,False,False,blend,0.8386,0.6562,0.9375
+midterm /1.52,4,to_2025_08,2024-04-22,False,False,momentum,0.7533,0.5312,0.7812
+midterm /1.52,4,to_2025_08,2024-04-22,False,False,change_4w,0.7939,0.5312,0.7812
+midterm /1.52,4,to_2025_08,2024-04-22,False,False,blend,0.8108,0.5625,0.8125
+midterm /1.52,4,to_2025_08,2024-04-29,False,False,momentum,0.7557,0.5312,0.7500
+midterm /1.52,4,to_2025_08,2024-04-29,False,False,change_4w,0.8497,0.6562,0.7812
+midterm /1.52,4,to_2025_08,2024-04-29,False,False,blend,0.8686,0.6562,0.8125
+midterm /1.52,4,to_2025_08,2024-05-06,False,False,momentum,0.7531,0.5938,0.7500
+midterm /1.52,4,to_2025_08,2024-05-06,False,False,change_4w,0.8444,0.6562,0.8125
+midterm /1.52,4,to_2025_08,2024-05-06,False,False,blend,0.8695,0.6875,0.8125
+midterm /1.52,4,to_2025_08,2024-05-13,False,False,momentum,0.7448,0.6562,0.7812
+midterm /1.52,4,to_2025_08,2024-05-13,False,False,change_4w,0.8330,0.6250,0.9375
+midterm /1.52,4,to_2025_08,2024-05-13,False,False,blend,0.8577,0.6875,0.9688
+midterm /1.52,4,to_2025_08,2024-05-20,False,False,momentum,0.7637,0.6250,0.7812
+midterm /1.52,4,to_2025_08,2024-05-20,False,False,change_4w,0.8234,0.6562,0.8750
+midterm /1.52,4,to_2025_08,2024-05-20,False,False,blend,0.8644,0.6875,0.9062
+midterm /1.52,4,to_2025_08,2024-05-27,False,False,momentum,0.8014,0.6562,0.7812
+midterm /1.52,4,to_2025_08,2024-05-27,False,False,change_4w,0.8374,0.6562,0.8125
+midterm /1.52,4,to_2025_08,2024-05-27,False,False,blend,0.8785,0.6250,0.8438
+midterm /1.52,4,to_2025_08,2024-06-03,False,False,momentum,0.7894,0.6875,0.7500
+midterm /1.52,4,to_2025_08,2024-06-03,False,False,change_4w,0.8057,0.6562,0.7812
+midterm /1.52,4,to_2025_08,2024-06-03,False,False,blend,0.8222,0.6562,0.8125
+midterm /1.52,4,to_2025_08,2024-06-10,False,False,momentum,0.8017,0.7188,0.8125
+midterm /1.52,4,to_2025_08,2024-06-10,False,False,change_4w,0.8598,0.7188,0.8438
+midterm /1.52,4,to_2025_08,2024-06-10,False,False,blend,0.8444,0.7188,0.8750
+midterm /1.52,4,to_2025_08,2024-06-17,False,False,momentum,0.8254,0.6562,0.8438
+midterm /1.52,4,to_2025_08,2024-06-17,False,False,change_4w,0.8662,0.6875,0.9062
+midterm /1.52,4,to_2025_08,2024-06-17,False,False,blend,0.8477,0.7500,0.9375
+midterm /1.52,4,to_2025_08,2024-06-24,True,False,momentum,0.7674,0.5938,0.8125
+midterm /1.52,4,to_2025_08,2024-06-24,True,False,change_4w,0.8286,0.7500,0.9062
+midterm /1.52,4,to_2025_08,2024-06-24,True,False,blend,0.8319,0.7812,0.9062
+midterm /1.52,4,to_2025_08,2024-06-24,True,False,linear,0.8417,0.7188,0.9375
+midterm /1.52,4,to_2025_08,2024-06-24,True,False,logistic,0.8412,0.6875,0.9062
+midterm /1.52,4,to_2025_08,2024-07-01,True,False,momentum,0.7677,0.6250,0.7812
+midterm /1.52,4,to_2025_08,2024-07-01,True,False,change_4w,0.7908,0.7188,0.9062
+midterm /1.52,4,to_2025_08,2024-07-01,True,False,blend,0.8121,0.7188,0.9062
+midterm /1.52,4,to_2025_08,2024-07-01,True,False,linear,0.8438,0.7188,0.9062
+midterm /1.52,4,to_2025_08,2024-07-01,True,False,logistic,0.8602,0.7188,0.9375
+midterm /1.52,4,to_2025_08,2024-07-08,True,False,momentum,0.7310,0.5312,0.7188
+midterm /1.52,4,to_2025_08,2024-07-08,True,False,change_4w,0.7966,0.6250,0.8125
+midterm /1.52,4,to_2025_08,2024-07-08,True,False,blend,0.8245,0.6250,0.8125
+midterm /1.52,4,to_2025_08,2024-07-08,True,False,linear,0.8436,0.6250,0.8125
+midterm /1.52,4,to_2025_08,2024-07-08,True,False,logistic,0.8292,0.6250,0.8438
+midterm /1.52,4,to_2025_08,2024-10-14,True,False,momentum,0.4993,0.3125,0.5312
+midterm /1.52,4,to_2025_08,2024-10-14,True,False,change_4w,0.4424,0.1562,0.4062
+midterm /1.52,4,to_2025_08,2024-10-14,True,False,blend,0.4742,0.1875,0.4688
+midterm /1.52,4,to_2025_08,2024-10-14,True,False,linear,0.5510,0.3438,0.5312
+midterm /1.52,4,to_2025_08,2024-10-14,True,False,logistic,0.5615,0.3750,0.5312
+midterm /1.52,4,to_2025_08,2024-10-21,True,False,momentum,0.5143,0.3125,0.4688
+midterm /1.52,4,to_2025_08,2024-10-21,True,False,change_4w,0.5300,0.3438,0.5312
+midterm /1.52,4,to_2025_08,2024-10-21,True,False,blend,0.5551,0.3438,0.5312
+midterm /1.52,4,to_2025_08,2024-10-21,True,False,linear,0.5997,0.3750,0.5625
+midterm /1.52,4,to_2025_08,2024-10-21,True,False,logistic,0.5940,0.3750,0.5625
+midterm /1.52,4,to_2025_08,2024-10-28,True,False,momentum,0.5335,0.3125,0.4688
+midterm /1.52,4,to_2025_08,2024-10-28,True,False,change_4w,0.5759,0.3438,0.5625
+midterm /1.52,4,to_2025_08,2024-10-28,True,False,blend,0.5946,0.4062,0.5625
+midterm /1.52,4,to_2025_08,2024-10-28,True,False,linear,0.6247,0.3750,0.5938
+midterm /1.52,4,to_2025_08,2024-10-28,True,False,logistic,0.6164,0.3438,0.5938
+midterm /1.52,4,to_2025_08,2024-11-04,True,False,momentum,0.5647,0.3125,0.5312
+midterm /1.52,4,to_2025_08,2024-11-04,True,False,change_4w,0.6466,0.4375,0.5625
+midterm /1.52,4,to_2025_08,2024-11-04,True,False,blend,0.6542,0.4688,0.5938
+midterm /1.52,4,to_2025_08,2024-11-04,True,False,linear,0.6435,0.4062,0.5938
+midterm /1.52,4,to_2025_08,2024-11-04,True,False,logistic,0.6242,0.3750,0.5625
+midterm /1.52,4,to_2025_08,2024-11-11,True,False,momentum,0.5747,0.4062,0.5625
+midterm /1.52,4,to_2025_08,2024-11-11,True,False,change_4w,0.7305,0.5312,0.7500
+midterm /1.52,4,to_2025_08,2024-11-11,True,False,blend,0.7272,0.5000,0.7812
+midterm /1.52,4,to_2025_08,2024-11-11,True,False,linear,0.7064,0.4375,0.7812
+midterm /1.52,4,to_2025_08,2024-11-11,True,False,logistic,0.6673,0.4375,0.6875
+midterm /1.52,4,to_2025_08,2024-11-18,True,False,momentum,0.5812,0.3750,0.5312
+midterm /1.52,4,to_2025_08,2024-11-18,True,False,change_4w,0.7994,0.6250,0.9062
+midterm /1.52,4,to_2025_08,2024-11-18,True,False,blend,0.8015,0.6562,0.9375
+midterm /1.52,4,to_2025_08,2024-11-18,True,False,linear,0.7853,0.5625,0.8750
+midterm /1.52,4,to_2025_08,2024-11-18,True,False,logistic,0.7411,0.5312,0.9062
+midterm /1.52,4,to_2025_08,2024-11-25,True,False,momentum,0.6537,0.4375,0.5938
+midterm /1.52,4,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+midterm /1.52,4,to_2025_08,2024-11-25,True,False,blend,0.8473,0.7188,0.9375
+midterm /1.52,4,to_2025_08,2024-11-25,True,False,linear,0.8289,0.6562,0.9375
+midterm /1.52,4,to_2025_08,2024-11-25,True,False,logistic,0.8225,0.6875,0.9688
+midterm /1.52,4,to_2025_08,2024-12-02,True,False,momentum,0.7032,0.5000,0.6562
+midterm /1.52,4,to_2025_08,2024-12-02,True,False,change_4w,0.8704,0.7188,0.9688
+midterm /1.52,4,to_2025_08,2024-12-02,True,False,blend,0.8820,0.7812,0.9688
+midterm /1.52,4,to_2025_08,2024-12-02,True,False,linear,0.8791,0.7812,0.9688
+midterm /1.52,4,to_2025_08,2024-12-02,True,False,logistic,0.8756,0.7812,0.9688
+midterm /1.52,4,to_2025_08,2024-12-09,True,False,momentum,0.7363,0.5000,0.7188
+midterm /1.52,4,to_2025_08,2024-12-09,True,False,change_4w,0.8391,0.7188,0.9062
+midterm /1.52,4,to_2025_08,2024-12-09,True,False,blend,0.8460,0.7500,0.9062
+midterm /1.52,4,to_2025_08,2024-12-09,True,False,linear,0.8530,0.7500,0.9062
+midterm /1.52,4,to_2025_08,2024-12-09,True,False,logistic,0.8634,0.7812,0.9062
+midterm /1.52,4,to_2025_08,2025-01-06,True,False,momentum,0.6226,0.6250,0.7812
+midterm /1.52,4,to_2025_08,2025-01-06,True,False,change_4w,0.6914,0.5625,0.7812
+midterm /1.52,4,to_2025_08,2025-01-06,True,False,blend,0.7118,0.5625,0.7812
+midterm /1.52,4,to_2025_08,2025-01-06,True,False,linear,0.7112,0.6250,0.8438
+midterm /1.52,4,to_2025_08,2025-01-06,True,False,logistic,0.6852,0.5938,0.8750
+midterm /1.52,4,to_2025_08,2025-01-13,True,False,momentum,0.7115,0.6250,0.8125
+midterm /1.52,4,to_2025_08,2025-01-13,True,False,change_4w,0.7499,0.4688,0.8125
+midterm /1.52,4,to_2025_08,2025-01-13,True,False,blend,0.7594,0.4688,0.8438
+midterm /1.52,4,to_2025_08,2025-01-13,True,False,linear,0.7406,0.5312,0.8125
+midterm /1.52,4,to_2025_08,2025-01-13,True,False,logistic,0.7235,0.5312,0.8125
+midterm /1.52,4,to_2025_08,2025-01-20,True,False,momentum,0.7298,0.5625,0.8438
+midterm /1.52,4,to_2025_08,2025-01-20,True,False,change_4w,0.7323,0.3750,0.7500
+midterm /1.52,4,to_2025_08,2025-01-20,True,False,blend,0.7375,0.3750,0.7500
+midterm /1.52,4,to_2025_08,2025-01-20,True,False,linear,0.7045,0.4375,0.7812
+midterm /1.52,4,to_2025_08,2025-01-20,True,False,logistic,0.6968,0.4688,0.7812
+midterm /1.52,4,to_2025_08,2025-01-27,True,False,momentum,0.7033,0.4688,0.7812
+midterm /1.52,4,to_2025_08,2025-01-27,True,False,change_4w,0.6219,0.4688,0.6875
+midterm /1.52,4,to_2025_08,2025-01-27,True,False,blend,0.6816,0.4688,0.6875
+midterm /1.52,4,to_2025_08,2025-01-27,True,False,linear,0.8074,0.4688,0.7188
+midterm /1.52,4,to_2025_08,2025-01-27,True,False,logistic,0.8268,0.5000,0.7500
+midterm /1.52,4,to_2025_08,2025-02-03,True,False,momentum,0.7283,0.5938,0.8125
+midterm /1.52,4,to_2025_08,2025-02-03,True,False,change_4w,0.7222,0.5000,0.7500
+midterm /1.52,4,to_2025_08,2025-02-03,True,False,blend,0.7284,0.5000,0.7812
+midterm /1.52,4,to_2025_08,2025-02-03,True,False,linear,0.7248,0.5312,0.7500
+midterm /1.52,4,to_2025_08,2025-02-03,True,False,logistic,0.7309,0.5625,0.8125
+midterm /1.52,4,to_2025_08,2025-04-14,True,False,momentum,0.5487,0.6875,0.7812
+midterm /1.52,4,to_2025_08,2025-04-14,True,False,change_4w,0.5896,0.7188,0.8125
+midterm /1.52,4,to_2025_08,2025-04-14,True,False,blend,0.6167,0.7188,0.8438
+midterm /1.52,4,to_2025_08,2025-04-14,True,False,linear,0.6207,0.6875,0.8438
+midterm /1.52,4,to_2025_08,2025-04-14,True,False,logistic,0.6133,0.6875,0.8125
+midterm /1.52,4,to_2025_08,2025-04-21,True,False,momentum,0.6039,0.6562,0.7500
+midterm /1.52,4,to_2025_08,2025-04-21,True,False,change_4w,0.6587,0.7188,0.8125
+midterm /1.52,4,to_2025_08,2025-04-21,True,False,blend,0.6931,0.7500,0.8125
+midterm /1.52,4,to_2025_08,2025-04-21,True,False,linear,0.6939,0.7500,0.8125
+midterm /1.52,4,to_2025_08,2025-04-21,True,False,logistic,0.6874,0.7188,0.8125
+midterm /1.52,4,to_2025_08,2025-04-28,True,True,momentum,0.6139,0.6250,0.7812
+midterm /1.52,4,to_2025_08,2025-04-28,True,True,change_4w,0.7531,0.6875,0.8438
+midterm /1.52,4,to_2025_08,2025-04-28,True,True,blend,0.7791,0.7188,0.8125
+midterm /1.52,4,to_2025_08,2025-04-28,True,True,linear,0.7724,0.7500,0.8125
+midterm /1.52,4,to_2025_08,2025-04-28,True,True,logistic,0.7395,0.7812,0.8438
+midterm /1.52,4,to_2025_08,2025-05-05,True,True,momentum,0.6271,0.6562,0.8125
+midterm /1.52,4,to_2025_08,2025-05-05,True,True,change_4w,0.7669,0.7188,0.8750
+midterm /1.52,4,to_2025_08,2025-05-05,True,True,blend,0.7852,0.7188,0.8750
+midterm /1.52,4,to_2025_08,2025-05-05,True,True,linear,0.7858,0.7812,0.8438
+midterm /1.52,4,to_2025_08,2025-05-05,True,True,logistic,0.7429,0.7500,0.8438
+midterm /1.52,4,to_2025_08,2025-05-12,True,True,momentum,0.6421,0.7188,0.8438
+midterm /1.52,4,to_2025_08,2025-05-12,True,True,change_4w,0.8253,0.7812,0.8750
+midterm /1.52,4,to_2025_08,2025-05-12,True,True,blend,0.8404,0.7812,0.8750
+midterm /1.52,4,to_2025_08,2025-05-12,True,True,linear,0.8146,0.7812,0.9062
+midterm /1.52,4,to_2025_08,2025-05-12,True,True,logistic,0.7665,0.7500,0.9062
+midterm /1.52,4,to_2025_08,2025-05-19,True,True,momentum,0.6738,0.7188,0.8438
+midterm /1.52,4,to_2025_08,2025-05-19,True,True,change_4w,0.8689,0.8438,0.9688
+midterm /1.52,4,to_2025_08,2025-05-19,True,True,blend,0.8874,0.8750,1.0000
+midterm /1.52,4,to_2025_08,2025-05-19,True,True,linear,0.8752,0.8438,1.0000
+midterm /1.52,4,to_2025_08,2025-05-19,True,True,logistic,0.8349,0.8125,0.9688
+midterm /1.52,4,to_2025_08,2025-05-26,True,True,momentum,0.6933,0.7500,0.9375
+midterm /1.52,4,to_2025_08,2025-05-26,True,True,change_4w,0.8838,0.7812,1.0000
+midterm /1.52,4,to_2025_08,2025-05-26,True,True,blend,0.9109,0.8125,1.0000
+midterm /1.52,4,to_2025_08,2025-05-26,True,True,linear,0.9059,0.8750,1.0000
+midterm /1.52,4,to_2025_08,2025-05-26,True,True,logistic,0.8768,0.8750,1.0000
+midterm /1.52,4,to_2025_08,2025-06-02,True,True,momentum,0.7490,0.7812,0.9375
+midterm /1.52,4,to_2025_08,2025-06-02,True,True,change_4w,0.8912,0.7812,0.9688
+midterm /1.52,4,to_2025_08,2025-06-02,True,True,blend,0.9076,0.7812,1.0000
+midterm /1.52,4,to_2025_08,2025-06-02,True,True,linear,0.9106,0.8750,1.0000
+midterm /1.52,4,to_2025_08,2025-06-02,True,True,logistic,0.8988,0.8750,0.9688
+midterm /1.52,4,to_2025_08,2025-06-09,True,True,momentum,0.7576,0.7500,0.8750
+midterm /1.52,4,to_2025_08,2025-06-09,True,True,change_4w,0.8527,0.7812,1.0000
+midterm /1.52,4,to_2025_08,2025-06-09,True,True,blend,0.8514,0.7812,0.9688
+midterm /1.52,4,to_2025_08,2025-06-09,True,True,linear,0.8592,0.8125,0.9688
+midterm /1.52,4,to_2025_08,2025-06-09,True,True,logistic,0.8615,0.8438,0.9375
+midterm /1.52,4,to_2025_08,2025-06-16,True,True,momentum,0.7656,0.7812,0.9375
+midterm /1.52,4,to_2025_08,2025-06-16,True,True,change_4w,0.8358,0.8750,0.9375
+midterm /1.52,4,to_2025_08,2025-06-16,True,True,blend,0.8256,0.8125,0.9688
+midterm /1.52,4,to_2025_08,2025-06-16,True,True,linear,0.8310,0.8438,0.9688
+midterm /1.52,4,to_2025_08,2025-06-16,True,True,logistic,0.8315,0.8438,0.9688
+midterm /1.52,4,to_2025_08,2025-06-23,True,True,momentum,0.7681,0.8125,0.9375
+midterm /1.52,4,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+midterm /1.52,4,to_2025_08,2025-06-23,True,True,blend,0.8098,0.8438,0.9375
+midterm /1.52,4,to_2025_08,2025-06-23,True,True,linear,0.8115,0.8750,0.9375
+midterm /1.52,4,to_2025_08,2025-06-23,True,True,logistic,0.8123,0.8750,0.9375
+midterm /1.52,4,to_2025_08,2025-06-30,True,True,momentum,0.7639,0.7500,0.9375
+midterm /1.52,4,to_2025_08,2025-06-30,True,True,change_4w,0.8084,0.8125,0.9375
+midterm /1.52,4,to_2025_08,2025-06-30,True,True,blend,0.7922,0.8125,0.9375
+midterm /1.52,4,to_2025_08,2025-06-30,True,True,linear,0.7901,0.8125,0.9375
+midterm /1.52,4,to_2025_08,2025-06-30,True,True,logistic,0.7897,0.8125,0.9375
+midterm /1.52,4,to_2025_08,2025-07-07,True,True,momentum,0.7525,0.7188,0.9062
+midterm /1.52,4,to_2025_08,2025-07-07,True,True,change_4w,0.7931,0.7812,0.9375
+midterm /1.52,4,to_2025_08,2025-07-07,True,True,blend,0.7807,0.7500,0.9062
+midterm /1.52,4,to_2025_08,2025-07-07,True,True,linear,0.7725,0.7812,0.9062
+midterm /1.52,4,to_2025_08,2025-07-07,True,True,logistic,0.7722,0.7500,0.9062
+midterm /1.52,4,touches_2025_09,2025-10-13,True,False,momentum,0.4142,0.5000,0.6875
+midterm /1.52,4,touches_2025_09,2025-10-13,True,False,change_4w,0.3242,0.5000,0.5938
+midterm /1.52,4,touches_2025_09,2025-10-13,True,False,blend,0.3716,0.5625,0.5938
+midterm /1.52,4,touches_2025_09,2025-10-13,True,False,linear,0.4468,0.5938,0.6562
+midterm /1.52,4,touches_2025_09,2025-10-13,True,False,logistic,0.4755,0.6250,0.6562
+midterm /1.52,4,touches_2025_09,2025-10-20,True,False,momentum,0.4166,0.4688,0.6875
+midterm /1.52,4,touches_2025_09,2025-10-20,True,False,change_4w,0.3494,0.5312,0.6250
+midterm /1.52,4,touches_2025_09,2025-10-20,True,False,blend,0.4130,0.5625,0.6250
+midterm /1.52,4,touches_2025_09,2025-10-20,True,False,linear,0.4845,0.5938,0.6250
+midterm /1.52,4,touches_2025_09,2025-10-20,True,False,logistic,0.5072,0.5938,0.6562
+midterm /1.52,4,touches_2025_09,2025-10-27,True,False,momentum,0.4261,0.5938,0.6875
+midterm /1.52,4,touches_2025_09,2025-10-27,True,False,change_4w,0.4283,0.5312,0.6562
+midterm /1.52,4,touches_2025_09,2025-10-27,True,False,blend,0.5223,0.6250,0.6875
+midterm /1.52,4,touches_2025_09,2025-10-27,True,False,linear,0.5820,0.6875,0.7500
+midterm /1.52,4,touches_2025_09,2025-10-27,True,False,logistic,0.5784,0.6562,0.7188
+midterm /1.52,4,touches_2025_09,2025-11-03,True,False,momentum,0.4510,0.5938,0.6562
+midterm /1.52,4,touches_2025_09,2025-11-03,True,False,change_4w,0.6043,0.6250,0.6875
+midterm /1.52,4,touches_2025_09,2025-11-03,True,False,blend,0.7198,0.6562,0.7812
+midterm /1.52,4,touches_2025_09,2025-11-03,True,False,linear,0.7375,0.6875,0.8125
+midterm /1.52,4,touches_2025_09,2025-11-03,True,False,logistic,0.6891,0.6562,0.7812
+midterm /1.52,4,touches_2025_09,2025-11-10,True,False,momentum,0.5008,0.6875,0.6875
+midterm /1.52,4,touches_2025_09,2025-11-10,True,False,change_4w,0.7702,0.7188,0.8438
+midterm /1.52,4,touches_2025_09,2025-11-10,True,False,blend,0.8541,0.7812,0.9062
+midterm /1.52,4,touches_2025_09,2025-11-10,True,False,linear,0.8358,0.7500,0.9375
+midterm /1.52,4,touches_2025_09,2025-11-10,True,False,logistic,0.7770,0.7188,0.9062
+midterm /1.52,4,touches_2025_09,2025-11-17,True,False,momentum,0.5386,0.6562,0.7812
+midterm /1.52,4,touches_2025_09,2025-11-17,True,False,change_4w,0.8893,0.7812,0.9375
+midterm /1.52,4,touches_2025_09,2025-11-17,True,False,blend,0.9082,0.7812,0.9688
+midterm /1.52,4,touches_2025_09,2025-11-17,True,False,linear,0.8733,0.7500,0.9688
+midterm /1.52,4,touches_2025_09,2025-11-17,True,False,logistic,0.8105,0.7500,0.8750
+midterm /1.52,4,touches_2025_09,2025-11-24,True,False,momentum,0.6095,0.7188,0.8438
+midterm /1.52,4,touches_2025_09,2025-11-24,True,False,change_4w,0.9116,0.8125,0.9688
+midterm /1.52,4,touches_2025_09,2025-11-24,True,False,blend,0.9095,0.7500,0.9688
+midterm /1.52,4,touches_2025_09,2025-11-24,True,False,linear,0.8735,0.7812,0.9375
+midterm /1.52,4,touches_2025_09,2025-11-24,True,False,logistic,0.8235,0.7500,0.9375
+midterm /1.52,8,to_2025_08,2024-03-25,False,False,momentum,0.6466,0.5625,0.7188
+midterm /1.52,8,to_2025_08,2024-03-25,False,False,change_4w,0.5825,0.5938,0.7812
+midterm /1.52,8,to_2025_08,2024-03-25,False,False,blend,0.6064,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2024-04-01,False,False,momentum,0.6891,0.5625,0.8438
+midterm /1.52,8,to_2025_08,2024-04-01,False,False,change_4w,0.7074,0.6250,0.9062
+midterm /1.52,8,to_2025_08,2024-04-01,False,False,blend,0.7484,0.6562,0.9062
+midterm /1.52,8,to_2025_08,2024-04-08,False,False,momentum,0.7311,0.5625,0.8750
+midterm /1.52,8,to_2025_08,2024-04-08,False,False,change_4w,0.7758,0.6562,0.9375
+midterm /1.52,8,to_2025_08,2024-04-08,False,False,blend,0.8032,0.6562,0.9375
+midterm /1.52,8,to_2025_08,2024-04-15,False,False,momentum,0.7181,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2024-04-15,False,False,change_4w,0.7863,0.6562,0.8438
+midterm /1.52,8,to_2025_08,2024-04-15,False,False,blend,0.8151,0.6562,0.8438
+midterm /1.52,8,to_2025_08,2024-04-22,False,False,momentum,0.7145,0.5938,0.8438
+midterm /1.52,8,to_2025_08,2024-04-22,False,False,change_4w,0.7476,0.5625,0.8438
+midterm /1.52,8,to_2025_08,2024-04-22,False,False,blend,0.7781,0.6250,0.8438
+midterm /1.52,8,to_2025_08,2024-04-29,False,False,momentum,0.7248,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2024-04-29,False,False,change_4w,0.8067,0.6250,0.8750
+midterm /1.52,8,to_2025_08,2024-04-29,False,False,blend,0.8338,0.6562,0.9062
+midterm /1.52,8,to_2025_08,2024-05-06,False,False,momentum,0.7369,0.6562,0.8125
+midterm /1.52,8,to_2025_08,2024-05-06,False,False,change_4w,0.8430,0.6250,0.8750
+midterm /1.52,8,to_2025_08,2024-05-06,False,False,blend,0.8833,0.6562,0.9062
+midterm /1.52,8,to_2025_08,2024-05-13,False,False,momentum,0.7430,0.6875,0.7812
+midterm /1.52,8,to_2025_08,2024-05-13,False,False,change_4w,0.8202,0.5625,0.9062
+midterm /1.52,8,to_2025_08,2024-05-13,False,False,blend,0.8558,0.6875,0.9375
+midterm /1.52,8,to_2025_08,2024-05-20,False,False,momentum,0.7668,0.6562,0.8125
+midterm /1.52,8,to_2025_08,2024-05-20,False,False,change_4w,0.8178,0.6562,0.9375
+midterm /1.52,8,to_2025_08,2024-05-20,False,False,blend,0.8533,0.7188,0.9062
+midterm /1.52,8,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+midterm /1.52,8,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2024-05-27,False,False,blend,0.8396,0.5938,0.7812
+midterm /1.52,8,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+midterm /1.52,8,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2024-06-03,False,False,blend,0.8002,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2024-06-10,False,False,momentum,0.7769,0.7188,0.8125
+midterm /1.52,8,to_2025_08,2024-06-10,False,False,change_4w,0.8278,0.7188,0.8438
+midterm /1.52,8,to_2025_08,2024-06-10,False,False,blend,0.8046,0.7500,0.8438
+midterm /1.52,8,to_2025_08,2024-06-17,False,False,momentum,0.8040,0.6562,0.8438
+midterm /1.52,8,to_2025_08,2024-06-17,False,False,change_4w,0.8428,0.6875,0.8750
+midterm /1.52,8,to_2025_08,2024-06-17,False,False,blend,0.8205,0.7188,0.8750
+midterm /1.52,8,to_2025_08,2024-06-24,False,False,momentum,0.7674,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2024-06-24,False,False,change_4w,0.8286,0.7500,0.9062
+midterm /1.52,8,to_2025_08,2024-06-24,False,False,blend,0.8247,0.7500,0.9062
+midterm /1.52,8,to_2025_08,2024-09-30,True,False,momentum,0.5448,0.3438,0.5312
+midterm /1.52,8,to_2025_08,2024-09-30,True,False,change_4w,0.4980,0.2500,0.5312
+midterm /1.52,8,to_2025_08,2024-09-30,True,False,blend,0.5204,0.2812,0.5312
+midterm /1.52,8,to_2025_08,2024-09-30,True,False,linear,0.5671,0.4062,0.5000
+midterm /1.52,8,to_2025_08,2024-09-30,True,False,logistic,0.5967,0.4688,0.5312
+midterm /1.52,8,to_2025_08,2024-10-07,True,False,momentum,0.5595,0.3438,0.5625
+midterm /1.52,8,to_2025_08,2024-10-07,True,False,change_4w,0.5136,0.2812,0.4375
+midterm /1.52,8,to_2025_08,2024-10-07,True,False,blend,0.5346,0.3125,0.4688
+midterm /1.52,8,to_2025_08,2024-10-07,True,False,linear,0.5686,0.3125,0.5000
+midterm /1.52,8,to_2025_08,2024-10-07,True,False,logistic,0.5943,0.3438,0.5000
+midterm /1.52,8,to_2025_08,2024-10-14,True,False,momentum,0.5476,0.3438,0.5625
+midterm /1.52,8,to_2025_08,2024-10-14,True,False,change_4w,0.4661,0.1875,0.3750
+midterm /1.52,8,to_2025_08,2024-10-14,True,False,blend,0.4920,0.2812,0.4062
+midterm /1.52,8,to_2025_08,2024-10-14,True,False,linear,0.5418,0.2812,0.4688
+midterm /1.52,8,to_2025_08,2024-10-14,True,False,logistic,0.5813,0.3750,0.5000
+midterm /1.52,8,to_2025_08,2024-10-21,True,False,momentum,0.5440,0.3125,0.5625
+midterm /1.52,8,to_2025_08,2024-10-21,True,False,change_4w,0.5286,0.3125,0.5312
+midterm /1.52,8,to_2025_08,2024-10-21,True,False,blend,0.5451,0.3125,0.5000
+midterm /1.52,8,to_2025_08,2024-10-21,True,False,linear,0.5701,0.2812,0.5312
+midterm /1.52,8,to_2025_08,2024-10-21,True,False,logistic,0.5853,0.2812,0.5312
+midterm /1.52,8,to_2025_08,2024-10-28,True,False,momentum,0.5770,0.3125,0.5312
+midterm /1.52,8,to_2025_08,2024-10-28,True,False,change_4w,0.6036,0.2812,0.5312
+midterm /1.52,8,to_2025_08,2024-10-28,True,False,blend,0.6110,0.3750,0.5625
+midterm /1.52,8,to_2025_08,2024-10-28,True,False,linear,0.6164,0.3125,0.5312
+midterm /1.52,8,to_2025_08,2024-10-28,True,False,logistic,0.6200,0.3125,0.5312
+midterm /1.52,8,to_2025_08,2024-11-04,True,False,momentum,0.5936,0.3750,0.5625
+midterm /1.52,8,to_2025_08,2024-11-04,True,False,change_4w,0.6752,0.4375,0.5938
+midterm /1.52,8,to_2025_08,2024-11-04,True,False,blend,0.6727,0.4688,0.6875
+midterm /1.52,8,to_2025_08,2024-11-04,True,False,linear,0.6537,0.4688,0.6562
+midterm /1.52,8,to_2025_08,2024-11-04,True,False,logistic,0.6384,0.4688,0.6875
+midterm /1.52,8,to_2025_08,2024-11-11,True,False,momentum,0.6142,0.4062,0.5625
+midterm /1.52,8,to_2025_08,2024-11-11,True,False,change_4w,0.7652,0.5625,0.7812
+midterm /1.52,8,to_2025_08,2024-11-11,True,False,blend,0.7526,0.5625,0.8125
+midterm /1.52,8,to_2025_08,2024-11-11,True,False,linear,0.7232,0.5625,0.9062
+midterm /1.52,8,to_2025_08,2024-11-11,True,False,logistic,0.6805,0.5000,0.8125
+midterm /1.52,8,to_2025_08,2024-11-18,True,False,momentum,0.6295,0.4062,0.5625
+midterm /1.52,8,to_2025_08,2024-11-18,True,False,change_4w,0.8230,0.6250,0.9062
+midterm /1.52,8,to_2025_08,2024-11-18,True,False,blend,0.8127,0.6875,0.9688
+midterm /1.52,8,to_2025_08,2024-11-18,True,False,linear,0.7779,0.5938,0.9375
+midterm /1.52,8,to_2025_08,2024-11-18,True,False,logistic,0.7336,0.5938,0.8750
+midterm /1.52,8,to_2025_08,2024-11-25,True,False,momentum,0.6537,0.4375,0.5938
+midterm /1.52,8,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+midterm /1.52,8,to_2025_08,2024-11-25,True,False,blend,0.8372,0.7188,0.9375
+midterm /1.52,8,to_2025_08,2024-11-25,True,False,linear,0.8230,0.6875,0.9688
+midterm /1.52,8,to_2025_08,2024-11-25,True,False,logistic,0.7888,0.6562,0.9688
+midterm /1.52,8,to_2025_08,2024-12-02,True,False,momentum,0.4819,0.5312,0.6250
+midterm /1.52,8,to_2025_08,2024-12-02,True,False,change_4w,0.8096,0.7188,0.9688
+midterm /1.52,8,to_2025_08,2024-12-02,True,False,blend,0.7818,0.7188,0.9688
+midterm /1.52,8,to_2025_08,2024-12-02,True,False,linear,0.7562,0.7500,0.9688
+midterm /1.52,8,to_2025_08,2024-12-02,True,False,logistic,0.6451,0.6562,0.8750
+midterm /1.52,8,to_2025_08,2024-12-09,True,False,momentum,0.6745,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2024-12-09,True,False,change_4w,0.8349,0.7812,0.9062
+midterm /1.52,8,to_2025_08,2024-12-09,True,False,blend,0.8123,0.6875,0.9375
+midterm /1.52,8,to_2025_08,2024-12-09,True,False,linear,0.8108,0.8125,0.9375
+midterm /1.52,8,to_2025_08,2024-12-09,True,False,logistic,0.7522,0.7500,0.9062
+midterm /1.52,8,to_2025_08,2024-12-16,True,False,momentum,0.6490,0.5625,0.6875
+midterm /1.52,8,to_2025_08,2024-12-16,True,False,change_4w,0.8114,0.7188,0.8438
+midterm /1.52,8,to_2025_08,2024-12-16,True,False,blend,0.8046,0.6562,0.8750
+midterm /1.52,8,to_2025_08,2024-12-16,True,False,linear,0.8020,0.7500,0.8750
+midterm /1.52,8,to_2025_08,2024-12-16,True,False,logistic,0.7212,0.6562,0.8438
+midterm /1.52,8,to_2025_08,2024-12-23,True,False,momentum,0.6114,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2024-12-23,True,False,change_4w,0.7692,0.6250,0.8438
+midterm /1.52,8,to_2025_08,2024-12-23,True,False,blend,0.7740,0.5938,0.9062
+midterm /1.52,8,to_2025_08,2024-12-23,True,False,linear,0.7487,0.6875,0.9062
+midterm /1.52,8,to_2025_08,2024-12-23,True,False,logistic,0.6692,0.6250,0.8438
+midterm /1.52,8,to_2025_08,2024-12-30,True,False,momentum,0.6498,0.6250,0.8125
+midterm /1.52,8,to_2025_08,2024-12-30,True,False,change_4w,0.7561,0.6250,0.7500
+midterm /1.52,8,to_2025_08,2024-12-30,True,False,blend,0.7871,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2024-12-30,True,False,linear,0.7647,0.6875,0.8438
+midterm /1.52,8,to_2025_08,2024-12-30,True,False,logistic,0.6885,0.6250,0.8438
+midterm /1.52,8,to_2025_08,2025-01-06,True,False,momentum,0.6901,0.6250,0.8125
+midterm /1.52,8,to_2025_08,2025-01-06,True,False,change_4w,0.7536,0.5312,0.8125
+midterm /1.52,8,to_2025_08,2025-01-06,True,False,blend,0.7745,0.5312,0.7812
+midterm /1.52,8,to_2025_08,2025-01-06,True,False,linear,0.7513,0.5312,0.7812
+midterm /1.52,8,to_2025_08,2025-01-06,True,False,logistic,0.6966,0.5625,0.7812
+midterm /1.52,8,to_2025_08,2025-01-13,True,False,momentum,0.7157,0.5938,0.8438
+midterm /1.52,8,to_2025_08,2025-01-13,True,False,change_4w,0.7455,0.4062,0.8125
+midterm /1.52,8,to_2025_08,2025-01-13,True,False,blend,0.7585,0.4062,0.7500
+midterm /1.52,8,to_2025_08,2025-01-13,True,False,linear,0.7226,0.4688,0.7500
+midterm /1.52,8,to_2025_08,2025-01-13,True,False,logistic,0.6811,0.4688,0.7812
+midterm /1.52,8,to_2025_08,2025-01-20,True,False,momentum,0.7298,0.5625,0.8438
+midterm /1.52,8,to_2025_08,2025-01-20,True,False,change_4w,0.7323,0.3750,0.7500
+midterm /1.52,8,to_2025_08,2025-01-20,True,False,blend,0.7374,0.3750,0.7812
+midterm /1.52,8,to_2025_08,2025-01-20,True,False,linear,0.7057,0.4062,0.7500
+midterm /1.52,8,to_2025_08,2025-01-20,True,False,logistic,0.6844,0.4375,0.7500
+midterm /1.52,8,to_2025_08,2025-03-31,True,False,momentum,0.4742,0.4688,0.7500
+midterm /1.52,8,to_2025_08,2025-03-31,True,False,change_4w,0.4957,0.6250,0.7812
+midterm /1.52,8,to_2025_08,2025-03-31,True,False,blend,0.5279,0.6250,0.7500
+midterm /1.52,8,to_2025_08,2025-03-31,True,False,linear,0.5330,0.5625,0.7500
+midterm /1.52,8,to_2025_08,2025-03-31,True,False,logistic,0.5246,0.5312,0.7812
+midterm /1.52,8,to_2025_08,2025-04-07,True,False,momentum,0.4660,0.5312,0.6875
+midterm /1.52,8,to_2025_08,2025-04-07,True,False,change_4w,0.4750,0.6250,0.7188
+midterm /1.52,8,to_2025_08,2025-04-07,True,False,blend,0.5112,0.5938,0.7500
+midterm /1.52,8,to_2025_08,2025-04-07,True,False,linear,0.5124,0.5938,0.7500
+midterm /1.52,8,to_2025_08,2025-04-07,True,False,logistic,0.5130,0.5312,0.7188
+midterm /1.52,8,to_2025_08,2025-04-14,True,False,momentum,0.5075,0.6250,0.7500
+midterm /1.52,8,to_2025_08,2025-04-14,True,False,change_4w,0.5482,0.6562,0.7812
+midterm /1.52,8,to_2025_08,2025-04-14,True,False,blend,0.5764,0.6562,0.8125
+midterm /1.52,8,to_2025_08,2025-04-14,True,False,linear,0.5710,0.6562,0.8125
+midterm /1.52,8,to_2025_08,2025-04-14,True,False,logistic,0.5572,0.5938,0.8125
+midterm /1.52,8,to_2025_08,2025-04-21,True,False,momentum,0.5636,0.6250,0.7500
+midterm /1.52,8,to_2025_08,2025-04-21,True,False,change_4w,0.6259,0.6875,0.8125
+midterm /1.52,8,to_2025_08,2025-04-21,True,False,blend,0.6585,0.6875,0.8125
+midterm /1.52,8,to_2025_08,2025-04-21,True,False,linear,0.6473,0.7188,0.8125
+midterm /1.52,8,to_2025_08,2025-04-21,True,False,logistic,0.6338,0.7188,0.8125
+midterm /1.52,8,to_2025_08,2025-04-28,True,True,momentum,0.5714,0.6250,0.7812
+midterm /1.52,8,to_2025_08,2025-04-28,True,True,change_4w,0.7228,0.7500,0.9062
+midterm /1.52,8,to_2025_08,2025-04-28,True,True,blend,0.7491,0.7188,0.8750
+midterm /1.52,8,to_2025_08,2025-04-28,True,True,linear,0.7378,0.7500,0.8750
+midterm /1.52,8,to_2025_08,2025-04-28,True,True,logistic,0.6915,0.7188,0.8750
+midterm /1.52,8,to_2025_08,2025-05-05,True,True,momentum,0.6292,0.6875,0.8125
+midterm /1.52,8,to_2025_08,2025-05-05,True,True,change_4w,0.7825,0.7500,0.9375
+midterm /1.52,8,to_2025_08,2025-05-05,True,True,blend,0.8031,0.7812,0.9375
+midterm /1.52,8,to_2025_08,2025-05-05,True,True,linear,0.8143,0.7500,0.9375
+midterm /1.52,8,to_2025_08,2025-05-05,True,True,logistic,0.7656,0.7188,0.9062
+midterm /1.52,8,to_2025_08,2025-05-12,True,True,momentum,0.6558,0.7500,0.8438
+midterm /1.52,8,to_2025_08,2025-05-12,True,True,change_4w,0.8260,0.8125,0.9688
+midterm /1.52,8,to_2025_08,2025-05-12,True,True,blend,0.8463,0.8125,0.9688
+midterm /1.52,8,to_2025_08,2025-05-12,True,True,linear,0.8465,0.8125,0.9688
+midterm /1.52,8,to_2025_08,2025-05-12,True,True,logistic,0.8003,0.7812,0.9375
+midterm /1.52,8,to_2025_08,2025-05-19,True,True,momentum,0.6799,0.7188,0.8438
+midterm /1.52,8,to_2025_08,2025-05-19,True,True,change_4w,0.8515,0.8438,1.0000
+midterm /1.52,8,to_2025_08,2025-05-19,True,True,blend,0.8678,0.8438,1.0000
+midterm /1.52,8,to_2025_08,2025-05-19,True,True,linear,0.8610,0.8438,1.0000
+midterm /1.52,8,to_2025_08,2025-05-19,True,True,logistic,0.8177,0.7500,0.9375
+midterm /1.52,8,to_2025_08,2025-05-26,True,True,momentum,0.7042,0.7188,0.8438
+midterm /1.52,8,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+midterm /1.52,8,to_2025_08,2025-05-26,True,True,blend,0.8697,0.8125,1.0000
+midterm /1.52,8,to_2025_08,2025-05-26,True,True,linear,0.8659,0.8125,1.0000
+midterm /1.52,8,to_2025_08,2025-05-26,True,True,logistic,0.8264,0.7812,0.9375
+midterm /1.52,8,to_2025_08,2025-06-02,True,True,momentum,0.7527,0.7500,0.9062
+midterm /1.52,8,to_2025_08,2025-06-02,True,True,change_4w,0.8707,0.7500,0.9688
+midterm /1.52,8,to_2025_08,2025-06-02,True,True,blend,0.8590,0.7188,1.0000
+midterm /1.52,8,to_2025_08,2025-06-02,True,True,linear,0.8724,0.7812,0.9688
+midterm /1.52,8,to_2025_08,2025-06-02,True,True,logistic,0.8491,0.8125,0.9375
+midterm /1.52,8,to_2025_08,2025-06-09,True,True,momentum,0.7675,0.7812,0.8750
+midterm /1.52,8,to_2025_08,2025-06-09,True,True,change_4w,0.8539,0.8125,1.0000
+midterm /1.52,8,to_2025_08,2025-06-09,True,True,blend,0.8295,0.7812,1.0000
+midterm /1.52,8,to_2025_08,2025-06-09,True,True,linear,0.8532,0.8125,1.0000
+midterm /1.52,8,to_2025_08,2025-06-09,True,True,logistic,0.8465,0.8125,0.9375
+midterm /1.52,8,to_2025_08,2025-06-16,True,True,momentum,0.7796,0.7812,0.9375
+midterm /1.52,8,to_2025_08,2025-06-16,True,True,change_4w,0.8407,0.8750,0.9375
+midterm /1.52,8,to_2025_08,2025-06-16,True,True,blend,0.8009,0.7812,0.9688
+midterm /1.52,8,to_2025_08,2025-06-16,True,True,linear,0.8167,0.7812,0.9688
+midterm /1.52,8,to_2025_08,2025-06-16,True,True,logistic,0.8159,0.8438,0.9062
+midterm /1.52,8,to_2025_08,2025-06-23,True,True,momentum,0.7681,0.8125,0.9375
+midterm /1.52,8,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+midterm /1.52,8,to_2025_08,2025-06-23,True,True,blend,0.7759,0.8438,0.9375
+midterm /1.52,8,to_2025_08,2025-06-23,True,True,linear,0.7741,0.8438,0.9375
+midterm /1.52,8,to_2025_08,2025-06-23,True,True,logistic,0.7719,0.8125,0.9375
+midterm /1.52,8,touches_2025_09,2025-09-29,True,False,momentum,0.4210,0.5000,0.6875
+midterm /1.52,8,touches_2025_09,2025-09-29,True,False,change_4w,0.4516,0.5938,0.7500
+midterm /1.52,8,touches_2025_09,2025-09-29,True,False,blend,0.5044,0.6250,0.7812
+midterm /1.52,8,touches_2025_09,2025-09-29,True,False,linear,0.5427,0.5938,0.7500
+midterm /1.52,8,touches_2025_09,2025-09-29,True,False,logistic,0.5396,0.6250,0.7812
+midterm /1.52,8,touches_2025_09,2025-10-06,True,False,momentum,0.4083,0.5000,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-06,True,False,change_4w,0.3733,0.5312,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-06,True,False,blend,0.4267,0.5312,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-06,True,False,linear,0.4545,0.5625,0.6875
+midterm /1.52,8,touches_2025_09,2025-10-06,True,False,logistic,0.4693,0.5625,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-13,True,False,momentum,0.4136,0.4688,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-13,True,False,change_4w,0.3253,0.4688,0.5625
+midterm /1.52,8,touches_2025_09,2025-10-13,True,False,blend,0.3883,0.5312,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-13,True,False,linear,0.4174,0.5312,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-13,True,False,logistic,0.4414,0.5312,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-20,True,False,momentum,0.4205,0.5000,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-20,True,False,change_4w,0.3609,0.5000,0.5938
+midterm /1.52,8,touches_2025_09,2025-10-20,True,False,blend,0.4310,0.5312,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-20,True,False,linear,0.4430,0.5312,0.6250
+midterm /1.52,8,touches_2025_09,2025-10-20,True,False,logistic,0.4498,0.5312,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-27,True,False,momentum,0.4400,0.5938,0.6562
+midterm /1.52,8,touches_2025_09,2025-10-27,True,False,change_4w,0.4473,0.5312,0.6875
+midterm /1.52,8,touches_2025_09,2025-10-27,True,False,blend,0.5386,0.6250,0.6875
+midterm /1.52,8,touches_2025_09,2025-10-27,True,False,linear,0.5441,0.5938,0.6875
+midterm /1.52,8,touches_2025_09,2025-10-27,True,False,logistic,0.5277,0.6250,0.6875
+midterm /1.52,13,to_2025_08,2024-03-25,False,False,momentum,0.6344,0.5625,0.7500
+midterm /1.52,13,to_2025_08,2024-03-25,False,False,change_4w,0.5810,0.5938,0.8125
+midterm /1.52,13,to_2025_08,2024-03-25,False,False,blend,0.6211,0.6875,0.8438
+midterm /1.52,13,to_2025_08,2024-04-01,False,False,momentum,0.6810,0.5938,0.8125
+midterm /1.52,13,to_2025_08,2024-04-01,False,False,change_4w,0.6984,0.6562,0.9062
+midterm /1.52,13,to_2025_08,2024-04-01,False,False,blend,0.7483,0.7500,0.9062
+midterm /1.52,13,to_2025_08,2024-04-08,False,False,momentum,0.6984,0.5938,0.8438
+midterm /1.52,13,to_2025_08,2024-04-08,False,False,change_4w,0.7370,0.6875,0.8750
+midterm /1.52,13,to_2025_08,2024-04-08,False,False,blend,0.7656,0.6875,0.8750
+midterm /1.52,13,to_2025_08,2024-04-15,False,False,momentum,0.6905,0.5938,0.7812
+midterm /1.52,13,to_2025_08,2024-04-15,False,False,change_4w,0.7562,0.6250,0.8125
+midterm /1.52,13,to_2025_08,2024-04-15,False,False,blend,0.7875,0.6875,0.8125
+midterm /1.52,13,to_2025_08,2024-04-22,False,False,momentum,0.6862,0.5625,0.7812
+midterm /1.52,13,to_2025_08,2024-04-22,False,False,change_4w,0.7151,0.4688,0.8125
+midterm /1.52,13,to_2025_08,2024-04-22,False,False,blend,0.7446,0.5312,0.8438
+midterm /1.52,13,to_2025_08,2024-04-29,False,False,momentum,0.7079,0.5938,0.7812
+midterm /1.52,13,to_2025_08,2024-04-29,False,False,change_4w,0.7778,0.5625,0.8438
+midterm /1.52,13,to_2025_08,2024-04-29,False,False,blend,0.8015,0.5938,0.8750
+midterm /1.52,13,to_2025_08,2024-05-06,False,False,momentum,0.7299,0.6562,0.8125
+midterm /1.52,13,to_2025_08,2024-05-06,False,False,change_4w,0.8256,0.6250,0.9375
+midterm /1.52,13,to_2025_08,2024-05-06,False,False,blend,0.8681,0.6875,0.9375
+midterm /1.52,13,to_2025_08,2024-05-13,False,False,momentum,0.7300,0.6875,0.8125
+midterm /1.52,13,to_2025_08,2024-05-13,False,False,change_4w,0.7970,0.5625,0.9375
+midterm /1.52,13,to_2025_08,2024-05-13,False,False,blend,0.8330,0.6875,0.9375
+midterm /1.52,13,to_2025_08,2024-05-20,False,False,momentum,0.7517,0.6562,0.8125
+midterm /1.52,13,to_2025_08,2024-05-20,False,False,change_4w,0.7995,0.6562,0.9062
+midterm /1.52,13,to_2025_08,2024-05-20,False,False,blend,0.8333,0.7188,0.9062
+midterm /1.52,13,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+midterm /1.52,13,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+midterm /1.52,13,to_2025_08,2024-05-27,False,False,blend,0.8356,0.6250,0.8125
+midterm /1.52,13,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+midterm /1.52,13,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+midterm /1.52,13,to_2025_08,2024-06-03,False,False,blend,0.8010,0.6562,0.8125
+midterm /1.52,13,to_2025_08,2024-09-16,True,False,momentum,0.5865,0.4375,0.6250
+midterm /1.52,13,to_2025_08,2024-09-16,True,False,change_4w,0.5216,0.3125,0.5938
+midterm /1.52,13,to_2025_08,2024-09-16,True,False,blend,0.5320,0.3438,0.5938
+midterm /1.52,13,to_2025_08,2024-09-16,True,False,linear,0.5502,0.4375,0.6250
+midterm /1.52,13,to_2025_08,2024-09-16,True,False,logistic,0.5790,0.5312,0.6250
+midterm /1.52,13,to_2025_08,2024-09-23,True,False,momentum,0.5934,0.4062,0.5938
+midterm /1.52,13,to_2025_08,2024-09-23,True,False,change_4w,0.5266,0.2812,0.5312
+midterm /1.52,13,to_2025_08,2024-09-23,True,False,blend,0.5400,0.2812,0.5312
+midterm /1.52,13,to_2025_08,2024-09-23,True,False,linear,0.5724,0.3438,0.5625
+midterm /1.52,13,to_2025_08,2024-09-23,True,False,logistic,0.6147,0.4062,0.6250
+midterm /1.52,13,to_2025_08,2024-09-30,True,False,momentum,0.5917,0.3438,0.5938
+midterm /1.52,13,to_2025_08,2024-09-30,True,False,change_4w,0.5383,0.2500,0.5000
+midterm /1.52,13,to_2025_08,2024-09-30,True,False,blend,0.5543,0.2500,0.4688
+midterm /1.52,13,to_2025_08,2024-09-30,True,False,linear,0.5842,0.3750,0.5312
+midterm /1.52,13,to_2025_08,2024-09-30,True,False,logistic,0.6222,0.4062,0.5625
+midterm /1.52,13,to_2025_08,2024-10-07,True,False,momentum,0.5876,0.3125,0.5625
+midterm /1.52,13,to_2025_08,2024-10-07,True,False,change_4w,0.5443,0.2500,0.4688
+midterm /1.52,13,to_2025_08,2024-10-07,True,False,blend,0.5591,0.2812,0.5000
+midterm /1.52,13,to_2025_08,2024-10-07,True,False,linear,0.5857,0.2812,0.5625
+midterm /1.52,13,to_2025_08,2024-10-07,True,False,logistic,0.6175,0.3750,0.5625
+midterm /1.52,13,to_2025_08,2024-10-14,True,False,momentum,0.5794,0.2812,0.5625
+midterm /1.52,13,to_2025_08,2024-10-14,True,False,change_4w,0.5039,0.1562,0.3750
+midterm /1.52,13,to_2025_08,2024-10-14,True,False,blend,0.5193,0.1562,0.4062
+midterm /1.52,13,to_2025_08,2024-10-14,True,False,linear,0.5542,0.2500,0.4375
+midterm /1.52,13,to_2025_08,2024-10-14,True,False,logistic,0.6015,0.3750,0.5312
+midterm /1.52,13,to_2025_08,2024-10-21,True,False,momentum,0.5725,0.3125,0.5312
+midterm /1.52,13,to_2025_08,2024-10-21,True,False,change_4w,0.5570,0.2812,0.5312
+midterm /1.52,13,to_2025_08,2024-10-21,True,False,blend,0.5643,0.2812,0.5000
+midterm /1.52,13,to_2025_08,2024-10-21,True,False,linear,0.5803,0.2812,0.5625
+midterm /1.52,13,to_2025_08,2024-10-21,True,False,logistic,0.5974,0.3438,0.5625
+midterm /1.52,13,to_2025_08,2024-10-28,True,False,momentum,0.4756,0.3750,0.5938
+midterm /1.52,13,to_2025_08,2024-10-28,True,False,change_4w,0.4896,0.3438,0.5625
+midterm /1.52,13,to_2025_08,2024-10-28,True,False,blend,0.4857,0.3750,0.5625
+midterm /1.52,13,to_2025_08,2024-10-28,True,False,linear,0.4935,0.3750,0.6250
+midterm /1.52,13,to_2025_08,2024-10-28,True,False,logistic,0.4982,0.4062,0.6250
+midterm /1.52,13,to_2025_08,2024-11-04,True,False,momentum,0.5894,0.4062,0.5938
+midterm /1.52,13,to_2025_08,2024-11-04,True,False,change_4w,0.6453,0.4688,0.6250
+midterm /1.52,13,to_2025_08,2024-11-04,True,False,blend,0.6275,0.5000,0.6875
+midterm /1.52,13,to_2025_08,2024-11-04,True,False,linear,0.6040,0.5000,0.6875
+midterm /1.52,13,to_2025_08,2024-11-04,True,False,logistic,0.5838,0.4688,0.6562
+midterm /1.52,13,to_2025_08,2024-11-11,True,False,momentum,0.6005,0.4375,0.5938
+midterm /1.52,13,to_2025_08,2024-11-11,True,False,change_4w,0.7187,0.5312,0.7812
+midterm /1.52,13,to_2025_08,2024-11-11,True,False,blend,0.6900,0.5938,0.7812
+midterm /1.52,13,to_2025_08,2024-11-11,True,False,linear,0.6539,0.5312,0.7812
+midterm /1.52,13,to_2025_08,2024-11-11,True,False,logistic,0.6054,0.5000,0.6875
+midterm /1.52,13,to_2025_08,2024-11-18,True,False,momentum,0.6012,0.4375,0.5938
+midterm /1.52,13,to_2025_08,2024-11-18,True,False,change_4w,0.7543,0.5312,0.8750
+midterm /1.52,13,to_2025_08,2024-11-18,True,False,blend,0.7380,0.5312,0.8750
+midterm /1.52,13,to_2025_08,2024-11-18,True,False,linear,0.7134,0.5312,0.8750
+midterm /1.52,13,to_2025_08,2024-11-18,True,False,logistic,0.6496,0.5312,0.7500
+midterm /1.52,13,to_2025_08,2024-11-25,True,False,momentum,0.6173,0.5000,0.6250
+midterm /1.52,13,to_2025_08,2024-11-25,True,False,change_4w,0.7704,0.5625,0.8125
+midterm /1.52,13,to_2025_08,2024-11-25,True,False,blend,0.7681,0.5625,0.8125
+midterm /1.52,13,to_2025_08,2024-11-25,True,False,linear,0.7575,0.5625,0.8750
+midterm /1.52,13,to_2025_08,2024-11-25,True,False,logistic,0.6986,0.5938,0.8438
+midterm /1.52,13,to_2025_08,2024-12-02,True,False,momentum,0.6575,0.5000,0.6875
+midterm /1.52,13,to_2025_08,2024-12-02,True,False,change_4w,0.8193,0.6875,0.9375
+midterm /1.52,13,to_2025_08,2024-12-02,True,False,blend,0.8199,0.6875,0.9375
+midterm /1.52,13,to_2025_08,2024-12-02,True,False,linear,0.8119,0.6562,0.9062
+midterm /1.52,13,to_2025_08,2024-12-02,True,False,logistic,0.7445,0.6250,0.9062
+midterm /1.52,13,to_2025_08,2025-03-17,True,False,momentum,0.4177,0.3438,0.7188
+midterm /1.52,13,to_2025_08,2025-03-17,True,False,change_4w,0.4661,0.4688,0.6562
+midterm /1.52,13,to_2025_08,2025-03-17,True,False,blend,0.4784,0.5312,0.6875
+midterm /1.52,13,to_2025_08,2025-03-17,True,False,linear,0.4311,0.5000,0.7188
+midterm /1.52,13,to_2025_08,2025-03-17,True,False,logistic,0.4098,0.4375,0.6562
+midterm /1.52,13,to_2025_08,2025-03-24,True,False,momentum,0.4245,0.4062,0.6875
+midterm /1.52,13,to_2025_08,2025-03-24,True,False,change_4w,0.4660,0.6250,0.7812
+midterm /1.52,13,to_2025_08,2025-03-24,True,False,blend,0.4898,0.6250,0.7812
+midterm /1.52,13,to_2025_08,2025-03-24,True,False,linear,0.4628,0.5312,0.7500
+midterm /1.52,13,to_2025_08,2025-03-24,True,False,logistic,0.4464,0.4375,0.7188
+midterm /1.52,13,to_2025_08,2025-03-31,True,False,momentum,0.4344,0.4688,0.7188
+midterm /1.52,13,to_2025_08,2025-03-31,True,False,change_4w,0.4530,0.6250,0.7812
+midterm /1.52,13,to_2025_08,2025-03-31,True,False,blend,0.4880,0.6250,0.7812
+midterm /1.52,13,to_2025_08,2025-03-31,True,False,linear,0.4752,0.5000,0.7812
+midterm /1.52,13,to_2025_08,2025-03-31,True,False,logistic,0.4698,0.5312,0.7188
+midterm /1.52,13,to_2025_08,2025-04-07,True,False,momentum,0.4669,0.5312,0.6875
+midterm /1.52,13,to_2025_08,2025-04-07,True,False,change_4w,0.4757,0.6250,0.7500
+midterm /1.52,13,to_2025_08,2025-04-07,True,False,blend,0.5220,0.5938,0.7500
+midterm /1.52,13,to_2025_08,2025-04-07,True,False,linear,0.5211,0.5938,0.7812
+midterm /1.52,13,to_2025_08,2025-04-07,True,False,logistic,0.5213,0.5312,0.7812
+midterm /1.52,13,to_2025_08,2025-04-14,True,False,momentum,0.5194,0.6250,0.7500
+midterm /1.52,13,to_2025_08,2025-04-14,True,False,change_4w,0.5448,0.6562,0.7812
+midterm /1.52,13,to_2025_08,2025-04-14,True,False,blend,0.5890,0.6250,0.8125
+midterm /1.52,13,to_2025_08,2025-04-14,True,False,linear,0.5840,0.6562,0.8125
+midterm /1.52,13,to_2025_08,2025-04-14,True,False,logistic,0.5767,0.5938,0.8125
+midterm /1.52,13,to_2025_08,2025-04-21,True,False,momentum,0.5767,0.6250,0.7500
+midterm /1.52,13,to_2025_08,2025-04-21,True,False,change_4w,0.6219,0.7188,0.8125
+midterm /1.52,13,to_2025_08,2025-04-21,True,False,blend,0.6695,0.7188,0.8125
+midterm /1.52,13,to_2025_08,2025-04-21,True,False,linear,0.6680,0.7188,0.8125
+midterm /1.52,13,to_2025_08,2025-04-21,True,False,logistic,0.6594,0.7188,0.8125
+midterm /1.52,13,to_2025_08,2025-04-28,True,True,momentum,0.5834,0.6562,0.7500
+midterm /1.52,13,to_2025_08,2025-04-28,True,True,change_4w,0.7106,0.7500,0.8750
+midterm /1.52,13,to_2025_08,2025-04-28,True,True,blend,0.7415,0.7500,0.8438
+midterm /1.52,13,to_2025_08,2025-04-28,True,True,linear,0.7263,0.6875,0.8438
+midterm /1.52,13,to_2025_08,2025-04-28,True,True,logistic,0.6966,0.6875,0.8438
+midterm /1.52,13,to_2025_08,2025-05-05,True,True,momentum,0.6395,0.6875,0.8125
+midterm /1.52,13,to_2025_08,2025-05-05,True,True,change_4w,0.7725,0.7812,0.9375
+midterm /1.52,13,to_2025_08,2025-05-05,True,True,blend,0.7949,0.8125,0.9375
+midterm /1.52,13,to_2025_08,2025-05-05,True,True,linear,0.8049,0.7812,0.9375
+midterm /1.52,13,to_2025_08,2025-05-05,True,True,logistic,0.7691,0.7188,0.8750
+midterm /1.52,13,to_2025_08,2025-05-12,True,True,momentum,0.6631,0.6875,0.7812
+midterm /1.52,13,to_2025_08,2025-05-12,True,True,change_4w,0.8190,0.7812,0.9688
+midterm /1.52,13,to_2025_08,2025-05-12,True,True,blend,0.8343,0.8125,0.9688
+midterm /1.52,13,to_2025_08,2025-05-12,True,True,linear,0.8164,0.7812,0.9375
+midterm /1.52,13,to_2025_08,2025-05-12,True,True,logistic,0.7840,0.7188,0.9062
+midterm /1.52,13,to_2025_08,2025-05-19,True,True,momentum,0.6871,0.7188,0.8125
+midterm /1.52,13,to_2025_08,2025-05-19,True,True,change_4w,0.8479,0.8438,1.0000
+midterm /1.52,13,to_2025_08,2025-05-19,True,True,blend,0.8529,0.8125,1.0000
+midterm /1.52,13,to_2025_08,2025-05-19,True,True,linear,0.8364,0.7812,1.0000
+midterm /1.52,13,to_2025_08,2025-05-19,True,True,logistic,0.8024,0.7500,0.9375
+midterm /1.52,13,to_2025_08,2025-05-26,True,True,momentum,0.7042,0.7188,0.8438
+midterm /1.52,13,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+midterm /1.52,13,to_2025_08,2025-05-26,True,True,blend,0.8488,0.7812,1.0000
+midterm /1.52,13,to_2025_08,2025-05-26,True,True,linear,0.8301,0.7500,0.9062
+midterm /1.52,13,to_2025_08,2025-05-26,True,True,logistic,0.7930,0.7500,0.8750
+midterm /1.52,13,touches_2025_09,2025-06-02,True,False,momentum,0.7527,0.7500,0.9062
+midterm /1.52,13,touches_2025_09,2025-06-02,True,False,change_4w,0.8707,0.7500,0.9688
+midterm /1.52,13,touches_2025_09,2025-06-02,True,False,blend,0.8384,0.7188,1.0000
+midterm /1.52,13,touches_2025_09,2025-06-02,True,False,linear,0.8383,0.7188,0.9688
+midterm /1.52,13,touches_2025_09,2025-06-02,True,False,logistic,0.8121,0.6875,0.8750
+midterm /1.52,13,touches_2025_09,2025-09-15,True,False,momentum,0.4503,0.4062,0.6562
+midterm /1.52,13,touches_2025_09,2025-09-15,True,False,change_4w,0.4881,0.5312,0.6875
+midterm /1.52,13,touches_2025_09,2025-09-15,True,False,blend,0.5282,0.5625,0.6875
+midterm /1.52,13,touches_2025_09,2025-09-15,True,False,linear,0.5399,0.5938,0.6250
+midterm /1.52,13,touches_2025_09,2025-09-15,True,False,logistic,0.5491,0.5625,0.6875
+midterm /1.52,13,touches_2025_09,2025-09-22,True,False,momentum,0.4407,0.4375,0.6562
+midterm /1.52,13,touches_2025_09,2025-09-22,True,False,change_4w,0.4804,0.6250,0.7188
+midterm /1.52,13,touches_2025_09,2025-09-22,True,False,blend,0.5490,0.6250,0.7188
+midterm /1.52,13,touches_2025_09,2025-09-22,True,False,linear,0.5887,0.5625,0.7188
+midterm /1.52,13,touches_2025_09,2025-09-22,True,False,logistic,0.5850,0.4688,0.7500
+per-dong,4,to_2025_08,2024-03-25,False,False,momentum,0.6351,0.5625,0.6562
+per-dong,4,to_2025_08,2024-03-25,False,False,change_4w,0.5594,0.5625,0.6875
+per-dong,4,to_2025_08,2024-03-25,False,False,blend,0.5863,0.5938,0.7188
+per-dong,4,to_2025_08,2024-04-01,False,False,momentum,0.7130,0.5938,0.8438
+per-dong,4,to_2025_08,2024-04-01,False,False,change_4w,0.7335,0.6562,0.8750
+per-dong,4,to_2025_08,2024-04-01,False,False,blend,0.7770,0.6562,0.8750
+per-dong,4,to_2025_08,2024-04-08,False,False,momentum,0.7535,0.6562,0.9375
+per-dong,4,to_2025_08,2024-04-08,False,False,change_4w,0.7865,0.7188,1.0000
+per-dong,4,to_2025_08,2024-04-08,False,False,blend,0.8024,0.7188,0.9688
+per-dong,4,to_2025_08,2024-04-15,False,False,momentum,0.7542,0.6250,0.8125
+per-dong,4,to_2025_08,2024-04-15,False,False,change_4w,0.8276,0.6562,0.9688
+per-dong,4,to_2025_08,2024-04-15,False,False,blend,0.8386,0.6562,0.9375
+per-dong,4,to_2025_08,2024-04-22,False,False,momentum,0.7533,0.5312,0.7812
+per-dong,4,to_2025_08,2024-04-22,False,False,change_4w,0.7939,0.5312,0.7812
+per-dong,4,to_2025_08,2024-04-22,False,False,blend,0.8108,0.5625,0.8125
+per-dong,4,to_2025_08,2024-04-29,False,False,momentum,0.7557,0.5312,0.7500
+per-dong,4,to_2025_08,2024-04-29,False,False,change_4w,0.8497,0.6562,0.7812
+per-dong,4,to_2025_08,2024-04-29,False,False,blend,0.8686,0.6562,0.8125
+per-dong,4,to_2025_08,2024-05-06,False,False,momentum,0.7531,0.5938,0.7500
+per-dong,4,to_2025_08,2024-05-06,False,False,change_4w,0.8444,0.6562,0.8125
+per-dong,4,to_2025_08,2024-05-06,False,False,blend,0.8695,0.6875,0.8125
+per-dong,4,to_2025_08,2024-05-13,False,False,momentum,0.7448,0.6562,0.7812
+per-dong,4,to_2025_08,2024-05-13,False,False,change_4w,0.8330,0.6250,0.9375
+per-dong,4,to_2025_08,2024-05-13,False,False,blend,0.8577,0.6875,0.9688
+per-dong,4,to_2025_08,2024-05-20,False,False,momentum,0.7637,0.6250,0.7812
+per-dong,4,to_2025_08,2024-05-20,False,False,change_4w,0.8234,0.6562,0.8750
+per-dong,4,to_2025_08,2024-05-20,False,False,blend,0.8644,0.6875,0.9062
+per-dong,4,to_2025_08,2024-05-27,False,False,momentum,0.8014,0.6562,0.7812
+per-dong,4,to_2025_08,2024-05-27,False,False,change_4w,0.8374,0.6562,0.8125
+per-dong,4,to_2025_08,2024-05-27,False,False,blend,0.8785,0.6250,0.8438
+per-dong,4,to_2025_08,2024-06-03,False,False,momentum,0.7894,0.6875,0.7500
+per-dong,4,to_2025_08,2024-06-03,False,False,change_4w,0.8057,0.6562,0.7812
+per-dong,4,to_2025_08,2024-06-03,False,False,blend,0.8222,0.6562,0.8125
+per-dong,4,to_2025_08,2024-06-10,False,False,momentum,0.8017,0.7188,0.8125
+per-dong,4,to_2025_08,2024-06-10,False,False,change_4w,0.8598,0.7188,0.8438
+per-dong,4,to_2025_08,2024-06-10,False,False,blend,0.8444,0.7188,0.8750
+per-dong,4,to_2025_08,2024-06-17,False,False,momentum,0.8254,0.6562,0.8438
+per-dong,4,to_2025_08,2024-06-17,False,False,change_4w,0.8662,0.6875,0.9062
+per-dong,4,to_2025_08,2024-06-17,False,False,blend,0.8477,0.7500,0.9375
+per-dong,4,to_2025_08,2024-06-24,True,False,momentum,0.7674,0.5938,0.8125
+per-dong,4,to_2025_08,2024-06-24,True,False,change_4w,0.8286,0.7500,0.9062
+per-dong,4,to_2025_08,2024-06-24,True,False,blend,0.8319,0.7812,0.9062
+per-dong,4,to_2025_08,2024-06-24,True,False,linear,0.8417,0.7188,0.9375
+per-dong,4,to_2025_08,2024-06-24,True,False,logistic,0.8412,0.6875,0.9062
+per-dong,4,to_2025_08,2024-07-01,True,False,momentum,0.7677,0.6250,0.7812
+per-dong,4,to_2025_08,2024-07-01,True,False,change_4w,0.7908,0.7188,0.9062
+per-dong,4,to_2025_08,2024-07-01,True,False,blend,0.8121,0.7188,0.9062
+per-dong,4,to_2025_08,2024-07-01,True,False,linear,0.8438,0.7188,0.9062
+per-dong,4,to_2025_08,2024-07-01,True,False,logistic,0.8602,0.7188,0.9375
+per-dong,4,to_2025_08,2024-07-08,True,False,momentum,0.7310,0.5312,0.7188
+per-dong,4,to_2025_08,2024-07-08,True,False,change_4w,0.7966,0.6250,0.8125
+per-dong,4,to_2025_08,2024-07-08,True,False,blend,0.8245,0.6250,0.8125
+per-dong,4,to_2025_08,2024-07-08,True,False,linear,0.8436,0.6250,0.8125
+per-dong,4,to_2025_08,2024-07-08,True,False,logistic,0.8292,0.6250,0.8438
+per-dong,4,to_2025_08,2024-10-14,True,False,momentum,0.5173,0.4688,0.6562
+per-dong,4,to_2025_08,2024-10-14,True,False,change_4w,0.4513,0.4688,0.5625
+per-dong,4,to_2025_08,2024-10-14,True,False,blend,0.5021,0.4688,0.5938
+per-dong,4,to_2025_08,2024-10-14,True,False,linear,0.5819,0.5000,0.6250
+per-dong,4,to_2025_08,2024-10-14,True,False,logistic,0.6146,0.4375,0.6250
+per-dong,4,to_2025_08,2024-10-21,True,False,momentum,0.5175,0.4375,0.6250
+per-dong,4,to_2025_08,2024-10-21,True,False,change_4w,0.5860,0.4688,0.6875
+per-dong,4,to_2025_08,2024-10-21,True,False,blend,0.6335,0.4688,0.6562
+per-dong,4,to_2025_08,2024-10-21,True,False,linear,0.6632,0.4688,0.7188
+per-dong,4,to_2025_08,2024-10-21,True,False,logistic,0.6620,0.4688,0.6562
+per-dong,4,to_2025_08,2024-10-28,True,False,momentum,0.5768,0.4688,0.6562
+per-dong,4,to_2025_08,2024-10-28,True,False,change_4w,0.6626,0.5312,0.7500
+per-dong,4,to_2025_08,2024-10-28,True,False,blend,0.6979,0.5312,0.8125
+per-dong,4,to_2025_08,2024-10-28,True,False,linear,0.7131,0.5000,0.7812
+per-dong,4,to_2025_08,2024-10-28,True,False,logistic,0.7064,0.5312,0.7812
+per-dong,4,to_2025_08,2024-11-04,True,False,momentum,0.6353,0.5312,0.7812
+per-dong,4,to_2025_08,2024-11-04,True,False,change_4w,0.7453,0.6250,0.8125
+per-dong,4,to_2025_08,2024-11-04,True,False,blend,0.7577,0.6250,0.8125
+per-dong,4,to_2025_08,2024-11-04,True,False,linear,0.7418,0.5625,0.7812
+per-dong,4,to_2025_08,2024-11-04,True,False,logistic,0.7264,0.5625,0.8125
+per-dong,4,to_2025_08,2024-11-11,True,False,momentum,0.6565,0.5000,0.7812
+per-dong,4,to_2025_08,2024-11-11,True,False,change_4w,0.7914,0.5625,0.8438
+per-dong,4,to_2025_08,2024-11-11,True,False,blend,0.7831,0.5938,0.8750
+per-dong,4,to_2025_08,2024-11-11,True,False,linear,0.7529,0.5312,0.8438
+per-dong,4,to_2025_08,2024-11-11,True,False,logistic,0.7408,0.4688,0.8125
+per-dong,4,to_2025_08,2024-11-18,True,False,momentum,0.6739,0.5000,0.8125
+per-dong,4,to_2025_08,2024-11-18,True,False,change_4w,0.8085,0.6250,0.9062
+per-dong,4,to_2025_08,2024-11-18,True,False,blend,0.8091,0.6250,0.9062
+per-dong,4,to_2025_08,2024-11-18,True,False,linear,0.7899,0.6250,0.9062
+per-dong,4,to_2025_08,2024-11-18,True,False,logistic,0.7700,0.5312,0.9062
+per-dong,4,to_2025_08,2024-11-25,True,False,momentum,0.7148,0.5312,0.8125
+per-dong,4,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+per-dong,4,to_2025_08,2024-11-25,True,False,blend,0.8473,0.7188,0.9375
+per-dong,4,to_2025_08,2024-11-25,True,False,linear,0.8333,0.6875,0.9375
+per-dong,4,to_2025_08,2024-11-25,True,False,logistic,0.8037,0.6562,0.9375
+per-dong,4,to_2025_08,2024-12-02,True,False,momentum,0.7608,0.5625,0.8750
+per-dong,4,to_2025_08,2024-12-02,True,False,change_4w,0.8704,0.7188,0.9688
+per-dong,4,to_2025_08,2024-12-02,True,False,blend,0.8820,0.7812,0.9688
+per-dong,4,to_2025_08,2024-12-02,True,False,linear,0.8773,0.7812,0.9688
+per-dong,4,to_2025_08,2024-12-02,True,False,logistic,0.8539,0.7500,0.9688
+per-dong,4,to_2025_08,2024-12-09,True,False,momentum,0.7805,0.6250,0.8438
+per-dong,4,to_2025_08,2024-12-09,True,False,change_4w,0.8391,0.7188,0.9062
+per-dong,4,to_2025_08,2024-12-09,True,False,blend,0.8460,0.7500,0.9062
+per-dong,4,to_2025_08,2024-12-09,True,False,linear,0.8525,0.7812,0.9062
+per-dong,4,to_2025_08,2024-12-09,True,False,logistic,0.8433,0.7188,0.9062
+per-dong,4,to_2025_08,2025-01-06,True,False,momentum,0.6377,0.5625,0.7188
+per-dong,4,to_2025_08,2025-01-06,True,False,change_4w,0.7043,0.6250,0.7500
+per-dong,4,to_2025_08,2025-01-06,True,False,blend,0.7320,0.6562,0.7812
+per-dong,4,to_2025_08,2025-01-06,True,False,linear,0.7709,0.6875,0.8750
+per-dong,4,to_2025_08,2025-01-06,True,False,logistic,0.7373,0.6562,0.8438
+per-dong,4,to_2025_08,2025-01-13,True,False,momentum,0.7060,0.5938,0.7500
+per-dong,4,to_2025_08,2025-01-13,True,False,change_4w,0.7505,0.6250,0.8125
+per-dong,4,to_2025_08,2025-01-13,True,False,blend,0.7725,0.6562,0.7812
+per-dong,4,to_2025_08,2025-01-13,True,False,linear,0.8118,0.7188,0.8438
+per-dong,4,to_2025_08,2025-01-13,True,False,logistic,0.7885,0.6875,0.8438
+per-dong,4,to_2025_08,2025-01-20,True,False,momentum,0.7262,0.6562,0.8125
+per-dong,4,to_2025_08,2025-01-20,True,False,change_4w,0.7566,0.6875,0.8438
+per-dong,4,to_2025_08,2025-01-20,True,False,blend,0.7711,0.7188,0.8750
+per-dong,4,to_2025_08,2025-01-20,True,False,linear,0.8008,0.7500,0.7812
+per-dong,4,to_2025_08,2025-01-20,True,False,logistic,0.7799,0.7188,0.8125
+per-dong,4,to_2025_08,2025-01-27,True,False,momentum,0.6107,0.4688,0.7500
+per-dong,4,to_2025_08,2025-01-27,True,False,change_4w,0.4391,0.4688,0.5625
+per-dong,4,to_2025_08,2025-01-27,True,False,blend,0.5243,0.5000,0.6562
+per-dong,4,to_2025_08,2025-01-27,True,False,linear,0.6464,0.5000,0.6875
+per-dong,4,to_2025_08,2025-01-27,True,False,logistic,0.6805,0.5312,0.7500
+per-dong,4,to_2025_08,2025-02-03,True,False,momentum,0.7020,0.6250,0.9062
+per-dong,4,to_2025_08,2025-02-03,True,False,change_4w,0.7258,0.6250,0.7812
+per-dong,4,to_2025_08,2025-02-03,True,False,blend,0.7321,0.5938,0.8750
+per-dong,4,to_2025_08,2025-02-03,True,False,linear,0.7367,0.6875,0.9375
+per-dong,4,to_2025_08,2025-02-03,True,False,logistic,0.7420,0.6875,0.9375
+per-dong,4,to_2025_08,2025-04-14,True,False,momentum,0.4863,0.5312,0.7500
+per-dong,4,to_2025_08,2025-04-14,True,False,change_4w,0.5307,0.6250,0.8125
+per-dong,4,to_2025_08,2025-04-14,True,False,blend,0.5638,0.5938,0.8125
+per-dong,4,to_2025_08,2025-04-14,True,False,linear,0.5709,0.5938,0.7812
+per-dong,4,to_2025_08,2025-04-14,True,False,logistic,0.5721,0.5938,0.7812
+per-dong,4,to_2025_08,2025-04-21,True,False,momentum,0.5232,0.5625,0.7812
+per-dong,4,to_2025_08,2025-04-21,True,False,change_4w,0.6214,0.6562,0.8125
+per-dong,4,to_2025_08,2025-04-21,True,False,blend,0.6518,0.6562,0.7812
+per-dong,4,to_2025_08,2025-04-21,True,False,linear,0.6574,0.6250,0.7812
+per-dong,4,to_2025_08,2025-04-21,True,False,logistic,0.6510,0.6250,0.8125
+per-dong,4,to_2025_08,2025-04-28,True,True,momentum,0.5522,0.6250,0.8438
+per-dong,4,to_2025_08,2025-04-28,True,True,change_4w,0.7173,0.6875,0.8438
+per-dong,4,to_2025_08,2025-04-28,True,True,blend,0.7376,0.7188,0.8125
+per-dong,4,to_2025_08,2025-04-28,True,True,linear,0.7426,0.6875,0.8438
+per-dong,4,to_2025_08,2025-04-28,True,True,logistic,0.7224,0.6875,0.8438
+per-dong,4,to_2025_08,2025-05-05,True,True,momentum,0.5739,0.6250,0.8438
+per-dong,4,to_2025_08,2025-05-05,True,True,change_4w,0.7092,0.6875,0.9062
+per-dong,4,to_2025_08,2025-05-05,True,True,blend,0.7265,0.7188,0.8750
+per-dong,4,to_2025_08,2025-05-05,True,True,linear,0.7491,0.6875,0.8750
+per-dong,4,to_2025_08,2025-05-05,True,True,logistic,0.7285,0.7812,0.8438
+per-dong,4,to_2025_08,2025-05-12,True,True,momentum,0.5982,0.6250,0.8125
+per-dong,4,to_2025_08,2025-05-12,True,True,change_4w,0.8292,0.7500,0.9375
+per-dong,4,to_2025_08,2025-05-12,True,True,blend,0.8389,0.7500,0.9062
+per-dong,4,to_2025_08,2025-05-12,True,True,linear,0.8167,0.7188,0.9375
+per-dong,4,to_2025_08,2025-05-12,True,True,logistic,0.7869,0.7188,0.9375
+per-dong,4,to_2025_08,2025-05-19,True,True,momentum,0.6323,0.6250,0.8125
+per-dong,4,to_2025_08,2025-05-19,True,True,change_4w,0.8715,0.8438,0.9688
+per-dong,4,to_2025_08,2025-05-19,True,True,blend,0.8884,0.8750,1.0000
+per-dong,4,to_2025_08,2025-05-19,True,True,linear,0.8852,0.8125,1.0000
+per-dong,4,to_2025_08,2025-05-19,True,True,logistic,0.8568,0.7500,1.0000
+per-dong,4,to_2025_08,2025-05-26,True,True,momentum,0.6746,0.6250,0.8438
+per-dong,4,to_2025_08,2025-05-26,True,True,change_4w,0.8838,0.7812,1.0000
+per-dong,4,to_2025_08,2025-05-26,True,True,blend,0.9109,0.8125,1.0000
+per-dong,4,to_2025_08,2025-05-26,True,True,linear,0.9180,0.8750,1.0000
+per-dong,4,to_2025_08,2025-05-26,True,True,logistic,0.8983,0.8438,1.0000
+per-dong,4,to_2025_08,2025-06-02,True,True,momentum,0.7381,0.7500,0.9375
+per-dong,4,to_2025_08,2025-06-02,True,True,change_4w,0.8912,0.7812,0.9688
+per-dong,4,to_2025_08,2025-06-02,True,True,blend,0.9076,0.7812,1.0000
+per-dong,4,to_2025_08,2025-06-02,True,True,linear,0.9097,0.8438,1.0000
+per-dong,4,to_2025_08,2025-06-02,True,True,logistic,0.9021,0.8438,1.0000
+per-dong,4,to_2025_08,2025-06-09,True,True,momentum,0.7737,0.7500,0.9062
+per-dong,4,to_2025_08,2025-06-09,True,True,change_4w,0.8527,0.7812,1.0000
+per-dong,4,to_2025_08,2025-06-09,True,True,blend,0.8514,0.7812,0.9688
+per-dong,4,to_2025_08,2025-06-09,True,True,linear,0.8551,0.8125,0.9688
+per-dong,4,to_2025_08,2025-06-09,True,True,logistic,0.8605,0.8125,0.9688
+per-dong,4,to_2025_08,2025-06-16,True,True,momentum,0.7871,0.8125,0.9062
+per-dong,4,to_2025_08,2025-06-16,True,True,change_4w,0.8358,0.8750,0.9375
+per-dong,4,to_2025_08,2025-06-16,True,True,blend,0.8256,0.8125,0.9688
+per-dong,4,to_2025_08,2025-06-16,True,True,linear,0.8223,0.8125,0.9688
+per-dong,4,to_2025_08,2025-06-16,True,True,logistic,0.8309,0.8438,0.9688
+per-dong,4,to_2025_08,2025-06-23,True,True,momentum,0.7864,0.7812,0.9375
+per-dong,4,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+per-dong,4,to_2025_08,2025-06-23,True,True,blend,0.8098,0.8438,0.9375
+per-dong,4,to_2025_08,2025-06-23,True,True,linear,0.8020,0.8438,0.9375
+per-dong,4,to_2025_08,2025-06-23,True,True,logistic,0.8067,0.8750,0.9375
+per-dong,4,to_2025_08,2025-06-30,True,True,momentum,0.7723,0.7500,0.9375
+per-dong,4,to_2025_08,2025-06-30,True,True,change_4w,0.8084,0.8125,0.9375
+per-dong,4,to_2025_08,2025-06-30,True,True,blend,0.7989,0.8125,0.9375
+per-dong,4,to_2025_08,2025-06-30,True,True,linear,0.7916,0.7812,0.9375
+per-dong,4,to_2025_08,2025-06-30,True,True,logistic,0.7950,0.7812,0.9375
+per-dong,4,to_2025_08,2025-07-07,True,True,momentum,0.7534,0.7188,0.9062
+per-dong,4,to_2025_08,2025-07-07,True,True,change_4w,0.7931,0.7812,0.9375
+per-dong,4,to_2025_08,2025-07-07,True,True,blend,0.8044,0.7812,0.9375
+per-dong,4,to_2025_08,2025-07-07,True,True,linear,0.7977,0.7500,0.9375
+per-dong,4,to_2025_08,2025-07-07,True,True,logistic,0.8022,0.7500,0.9375
+per-dong,4,touches_2025_09,2025-10-13,True,False,momentum,0.5691,0.5000,0.6562
+per-dong,4,touches_2025_09,2025-10-13,True,False,change_4w,0.4540,0.5312,0.6250
+per-dong,4,touches_2025_09,2025-10-13,True,False,blend,0.5066,0.5938,0.6562
+per-dong,4,touches_2025_09,2025-10-13,True,False,linear,0.5680,0.5938,0.6562
+per-dong,4,touches_2025_09,2025-10-13,True,False,logistic,0.6152,0.5938,0.6875
+per-dong,4,touches_2025_09,2025-10-20,True,False,momentum,0.5950,0.5312,0.6562
+per-dong,4,touches_2025_09,2025-10-20,True,False,change_4w,0.5047,0.5312,0.7188
+per-dong,4,touches_2025_09,2025-10-20,True,False,blend,0.5642,0.5625,0.7188
+per-dong,4,touches_2025_09,2025-10-20,True,False,linear,0.6432,0.5625,0.7500
+per-dong,4,touches_2025_09,2025-10-20,True,False,logistic,0.6836,0.5625,0.7500
+per-dong,4,touches_2025_09,2025-10-27,True,False,momentum,0.6125,0.6250,0.7188
+per-dong,4,touches_2025_09,2025-10-27,True,False,change_4w,0.5756,0.5312,0.6875
+per-dong,4,touches_2025_09,2025-10-27,True,False,blend,0.6592,0.6250,0.7812
+per-dong,4,touches_2025_09,2025-10-27,True,False,linear,0.7441,0.6875,0.7812
+per-dong,4,touches_2025_09,2025-10-27,True,False,logistic,0.7608,0.6875,0.8125
+per-dong,4,touches_2025_09,2025-11-03,True,False,momentum,0.6501,0.5938,0.6875
+per-dong,4,touches_2025_09,2025-11-03,True,False,change_4w,0.7385,0.6250,0.7500
+per-dong,4,touches_2025_09,2025-11-03,True,False,blend,0.8263,0.7188,0.8750
+per-dong,4,touches_2025_09,2025-11-03,True,False,linear,0.8809,0.7500,0.9062
+per-dong,4,touches_2025_09,2025-11-03,True,False,logistic,0.8685,0.7188,0.9062
+per-dong,4,touches_2025_09,2025-11-10,True,False,momentum,0.6651,0.6562,0.7188
+per-dong,4,touches_2025_09,2025-11-10,True,False,change_4w,0.8239,0.6875,0.8750
+per-dong,4,touches_2025_09,2025-11-10,True,False,blend,0.8912,0.7812,0.9062
+per-dong,4,touches_2025_09,2025-11-10,True,False,linear,0.8899,0.7812,0.9688
+per-dong,4,touches_2025_09,2025-11-10,True,False,logistic,0.8761,0.7500,0.9062
+per-dong,4,touches_2025_09,2025-11-17,True,False,momentum,0.6803,0.6875,0.7812
+per-dong,4,touches_2025_09,2025-11-17,True,False,change_4w,0.8881,0.7500,0.9062
+per-dong,4,touches_2025_09,2025-11-17,True,False,blend,0.9086,0.7500,0.9688
+per-dong,4,touches_2025_09,2025-11-17,True,False,linear,0.8901,0.7188,0.9688
+per-dong,4,touches_2025_09,2025-11-17,True,False,logistic,0.8774,0.6562,0.9375
+per-dong,4,touches_2025_09,2025-11-24,True,False,momentum,0.7249,0.7188,0.8438
+per-dong,4,touches_2025_09,2025-11-24,True,False,change_4w,0.9116,0.8125,0.9688
+per-dong,4,touches_2025_09,2025-11-24,True,False,blend,0.9095,0.7500,0.9688
+per-dong,4,touches_2025_09,2025-11-24,True,False,linear,0.8831,0.7188,0.9375
+per-dong,4,touches_2025_09,2025-11-24,True,False,logistic,0.8769,0.7188,0.9375
+per-dong,8,to_2025_08,2024-03-25,False,False,momentum,0.6466,0.5625,0.7188
+per-dong,8,to_2025_08,2024-03-25,False,False,change_4w,0.5825,0.5938,0.7812
+per-dong,8,to_2025_08,2024-03-25,False,False,blend,0.6064,0.5938,0.8125
+per-dong,8,to_2025_08,2024-04-01,False,False,momentum,0.6891,0.5625,0.8438
+per-dong,8,to_2025_08,2024-04-01,False,False,change_4w,0.7074,0.6250,0.9062
+per-dong,8,to_2025_08,2024-04-01,False,False,blend,0.7484,0.6562,0.9062
+per-dong,8,to_2025_08,2024-04-08,False,False,momentum,0.7311,0.5625,0.8750
+per-dong,8,to_2025_08,2024-04-08,False,False,change_4w,0.7758,0.6562,0.9375
+per-dong,8,to_2025_08,2024-04-08,False,False,blend,0.8032,0.6562,0.9375
+per-dong,8,to_2025_08,2024-04-15,False,False,momentum,0.7181,0.5938,0.8125
+per-dong,8,to_2025_08,2024-04-15,False,False,change_4w,0.7863,0.6562,0.8438
+per-dong,8,to_2025_08,2024-04-15,False,False,blend,0.8151,0.6562,0.8438
+per-dong,8,to_2025_08,2024-04-22,False,False,momentum,0.7145,0.5938,0.8438
+per-dong,8,to_2025_08,2024-04-22,False,False,change_4w,0.7476,0.5625,0.8438
+per-dong,8,to_2025_08,2024-04-22,False,False,blend,0.7781,0.6250,0.8438
+per-dong,8,to_2025_08,2024-04-29,False,False,momentum,0.7248,0.5938,0.8125
+per-dong,8,to_2025_08,2024-04-29,False,False,change_4w,0.8067,0.6250,0.8750
+per-dong,8,to_2025_08,2024-04-29,False,False,blend,0.8338,0.6562,0.9062
+per-dong,8,to_2025_08,2024-05-06,False,False,momentum,0.7369,0.6562,0.8125
+per-dong,8,to_2025_08,2024-05-06,False,False,change_4w,0.8430,0.6250,0.8750
+per-dong,8,to_2025_08,2024-05-06,False,False,blend,0.8833,0.6562,0.9062
+per-dong,8,to_2025_08,2024-05-13,False,False,momentum,0.7430,0.6875,0.7812
+per-dong,8,to_2025_08,2024-05-13,False,False,change_4w,0.8202,0.5625,0.9062
+per-dong,8,to_2025_08,2024-05-13,False,False,blend,0.8558,0.6875,0.9375
+per-dong,8,to_2025_08,2024-05-20,False,False,momentum,0.7668,0.6562,0.8125
+per-dong,8,to_2025_08,2024-05-20,False,False,change_4w,0.8178,0.6562,0.9375
+per-dong,8,to_2025_08,2024-05-20,False,False,blend,0.8533,0.7188,0.9062
+per-dong,8,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+per-dong,8,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+per-dong,8,to_2025_08,2024-05-27,False,False,blend,0.8396,0.5938,0.7812
+per-dong,8,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+per-dong,8,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+per-dong,8,to_2025_08,2024-06-03,False,False,blend,0.8002,0.6562,0.7812
+per-dong,8,to_2025_08,2024-06-10,False,False,momentum,0.7769,0.7188,0.8125
+per-dong,8,to_2025_08,2024-06-10,False,False,change_4w,0.8278,0.7188,0.8438
+per-dong,8,to_2025_08,2024-06-10,False,False,blend,0.8046,0.7500,0.8438
+per-dong,8,to_2025_08,2024-06-17,False,False,momentum,0.8040,0.6562,0.8438
+per-dong,8,to_2025_08,2024-06-17,False,False,change_4w,0.8428,0.6875,0.8750
+per-dong,8,to_2025_08,2024-06-17,False,False,blend,0.8205,0.7188,0.8750
+per-dong,8,to_2025_08,2024-06-24,False,False,momentum,0.7674,0.5938,0.8125
+per-dong,8,to_2025_08,2024-06-24,False,False,change_4w,0.8286,0.7500,0.9062
+per-dong,8,to_2025_08,2024-06-24,False,False,blend,0.8247,0.7500,0.9062
+per-dong,8,to_2025_08,2024-09-30,True,False,momentum,0.5285,0.4062,0.6562
+per-dong,8,to_2025_08,2024-09-30,True,False,change_4w,0.5031,0.4375,0.6250
+per-dong,8,to_2025_08,2024-09-30,True,False,blend,0.5275,0.5000,0.6562
+per-dong,8,to_2025_08,2024-09-30,True,False,linear,0.5537,0.4688,0.6250
+per-dong,8,to_2025_08,2024-09-30,True,False,logistic,0.5812,0.4688,0.6562
+per-dong,8,to_2025_08,2024-10-07,True,False,momentum,0.5643,0.5000,0.6875
+per-dong,8,to_2025_08,2024-10-07,True,False,change_4w,0.5347,0.4375,0.5312
+per-dong,8,to_2025_08,2024-10-07,True,False,blend,0.5690,0.4375,0.5938
+per-dong,8,to_2025_08,2024-10-07,True,False,linear,0.5756,0.4062,0.5938
+per-dong,8,to_2025_08,2024-10-07,True,False,logistic,0.6051,0.4688,0.6250
+per-dong,8,to_2025_08,2024-10-14,True,False,momentum,0.5585,0.5000,0.6875
+per-dong,8,to_2025_08,2024-10-14,True,False,change_4w,0.4610,0.4062,0.4688
+per-dong,8,to_2025_08,2024-10-14,True,False,blend,0.5039,0.3750,0.5000
+per-dong,8,to_2025_08,2024-10-14,True,False,linear,0.5390,0.3750,0.5312
+per-dong,8,to_2025_08,2024-10-14,True,False,logistic,0.5999,0.4062,0.6250
+per-dong,8,to_2025_08,2024-10-21,True,False,momentum,0.5475,0.5312,0.6875
+per-dong,8,to_2025_08,2024-10-21,True,False,change_4w,0.5647,0.4375,0.6250
+per-dong,8,to_2025_08,2024-10-21,True,False,blend,0.5997,0.4062,0.6250
+per-dong,8,to_2025_08,2024-10-21,True,False,linear,0.6172,0.3750,0.6875
+per-dong,8,to_2025_08,2024-10-21,True,False,logistic,0.6332,0.4062,0.7500
+per-dong,8,to_2025_08,2024-10-28,True,False,momentum,0.5769,0.5000,0.6562
+per-dong,8,to_2025_08,2024-10-28,True,False,change_4w,0.6457,0.4375,0.7188
+per-dong,8,to_2025_08,2024-10-28,True,False,blend,0.6569,0.4375,0.7812
+per-dong,8,to_2025_08,2024-10-28,True,False,linear,0.6593,0.4375,0.7500
+per-dong,8,to_2025_08,2024-10-28,True,False,logistic,0.6587,0.4688,0.7500
+per-dong,8,to_2025_08,2024-11-04,True,False,momentum,0.6196,0.4688,0.6875
+per-dong,8,to_2025_08,2024-11-04,True,False,change_4w,0.7389,0.5625,0.7812
+per-dong,8,to_2025_08,2024-11-04,True,False,blend,0.7286,0.5625,0.7812
+per-dong,8,to_2025_08,2024-11-04,True,False,linear,0.7158,0.5625,0.7812
+per-dong,8,to_2025_08,2024-11-04,True,False,logistic,0.6947,0.5312,0.8125
+per-dong,8,to_2025_08,2024-11-11,True,False,momentum,0.6630,0.5312,0.7500
+per-dong,8,to_2025_08,2024-11-11,True,False,change_4w,0.8029,0.5938,0.8750
+per-dong,8,to_2025_08,2024-11-11,True,False,blend,0.7774,0.6250,0.9375
+per-dong,8,to_2025_08,2024-11-11,True,False,linear,0.7522,0.5938,0.8750
+per-dong,8,to_2025_08,2024-11-11,True,False,logistic,0.7275,0.5625,0.8438
+per-dong,8,to_2025_08,2024-11-18,True,False,momentum,0.6924,0.5000,0.8125
+per-dong,8,to_2025_08,2024-11-18,True,False,change_4w,0.8213,0.6250,0.9062
+per-dong,8,to_2025_08,2024-11-18,True,False,blend,0.8054,0.6562,0.9062
+per-dong,8,to_2025_08,2024-11-18,True,False,linear,0.7887,0.5938,0.9062
+per-dong,8,to_2025_08,2024-11-18,True,False,logistic,0.7610,0.5625,0.9688
+per-dong,8,to_2025_08,2024-11-25,True,False,momentum,0.7148,0.5312,0.8125
+per-dong,8,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+per-dong,8,to_2025_08,2024-11-25,True,False,blend,0.8372,0.7188,0.9375
+per-dong,8,to_2025_08,2024-11-25,True,False,linear,0.8292,0.6875,0.9688
+per-dong,8,to_2025_08,2024-11-25,True,False,logistic,0.7982,0.6250,0.9688
+per-dong,8,to_2025_08,2024-12-02,True,False,momentum,0.6495,0.6250,0.8438
+per-dong,8,to_2025_08,2024-12-02,True,False,change_4w,0.8096,0.7188,0.9688
+per-dong,8,to_2025_08,2024-12-02,True,False,blend,0.7818,0.7188,0.9688
+per-dong,8,to_2025_08,2024-12-02,True,False,linear,0.7553,0.7188,0.9688
+per-dong,8,to_2025_08,2024-12-02,True,False,logistic,0.7052,0.6562,0.9375
+per-dong,8,to_2025_08,2024-12-09,True,False,momentum,0.7156,0.6562,0.8125
+per-dong,8,to_2025_08,2024-12-09,True,False,change_4w,0.8349,0.7812,0.9062
+per-dong,8,to_2025_08,2024-12-09,True,False,blend,0.8123,0.6875,0.9375
+per-dong,8,to_2025_08,2024-12-09,True,False,linear,0.7876,0.6875,0.9375
+per-dong,8,to_2025_08,2024-12-09,True,False,logistic,0.7327,0.6562,0.9375
+per-dong,8,to_2025_08,2024-12-16,True,False,momentum,0.6581,0.5312,0.7812
+per-dong,8,to_2025_08,2024-12-16,True,False,change_4w,0.8114,0.7188,0.8438
+per-dong,8,to_2025_08,2024-12-16,True,False,blend,0.8046,0.6562,0.8750
+per-dong,8,to_2025_08,2024-12-16,True,False,linear,0.7779,0.6562,0.8438
+per-dong,8,to_2025_08,2024-12-16,True,False,logistic,0.6953,0.5938,0.8125
+per-dong,8,to_2025_08,2024-12-23,True,False,momentum,0.6480,0.6562,0.8438
+per-dong,8,to_2025_08,2024-12-23,True,False,change_4w,0.7692,0.6250,0.8438
+per-dong,8,to_2025_08,2024-12-23,True,False,blend,0.7740,0.5938,0.9062
+per-dong,8,to_2025_08,2024-12-23,True,False,linear,0.7570,0.5625,0.8125
+per-dong,8,to_2025_08,2024-12-23,True,False,logistic,0.6885,0.5625,0.8750
+per-dong,8,to_2025_08,2024-12-30,True,False,momentum,0.6741,0.6562,0.8125
+per-dong,8,to_2025_08,2024-12-30,True,False,change_4w,0.7411,0.6250,0.7812
+per-dong,8,to_2025_08,2024-12-30,True,False,blend,0.7717,0.6250,0.8125
+per-dong,8,to_2025_08,2024-12-30,True,False,linear,0.7768,0.6562,0.8438
+per-dong,8,to_2025_08,2024-12-30,True,False,logistic,0.7232,0.6250,0.8438
+per-dong,8,to_2025_08,2025-01-06,True,False,momentum,0.7056,0.6250,0.8125
+per-dong,8,to_2025_08,2025-01-06,True,False,change_4w,0.7504,0.6250,0.8438
+per-dong,8,to_2025_08,2025-01-06,True,False,blend,0.7756,0.6250,0.8438
+per-dong,8,to_2025_08,2025-01-06,True,False,linear,0.8047,0.6562,0.8438
+per-dong,8,to_2025_08,2025-01-06,True,False,logistic,0.7720,0.6875,0.8438
+per-dong,8,to_2025_08,2025-01-13,True,False,momentum,0.7205,0.6250,0.8125
+per-dong,8,to_2025_08,2025-01-13,True,False,change_4w,0.7562,0.6562,0.8438
+per-dong,8,to_2025_08,2025-01-13,True,False,blend,0.7668,0.6875,0.8125
+per-dong,8,to_2025_08,2025-01-13,True,False,linear,0.7984,0.7188,0.8438
+per-dong,8,to_2025_08,2025-01-13,True,False,logistic,0.7742,0.7188,0.8125
+per-dong,8,to_2025_08,2025-01-20,True,False,momentum,0.7262,0.6562,0.8125
+per-dong,8,to_2025_08,2025-01-20,True,False,change_4w,0.7566,0.6875,0.8438
+per-dong,8,to_2025_08,2025-01-20,True,False,blend,0.7582,0.7188,0.8438
+per-dong,8,to_2025_08,2025-01-20,True,False,linear,0.7867,0.6875,0.8438
+per-dong,8,to_2025_08,2025-01-20,True,False,logistic,0.7662,0.6875,0.8438
+per-dong,8,to_2025_08,2025-03-31,True,False,momentum,0.4777,0.5312,0.7812
+per-dong,8,to_2025_08,2025-03-31,True,False,change_4w,0.4055,0.5625,0.6875
+per-dong,8,to_2025_08,2025-03-31,True,False,blend,0.4450,0.5938,0.6875
+per-dong,8,to_2025_08,2025-03-31,True,False,linear,0.4729,0.5938,0.6562
+per-dong,8,to_2025_08,2025-03-31,True,False,logistic,0.5040,0.5938,0.6875
+per-dong,8,to_2025_08,2025-04-07,True,False,momentum,0.4548,0.4375,0.7188
+per-dong,8,to_2025_08,2025-04-07,True,False,change_4w,0.4101,0.5000,0.6562
+per-dong,8,to_2025_08,2025-04-07,True,False,blend,0.4507,0.5312,0.6562
+per-dong,8,to_2025_08,2025-04-07,True,False,linear,0.4729,0.5312,0.6250
+per-dong,8,to_2025_08,2025-04-07,True,False,logistic,0.5022,0.5312,0.6250
+per-dong,8,to_2025_08,2025-04-14,True,False,momentum,0.4599,0.4688,0.7188
+per-dong,8,to_2025_08,2025-04-14,True,False,change_4w,0.4982,0.5625,0.7500
+per-dong,8,to_2025_08,2025-04-14,True,False,blend,0.5323,0.5312,0.7500
+per-dong,8,to_2025_08,2025-04-14,True,False,linear,0.5395,0.5625,0.7500
+per-dong,8,to_2025_08,2025-04-14,True,False,logistic,0.5420,0.5625,0.6875
+per-dong,8,to_2025_08,2025-04-21,True,False,momentum,0.4825,0.5312,0.7500
+per-dong,8,to_2025_08,2025-04-21,True,False,change_4w,0.5882,0.6250,0.7812
+per-dong,8,to_2025_08,2025-04-21,True,False,blend,0.6222,0.6250,0.7812
+per-dong,8,to_2025_08,2025-04-21,True,False,linear,0.6200,0.6562,0.7188
+per-dong,8,to_2025_08,2025-04-21,True,False,logistic,0.6104,0.6562,0.7500
+per-dong,8,to_2025_08,2025-04-28,True,True,momentum,0.5084,0.5938,0.8125
+per-dong,8,to_2025_08,2025-04-28,True,True,change_4w,0.6930,0.6875,0.8438
+per-dong,8,to_2025_08,2025-04-28,True,True,blend,0.7111,0.6875,0.8125
+per-dong,8,to_2025_08,2025-04-28,True,True,linear,0.7168,0.6562,0.8125
+per-dong,8,to_2025_08,2025-04-28,True,True,logistic,0.6897,0.6562,0.8438
+per-dong,8,to_2025_08,2025-05-05,True,True,momentum,0.5698,0.5938,0.8125
+per-dong,8,to_2025_08,2025-05-05,True,True,change_4w,0.7237,0.6875,0.9062
+per-dong,8,to_2025_08,2025-05-05,True,True,blend,0.7426,0.6875,0.8750
+per-dong,8,to_2025_08,2025-05-05,True,True,linear,0.7742,0.7812,0.8438
+per-dong,8,to_2025_08,2025-05-05,True,True,logistic,0.7465,0.6875,0.8750
+per-dong,8,to_2025_08,2025-05-12,True,True,momentum,0.6146,0.6250,0.8125
+per-dong,8,to_2025_08,2025-05-12,True,True,change_4w,0.8326,0.7812,0.9375
+per-dong,8,to_2025_08,2025-05-12,True,True,blend,0.8446,0.7812,0.9375
+per-dong,8,to_2025_08,2025-05-12,True,True,linear,0.8459,0.7812,0.9375
+per-dong,8,to_2025_08,2025-05-12,True,True,logistic,0.8087,0.6875,0.9062
+per-dong,8,to_2025_08,2025-05-19,True,True,momentum,0.6544,0.6250,0.8125
+per-dong,8,to_2025_08,2025-05-19,True,True,change_4w,0.8558,0.8438,1.0000
+per-dong,8,to_2025_08,2025-05-19,True,True,blend,0.8675,0.8438,1.0000
+per-dong,8,to_2025_08,2025-05-19,True,True,linear,0.8687,0.8125,0.9688
+per-dong,8,to_2025_08,2025-05-19,True,True,logistic,0.8324,0.7188,0.9375
+per-dong,8,to_2025_08,2025-05-26,True,True,momentum,0.6936,0.6562,0.8438
+per-dong,8,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+per-dong,8,to_2025_08,2025-05-26,True,True,blend,0.8697,0.8125,1.0000
+per-dong,8,to_2025_08,2025-05-26,True,True,linear,0.8725,0.8125,1.0000
+per-dong,8,to_2025_08,2025-05-26,True,True,logistic,0.8450,0.7812,0.9375
+per-dong,8,to_2025_08,2025-06-02,True,True,momentum,0.7487,0.7188,0.9062
+per-dong,8,to_2025_08,2025-06-02,True,True,change_4w,0.8707,0.7500,0.9688
+per-dong,8,to_2025_08,2025-06-02,True,True,blend,0.8619,0.7188,1.0000
+per-dong,8,to_2025_08,2025-06-02,True,True,linear,0.8740,0.8125,1.0000
+per-dong,8,to_2025_08,2025-06-02,True,True,logistic,0.8599,0.8125,0.9688
+per-dong,8,to_2025_08,2025-06-09,True,True,momentum,0.7798,0.7500,0.8750
+per-dong,8,to_2025_08,2025-06-09,True,True,change_4w,0.8539,0.8125,1.0000
+per-dong,8,to_2025_08,2025-06-09,True,True,blend,0.8401,0.7500,1.0000
+per-dong,8,to_2025_08,2025-06-09,True,True,linear,0.8533,0.8438,1.0000
+per-dong,8,to_2025_08,2025-06-09,True,True,logistic,0.8556,0.8125,1.0000
+per-dong,8,to_2025_08,2025-06-16,True,True,momentum,0.7942,0.7812,0.9062
+per-dong,8,to_2025_08,2025-06-16,True,True,change_4w,0.8407,0.8750,0.9375
+per-dong,8,to_2025_08,2025-06-16,True,True,blend,0.8221,0.7812,0.9688
+per-dong,8,to_2025_08,2025-06-16,True,True,linear,0.8251,0.8125,0.9688
+per-dong,8,to_2025_08,2025-06-16,True,True,logistic,0.8327,0.8125,0.9688
+per-dong,8,to_2025_08,2025-06-23,True,True,momentum,0.7864,0.7812,0.9375
+per-dong,8,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+per-dong,8,to_2025_08,2025-06-23,True,True,blend,0.8039,0.8438,0.9375
+per-dong,8,to_2025_08,2025-06-23,True,True,linear,0.7962,0.8438,0.9375
+per-dong,8,to_2025_08,2025-06-23,True,True,logistic,0.7978,0.8438,0.9375
+per-dong,8,touches_2025_09,2025-09-29,True,False,momentum,0.5264,0.4688,0.6875
+per-dong,8,touches_2025_09,2025-09-29,True,False,change_4w,0.5924,0.5312,0.7500
+per-dong,8,touches_2025_09,2025-09-29,True,False,blend,0.6583,0.5938,0.7500
+per-dong,8,touches_2025_09,2025-09-29,True,False,linear,0.6884,0.5938,0.7500
+per-dong,8,touches_2025_09,2025-09-29,True,False,logistic,0.6779,0.5938,0.7500
+per-dong,8,touches_2025_09,2025-10-06,True,False,momentum,0.5404,0.4688,0.6250
+per-dong,8,touches_2025_09,2025-10-06,True,False,change_4w,0.5224,0.5625,0.7500
+per-dong,8,touches_2025_09,2025-10-06,True,False,blend,0.5934,0.5625,0.7500
+per-dong,8,touches_2025_09,2025-10-06,True,False,linear,0.6232,0.5625,0.7188
+per-dong,8,touches_2025_09,2025-10-06,True,False,logistic,0.6419,0.5312,0.6562
+per-dong,8,touches_2025_09,2025-10-13,True,False,momentum,0.5511,0.5312,0.6250
+per-dong,8,touches_2025_09,2025-10-13,True,False,change_4w,0.4424,0.5312,0.6250
+per-dong,8,touches_2025_09,2025-10-13,True,False,blend,0.5139,0.5625,0.6562
+per-dong,8,touches_2025_09,2025-10-13,True,False,linear,0.5503,0.5938,0.6875
+per-dong,8,touches_2025_09,2025-10-13,True,False,logistic,0.6047,0.5625,0.6875
+per-dong,8,touches_2025_09,2025-10-20,True,False,momentum,0.5724,0.5938,0.6875
+per-dong,8,touches_2025_09,2025-10-20,True,False,change_4w,0.4947,0.5312,0.7188
+per-dong,8,touches_2025_09,2025-10-20,True,False,blend,0.5680,0.5625,0.7188
+per-dong,8,touches_2025_09,2025-10-20,True,False,linear,0.6076,0.5938,0.7500
+per-dong,8,touches_2025_09,2025-10-20,True,False,logistic,0.6471,0.5312,0.7500
+per-dong,8,touches_2025_09,2025-10-27,True,False,momentum,0.5946,0.6250,0.7188
+per-dong,8,touches_2025_09,2025-10-27,True,False,change_4w,0.5796,0.5312,0.6875
+per-dong,8,touches_2025_09,2025-10-27,True,False,blend,0.6691,0.6562,0.7500
+per-dong,8,touches_2025_09,2025-10-27,True,False,linear,0.7132,0.6250,0.7812
+per-dong,8,touches_2025_09,2025-10-27,True,False,logistic,0.7222,0.6250,0.7500
+per-dong,13,to_2025_08,2024-03-25,False,False,momentum,0.6344,0.5625,0.7500
+per-dong,13,to_2025_08,2024-03-25,False,False,change_4w,0.5810,0.5938,0.8125
+per-dong,13,to_2025_08,2024-03-25,False,False,blend,0.6211,0.6875,0.8438
+per-dong,13,to_2025_08,2024-04-01,False,False,momentum,0.6810,0.5938,0.8125
+per-dong,13,to_2025_08,2024-04-01,False,False,change_4w,0.6984,0.6562,0.9062
+per-dong,13,to_2025_08,2024-04-01,False,False,blend,0.7483,0.7500,0.9062
+per-dong,13,to_2025_08,2024-04-08,False,False,momentum,0.6984,0.5938,0.8438
+per-dong,13,to_2025_08,2024-04-08,False,False,change_4w,0.7370,0.6875,0.8750
+per-dong,13,to_2025_08,2024-04-08,False,False,blend,0.7656,0.6875,0.8750
+per-dong,13,to_2025_08,2024-04-15,False,False,momentum,0.6905,0.5938,0.7812
+per-dong,13,to_2025_08,2024-04-15,False,False,change_4w,0.7562,0.6250,0.8125
+per-dong,13,to_2025_08,2024-04-15,False,False,blend,0.7875,0.6875,0.8125
+per-dong,13,to_2025_08,2024-04-22,False,False,momentum,0.6862,0.5625,0.7812
+per-dong,13,to_2025_08,2024-04-22,False,False,change_4w,0.7151,0.4688,0.8125
+per-dong,13,to_2025_08,2024-04-22,False,False,blend,0.7446,0.5312,0.8438
+per-dong,13,to_2025_08,2024-04-29,False,False,momentum,0.7079,0.5938,0.7812
+per-dong,13,to_2025_08,2024-04-29,False,False,change_4w,0.7778,0.5625,0.8438
+per-dong,13,to_2025_08,2024-04-29,False,False,blend,0.8015,0.5938,0.8750
+per-dong,13,to_2025_08,2024-05-06,False,False,momentum,0.7299,0.6562,0.8125
+per-dong,13,to_2025_08,2024-05-06,False,False,change_4w,0.8256,0.6250,0.9375
+per-dong,13,to_2025_08,2024-05-06,False,False,blend,0.8681,0.6875,0.9375
+per-dong,13,to_2025_08,2024-05-13,False,False,momentum,0.7300,0.6875,0.8125
+per-dong,13,to_2025_08,2024-05-13,False,False,change_4w,0.7970,0.5625,0.9375
+per-dong,13,to_2025_08,2024-05-13,False,False,blend,0.8330,0.6875,0.9375
+per-dong,13,to_2025_08,2024-05-20,False,False,momentum,0.7517,0.6562,0.8125
+per-dong,13,to_2025_08,2024-05-20,False,False,change_4w,0.7995,0.6562,0.9062
+per-dong,13,to_2025_08,2024-05-20,False,False,blend,0.8333,0.7188,0.9062
+per-dong,13,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+per-dong,13,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+per-dong,13,to_2025_08,2024-05-27,False,False,blend,0.8356,0.6250,0.8125
+per-dong,13,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+per-dong,13,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+per-dong,13,to_2025_08,2024-06-03,False,False,blend,0.8010,0.6562,0.8125
+per-dong,13,to_2025_08,2024-09-16,True,False,momentum,0.4990,0.4688,0.6875
+per-dong,13,to_2025_08,2024-09-16,True,False,change_4w,0.3995,0.4688,0.6562
+per-dong,13,to_2025_08,2024-09-16,True,False,blend,0.4248,0.5000,0.6875
+per-dong,13,to_2025_08,2024-09-16,True,False,linear,0.4754,0.5000,0.6875
+per-dong,13,to_2025_08,2024-09-16,True,False,logistic,0.5198,0.5625,0.6562
+per-dong,13,to_2025_08,2024-09-23,True,False,momentum,0.5142,0.4688,0.6250
+per-dong,13,to_2025_08,2024-09-23,True,False,change_4w,0.4792,0.3438,0.6250
+per-dong,13,to_2025_08,2024-09-23,True,False,blend,0.4880,0.4062,0.6250
+per-dong,13,to_2025_08,2024-09-23,True,False,linear,0.5157,0.4375,0.6250
+per-dong,13,to_2025_08,2024-09-23,True,False,logistic,0.5407,0.5000,0.6250
+per-dong,13,to_2025_08,2024-09-30,True,False,momentum,0.5335,0.4688,0.6562
+per-dong,13,to_2025_08,2024-09-30,True,False,change_4w,0.5102,0.4062,0.5312
+per-dong,13,to_2025_08,2024-09-30,True,False,blend,0.5201,0.4062,0.5312
+per-dong,13,to_2025_08,2024-09-30,True,False,linear,0.5487,0.4062,0.5625
+per-dong,13,to_2025_08,2024-09-30,True,False,logistic,0.5792,0.3750,0.6562
+per-dong,13,to_2025_08,2024-10-07,True,False,momentum,0.5495,0.4688,0.6562
+per-dong,13,to_2025_08,2024-10-07,True,False,change_4w,0.5371,0.3750,0.5000
+per-dong,13,to_2025_08,2024-10-07,True,False,blend,0.5560,0.3125,0.5938
+per-dong,13,to_2025_08,2024-10-07,True,False,linear,0.5739,0.3438,0.5938
+per-dong,13,to_2025_08,2024-10-07,True,False,logistic,0.6016,0.3750,0.6250
+per-dong,13,to_2025_08,2024-10-14,True,False,momentum,0.5539,0.5000,0.6562
+per-dong,13,to_2025_08,2024-10-14,True,False,change_4w,0.4831,0.3750,0.5000
+per-dong,13,to_2025_08,2024-10-14,True,False,blend,0.5061,0.3125,0.5312
+per-dong,13,to_2025_08,2024-10-14,True,False,linear,0.5384,0.3750,0.5938
+per-dong,13,to_2025_08,2024-10-14,True,False,logistic,0.5994,0.3750,0.6562
+per-dong,13,to_2025_08,2024-10-21,True,False,momentum,0.5490,0.5000,0.6250
+per-dong,13,to_2025_08,2024-10-21,True,False,change_4w,0.5717,0.4062,0.6250
+per-dong,13,to_2025_08,2024-10-21,True,False,blend,0.5890,0.3750,0.5938
+per-dong,13,to_2025_08,2024-10-21,True,False,linear,0.6047,0.3438,0.6562
+per-dong,13,to_2025_08,2024-10-21,True,False,logistic,0.6131,0.3750,0.6875
+per-dong,13,to_2025_08,2024-10-28,True,False,momentum,0.5524,0.5000,0.6250
+per-dong,13,to_2025_08,2024-10-28,True,False,change_4w,0.5755,0.4688,0.7188
+per-dong,13,to_2025_08,2024-10-28,True,False,blend,0.5683,0.4688,0.7500
+per-dong,13,to_2025_08,2024-10-28,True,False,linear,0.5868,0.4062,0.6875
+per-dong,13,to_2025_08,2024-10-28,True,False,logistic,0.5967,0.4062,0.5938
+per-dong,13,to_2025_08,2024-11-04,True,False,momentum,0.6065,0.4688,0.6875
+per-dong,13,to_2025_08,2024-11-04,True,False,change_4w,0.6951,0.5312,0.7500
+per-dong,13,to_2025_08,2024-11-04,True,False,blend,0.6586,0.5000,0.7500
+per-dong,13,to_2025_08,2024-11-04,True,False,linear,0.6545,0.5312,0.7188
+per-dong,13,to_2025_08,2024-11-04,True,False,logistic,0.6329,0.4688,0.6875
+per-dong,13,to_2025_08,2024-11-11,True,False,momentum,0.6285,0.5000,0.7188
+per-dong,13,to_2025_08,2024-11-11,True,False,change_4w,0.7465,0.5312,0.7812
+per-dong,13,to_2025_08,2024-11-11,True,False,blend,0.7016,0.5000,0.7500
+per-dong,13,to_2025_08,2024-11-11,True,False,linear,0.6844,0.5000,0.7188
+per-dong,13,to_2025_08,2024-11-11,True,False,logistic,0.6484,0.4688,0.6562
+per-dong,13,to_2025_08,2024-11-18,True,False,momentum,0.6391,0.4688,0.7500
+per-dong,13,to_2025_08,2024-11-18,True,False,change_4w,0.7492,0.5312,0.8125
+per-dong,13,to_2025_08,2024-11-18,True,False,blend,0.7296,0.5312,0.7812
+per-dong,13,to_2025_08,2024-11-18,True,False,linear,0.7154,0.5000,0.8125
+per-dong,13,to_2025_08,2024-11-18,True,False,logistic,0.6782,0.4688,0.7188
+per-dong,13,to_2025_08,2024-11-25,True,False,momentum,0.6633,0.5312,0.7188
+per-dong,13,to_2025_08,2024-11-25,True,False,change_4w,0.7704,0.5625,0.8125
+per-dong,13,to_2025_08,2024-11-25,True,False,blend,0.7681,0.5625,0.8125
+per-dong,13,to_2025_08,2024-11-25,True,False,linear,0.7546,0.5312,0.8125
+per-dong,13,to_2025_08,2024-11-25,True,False,logistic,0.7118,0.5000,0.8125
+per-dong,13,to_2025_08,2024-12-02,True,False,momentum,0.7050,0.6250,0.8125
+per-dong,13,to_2025_08,2024-12-02,True,False,change_4w,0.8193,0.6875,0.9375
+per-dong,13,to_2025_08,2024-12-02,True,False,blend,0.8199,0.6875,0.9375
+per-dong,13,to_2025_08,2024-12-02,True,False,linear,0.8065,0.6562,0.8750
+per-dong,13,to_2025_08,2024-12-02,True,False,logistic,0.7566,0.5938,0.8438
+per-dong,13,to_2025_08,2025-03-17,True,False,momentum,0.4577,0.4375,0.6875
+per-dong,13,to_2025_08,2025-03-17,True,False,change_4w,0.3603,0.3750,0.5625
+per-dong,13,to_2025_08,2025-03-17,True,False,blend,0.3738,0.4062,0.5938
+per-dong,13,to_2025_08,2025-03-17,True,False,linear,0.3849,0.4375,0.6562
+per-dong,13,to_2025_08,2025-03-17,True,False,logistic,0.4138,0.4375,0.6562
+per-dong,13,to_2025_08,2025-03-24,True,False,momentum,0.4518,0.5000,0.7188
+per-dong,13,to_2025_08,2025-03-24,True,False,change_4w,0.3461,0.3750,0.5938
+per-dong,13,to_2025_08,2025-03-24,True,False,blend,0.3771,0.4375,0.6562
+per-dong,13,to_2025_08,2025-03-24,True,False,linear,0.3968,0.4688,0.6562
+per-dong,13,to_2025_08,2025-03-24,True,False,logistic,0.4296,0.5000,0.6875
+per-dong,13,to_2025_08,2025-03-31,True,False,momentum,0.4439,0.5000,0.7500
+per-dong,13,to_2025_08,2025-03-31,True,False,change_4w,0.3728,0.5312,0.6562
+per-dong,13,to_2025_08,2025-03-31,True,False,blend,0.4150,0.5625,0.6250
+per-dong,13,to_2025_08,2025-03-31,True,False,linear,0.4444,0.5312,0.6875
+per-dong,13,to_2025_08,2025-03-31,True,False,logistic,0.4693,0.5312,0.6875
+per-dong,13,to_2025_08,2025-04-07,True,False,momentum,0.4463,0.4375,0.7188
+per-dong,13,to_2025_08,2025-04-07,True,False,change_4w,0.4108,0.5000,0.6562
+per-dong,13,to_2025_08,2025-04-07,True,False,blend,0.4612,0.5312,0.6562
+per-dong,13,to_2025_08,2025-04-07,True,False,linear,0.4948,0.5312,0.6875
+per-dong,13,to_2025_08,2025-04-07,True,False,logistic,0.5149,0.5312,0.6875
+per-dong,13,to_2025_08,2025-04-14,True,False,momentum,0.4701,0.4688,0.7188
+per-dong,13,to_2025_08,2025-04-14,True,False,change_4w,0.5063,0.5625,0.7500
+per-dong,13,to_2025_08,2025-04-14,True,False,blend,0.5539,0.5625,0.7500
+per-dong,13,to_2025_08,2025-04-14,True,False,linear,0.5660,0.5312,0.7500
+per-dong,13,to_2025_08,2025-04-14,True,False,logistic,0.5643,0.5625,0.7500
+per-dong,13,to_2025_08,2025-04-21,True,False,momentum,0.4994,0.5312,0.7500
+per-dong,13,to_2025_08,2025-04-21,True,False,change_4w,0.5935,0.6250,0.7812
+per-dong,13,to_2025_08,2025-04-21,True,False,blend,0.6357,0.5938,0.7812
+per-dong,13,to_2025_08,2025-04-21,True,False,linear,0.6381,0.6250,0.7500
+per-dong,13,to_2025_08,2025-04-21,True,False,logistic,0.6247,0.6562,0.7500
+per-dong,13,to_2025_08,2025-04-28,True,True,momentum,0.5231,0.5625,0.7812
+per-dong,13,to_2025_08,2025-04-28,True,True,change_4w,0.6879,0.6562,0.8125
+per-dong,13,to_2025_08,2025-04-28,True,True,blend,0.7071,0.6250,0.8125
+per-dong,13,to_2025_08,2025-04-28,True,True,linear,0.7116,0.6562,0.8438
+per-dong,13,to_2025_08,2025-04-28,True,True,logistic,0.6876,0.6250,0.8438
+per-dong,13,to_2025_08,2025-05-05,True,True,momentum,0.5794,0.5625,0.7812
+per-dong,13,to_2025_08,2025-05-05,True,True,change_4w,0.7214,0.6562,0.9062
+per-dong,13,to_2025_08,2025-05-05,True,True,blend,0.7444,0.6250,0.8125
+per-dong,13,to_2025_08,2025-05-05,True,True,linear,0.7633,0.7188,0.8438
+per-dong,13,to_2025_08,2025-05-05,True,True,logistic,0.7361,0.6875,0.8438
+per-dong,13,to_2025_08,2025-05-12,True,True,momentum,0.6199,0.5938,0.7812
+per-dong,13,to_2025_08,2025-05-12,True,True,change_4w,0.8266,0.7500,0.9375
+per-dong,13,to_2025_08,2025-05-12,True,True,blend,0.8316,0.7500,0.9375
+per-dong,13,to_2025_08,2025-05-12,True,True,linear,0.8146,0.7188,0.9062
+per-dong,13,to_2025_08,2025-05-12,True,True,logistic,0.7671,0.7188,0.8750
+per-dong,13,to_2025_08,2025-05-19,True,True,momentum,0.6579,0.6250,0.8125
+per-dong,13,to_2025_08,2025-05-19,True,True,change_4w,0.8523,0.8438,1.0000
+per-dong,13,to_2025_08,2025-05-19,True,True,blend,0.8567,0.7812,1.0000
+per-dong,13,to_2025_08,2025-05-19,True,True,linear,0.8418,0.7188,1.0000
+per-dong,13,to_2025_08,2025-05-19,True,True,logistic,0.7927,0.6875,0.9062
+per-dong,13,to_2025_08,2025-05-26,True,True,momentum,0.6936,0.6562,0.8438
+per-dong,13,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+per-dong,13,to_2025_08,2025-05-26,True,True,blend,0.8672,0.7812,1.0000
+per-dong,13,to_2025_08,2025-05-26,True,True,linear,0.8562,0.7188,0.9688
+per-dong,13,to_2025_08,2025-05-26,True,True,logistic,0.8105,0.7188,0.8750
+per-dong,13,touches_2025_09,2025-06-02,True,False,momentum,0.7487,0.7188,0.9062
+per-dong,13,touches_2025_09,2025-06-02,True,False,change_4w,0.8707,0.7500,0.9688
+per-dong,13,touches_2025_09,2025-06-02,True,False,blend,0.8647,0.7812,1.0000
+per-dong,13,touches_2025_09,2025-06-02,True,False,linear,0.8623,0.7500,0.9688
+per-dong,13,touches_2025_09,2025-06-02,True,False,logistic,0.8357,0.6875,0.9375
+per-dong,13,touches_2025_09,2025-09-15,True,False,momentum,0.4745,0.4062,0.5625
+per-dong,13,touches_2025_09,2025-09-15,True,False,change_4w,0.5584,0.5000,0.6562
+per-dong,13,touches_2025_09,2025-09-15,True,False,blend,0.6091,0.5625,0.7188
+per-dong,13,touches_2025_09,2025-09-15,True,False,linear,0.5929,0.5938,0.6875
+per-dong,13,touches_2025_09,2025-09-15,True,False,logistic,0.5911,0.5625,0.6562
+per-dong,13,touches_2025_09,2025-09-22,True,False,momentum,0.4751,0.4062,0.6250
+per-dong,13,touches_2025_09,2025-09-22,True,False,change_4w,0.5714,0.5312,0.7188
+per-dong,13,touches_2025_09,2025-09-22,True,False,blend,0.6381,0.5625,0.7188
+per-dong,13,touches_2025_09,2025-09-22,True,False,linear,0.6581,0.6250,0.7500
+per-dong,13,touches_2025_09,2025-09-22,True,False,logistic,0.6416,0.5625,0.7500
+S4,4,to_2025_08,2024-03-25,False,False,momentum,0.6351,0.5625,0.6562
+S4,4,to_2025_08,2024-03-25,False,False,change_4w,0.5594,0.5625,0.6875
+S4,4,to_2025_08,2024-03-25,False,False,blend,0.5863,0.5938,0.7188
+S4,4,to_2025_08,2024-04-01,False,False,momentum,0.7130,0.5938,0.8438
+S4,4,to_2025_08,2024-04-01,False,False,change_4w,0.7335,0.6562,0.8750
+S4,4,to_2025_08,2024-04-01,False,False,blend,0.7770,0.6562,0.8750
+S4,4,to_2025_08,2024-04-08,False,False,momentum,0.7535,0.6562,0.9375
+S4,4,to_2025_08,2024-04-08,False,False,change_4w,0.7865,0.7188,1.0000
+S4,4,to_2025_08,2024-04-08,False,False,blend,0.8024,0.7188,0.9688
+S4,4,to_2025_08,2024-04-15,False,False,momentum,0.7542,0.6250,0.8125
+S4,4,to_2025_08,2024-04-15,False,False,change_4w,0.8276,0.6562,0.9688
+S4,4,to_2025_08,2024-04-15,False,False,blend,0.8386,0.6562,0.9375
+S4,4,to_2025_08,2024-04-22,False,False,momentum,0.7533,0.5312,0.7812
+S4,4,to_2025_08,2024-04-22,False,False,change_4w,0.7939,0.5312,0.7812
+S4,4,to_2025_08,2024-04-22,False,False,blend,0.8108,0.5625,0.8125
+S4,4,to_2025_08,2024-04-29,False,False,momentum,0.7557,0.5312,0.7500
+S4,4,to_2025_08,2024-04-29,False,False,change_4w,0.8497,0.6562,0.7812
+S4,4,to_2025_08,2024-04-29,False,False,blend,0.8686,0.6562,0.8125
+S4,4,to_2025_08,2024-05-06,False,False,momentum,0.7531,0.5938,0.7500
+S4,4,to_2025_08,2024-05-06,False,False,change_4w,0.8444,0.6562,0.8125
+S4,4,to_2025_08,2024-05-06,False,False,blend,0.8695,0.6875,0.8125
+S4,4,to_2025_08,2024-05-13,False,False,momentum,0.7448,0.6562,0.7812
+S4,4,to_2025_08,2024-05-13,False,False,change_4w,0.8330,0.6250,0.9375
+S4,4,to_2025_08,2024-05-13,False,False,blend,0.8577,0.6875,0.9688
+S4,4,to_2025_08,2024-05-20,False,False,momentum,0.7637,0.6250,0.7812
+S4,4,to_2025_08,2024-05-20,False,False,change_4w,0.8234,0.6562,0.8750
+S4,4,to_2025_08,2024-05-20,False,False,blend,0.8644,0.6875,0.9062
+S4,4,to_2025_08,2024-05-27,False,False,momentum,0.8014,0.6562,0.7812
+S4,4,to_2025_08,2024-05-27,False,False,change_4w,0.8374,0.6562,0.8125
+S4,4,to_2025_08,2024-05-27,False,False,blend,0.8785,0.6250,0.8438
+S4,4,to_2025_08,2024-06-03,False,False,momentum,0.7894,0.6875,0.7500
+S4,4,to_2025_08,2024-06-03,False,False,change_4w,0.8057,0.6562,0.7812
+S4,4,to_2025_08,2024-06-03,False,False,blend,0.8222,0.6562,0.8125
+S4,4,to_2025_08,2024-06-10,False,False,momentum,0.8017,0.7188,0.8125
+S4,4,to_2025_08,2024-06-10,False,False,change_4w,0.8598,0.7188,0.8438
+S4,4,to_2025_08,2024-06-10,False,False,blend,0.8444,0.7188,0.8750
+S4,4,to_2025_08,2024-06-17,False,False,momentum,0.8254,0.6562,0.8438
+S4,4,to_2025_08,2024-06-17,False,False,change_4w,0.8662,0.6875,0.9062
+S4,4,to_2025_08,2024-06-17,False,False,blend,0.8477,0.7500,0.9375
+S4,4,to_2025_08,2024-06-24,True,False,momentum,0.7674,0.5938,0.8125
+S4,4,to_2025_08,2024-06-24,True,False,change_4w,0.8286,0.7500,0.9062
+S4,4,to_2025_08,2024-06-24,True,False,blend,0.8319,0.7812,0.9062
+S4,4,to_2025_08,2024-06-24,True,False,linear,0.8417,0.7188,0.9375
+S4,4,to_2025_08,2024-06-24,True,False,logistic,0.8412,0.6875,0.9062
+S4,4,to_2025_08,2024-07-01,True,False,momentum,0.7677,0.6250,0.7812
+S4,4,to_2025_08,2024-07-01,True,False,change_4w,0.7908,0.7188,0.9062
+S4,4,to_2025_08,2024-07-01,True,False,blend,0.8121,0.7188,0.9062
+S4,4,to_2025_08,2024-07-01,True,False,linear,0.8438,0.7188,0.9062
+S4,4,to_2025_08,2024-07-01,True,False,logistic,0.8602,0.7188,0.9375
+S4,4,to_2025_08,2024-07-08,True,False,momentum,0.7310,0.5312,0.7188
+S4,4,to_2025_08,2024-07-08,True,False,change_4w,0.7966,0.6250,0.8125
+S4,4,to_2025_08,2024-07-08,True,False,blend,0.8245,0.6250,0.8125
+S4,4,to_2025_08,2024-07-08,True,False,linear,0.8436,0.6250,0.8125
+S4,4,to_2025_08,2024-07-08,True,False,logistic,0.8292,0.6250,0.8438
+S4,4,to_2025_08,2024-10-14,True,False,momentum,0.5466,0.4062,0.6562
+S4,4,to_2025_08,2024-10-14,True,False,change_4w,0.4681,0.2812,0.4688
+S4,4,to_2025_08,2024-10-14,True,False,blend,0.5085,0.3125,0.5625
+S4,4,to_2025_08,2024-10-14,True,False,linear,0.5934,0.3750,0.6875
+S4,4,to_2025_08,2024-10-14,True,False,logistic,0.6164,0.4688,0.6875
+S4,4,to_2025_08,2024-10-21,True,False,momentum,0.5611,0.3750,0.5938
+S4,4,to_2025_08,2024-10-21,True,False,change_4w,0.5869,0.3750,0.6250
+S4,4,to_2025_08,2024-10-21,True,False,blend,0.6194,0.4375,0.6562
+S4,4,to_2025_08,2024-10-21,True,False,linear,0.6585,0.4062,0.7188
+S4,4,to_2025_08,2024-10-21,True,False,logistic,0.6558,0.4062,0.7188
+S4,4,to_2025_08,2024-10-28,True,False,momentum,0.5937,0.4375,0.6250
+S4,4,to_2025_08,2024-10-28,True,False,change_4w,0.6430,0.4688,0.6562
+S4,4,to_2025_08,2024-10-28,True,False,blend,0.6721,0.5000,0.7188
+S4,4,to_2025_08,2024-10-28,True,False,linear,0.7022,0.4688,0.7188
+S4,4,to_2025_08,2024-10-28,True,False,logistic,0.6954,0.5000,0.7188
+S4,4,to_2025_08,2024-11-04,True,False,momentum,0.6406,0.5000,0.6562
+S4,4,to_2025_08,2024-11-04,True,False,change_4w,0.7128,0.5312,0.7812
+S4,4,to_2025_08,2024-11-04,True,False,blend,0.7277,0.5000,0.7812
+S4,4,to_2025_08,2024-11-04,True,False,linear,0.7093,0.4375,0.7500
+S4,4,to_2025_08,2024-11-04,True,False,logistic,0.7063,0.4688,0.6875
+S4,4,to_2025_08,2024-11-11,True,False,momentum,0.6527,0.4688,0.5938
+S4,4,to_2025_08,2024-11-11,True,False,change_4w,0.7759,0.5625,0.8750
+S4,4,to_2025_08,2024-11-11,True,False,blend,0.7702,0.5625,0.9062
+S4,4,to_2025_08,2024-11-11,True,False,linear,0.7335,0.4375,0.8125
+S4,4,to_2025_08,2024-11-11,True,False,logistic,0.7184,0.4375,0.8438
+S4,4,to_2025_08,2024-11-18,True,False,momentum,0.6596,0.4688,0.6250
+S4,4,to_2025_08,2024-11-18,True,False,change_4w,0.8080,0.6250,0.9375
+S4,4,to_2025_08,2024-11-18,True,False,blend,0.8088,0.6562,0.9062
+S4,4,to_2025_08,2024-11-18,True,False,linear,0.7851,0.5938,0.8750
+S4,4,to_2025_08,2024-11-18,True,False,logistic,0.7595,0.5625,0.9062
+S4,4,to_2025_08,2024-11-25,True,False,momentum,0.7171,0.4688,0.7188
+S4,4,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+S4,4,to_2025_08,2024-11-25,True,False,blend,0.8473,0.7188,0.9375
+S4,4,to_2025_08,2024-11-25,True,False,linear,0.8361,0.6875,0.9375
+S4,4,to_2025_08,2024-11-25,True,False,logistic,0.8189,0.6875,1.0000
+S4,4,to_2025_08,2024-12-02,True,False,momentum,0.7599,0.6250,0.7812
+S4,4,to_2025_08,2024-12-02,True,False,change_4w,0.8704,0.7188,0.9688
+S4,4,to_2025_08,2024-12-02,True,False,blend,0.8820,0.7812,0.9688
+S4,4,to_2025_08,2024-12-02,True,False,linear,0.8795,0.8125,0.9688
+S4,4,to_2025_08,2024-12-02,True,False,logistic,0.8680,0.8125,0.9688
+S4,4,to_2025_08,2024-12-09,True,False,momentum,0.7820,0.6250,0.7812
+S4,4,to_2025_08,2024-12-09,True,False,change_4w,0.8391,0.7188,0.9062
+S4,4,to_2025_08,2024-12-09,True,False,blend,0.8460,0.7500,0.9062
+S4,4,to_2025_08,2024-12-09,True,False,linear,0.8568,0.7812,0.9062
+S4,4,to_2025_08,2024-12-09,True,False,logistic,0.8579,0.7500,0.9062
+S4,4,to_2025_08,2025-01-06,True,False,momentum,0.6331,0.6562,0.7500
+S4,4,to_2025_08,2025-01-06,True,False,change_4w,0.7074,0.6250,0.7812
+S4,4,to_2025_08,2025-01-06,True,False,blend,0.7328,0.6562,0.7812
+S4,4,to_2025_08,2025-01-06,True,False,linear,0.7509,0.6875,0.8750
+S4,4,to_2025_08,2025-01-06,True,False,logistic,0.7245,0.6875,0.8438
+S4,4,to_2025_08,2025-01-13,True,False,momentum,0.7180,0.6562,0.7812
+S4,4,to_2025_08,2025-01-13,True,False,change_4w,0.7682,0.6250,0.8125
+S4,4,to_2025_08,2025-01-13,True,False,blend,0.7874,0.6250,0.8125
+S4,4,to_2025_08,2025-01-13,True,False,linear,0.7942,0.7188,0.8438
+S4,4,to_2025_08,2025-01-13,True,False,logistic,0.7790,0.6562,0.8125
+S4,4,to_2025_08,2025-01-20,True,False,momentum,0.7355,0.6250,0.8125
+S4,4,to_2025_08,2025-01-20,True,False,change_4w,0.7600,0.5312,0.8750
+S4,4,to_2025_08,2025-01-20,True,False,blend,0.7708,0.5000,0.8438
+S4,4,to_2025_08,2025-01-20,True,False,linear,0.7636,0.5625,0.8438
+S4,4,to_2025_08,2025-01-20,True,False,logistic,0.7590,0.5938,0.8438
+S4,4,to_2025_08,2025-01-27,True,False,momentum,0.6612,0.4688,0.7500
+S4,4,to_2025_08,2025-01-27,True,False,change_4w,0.5608,0.4688,0.6562
+S4,4,to_2025_08,2025-01-27,True,False,blend,0.6349,0.4688,0.7188
+S4,4,to_2025_08,2025-01-27,True,False,linear,0.7618,0.4688,0.8125
+S4,4,to_2025_08,2025-01-27,True,False,logistic,0.7855,0.5000,0.8438
+S4,4,to_2025_08,2025-02-03,True,False,momentum,0.7220,0.6562,0.8750
+S4,4,to_2025_08,2025-02-03,True,False,change_4w,0.7349,0.5938,0.8125
+S4,4,to_2025_08,2025-02-03,True,False,blend,0.7376,0.5938,0.8125
+S4,4,to_2025_08,2025-02-03,True,False,linear,0.7484,0.6250,0.8438
+S4,4,to_2025_08,2025-02-03,True,False,logistic,0.7528,0.6250,0.9062
+S4,4,to_2025_08,2025-04-14,True,False,momentum,0.5364,0.6562,0.7812
+S4,4,to_2025_08,2025-04-14,True,False,change_4w,0.5872,0.6875,0.8750
+S4,4,to_2025_08,2025-04-14,True,False,blend,0.6207,0.6875,0.8750
+S4,4,to_2025_08,2025-04-14,True,False,linear,0.6219,0.6562,0.8750
+S4,4,to_2025_08,2025-04-14,True,False,logistic,0.6164,0.6250,0.8125
+S4,4,to_2025_08,2025-04-21,True,False,momentum,0.5871,0.6250,0.7500
+S4,4,to_2025_08,2025-04-21,True,False,change_4w,0.6790,0.7500,0.8125
+S4,4,to_2025_08,2025-04-21,True,False,blend,0.7140,0.7188,0.8750
+S4,4,to_2025_08,2025-04-21,True,False,linear,0.7052,0.7188,0.8750
+S4,4,to_2025_08,2025-04-21,True,False,logistic,0.6955,0.6875,0.8438
+S4,4,to_2025_08,2025-04-28,True,True,momentum,0.6031,0.6562,0.8438
+S4,4,to_2025_08,2025-04-28,True,True,change_4w,0.7723,0.6875,0.8750
+S4,4,to_2025_08,2025-04-28,True,True,blend,0.7972,0.6562,0.9375
+S4,4,to_2025_08,2025-04-28,True,True,linear,0.7893,0.7188,0.8750
+S4,4,to_2025_08,2025-04-28,True,True,logistic,0.7559,0.7500,0.8750
+S4,4,to_2025_08,2025-05-05,True,True,momentum,0.6259,0.6562,0.8750
+S4,4,to_2025_08,2025-05-05,True,True,change_4w,0.7562,0.7812,0.8750
+S4,4,to_2025_08,2025-05-05,True,True,blend,0.7758,0.7812,0.9062
+S4,4,to_2025_08,2025-05-05,True,True,linear,0.7843,0.7812,0.8750
+S4,4,to_2025_08,2025-05-05,True,True,logistic,0.7477,0.7188,0.8750
+S4,4,to_2025_08,2025-05-12,True,True,momentum,0.6438,0.6875,0.8750
+S4,4,to_2025_08,2025-05-12,True,True,change_4w,0.8386,0.7500,0.9062
+S4,4,to_2025_08,2025-05-12,True,True,blend,0.8508,0.8125,0.9062
+S4,4,to_2025_08,2025-05-12,True,True,linear,0.8228,0.7188,0.9375
+S4,4,to_2025_08,2025-05-12,True,True,logistic,0.7790,0.6875,0.9375
+S4,4,to_2025_08,2025-05-19,True,True,momentum,0.6757,0.6562,0.8750
+S4,4,to_2025_08,2025-05-19,True,True,change_4w,0.8718,0.8438,0.9688
+S4,4,to_2025_08,2025-05-19,True,True,blend,0.8889,0.8750,1.0000
+S4,4,to_2025_08,2025-05-19,True,True,linear,0.8829,0.8125,1.0000
+S4,4,to_2025_08,2025-05-19,True,True,logistic,0.8442,0.7812,1.0000
+S4,4,to_2025_08,2025-05-26,True,True,momentum,0.7075,0.7188,0.8750
+S4,4,to_2025_08,2025-05-26,True,True,change_4w,0.8838,0.7812,1.0000
+S4,4,to_2025_08,2025-05-26,True,True,blend,0.9109,0.8125,1.0000
+S4,4,to_2025_08,2025-05-26,True,True,linear,0.9118,0.8750,1.0000
+S4,4,to_2025_08,2025-05-26,True,True,logistic,0.8868,0.8750,1.0000
+S4,4,to_2025_08,2025-06-02,True,True,momentum,0.7620,0.7812,0.9375
+S4,4,to_2025_08,2025-06-02,True,True,change_4w,0.8912,0.7812,0.9688
+S4,4,to_2025_08,2025-06-02,True,True,blend,0.9076,0.7812,1.0000
+S4,4,to_2025_08,2025-06-02,True,True,linear,0.9087,0.8438,1.0000
+S4,4,to_2025_08,2025-06-02,True,True,logistic,0.9008,0.8438,1.0000
+S4,4,to_2025_08,2025-06-09,True,True,momentum,0.7820,0.7500,0.9375
+S4,4,to_2025_08,2025-06-09,True,True,change_4w,0.8527,0.7812,1.0000
+S4,4,to_2025_08,2025-06-09,True,True,blend,0.8514,0.7812,0.9688
+S4,4,to_2025_08,2025-06-09,True,True,linear,0.8556,0.8438,0.9688
+S4,4,to_2025_08,2025-06-09,True,True,logistic,0.8623,0.8125,0.9688
+S4,4,to_2025_08,2025-06-16,True,True,momentum,0.7874,0.8125,1.0000
+S4,4,to_2025_08,2025-06-16,True,True,change_4w,0.8358,0.8750,0.9375
+S4,4,to_2025_08,2025-06-16,True,True,blend,0.8256,0.8125,0.9688
+S4,4,to_2025_08,2025-06-16,True,True,linear,0.8262,0.8125,0.9688
+S4,4,to_2025_08,2025-06-16,True,True,logistic,0.8319,0.8438,0.9688
+S4,4,to_2025_08,2025-06-23,True,True,momentum,0.7865,0.8125,0.9375
+S4,4,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+S4,4,to_2025_08,2025-06-23,True,True,blend,0.8098,0.8438,0.9375
+S4,4,to_2025_08,2025-06-23,True,True,linear,0.8075,0.8750,0.9375
+S4,4,to_2025_08,2025-06-23,True,True,logistic,0.8107,0.8750,0.9375
+S4,4,to_2025_08,2025-06-30,True,True,momentum,0.7727,0.7500,0.9375
+S4,4,to_2025_08,2025-06-30,True,True,change_4w,0.8084,0.8125,0.9375
+S4,4,to_2025_08,2025-06-30,True,True,blend,0.7960,0.8125,0.9375
+S4,4,to_2025_08,2025-06-30,True,True,linear,0.7915,0.8125,0.9375
+S4,4,to_2025_08,2025-06-30,True,True,logistic,0.7942,0.8125,0.9375
+S4,4,to_2025_08,2025-07-07,True,True,momentum,0.7574,0.7188,0.9062
+S4,4,to_2025_08,2025-07-07,True,True,change_4w,0.7931,0.7812,0.9375
+S4,4,to_2025_08,2025-07-07,True,True,blend,0.7961,0.7812,0.9375
+S4,4,to_2025_08,2025-07-07,True,True,linear,0.7898,0.7812,0.9062
+S4,4,to_2025_08,2025-07-07,True,True,logistic,0.7921,0.7500,0.9062
+S4,4,touches_2025_09,2025-10-13,True,False,momentum,0.5412,0.5312,0.7500
+S4,4,touches_2025_09,2025-10-13,True,False,change_4w,0.3782,0.5312,0.6250
+S4,4,touches_2025_09,2025-10-13,True,False,blend,0.4351,0.5625,0.6562
+S4,4,touches_2025_09,2025-10-13,True,False,linear,0.5200,0.5938,0.6562
+S4,4,touches_2025_09,2025-10-13,True,False,logistic,0.5659,0.5938,0.6562
+S4,4,touches_2025_09,2025-10-20,True,False,momentum,0.5515,0.4688,0.7188
+S4,4,touches_2025_09,2025-10-20,True,False,change_4w,0.4130,0.5625,0.6250
+S4,4,touches_2025_09,2025-10-20,True,False,blend,0.4855,0.5938,0.6250
+S4,4,touches_2025_09,2025-10-20,True,False,linear,0.5944,0.6250,0.7188
+S4,4,touches_2025_09,2025-10-20,True,False,logistic,0.6244,0.5625,0.7188
+S4,4,touches_2025_09,2025-10-27,True,False,momentum,0.5624,0.5312,0.7188
+S4,4,touches_2025_09,2025-10-27,True,False,change_4w,0.5088,0.5625,0.7188
+S4,4,touches_2025_09,2025-10-27,True,False,blend,0.5986,0.6562,0.7500
+S4,4,touches_2025_09,2025-10-27,True,False,linear,0.6986,0.7188,0.7500
+S4,4,touches_2025_09,2025-10-27,True,False,logistic,0.7078,0.6875,0.7812
+S4,4,touches_2025_09,2025-11-03,True,False,momentum,0.5831,0.5625,0.7188
+S4,4,touches_2025_09,2025-11-03,True,False,change_4w,0.6984,0.6250,0.7812
+S4,4,touches_2025_09,2025-11-03,True,False,blend,0.7987,0.6875,0.8750
+S4,4,touches_2025_09,2025-11-03,True,False,linear,0.8481,0.6562,0.9375
+S4,4,touches_2025_09,2025-11-03,True,False,logistic,0.8189,0.6562,0.9062
+S4,4,touches_2025_09,2025-11-10,True,False,momentum,0.6184,0.6250,0.7812
+S4,4,touches_2025_09,2025-11-10,True,False,change_4w,0.8192,0.7188,0.8438
+S4,4,touches_2025_09,2025-11-10,True,False,blend,0.8882,0.7188,0.9062
+S4,4,touches_2025_09,2025-11-10,True,False,linear,0.8832,0.7812,1.0000
+S4,4,touches_2025_09,2025-11-10,True,False,logistic,0.8546,0.7188,0.9688
+S4,4,touches_2025_09,2025-11-17,True,False,momentum,0.6423,0.6875,0.8125
+S4,4,touches_2025_09,2025-11-17,True,False,change_4w,0.8949,0.7812,0.9062
+S4,4,touches_2025_09,2025-11-17,True,False,blend,0.9122,0.7500,0.9688
+S4,4,touches_2025_09,2025-11-17,True,False,linear,0.8893,0.7188,0.9688
+S4,4,touches_2025_09,2025-11-17,True,False,logistic,0.8651,0.7500,0.9375
+S4,4,touches_2025_09,2025-11-24,True,False,momentum,0.6991,0.7500,0.9062
+S4,4,touches_2025_09,2025-11-24,True,False,change_4w,0.9116,0.8125,0.9688
+S4,4,touches_2025_09,2025-11-24,True,False,blend,0.9095,0.7500,0.9688
+S4,4,touches_2025_09,2025-11-24,True,False,linear,0.8810,0.7500,0.9375
+S4,4,touches_2025_09,2025-11-24,True,False,logistic,0.8618,0.8125,0.9375
+S4,8,to_2025_08,2024-03-25,False,False,momentum,0.6466,0.5625,0.7188
+S4,8,to_2025_08,2024-03-25,False,False,change_4w,0.5825,0.5938,0.7812
+S4,8,to_2025_08,2024-03-25,False,False,blend,0.6064,0.5938,0.8125
+S4,8,to_2025_08,2024-04-01,False,False,momentum,0.6891,0.5625,0.8438
+S4,8,to_2025_08,2024-04-01,False,False,change_4w,0.7074,0.6250,0.9062
+S4,8,to_2025_08,2024-04-01,False,False,blend,0.7484,0.6562,0.9062
+S4,8,to_2025_08,2024-04-08,False,False,momentum,0.7311,0.5625,0.8750
+S4,8,to_2025_08,2024-04-08,False,False,change_4w,0.7758,0.6562,0.9375
+S4,8,to_2025_08,2024-04-08,False,False,blend,0.8032,0.6562,0.9375
+S4,8,to_2025_08,2024-04-15,False,False,momentum,0.7181,0.5938,0.8125
+S4,8,to_2025_08,2024-04-15,False,False,change_4w,0.7863,0.6562,0.8438
+S4,8,to_2025_08,2024-04-15,False,False,blend,0.8151,0.6562,0.8438
+S4,8,to_2025_08,2024-04-22,False,False,momentum,0.7145,0.5938,0.8438
+S4,8,to_2025_08,2024-04-22,False,False,change_4w,0.7476,0.5625,0.8438
+S4,8,to_2025_08,2024-04-22,False,False,blend,0.7781,0.6250,0.8438
+S4,8,to_2025_08,2024-04-29,False,False,momentum,0.7248,0.5938,0.8125
+S4,8,to_2025_08,2024-04-29,False,False,change_4w,0.8067,0.6250,0.8750
+S4,8,to_2025_08,2024-04-29,False,False,blend,0.8338,0.6562,0.9062
+S4,8,to_2025_08,2024-05-06,False,False,momentum,0.7369,0.6562,0.8125
+S4,8,to_2025_08,2024-05-06,False,False,change_4w,0.8430,0.6250,0.8750
+S4,8,to_2025_08,2024-05-06,False,False,blend,0.8833,0.6562,0.9062
+S4,8,to_2025_08,2024-05-13,False,False,momentum,0.7430,0.6875,0.7812
+S4,8,to_2025_08,2024-05-13,False,False,change_4w,0.8202,0.5625,0.9062
+S4,8,to_2025_08,2024-05-13,False,False,blend,0.8558,0.6875,0.9375
+S4,8,to_2025_08,2024-05-20,False,False,momentum,0.7668,0.6562,0.8125
+S4,8,to_2025_08,2024-05-20,False,False,change_4w,0.8178,0.6562,0.9375
+S4,8,to_2025_08,2024-05-20,False,False,blend,0.8533,0.7188,0.9062
+S4,8,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+S4,8,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+S4,8,to_2025_08,2024-05-27,False,False,blend,0.8396,0.5938,0.7812
+S4,8,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+S4,8,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+S4,8,to_2025_08,2024-06-03,False,False,blend,0.8002,0.6562,0.7812
+S4,8,to_2025_08,2024-06-10,False,False,momentum,0.7769,0.7188,0.8125
+S4,8,to_2025_08,2024-06-10,False,False,change_4w,0.8278,0.7188,0.8438
+S4,8,to_2025_08,2024-06-10,False,False,blend,0.8046,0.7500,0.8438
+S4,8,to_2025_08,2024-06-17,False,False,momentum,0.8040,0.6562,0.8438
+S4,8,to_2025_08,2024-06-17,False,False,change_4w,0.8428,0.6875,0.8750
+S4,8,to_2025_08,2024-06-17,False,False,blend,0.8205,0.7188,0.8750
+S4,8,to_2025_08,2024-06-24,False,False,momentum,0.7674,0.5938,0.8125
+S4,8,to_2025_08,2024-06-24,False,False,change_4w,0.8286,0.7500,0.9062
+S4,8,to_2025_08,2024-06-24,False,False,blend,0.8247,0.7500,0.9062
+S4,8,to_2025_08,2024-09-30,True,False,momentum,0.5832,0.4062,0.6250
+S4,8,to_2025_08,2024-09-30,True,False,change_4w,0.5348,0.3750,0.6250
+S4,8,to_2025_08,2024-09-30,True,False,blend,0.5662,0.4375,0.5938
+S4,8,to_2025_08,2024-09-30,True,False,linear,0.6149,0.5000,0.5938
+S4,8,to_2025_08,2024-09-30,True,False,logistic,0.6484,0.5000,0.6250
+S4,8,to_2025_08,2024-10-07,True,False,momentum,0.6138,0.5000,0.6875
+S4,8,to_2025_08,2024-10-07,True,False,change_4w,0.5537,0.3438,0.5312
+S4,8,to_2025_08,2024-10-07,True,False,blend,0.5830,0.3750,0.5625
+S4,8,to_2025_08,2024-10-07,True,False,linear,0.6153,0.3438,0.6250
+S4,8,to_2025_08,2024-10-07,True,False,logistic,0.6536,0.4688,0.6250
+S4,8,to_2025_08,2024-10-14,True,False,momentum,0.6049,0.5000,0.6875
+S4,8,to_2025_08,2024-10-14,True,False,change_4w,0.4896,0.3125,0.3750
+S4,8,to_2025_08,2024-10-14,True,False,blend,0.5191,0.2812,0.3750
+S4,8,to_2025_08,2024-10-14,True,False,linear,0.5690,0.2812,0.5312
+S4,8,to_2025_08,2024-10-14,True,False,logistic,0.6326,0.3750,0.6562
+S4,8,to_2025_08,2024-10-21,True,False,momentum,0.5976,0.4375,0.6562
+S4,8,to_2025_08,2024-10-21,True,False,change_4w,0.5778,0.4062,0.5312
+S4,8,to_2025_08,2024-10-21,True,False,blend,0.6004,0.3438,0.5938
+S4,8,to_2025_08,2024-10-21,True,False,linear,0.6268,0.2500,0.6250
+S4,8,to_2025_08,2024-10-21,True,False,logistic,0.6509,0.3125,0.6562
+S4,8,to_2025_08,2024-10-28,True,False,momentum,0.6314,0.4062,0.6562
+S4,8,to_2025_08,2024-10-28,True,False,change_4w,0.6582,0.4062,0.5625
+S4,8,to_2025_08,2024-10-28,True,False,blend,0.6694,0.3750,0.6875
+S4,8,to_2025_08,2024-10-28,True,False,linear,0.6802,0.3750,0.7188
+S4,8,to_2025_08,2024-10-28,True,False,logistic,0.6885,0.3750,0.7188
+S4,8,to_2025_08,2024-11-04,True,False,momentum,0.6581,0.5000,0.6562
+S4,8,to_2025_08,2024-11-04,True,False,change_4w,0.7304,0.5312,0.7500
+S4,8,to_2025_08,2024-11-04,True,False,blend,0.7290,0.5000,0.7812
+S4,8,to_2025_08,2024-11-04,True,False,linear,0.7114,0.5312,0.7812
+S4,8,to_2025_08,2024-11-04,True,False,logistic,0.7054,0.5312,0.7500
+S4,8,to_2025_08,2024-11-11,True,False,momentum,0.6849,0.5000,0.6250
+S4,8,to_2025_08,2024-11-11,True,False,change_4w,0.8016,0.5938,0.9062
+S4,8,to_2025_08,2024-11-11,True,False,blend,0.7842,0.5938,0.9062
+S4,8,to_2025_08,2024-11-11,True,False,linear,0.7504,0.6250,0.9062
+S4,8,to_2025_08,2024-11-11,True,False,logistic,0.7293,0.5625,0.9062
+S4,8,to_2025_08,2024-11-18,True,False,momentum,0.7022,0.4688,0.6562
+S4,8,to_2025_08,2024-11-18,True,False,change_4w,0.8265,0.6250,0.9375
+S4,8,to_2025_08,2024-11-18,True,False,blend,0.8133,0.6875,0.9375
+S4,8,to_2025_08,2024-11-18,True,False,linear,0.7855,0.5938,0.9375
+S4,8,to_2025_08,2024-11-18,True,False,logistic,0.7621,0.5938,0.9062
+S4,8,to_2025_08,2024-11-25,True,False,momentum,0.7171,0.4688,0.7188
+S4,8,to_2025_08,2024-11-25,True,False,change_4w,0.8395,0.6875,0.9062
+S4,8,to_2025_08,2024-11-25,True,False,blend,0.8372,0.7188,0.9375
+S4,8,to_2025_08,2024-11-25,True,False,linear,0.8279,0.6875,0.9688
+S4,8,to_2025_08,2024-11-25,True,False,logistic,0.8035,0.6875,1.0000
+S4,8,to_2025_08,2024-12-02,True,False,momentum,0.5676,0.6562,0.7812
+S4,8,to_2025_08,2024-12-02,True,False,change_4w,0.8096,0.7188,0.9688
+S4,8,to_2025_08,2024-12-02,True,False,blend,0.7818,0.7188,0.9688
+S4,8,to_2025_08,2024-12-02,True,False,linear,0.7427,0.7188,0.9688
+S4,8,to_2025_08,2024-12-02,True,False,logistic,0.6612,0.6875,0.9062
+S4,8,to_2025_08,2024-12-09,True,False,momentum,0.7143,0.6875,0.8750
+S4,8,to_2025_08,2024-12-09,True,False,change_4w,0.8349,0.7812,0.9062
+S4,8,to_2025_08,2024-12-09,True,False,blend,0.8123,0.6875,0.9375
+S4,8,to_2025_08,2024-12-09,True,False,linear,0.7898,0.7500,0.9375
+S4,8,to_2025_08,2024-12-09,True,False,logistic,0.7405,0.7188,0.9062
+S4,8,to_2025_08,2024-12-16,True,False,momentum,0.6691,0.6562,0.7812
+S4,8,to_2025_08,2024-12-16,True,False,change_4w,0.8114,0.7188,0.8438
+S4,8,to_2025_08,2024-12-16,True,False,blend,0.8046,0.6562,0.8750
+S4,8,to_2025_08,2024-12-16,True,False,linear,0.7779,0.6875,0.8750
+S4,8,to_2025_08,2024-12-16,True,False,logistic,0.7053,0.6562,0.8125
+S4,8,to_2025_08,2024-12-23,True,False,momentum,0.6385,0.6875,0.8438
+S4,8,to_2025_08,2024-12-23,True,False,change_4w,0.7692,0.6250,0.8438
+S4,8,to_2025_08,2024-12-23,True,False,blend,0.7740,0.5938,0.9062
+S4,8,to_2025_08,2024-12-23,True,False,linear,0.7472,0.6250,0.8438
+S4,8,to_2025_08,2024-12-23,True,False,logistic,0.6791,0.6250,0.8750
+S4,8,to_2025_08,2024-12-30,True,False,momentum,0.6703,0.6562,0.8438
+S4,8,to_2025_08,2024-12-30,True,False,change_4w,0.7514,0.6250,0.7500
+S4,8,to_2025_08,2024-12-30,True,False,blend,0.7838,0.6250,0.8125
+S4,8,to_2025_08,2024-12-30,True,False,linear,0.7747,0.6562,0.8438
+S4,8,to_2025_08,2024-12-30,True,False,logistic,0.7172,0.6250,0.8750
+S4,8,to_2025_08,2025-01-06,True,False,momentum,0.7035,0.6875,0.8438
+S4,8,to_2025_08,2025-01-06,True,False,change_4w,0.7626,0.6250,0.8125
+S4,8,to_2025_08,2025-01-06,True,False,blend,0.7900,0.6250,0.8438
+S4,8,to_2025_08,2025-01-06,True,False,linear,0.7948,0.6875,0.9062
+S4,8,to_2025_08,2025-01-06,True,False,logistic,0.7604,0.6562,0.8750
+S4,8,to_2025_08,2025-01-13,True,False,momentum,0.7272,0.6562,0.8438
+S4,8,to_2025_08,2025-01-13,True,False,change_4w,0.7671,0.5938,0.8125
+S4,8,to_2025_08,2025-01-13,True,False,blend,0.7815,0.5938,0.8125
+S4,8,to_2025_08,2025-01-13,True,False,linear,0.7816,0.5938,0.8750
+S4,8,to_2025_08,2025-01-13,True,False,logistic,0.7609,0.6562,0.8750
+S4,8,to_2025_08,2025-01-20,True,False,momentum,0.7355,0.6250,0.8125
+S4,8,to_2025_08,2025-01-20,True,False,change_4w,0.7600,0.5312,0.8750
+S4,8,to_2025_08,2025-01-20,True,False,blend,0.7619,0.5312,0.8438
+S4,8,to_2025_08,2025-01-20,True,False,linear,0.7613,0.5625,0.8438
+S4,8,to_2025_08,2025-01-20,True,False,logistic,0.7533,0.5625,0.8438
+S4,8,to_2025_08,2025-03-31,True,False,momentum,0.4904,0.5312,0.7500
+S4,8,to_2025_08,2025-03-31,True,False,change_4w,0.4778,0.5938,0.7500
+S4,8,to_2025_08,2025-03-31,True,False,blend,0.5179,0.5938,0.7500
+S4,8,to_2025_08,2025-03-31,True,False,linear,0.5300,0.5938,0.7188
+S4,8,to_2025_08,2025-03-31,True,False,logistic,0.5374,0.5625,0.7188
+S4,8,to_2025_08,2025-04-07,True,False,momentum,0.4786,0.5312,0.7188
+S4,8,to_2025_08,2025-04-07,True,False,change_4w,0.4721,0.5625,0.6875
+S4,8,to_2025_08,2025-04-07,True,False,blend,0.5093,0.5625,0.6875
+S4,8,to_2025_08,2025-04-07,True,False,linear,0.5172,0.5000,0.6875
+S4,8,to_2025_08,2025-04-07,True,False,logistic,0.5275,0.5000,0.6562
+S4,8,to_2025_08,2025-04-14,True,False,momentum,0.5014,0.5938,0.7188
+S4,8,to_2025_08,2025-04-14,True,False,change_4w,0.5495,0.6250,0.8125
+S4,8,to_2025_08,2025-04-14,True,False,blend,0.5870,0.6250,0.8125
+S4,8,to_2025_08,2025-04-14,True,False,linear,0.5762,0.5938,0.8125
+S4,8,to_2025_08,2025-04-14,True,False,logistic,0.5629,0.5625,0.7812
+S4,8,to_2025_08,2025-04-21,True,False,momentum,0.5440,0.5938,0.7188
+S4,8,to_2025_08,2025-04-21,True,False,change_4w,0.6454,0.7188,0.8125
+S4,8,to_2025_08,2025-04-21,True,False,blend,0.6818,0.6875,0.8750
+S4,8,to_2025_08,2025-04-21,True,False,linear,0.6602,0.6562,0.8125
+S4,8,to_2025_08,2025-04-21,True,False,logistic,0.6368,0.6562,0.7812
+S4,8,to_2025_08,2025-04-28,True,True,momentum,0.5583,0.6250,0.8125
+S4,8,to_2025_08,2025-04-28,True,True,change_4w,0.7452,0.7188,0.9062
+S4,8,to_2025_08,2025-04-28,True,True,blend,0.7682,0.7188,0.9375
+S4,8,to_2025_08,2025-04-28,True,True,linear,0.7584,0.6875,0.9375
+S4,8,to_2025_08,2025-04-28,True,True,logistic,0.7067,0.6875,0.8750
+S4,8,to_2025_08,2025-05-05,True,True,momentum,0.6247,0.6250,0.8438
+S4,8,to_2025_08,2025-05-05,True,True,change_4w,0.7730,0.7812,0.9375
+S4,8,to_2025_08,2025-05-05,True,True,blend,0.7920,0.7500,0.9375
+S4,8,to_2025_08,2025-05-05,True,True,linear,0.8101,0.7500,0.9375
+S4,8,to_2025_08,2025-05-05,True,True,logistic,0.7670,0.7188,0.9062
+S4,8,to_2025_08,2025-05-12,True,True,momentum,0.6601,0.6875,0.8750
+S4,8,to_2025_08,2025-05-12,True,True,change_4w,0.8390,0.7812,0.9375
+S4,8,to_2025_08,2025-05-12,True,True,blend,0.8561,0.8125,0.9688
+S4,8,to_2025_08,2025-05-12,True,True,linear,0.8525,0.7812,0.9688
+S4,8,to_2025_08,2025-05-12,True,True,logistic,0.8066,0.7500,0.9688
+S4,8,to_2025_08,2025-05-19,True,True,momentum,0.6919,0.6562,0.8750
+S4,8,to_2025_08,2025-05-19,True,True,change_4w,0.8551,0.8438,1.0000
+S4,8,to_2025_08,2025-05-19,True,True,blend,0.8690,0.8438,1.0000
+S4,8,to_2025_08,2025-05-19,True,True,linear,0.8647,0.8438,1.0000
+S4,8,to_2025_08,2025-05-19,True,True,logistic,0.8213,0.7188,0.9375
+S4,8,to_2025_08,2025-05-26,True,True,momentum,0.7235,0.7188,0.8750
+S4,8,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+S4,8,to_2025_08,2025-05-26,True,True,blend,0.8697,0.8125,1.0000
+S4,8,to_2025_08,2025-05-26,True,True,linear,0.8685,0.8125,1.0000
+S4,8,to_2025_08,2025-05-26,True,True,logistic,0.8326,0.7500,0.9062
+S4,8,to_2025_08,2025-06-02,True,True,momentum,0.7700,0.7500,0.9062
+S4,8,to_2025_08,2025-06-02,True,True,change_4w,0.8707,0.7500,0.9688
+S4,8,to_2025_08,2025-06-02,True,True,blend,0.8610,0.7188,1.0000
+S4,8,to_2025_08,2025-06-02,True,True,linear,0.8733,0.8125,1.0000
+S4,8,to_2025_08,2025-06-02,True,True,logistic,0.8540,0.8125,0.9375
+S4,8,to_2025_08,2025-06-09,True,True,momentum,0.7913,0.7812,0.9062
+S4,8,to_2025_08,2025-06-09,True,True,change_4w,0.8539,0.8125,1.0000
+S4,8,to_2025_08,2025-06-09,True,True,blend,0.8351,0.7812,1.0000
+S4,8,to_2025_08,2025-06-09,True,True,linear,0.8517,0.8438,1.0000
+S4,8,to_2025_08,2025-06-09,True,True,logistic,0.8536,0.8125,0.9688
+S4,8,to_2025_08,2025-06-16,True,True,momentum,0.7985,0.8125,0.9688
+S4,8,to_2025_08,2025-06-16,True,True,change_4w,0.8407,0.8750,0.9375
+S4,8,to_2025_08,2025-06-16,True,True,blend,0.8138,0.7812,0.9688
+S4,8,to_2025_08,2025-06-16,True,True,linear,0.8224,0.8438,0.9688
+S4,8,to_2025_08,2025-06-16,True,True,logistic,0.8292,0.8438,0.9688
+S4,8,to_2025_08,2025-06-23,True,True,momentum,0.7865,0.8125,0.9375
+S4,8,to_2025_08,2025-06-23,True,True,change_4w,0.8211,0.8438,0.9375
+S4,8,to_2025_08,2025-06-23,True,True,blend,0.7963,0.8438,0.9375
+S4,8,to_2025_08,2025-06-23,True,True,linear,0.7882,0.8438,0.9375
+S4,8,to_2025_08,2025-06-23,True,True,logistic,0.7911,0.8750,0.9375
+S4,8,touches_2025_09,2025-09-29,True,False,momentum,0.5350,0.4375,0.7188
+S4,8,touches_2025_09,2025-09-29,True,False,change_4w,0.5591,0.6562,0.7812
+S4,8,touches_2025_09,2025-09-29,True,False,blend,0.6255,0.6562,0.7500
+S4,8,touches_2025_09,2025-09-29,True,False,linear,0.6586,0.6250,0.7812
+S4,8,touches_2025_09,2025-09-29,True,False,logistic,0.6486,0.5938,0.7500
+S4,8,touches_2025_09,2025-10-06,True,False,momentum,0.5243,0.4688,0.7188
+S4,8,touches_2025_09,2025-10-06,True,False,change_4w,0.4518,0.5312,0.6875
+S4,8,touches_2025_09,2025-10-06,True,False,blend,0.5107,0.5625,0.6875
+S4,8,touches_2025_09,2025-10-06,True,False,linear,0.5542,0.5625,0.6562
+S4,8,touches_2025_09,2025-10-06,True,False,logistic,0.5839,0.5625,0.6562
+S4,8,touches_2025_09,2025-10-13,True,False,momentum,0.5273,0.4688,0.7188
+S4,8,touches_2025_09,2025-10-13,True,False,change_4w,0.3706,0.5000,0.6250
+S4,8,touches_2025_09,2025-10-13,True,False,blend,0.4445,0.5312,0.6562
+S4,8,touches_2025_09,2025-10-13,True,False,linear,0.5128,0.5938,0.6562
+S4,8,touches_2025_09,2025-10-13,True,False,logistic,0.5634,0.5625,0.6562
+S4,8,touches_2025_09,2025-10-20,True,False,momentum,0.5404,0.5000,0.7500
+S4,8,touches_2025_09,2025-10-20,True,False,change_4w,0.4143,0.5625,0.6250
+S4,8,touches_2025_09,2025-10-20,True,False,blend,0.4955,0.5312,0.6562
+S4,8,touches_2025_09,2025-10-20,True,False,linear,0.5578,0.5625,0.6562
+S4,8,touches_2025_09,2025-10-20,True,False,logistic,0.5934,0.5625,0.6875
+S4,8,touches_2025_09,2025-10-27,True,False,momentum,0.5600,0.5312,0.7188
+S4,8,touches_2025_09,2025-10-27,True,False,change_4w,0.5198,0.5625,0.7188
+S4,8,touches_2025_09,2025-10-27,True,False,blend,0.6140,0.6250,0.7500
+S4,8,touches_2025_09,2025-10-27,True,False,linear,0.6665,0.5938,0.7500
+S4,8,touches_2025_09,2025-10-27,True,False,logistic,0.6691,0.5938,0.7500
+S4,13,to_2025_08,2024-03-25,False,False,momentum,0.6344,0.5625,0.7500
+S4,13,to_2025_08,2024-03-25,False,False,change_4w,0.5810,0.5938,0.8125
+S4,13,to_2025_08,2024-03-25,False,False,blend,0.6211,0.6875,0.8438
+S4,13,to_2025_08,2024-04-01,False,False,momentum,0.6810,0.5938,0.8125
+S4,13,to_2025_08,2024-04-01,False,False,change_4w,0.6984,0.6562,0.9062
+S4,13,to_2025_08,2024-04-01,False,False,blend,0.7483,0.7500,0.9062
+S4,13,to_2025_08,2024-04-08,False,False,momentum,0.6984,0.5938,0.8438
+S4,13,to_2025_08,2024-04-08,False,False,change_4w,0.7370,0.6875,0.8750
+S4,13,to_2025_08,2024-04-08,False,False,blend,0.7656,0.6875,0.8750
+S4,13,to_2025_08,2024-04-15,False,False,momentum,0.6905,0.5938,0.7812
+S4,13,to_2025_08,2024-04-15,False,False,change_4w,0.7562,0.6250,0.8125
+S4,13,to_2025_08,2024-04-15,False,False,blend,0.7875,0.6875,0.8125
+S4,13,to_2025_08,2024-04-22,False,False,momentum,0.6862,0.5625,0.7812
+S4,13,to_2025_08,2024-04-22,False,False,change_4w,0.7151,0.4688,0.8125
+S4,13,to_2025_08,2024-04-22,False,False,blend,0.7446,0.5312,0.8438
+S4,13,to_2025_08,2024-04-29,False,False,momentum,0.7079,0.5938,0.7812
+S4,13,to_2025_08,2024-04-29,False,False,change_4w,0.7778,0.5625,0.8438
+S4,13,to_2025_08,2024-04-29,False,False,blend,0.8015,0.5938,0.8750
+S4,13,to_2025_08,2024-05-06,False,False,momentum,0.7299,0.6562,0.8125
+S4,13,to_2025_08,2024-05-06,False,False,change_4w,0.8256,0.6250,0.9375
+S4,13,to_2025_08,2024-05-06,False,False,blend,0.8681,0.6875,0.9375
+S4,13,to_2025_08,2024-05-13,False,False,momentum,0.7300,0.6875,0.8125
+S4,13,to_2025_08,2024-05-13,False,False,change_4w,0.7970,0.5625,0.9375
+S4,13,to_2025_08,2024-05-13,False,False,blend,0.8330,0.6875,0.9375
+S4,13,to_2025_08,2024-05-20,False,False,momentum,0.7517,0.6562,0.8125
+S4,13,to_2025_08,2024-05-20,False,False,change_4w,0.7995,0.6562,0.9062
+S4,13,to_2025_08,2024-05-20,False,False,blend,0.8333,0.7188,0.9062
+S4,13,to_2025_08,2024-05-27,False,False,momentum,0.7789,0.6562,0.8125
+S4,13,to_2025_08,2024-05-27,False,False,change_4w,0.8148,0.6562,0.7812
+S4,13,to_2025_08,2024-05-27,False,False,blend,0.8356,0.6250,0.8125
+S4,13,to_2025_08,2024-06-03,False,False,momentum,0.7777,0.7188,0.7812
+S4,13,to_2025_08,2024-06-03,False,False,change_4w,0.8017,0.6562,0.7812
+S4,13,to_2025_08,2024-06-03,False,False,blend,0.8010,0.6562,0.8125
+S4,13,to_2025_08,2024-09-16,True,False,momentum,0.5911,0.5312,0.7500
+S4,13,to_2025_08,2024-09-16,True,False,change_4w,0.5406,0.4688,0.6875
+S4,13,to_2025_08,2024-09-16,True,False,blend,0.5653,0.5312,0.7188
+S4,13,to_2025_08,2024-09-16,True,False,linear,0.5924,0.6250,0.7500
+S4,13,to_2025_08,2024-09-16,True,False,logistic,0.6232,0.6250,0.7812
+S4,13,to_2025_08,2024-09-23,True,False,momentum,0.6097,0.4688,0.6875
+S4,13,to_2025_08,2024-09-23,True,False,change_4w,0.5558,0.3438,0.6250
+S4,13,to_2025_08,2024-09-23,True,False,blend,0.5725,0.4062,0.5938
+S4,13,to_2025_08,2024-09-23,True,False,linear,0.6083,0.5000,0.6562
+S4,13,to_2025_08,2024-09-23,True,False,logistic,0.6505,0.5938,0.7188
+S4,13,to_2025_08,2024-09-30,True,False,momentum,0.6208,0.5000,0.6875
+S4,13,to_2025_08,2024-09-30,True,False,change_4w,0.5675,0.3125,0.5938
+S4,13,to_2025_08,2024-09-30,True,False,blend,0.5877,0.3750,0.5625
+S4,13,to_2025_08,2024-09-30,True,False,linear,0.6295,0.4375,0.6250
+S4,13,to_2025_08,2024-09-30,True,False,logistic,0.6710,0.5312,0.6250
+S4,13,to_2025_08,2024-10-07,True,False,momentum,0.6299,0.5000,0.6875
+S4,13,to_2025_08,2024-10-07,True,False,change_4w,0.5763,0.2812,0.5312
+S4,13,to_2025_08,2024-10-07,True,False,blend,0.5977,0.2812,0.5938
+S4,13,to_2025_08,2024-10-07,True,False,linear,0.6304,0.3438,0.6250
+S4,13,to_2025_08,2024-10-07,True,False,logistic,0.6732,0.4688,0.6250
+S4,13,to_2025_08,2024-10-14,True,False,momentum,0.6275,0.4688,0.6875
+S4,13,to_2025_08,2024-10-14,True,False,change_4w,0.5233,0.2500,0.4062
+S4,13,to_2025_08,2024-10-14,True,False,blend,0.5396,0.2500,0.4062
+S4,13,to_2025_08,2024-10-14,True,False,linear,0.5785,0.2812,0.5312
+S4,13,to_2025_08,2024-10-14,True,False,logistic,0.6509,0.3750,0.6562
+S4,13,to_2025_08,2024-10-21,True,False,momentum,0.6211,0.4062,0.6562
+S4,13,to_2025_08,2024-10-21,True,False,change_4w,0.6021,0.3438,0.5312
+S4,13,to_2025_08,2024-10-21,True,False,blend,0.6126,0.3125,0.5938
+S4,13,to_2025_08,2024-10-21,True,False,linear,0.6327,0.2812,0.6250
+S4,13,to_2025_08,2024-10-21,True,False,logistic,0.6591,0.4062,0.6562
+S4,13,to_2025_08,2024-10-28,True,False,momentum,0.5443,0.5000,0.6875
+S4,13,to_2025_08,2024-10-28,True,False,change_4w,0.5514,0.4688,0.5938
+S4,13,to_2025_08,2024-10-28,True,False,blend,0.5478,0.4062,0.6875
+S4,13,to_2025_08,2024-10-28,True,False,linear,0.5628,0.4375,0.7188
+S4,13,to_2025_08,2024-10-28,True,False,logistic,0.5720,0.5000,0.7188
+S4,13,to_2025_08,2024-11-04,True,False,momentum,0.6519,0.5312,0.6875
+S4,13,to_2025_08,2024-11-04,True,False,change_4w,0.6931,0.5625,0.7812
+S4,13,to_2025_08,2024-11-04,True,False,blend,0.6699,0.5312,0.7500
+S4,13,to_2025_08,2024-11-04,True,False,linear,0.6580,0.5625,0.7812
+S4,13,to_2025_08,2024-11-04,True,False,logistic,0.6441,0.5312,0.7188
+S4,13,to_2025_08,2024-11-11,True,False,momentum,0.6628,0.5000,0.6562
+S4,13,to_2025_08,2024-11-11,True,False,change_4w,0.7511,0.5312,0.8438
+S4,13,to_2025_08,2024-11-11,True,False,blend,0.7136,0.5000,0.8125
+S4,13,to_2025_08,2024-11-11,True,False,linear,0.6908,0.5000,0.8438
+S4,13,to_2025_08,2024-11-11,True,False,logistic,0.6544,0.5000,0.7188
+S4,13,to_2025_08,2024-11-18,True,False,momentum,0.6593,0.4688,0.6875
+S4,13,to_2025_08,2024-11-18,True,False,change_4w,0.7559,0.5312,0.8750
+S4,13,to_2025_08,2024-11-18,True,False,blend,0.7368,0.5625,0.8125
+S4,13,to_2025_08,2024-11-18,True,False,linear,0.7220,0.5312,0.8438
+S4,13,to_2025_08,2024-11-18,True,False,logistic,0.6808,0.4688,0.8125
+S4,13,to_2025_08,2024-11-25,True,False,momentum,0.6675,0.5000,0.7188
+S4,13,to_2025_08,2024-11-25,True,False,change_4w,0.7704,0.5625,0.8125
+S4,13,to_2025_08,2024-11-25,True,False,blend,0.7681,0.5625,0.8125
+S4,13,to_2025_08,2024-11-25,True,False,linear,0.7592,0.5625,0.8438
+S4,13,to_2025_08,2024-11-25,True,False,logistic,0.7182,0.5625,0.8438
+S4,13,to_2025_08,2024-12-02,True,False,momentum,0.7053,0.6250,0.7812
+S4,13,to_2025_08,2024-12-02,True,False,change_4w,0.8193,0.6875,0.9375
+S4,13,to_2025_08,2024-12-02,True,False,blend,0.8199,0.6875,0.9375
+S4,13,to_2025_08,2024-12-02,True,False,linear,0.8109,0.6562,0.9062
+S4,13,to_2025_08,2024-12-02,True,False,logistic,0.7617,0.5938,0.8750
+S4,13,to_2025_08,2025-03-17,True,False,momentum,0.4473,0.4688,0.7188
+S4,13,to_2025_08,2025-03-17,True,False,change_4w,0.4270,0.4062,0.6250
+S4,13,to_2025_08,2025-03-17,True,False,blend,0.4383,0.4688,0.6250
+S4,13,to_2025_08,2025-03-17,True,False,linear,0.4114,0.4688,0.6250
+S4,13,to_2025_08,2025-03-17,True,False,logistic,0.4231,0.5000,0.6250
+S4,13,to_2025_08,2025-03-24,True,False,momentum,0.4492,0.5000,0.7500
+S4,13,to_2025_08,2025-03-24,True,False,change_4w,0.4357,0.4688,0.6875
+S4,13,to_2025_08,2025-03-24,True,False,blend,0.4669,0.5312,0.6875
+S4,13,to_2025_08,2025-03-24,True,False,linear,0.4476,0.5312,0.6875
+S4,13,to_2025_08,2025-03-24,True,False,logistic,0.4600,0.5312,0.6875
+S4,13,to_2025_08,2025-03-31,True,False,momentum,0.4510,0.5000,0.7188
+S4,13,to_2025_08,2025-03-31,True,False,change_4w,0.4393,0.5625,0.7188
+S4,13,to_2025_08,2025-03-31,True,False,blend,0.4833,0.5625,0.7188
+S4,13,to_2025_08,2025-03-31,True,False,linear,0.4817,0.5625,0.6875
+S4,13,to_2025_08,2025-03-31,True,False,logistic,0.4924,0.5625,0.6875
+S4,13,to_2025_08,2025-04-07,True,False,momentum,0.4729,0.5312,0.7188
+S4,13,to_2025_08,2025-04-07,True,False,change_4w,0.4740,0.5625,0.6875
+S4,13,to_2025_08,2025-04-07,True,False,blend,0.5260,0.5625,0.6875
+S4,13,to_2025_08,2025-04-07,True,False,linear,0.5343,0.5625,0.6875
+S4,13,to_2025_08,2025-04-07,True,False,logistic,0.5442,0.5625,0.6562
+S4,13,to_2025_08,2025-04-14,True,False,momentum,0.5118,0.5938,0.7188
+S4,13,to_2025_08,2025-04-14,True,False,change_4w,0.5526,0.6250,0.8125
+S4,13,to_2025_08,2025-04-14,True,False,blend,0.6065,0.6250,0.7812
+S4,13,to_2025_08,2025-04-14,True,False,linear,0.6032,0.6250,0.7812
+S4,13,to_2025_08,2025-04-14,True,False,logistic,0.5954,0.5938,0.7500
+S4,13,to_2025_08,2025-04-21,True,False,momentum,0.5592,0.5938,0.7188
+S4,13,to_2025_08,2025-04-21,True,False,change_4w,0.6480,0.7188,0.8125
+S4,13,to_2025_08,2025-04-21,True,False,blend,0.6980,0.7188,0.7812
+S4,13,to_2025_08,2025-04-21,True,False,linear,0.6858,0.6875,0.8125
+S4,13,to_2025_08,2025-04-21,True,False,logistic,0.6676,0.6562,0.7812
+S4,13,to_2025_08,2025-04-28,True,True,momentum,0.5721,0.5938,0.7812
+S4,13,to_2025_08,2025-04-28,True,True,change_4w,0.7372,0.6875,0.8750
+S4,13,to_2025_08,2025-04-28,True,True,blend,0.7637,0.6875,0.8750
+S4,13,to_2025_08,2025-04-28,True,True,linear,0.7529,0.6562,0.8125
+S4,13,to_2025_08,2025-04-28,True,True,logistic,0.7104,0.6562,0.8125
+S4,13,to_2025_08,2025-05-05,True,True,momentum,0.6354,0.6250,0.8125
+S4,13,to_2025_08,2025-05-05,True,True,change_4w,0.7668,0.7500,0.9375
+S4,13,to_2025_08,2025-05-05,True,True,blend,0.7893,0.7188,0.9062
+S4,13,to_2025_08,2025-05-05,True,True,linear,0.7997,0.7188,0.9062
+S4,13,to_2025_08,2025-05-05,True,True,logistic,0.7658,0.7188,0.8750
+S4,13,to_2025_08,2025-05-12,True,True,momentum,0.6670,0.6250,0.8438
+S4,13,to_2025_08,2025-05-12,True,True,change_4w,0.8319,0.7500,0.9375
+S4,13,to_2025_08,2025-05-12,True,True,blend,0.8429,0.7812,0.9375
+S4,13,to_2025_08,2025-05-12,True,True,linear,0.8271,0.7500,0.9375
+S4,13,to_2025_08,2025-05-12,True,True,logistic,0.7817,0.7188,0.9062
+S4,13,to_2025_08,2025-05-19,True,True,momentum,0.6977,0.6562,0.8750
+S4,13,to_2025_08,2025-05-19,True,True,change_4w,0.8516,0.8438,1.0000
+S4,13,to_2025_08,2025-05-19,True,True,blend,0.8579,0.8125,1.0000
+S4,13,to_2025_08,2025-05-19,True,True,linear,0.8398,0.7500,0.9688
+S4,13,to_2025_08,2025-05-19,True,True,logistic,0.7963,0.7188,0.9375
+S4,13,to_2025_08,2025-05-26,True,True,momentum,0.7235,0.7188,0.8750
+S4,13,to_2025_08,2025-05-26,True,True,change_4w,0.8608,0.8125,1.0000
+S4,13,to_2025_08,2025-05-26,True,True,blend,0.8612,0.7812,1.0000
+S4,13,to_2025_08,2025-05-26,True,True,linear,0.8445,0.7188,0.9375
+S4,13,to_2025_08,2025-05-26,True,True,logistic,0.8044,0.7188,0.9062
+S4,13,touches_2025_09,2025-06-02,True,False,momentum,0.7700,0.7500,0.9062
+S4,13,touches_2025_09,2025-06-02,True,False,change_4w,0.8707,0.7500,0.9688
+S4,13,touches_2025_09,2025-06-02,True,False,blend,0.8545,0.7188,1.0000
+S4,13,touches_2025_09,2025-06-02,True,False,linear,0.8520,0.7500,0.9375
+S4,13,touches_2025_09,2025-06-02,True,False,logistic,0.8298,0.7188,0.9375
+S4,13,touches_2025_09,2025-09-15,True,False,momentum,0.5269,0.3750,0.5938
+S4,13,touches_2025_09,2025-09-15,True,False,change_4w,0.6016,0.5312,0.7500
+S4,13,touches_2025_09,2025-09-15,True,False,blend,0.6455,0.5625,0.7500
+S4,13,touches_2025_09,2025-09-15,True,False,linear,0.6242,0.5625,0.7812
+S4,13,touches_2025_09,2025-09-15,True,False,logistic,0.6256,0.5312,0.6875
+S4,13,touches_2025_09,2025-09-22,True,False,momentum,0.5198,0.4688,0.6562
+S4,13,touches_2025_09,2025-09-22,True,False,change_4w,0.5885,0.5625,0.7812
+S4,13,touches_2025_09,2025-09-22,True,False,blend,0.6525,0.5938,0.7812
+S4,13,touches_2025_09,2025-09-22,True,False,linear,0.6788,0.5938,0.8125
+S4,13,touches_2025_09,2025-09-22,True,False,logistic,0.6670,0.5312,0.7500

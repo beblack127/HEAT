@@ -1,0 +1,406 @@
+{
+ "meta": {
+  "schema_version": "0.1-draft",
+  "origin_week": "2025-08-25",
+  "data_end": "2025-08-31",
+  "forecast_weeks": [
+   "2025-09-01",
+   "2025-09-08",
+   "2025-09-15",
+   "2025-09-22",
+   "2025-09-29",
+   "2025-10-06",
+   "2025-10-13",
+   "2025-10-20",
+   "2025-10-27",
+   "2025-11-03",
+   "2025-11-10",
+   "2025-11-17",
+   "2025-11-24"
+  ],
+  "unit": "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data",
+  "week_key": "Monday of a Monday-Sunday week",
+  "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); same week last year aligned to 설·추석 (panel.holiday_ref_week)",
+  "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
+  "emerging_probability_by_rank_13w": {
+   "1-10": 0.774,
+   "11-20": 0.609,
+   "21-32": 0.419,
+   "33-48": 0.257,
+   "49-80": 0.112,
+   "81+": 0.023
+  },
+  "reliability_cut_points_wape": [
+   0.0522,
+   0.08
+  ],
+  "forecast_scored": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true
+  ],
+  "has_actual": false,
+  "emerging_representative": "junhyeok_ridge",
+  "models": {
+   "junhyeok_ridge": {
+    "label": "준혁 ML (ridge v2_final)",
+    "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
+    "model": "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level = (ridge + holiday/level-aligned same week last year) / 2, S4 input, alpha tuned on the two 13-week blocks before the origin",
+    "origin_week": "2025-08-25",
+    "origin_sunday": "2025-08-31",
+    "forecast_weeks": [
+     "2025-09-01",
+     "2025-09-08",
+     "2025-09-15",
+     "2025-09-22",
+     "2025-09-29",
+     "2025-10-06",
+     "2025-10-13",
+     "2025-10-20",
+     "2025-10-27",
+     "2025-11-03",
+     "2025-11-10",
+     "2025-11-17",
+     "2025-11-24"
+    ],
+    "scored_weeks": [
+     "2025-09-01",
+     "2025-09-08",
+     "2025-09-15",
+     "2025-09-22",
+     "2025-09-29",
+     "2025-10-06",
+     "2025-10-13",
+     "2025-10-20",
+     "2025-10-27",
+     "2025-11-03",
+     "2025-11-10",
+     "2025-11-17",
+     "2025-11-24"
+    ],
+    "scored_weeks_note": "all 13 weeks; most year-earlier weeks are S4-corrected anomaly weeks",
+    "emerging_score": "log Seoul share of the scored forecast weeks - log share of the same weeks a year earlier",
+    "emerging_probability_by_rank_13w": {
+     "1-10": 0.8,
+     "11-20": 0.641,
+     "21-32": 0.48,
+     "33-48": 0.23,
+     "49-80": 0.114,
+     "81+": 0.019
+    },
+    "probability_from": "34 masked 13-week origins that ended by this origin (2024-03-25 .. 2025-05-26 Monday keys), transfer dongs not ranked",
+    "ranked_dongs": "page's ranked dongs",
+    "unranked_codes_not_in_424": [],
+    "units_added_to_424": [
+     "11230536"
+    ],
+    "units_added_note": "재민's 424 leave these out (codes changed in his daily data); the page joins them. Their shares use the 424-dong total as denominator, so the 424 dongs' scores are unchanged. S4 used the Seoul factor for them in the anomaly windows; probability by rank group still counts on the 424 backtest",
+    "forecast_file": "heat_ml/common/runs/s4_site/ridge_2025-08-31.csv.gz",
+    "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha 1000, max rel diff to the saved forecast 2.0e-15); per feature group, movement against the same point a year earlier, weighted over the scored weeks, against the 424-dong average, half weight (1:1 blend); base_effect = log share of the year-ago ridge forecast - log share of the year-ago actual, half weight. drivers = up to 3 largest by size, at least 0.01; parts_common = the part all ranked dongs share (median of score - sum of by_group; it moves no rank); residual = score - sum of by_group - parts_common; residual_large = the residual is at least as large as every group (the reasons do not explain the score)",
+    "parts_common": 0.0225,
+    "parts_groups": {
+     "recent_4w": {
+      "label": "최근 4주 흐름",
+      "features": [
+       "lag0",
+       "lag1",
+       "lag2",
+       "lag3",
+       "lag4",
+       "mean4"
+      ]
+     },
+     "recent_13w": {
+      "label": "최근 13주 평균",
+      "features": [
+       "lag13",
+       "mean13"
+      ]
+     },
+     "last_year": {
+      "label": "작년 이맘때 값",
+      "features": [
+       "lag52_aligned",
+       "target_lag52_aligned"
+      ]
+     },
+     "season": {
+      "label": "계절 흐름",
+      "features": [
+       "h",
+       "sin1",
+       "cos1",
+       "sin2",
+       "cos2",
+       "sin3",
+       "cos3"
+      ]
+     },
+     "holiday": {
+      "label": "명절·공휴일",
+      "features": [
+       "holiday_weekdays",
+       "seollal_pre",
+       "seollal_week",
+       "seollal_post",
+       "chuseok_pre",
+       "chuseok_week",
+       "chuseok_post"
+      ]
+     },
+     "festival": {
+      "label": "행사 민감도",
+      "features": [
+       "festival_sens",
+       "festival_sens_x_week"
+      ]
+     },
+     "semester": {
+      "label": "학기",
+      "features": [
+       "in_semester",
+       "semester_start",
+       "term_week",
+       "semester_amp",
+       "semester_amp_x_term",
+       "semester_amp_x_start"
+      ]
+     },
+     "ly_level_half": {
+      "label": "작년 대비 13주 증가율",
+      "features": [
+       "seasonal_aligned_level (blend half)"
+      ]
+     },
+     "base_effect": {
+      "label": "작년 같은 기간 기저 효과",
+      "features": [
+       "year-ago ridge forecast vs year-ago actual (log share)"
+      ]
+     }
+    },
+    "actual_at_this_origin": null,
+    "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
+    "status": "candidate representative emerging model; the team has not confirmed it yet"
+   }
+  },
+  "notes": [
+   "page origin chosen by the team on 2026-12-02 (main 2025-05-26, latest 2025-08-25 with data caution)",
+   "emerging representative: 준혁 ridge v2_final (config/selection_rule.yaml); blend kept for comparison",
+   "forecast_scored = false: the week a year earlier is in an anomaly window, so the emerging score leaves it out",
+   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
+   "peak event names are candidates matched by date and place from Seoul culture events and KOPIS (src/site_prep/match_peak_events.py); confirm before relying on them",
+   "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)"
+  ]
+ },
+ "history_axis": {
+  "weeks": [
+   "2025-08-04",
+   "2025-08-11",
+   "2025-08-18",
+   "2025-08-25",
+   "..."
+  ]
+ },
+ "dong": {
+  "code": "11440660",
+  "name": "마포구 서교동",
+  "size_2023": 79323.1,
+  "in_emerging_set": true,
+  "history": {
+   "y": [
+    80554.6,
+    79886.0,
+    78367.6,
+    78427.1,
+    "..."
+   ],
+   "y_corrected": [
+    80554.6,
+    79886.0,
+    78367.6,
+    78427.1,
+    "..."
+   ]
+  },
+  "forecast": {
+   "y_hat": [
+    81586.1,
+    77949.7,
+    77949.7,
+    79445.9,
+    77949.7,
+    78625.4,
+    76763.5,
+    79245.9,
+    79379.5,
+    78215.4,
+    78073.4,
+    78583.1,
+    77380.2
+   ],
+   "lo80": [
+    77564.1,
+    74051.8,
+    74021.7,
+    75370.9,
+    73965.4,
+    74380.1,
+    72442.7,
+    74737.4,
+    74633.0,
+    73476.1,
+    73139.8,
+    73532.1,
+    72309.6
+   ],
+   "hi80": [
+    88316.3,
+    84481.5,
+    84581.7,
+    86179.7,
+    84578.8,
+    85332.5,
+    83249.4,
+    85960.2,
+    86169.8,
+    85005.1,
+    84898.3,
+    85528.3,
+    84326.1
+   ],
+   "parts": {
+    "recent_13w_mean": 78036.9,
+    "same_week_last_year": [
+     87821.6,
+     77796.5,
+     77796.5,
+     81921.2,
+     77796.5,
+     79659.2,
+     74526.3,
+     81370.0,
+     81738.3,
+     78529.1,
+     78137.6,
+     79542.6,
+     76226.4
+    ],
+    "w_last_year": 0.363,
+    "last_year_mean": 79450.9,
+    "last_year_mean_raw": 117266.9,
+    "last_year_share_gap": -0.092
+   }
+  },
+  "emerging": {
+   "horizon_weeks": 13,
+   "score": -0.1165,
+   "rank": 296,
+   "of": 316,
+   "rank_group": "81+",
+   "probability": 0.023,
+   "band": "low",
+   "parts": {
+    "change_4w": -0.1353,
+    "base_step_x0.25": 0.0188
+   },
+   "correction": "not_top"
+  },
+  "reliability": {
+   "past_wape": 0.0387,
+   "label": "small",
+   "warn": false
+  },
+  "data_issue": null,
+  "actual": null,
+  "models": {
+   "junhyeok_ridge": {
+    "emerging": {
+     "horizon_weeks": 13,
+     "score": -0.1009,
+     "rank": 288,
+     "of": 316,
+     "rank_group": "81+",
+     "probability": 0.019,
+     "band": "low",
+     "rank_change_vs_blend": 8,
+     "parts": {
+      "ridge_half": -0.0641,
+      "last_year_aligned_half": -0.037,
+      "drivers": [
+       {
+        "key": "recent_4w",
+        "label": "최근 4주 흐름",
+        "direction": "down",
+        "value": -0.0871
+       },
+       {
+        "key": "ly_level_half",
+        "label": "작년 대비 13주 증가율",
+        "direction": "down",
+        "value": -0.037
+       }
+      ],
+      "by_group": {
+       "recent_4w": -0.0871,
+       "recent_13w": 0.0022,
+       "last_year": -0.0011,
+       "season": -0.0,
+       "holiday": 0.0003,
+       "festival": 0.0001,
+       "semester": 0.0034,
+       "ly_level_half": -0.037,
+       "base_effect": -0.0035
+      },
+      "residual": -0.0006,
+      "residual_large": false
+     }
+    }
+   }
+  },
+  "context": {
+   "holiday_weeks": {
+    "2025-09-29": [
+     "chuseok_2025"
+    ],
+    "2025-10-06": [
+     "chuseok_2025"
+    ]
+   },
+   "last_year_peaks": [
+    {
+     "date": "2024-10-03",
+     "ratio_to_usual": 1.66,
+     "extra_people": 74330,
+     "event": {
+      "name": "2024 잔다리 페스타",
+      "source": "서울시 문화행사",
+      "place": "홍대입구역 일대",
+      "candidate": true
+     }
+    },
+    {
+     "date": "2024-10-09",
+     "ratio_to_usual": 1.57,
+     "extra_people": 63993,
+     "event": {
+      "name": "한글날 공휴일",
+      "source": "달력",
+      "place": "",
+      "candidate": false
+     }
+    }
+   ]
+  }
+ }
+}

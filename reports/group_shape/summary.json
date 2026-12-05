@@ -1,0 +1,71 @@
+{
+ "origins": 40,
+ "dongs": 424,
+ "baseline_v2": {
+  "wape": 7.473,
+  "holiday_wape": 16.212,
+  "semester_start_wape": NaN,
+  "shape_ratio_median": 0.358
+ },
+ "placebo_attr_relabel": {
+  "wape_mean": 7.487,
+  "wape_min": 7.473,
+  "wape_max": 7.503
+ },
+ "attr": {
+  "wape": 7.48,
+  "holiday_wape": 16.33,
+  "semester_start_wape": NaN,
+  "shape_ratio_median": 0.353,
+  "origin_better_equal_worse": [
+   3,
+   31,
+   6
+  ],
+  "bootstrap_share_better": 0.045,
+  "blocks_13w": [
+   1,
+   2,
+   1
+  ],
+  "placebo_beaten": 12,
+  "k_chosen": {
+   "0.0": 31,
+   "0.25": 9
+  },
+  "rule": {
+   "1_mean_lower": 0.0,
+   "2_bootstrap_ge_0.90": false,
+   "3_blocks_won_ge_lost": true,
+   "4_placebo_19_of_20": false
+  }
+ },
+ "behavior": {
+  "wape": 7.455,
+  "holiday_wape": 16.309,
+  "semester_start_wape": NaN,
+  "shape_ratio_median": 0.326,
+  "origin_better_equal_worse": [
+   24,
+   0,
+   16
+  ],
+  "bootstrap_share_better": 0.804,
+  "blocks_13w": [
+   3,
+   0,
+   1
+  ],
+  "placebo_beaten": 20,
+  "k_chosen": {
+   "0.25": 19,
+   "0.5": 21
+  },
+  "rule": {
+   "1_mean_lower": 1.0,
+   "2_bootstrap_ge_0.90": false,
+   "3_blocks_won_ge_lost": true,
+   "4_placebo_19_of_20": true
+  }
+ }
+}

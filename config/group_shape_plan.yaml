@@ -1,0 +1,36 @@
+# Group-shape experiment, committed BEFORE any score (2026-12-05). User's idea: forecasts look flat because each dong's
+# 13-week shape comes from one noisy year of its own; borrow the shape of similar dongs.
+# Change only with a note in experiments/log.csv.
+
+question: "Does replacing part of a dong's 'same week last year' shape with the shape of similar dongs lower level error?"
+
+method:
+  base: "baseline_v2 (src/audience/run_audience_metrics.py level part): F = M + w_j (LY - M), M = recent 13-week mean (S4),
+         LY = holiday-aligned same week last year (S4), w_j per-dong pooled toward the common value (lambda 4)"
+  change: "LY'(t) = LYmean_j x [(1 - k) a_j(t) + k a_g(t)];  a_j(t) = LY_j(t) / LYmean_j over the 13 target weeks;
+           a_g(t) = size-weighted shape of the other dongs in the same group (leave the dong out; group of one -> all dongs).
+           Only the shape is borrowed; the dong's own last-year 13-week mean is kept. w_j is refit with LY' exactly as in
+           baseline_v2."
+  k: "one value per origin from the grid {0, 0.25, 0.5, 0.75, 1}, chosen by the in-sample WAPE of the origins whose
+      13 weeks ended by the origin (the same origins that fit w_j); k = 0 is baseline_v2"
+  groupings:   # src/group_shape/dong_attributes.py, k-means k = 6, random_state 0, fixed before any score
+    attr: "standardized dong attributes from files already in the repo: restaurants per km2 (2023-01), stations within
+           500 m, commercial-area type shares, water share, Seoul-border km, Han-river km, distance from City Hall"
+    behavior: "2023 weekly Seoul-share profile (2023 data only)"
+    placebo: "20 random relabelings of 'attr' with the same group sizes (seeds 0-19)"
+
+scoring:
+  data: "S4 input, raw truth, data to 2025-08-25, anomaly-window target weeks not scored, no 2026 and no 2025-09.. data;
+         no publication lag (the team's no-lag reference setting, as baseline_v2 7.38)"
+  origins: "the 40 level origins (2024-08-26 .. 2025-05-26), 424 dongs, 13 weeks"
+  metrics: ["weekly WAPE (main)", "WAPE on holiday weeks and on semester-start weeks (March/September first two weeks)",
+            "shape ratio: median over dong-origins of the forecast's weekly spread / actual weekly spread (flatness)",
+            "chosen k by origin"]
+  rule_vs_baseline_v2: ["mean WAPE lower", "moving block bootstrap (block 13, 10000, seed 0) share better >= 0.90",
+                        "13-week blocks won >= lost", "WAPE below at least 19 of the 20 placebo relabelings"]
+  multiple_comparisons: "two groupings are tested; both are reported; a pass with bootstrap below 0.95 is marked"
+
+limits:
+  - "S4 factors use whole anomaly windows (shared limitation)"
+  - "no publication lag; if the change passes, it is rerun with the team's release_lag fill_lastyear before adoption"
+  - "emerging (13-week sums) is barely affected by the path shape, so it is not judged here"

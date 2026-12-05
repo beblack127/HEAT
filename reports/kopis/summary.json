@@ -1,0 +1,231 @@
+{
+  "performances_matched": 25646,
+  "performances_unmatched": 0,
+  "venues": 1812,
+  "big_halls": [
+    [
+      "서울월드컵경기장",
+      66704
+    ],
+    [
+      "잠실종합운동장",
+      65599
+    ],
+    [
+      "고척스카이돔",
+      16744
+    ],
+    [
+      "올림픽공원",
+      15000
+    ],
+    [
+      "잠실종합운동장",
+      11032
+    ],
+    [
+      "문화비축기지",
+      10000
+    ],
+    [
+      "올림픽공원",
+      10000
+    ],
+    [
+      "고려대학교 화정체육관",
+      8057
+    ],
+    [
+      "서울어린이대공원",
+      8000
+    ],
+    [
+      "연세대학교 노천극장",
+      7500
+    ],
+    [
+      "코엑스",
+      7000
+    ],
+    [
+      "잠실학생체육관",
+      5400
+    ],
+    [
+      "올림픽공원",
+      5003
+    ],
+    [
+      "목동 아이스링크",
+      5000
+    ]
+  ],
+  "big_venue_dongs_in_floor": [
+    "광진구 능동",
+    "성북구 동선동",
+    "서대문구 신촌동",
+    "마포구 성산2동",
+    "양천구 목1동",
+    "구로구 고척1동",
+    "강남구 삼성1동",
+    "송파구 오륜동",
+    "송파구 잠실2동"
+  ],
+  "venue_dongs_table": [
+    {
+      "dong": "송파구 오륜동",
+      "big_days_2025_05_08": 59,
+      "big_days_2024_same": 50,
+      "in_size_floor": true
+    },
+    {
+      "dong": "송파구 잠실2동",
+      "big_days_2025_05_08": 21,
+      "big_days_2024_same": 30,
+      "in_size_floor": true
+    },
+    {
+      "dong": "성북구 동선동",
+      "big_days_2025_05_08": 8,
+      "big_days_2024_same": 5,
+      "in_size_floor": true
+    },
+    {
+      "dong": "구로구 고척1동",
+      "big_days_2025_05_08": 7,
+      "big_days_2024_same": 0,
+      "in_size_floor": true
+    },
+    {
+      "dong": "광진구 능동",
+      "big_days_2025_05_08": 1,
+      "big_days_2024_same": 7,
+      "in_size_floor": true
+    },
+    {
+      "dong": "서대문구 신촌동",
+      "big_days_2025_05_08": 0,
+      "big_days_2024_same": 3,
+      "in_size_floor": true
+    },
+    {
+      "dong": "강남구 삼성1동",
+      "big_days_2025_05_08": 0,
+      "big_days_2024_same": 0,
+      "in_size_floor": true
+    },
+    {
+      "dong": "마포구 성산2동",
+      "big_days_2025_05_08": 0,
+      "big_days_2024_same": 2,
+      "in_size_floor": true
+    },
+    {
+      "dong": "양천구 목1동",
+      "big_days_2025_05_08": 0,
+      "big_days_2024_same": 5,
+      "in_size_floor": true
+    }
+  ],
+  "by_h": {
+    "4": {
+      "test_origins": 14,
+      "change_4w": {
+        "emerging_P@10": 0.73,
+        "spearman": 0.802,
+        "recall_big_venue_dongs": 0.333
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.741,
+        "spearman": 0.795,
+        "recall_big_venue_dongs": 0.333
+      },
+      "linear own + big venues": {
+        "emerging_P@10": 0.739,
+        "spearman": 0.792,
+        "recall_big_venue_dongs": 0.5
+      },
+      "linear own + all seats": {
+        "emerging_P@10": 0.741,
+        "spearman": 0.795,
+        "recall_big_venue_dongs": 0.333
+      },
+      "beyond_own": {
+        "big_days": 0.018,
+        "big_seats": 0.024,
+        "all_seats": 0.018
+      },
+      "within_big_venue_dongs_r": 0.079,
+      "coef_big": [
+        0.078,
+        -0.051
+      ]
+    },
+    "8": {
+      "test_origins": 10,
+      "change_4w": {
+        "emerging_P@10": 0.762,
+        "spearman": 0.811,
+        "recall_big_venue_dongs": 0.5
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.766,
+        "spearman": 0.797,
+        "recall_big_venue_dongs": 0.643
+      },
+      "linear own + big venues": {
+        "emerging_P@10": 0.75,
+        "spearman": 0.793,
+        "recall_big_venue_dongs": 0.643
+      },
+      "linear own + all seats": {
+        "emerging_P@10": 0.766,
+        "spearman": 0.797,
+        "recall_big_venue_dongs": 0.643
+      },
+      "beyond_own": {
+        "big_days": -0.026,
+        "big_seats": -0.018,
+        "all_seats": 0.017
+      },
+      "within_big_venue_dongs_r": -0.221,
+      "coef_big": [
+        0.072,
+        -0.042
+      ]
+    },
+    "13": {
+      "test_origins": 5,
+      "change_4w": {
+        "emerging_P@10": 0.713,
+        "spearman": 0.766,
+        "recall_big_venue_dongs": 0.833
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.706,
+        "spearman": 0.75,
+        "recall_big_venue_dongs": 0.833
+      },
+      "linear own + big venues": {
+        "emerging_P@10": 0.7,
+        "spearman": 0.748,
+        "recall_big_venue_dongs": 0.833
+      },
+      "linear own + all seats": {
+        "emerging_P@10": 0.706,
+        "spearman": 0.75,
+        "recall_big_venue_dongs": 0.833
+      },
+      "beyond_own": {
+        "big_days": -0.014,
+        "big_seats": -0.021,
+        "all_seats": -0.004
+      },
+      "within_big_venue_dongs_r": -0.179,
+      "coef_big": [
+        0.036,
+        -0.02
+      ]
+    }
+  }
+}
