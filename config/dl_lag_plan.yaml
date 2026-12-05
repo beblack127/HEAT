@@ -1,0 +1,43 @@
+# 경호: DL v2 (ridge v2_final + MLP 평균)와 휴일 반응·최근 수준 피처를 공개 시차 조건에서 재평가.
+# Committed BEFORE any lagged DL / feature result is seen (asked by 준혁 2026-12-04 18:17 and 재현 2026-12-04 02:00).
+# Lag rule: 준혁 heat_ml/common/release_lag.py (791b413 plan, 9dc38f9 code), unchanged.
+
+lag_rule:            # same as config/release_lag_plan.yaml
+  known_week: release_lag.last_known_week(p)   # 10th of next month, 재현 calendar reproduced
+  main_mode: fill_lastyear                     # gap weeks = S4[w-52] x sum S4[a-3..a] / sum S4[a-55..a-52] (gap_fill)
+  reference: none (no lag, the earlier numbers)
+  not run: fill_avg, shift (secondary in 준혁 report; mode did not change ranks there)
+
+dl_v2:
+  definition: 0.5 x ridge v2_final (blend_aligned_level) + 0.5 x DL MLP variant c (seed mean 42/43/44), unchanged
+  ridge part under lag: 준혁 heat_ml/common/runs/s4_lag_fill_lastyear (not re-run)
+  mlp part under lag (new code heat_dl/lag.py, same model/hyper-parameters as heat_dl/runs/s4_masked c_mlp):
+    inputs of EVERY sample (test origin p, every training origin s, both validation origins) are built from the
+      history known at that sample's own origin: S4 <= a(s), weeks a(s)+1..s filled by gap_fill(fill_lastyear)
+    labels: only weeks <= a(c) for a fit at forecast origin c (labels are true S4, as before)
+    early stopping: validation origins a(c)-26w and a(c)-13w (blocks end at a(c)); early-stopping fit uses
+      origins whose labels end <= a(c)-26w; refit on all origins whose labels end <= a(c)
+    audit per origin: last label week <= a(c) asserted and written to json
+  no-lag mlp: existing heat_dl/runs/s4_masked c_mlp (34 origins); the 17 extra level origins are run with the
+    existing heat_dl.run_common code (no change), 2 of the 34 re-run as a reproduction check
+  origins: 51 = 34 masked 13-week origins + 40 level origins (as run_ridge_lag)
+
+features (재현 request: 휴일 반응, 최근 수준 under lag):
+  holiday: per-dong holiday layer, partial pooling lam = 2 (as 2026-12-03, fixed before), festival / other
+    holidays separate; elasticities estimated only from weeks <= a(o) under lag; applied to ridge and DL v2
+  recent level: ridge v2_final with level_ratio window 4 weeks instead of 13 (heat_ml.level.level_ratio patched),
+    run through lag_panel(fill_lastyear) + forecast_lag, 51 origins. Under fill the last 4 weeks are mostly filled,
+    so this is close to "level of the last 4 known weeks". Also combined with MLP (DL v2) and holiday.
+    The "skip right after the 2024 anomaly window" guard was chosen after results on 12-03: reported as reference only.
+
+judgement (MAIN mode fill_lastyear; no-lag shown next to it):
+  level (config rule as score_lag.judge_level): 40 origins, 424 dongs minus transfer dongs, masked weeks, raw truth;
+    candidate vs baseline_v2: mean WAPE lower, moving block bootstrap share >= 0.90, 13-week blocks won >= lost.
+    Also each candidate vs ridge v2_final, and each feature vs the same model without it (same three checks).
+  emerging (score_lag.judge_emerging, conditions 1-4): 34 origins, P@10 vs blend; vs ridge v2_final as information.
+    Condition 5 not run under lag (as 준혁).
+  continuity: 34-origin, 416 common dongs, masked WAPE (the 2026-12-03 table metric), origin mean.
+
+limits known before running:
+  - S4 factors from whole anomaly windows (as before); release day 10th is conservative
+  - MLP hyper-parameters fixed from the no-lag setting (not re-tuned under lag)
