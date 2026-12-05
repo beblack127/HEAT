@@ -80,3 +80,15 @@ amendments_before_results:   # 2026-12-03, after a 2-origin smoke test that only
      needed, so TimeXer returns to the planned setting (history inputs chg4, chg13, chg26_39 and the two lead13 inputs,
      static inputs, max_steps 300, refit every 4 origins). TFT keeps the planned setting. GPU results may differ
      slightly from CPU for the same seed."
+
+posthoc_after_tft_result:   # 2026-12-05, AFTER the TFT result (TFT 0.528 vs ridge 0.631). Post-hoc checks only:
+                            # reported, never used to replace ridge without a fresh check (release lag, new seeds).
+  diagnosis: "src/attn/diagnose_tft.py: TFT does not follow the recent year-over-year change (rank corr 0.59 vs ridge 0.87)
+              and ranks below that input alone; the weekly log-level loss is dominated by week-to-week noise"
+  runs:        # exactly these two, S4, seeds 0, 1, 2, everything else as the main TFT run
+    A_yoy_target: "target z_t = log1p(y_t) - log1p(holiday-aligned same week last year), forecast y = expm1(z + ly_log);
+                   persistence of z is 'last year x current year-over-year ratio', the structure ridge has built in.
+                   2023 weeks keep the 2023-mean fallback for last year (ly_missing = 1 as an input)"
+    B_yoy_target_agg_loss: "A plus an aggregate loss: weekly multi-quantile loss + the mean of the same loss on the masked
+                            means of z over the first 1, 4 and 13 forecast weeks (emerging is judged on the 13-week sum)"
+  scoring: "same as the main run (src/attn/score_attn.py, src/attn/score_attn_all.py S4 4 / 8 / 13 weeks)"
