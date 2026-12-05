@@ -41,3 +41,10 @@ judgement (MAIN mode fill_lastyear; no-lag shown next to it):
 limits known before running:
   - S4 factors from whole anomaly windows (as before); release day 10th is conservative
   - MLP hyper-parameters fixed from the no-lag setting (not re-tuned under lag)
+
+implementation notes (added while coding, before any lagged score was computed):
+  - earliest lagged origins (a(c) - 39 weeks before the first training origin 2023-07-02) have no labels for the
+    early-stopping fit; there the MLP is refit for 1 epoch (the existing floor max(best_epoch, 1)). Logged per origin.
+  - torch here is 2.5.1 (CPU); the 2-origin reproduction of s4_masked c_mlp differs by median 0.4-1.1% (seed epochs
+    differ). So the no-lag MLP reference is re-run on all 51 origins in this same environment (heat_dl/runs/s4_lag_none),
+    and the original s4_masked c_mlp numbers are shown next to it.
