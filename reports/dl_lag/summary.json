@@ -1,0 +1,1649 @@
+{
+ "none": {
+  "level_vs_baseline_v2": {
+   "ridge": {
+    "n": 40,
+    "ridge": 7.3031,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     21,
+     0,
+     19
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.601,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 (ridge+MLP)": 7.2233,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     27,
+     0,
+     13
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.849,
+    "pass": false
+   },
+   "MLP": {
+    "n": 40,
+    "MLP": 7.699,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.038,
+    "pass": false
+   },
+   "ridge 4주수준": {
+    "n": 40,
+    "ridge 4주수준": 7.6258,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     21,
+     0,
+     19
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.34,
+    "pass": false
+   },
+   "DL v2 4주수준": {
+    "n": 40,
+    "DL v2 4주수준": 7.2844,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     27,
+     0,
+     13
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.651,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 40,
+    "ridge 4주수준(이상구간 직후 제외)": 7.247,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     21,
+     0,
+     19
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.656,
+    "pass": false
+   },
+   "ridge +휴일": {
+    "n": 40,
+    "ridge +휴일": 7.2471,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     24,
+     0,
+     16
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.657,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 40,
+    "DL v2 (ridge+MLP) +휴일": 6.9988,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     28,
+     0,
+     12
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.939,
+    "pass": true
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 40,
+    "ridge 4주수준 +휴일": 7.5406,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     24,
+     0,
+     16
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.409,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 40,
+    "DL v2 4주수준 +휴일": 7.0484,
+    "baseline_v2": 7.3801,
+    "better_equal_worse": [
+     28,
+     0,
+     12
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.813,
+    "pass": false
+   },
+   "DL v2 (원래 MLP 파일)": {
+    "n": 23,
+    "DL v2 (원래 MLP 파일)": 7.1664,
+    "baseline_v2": 7.2357,
+    "better_equal_worse": [
+     14,
+     0,
+     9
+    ],
+    "blocks": [
+     1,
+     0,
+     1
+    ],
+    "boot_share": 0.639,
+    "pass": false
+   }
+  },
+  "level_feature": {
+   "DL v2 (ridge+MLP) vs ridge": {
+    "n": 40,
+    "DL v2 (ridge+MLP)": 7.2233,
+    "ridge": 7.3031,
+    "better_equal_worse": [
+     27,
+     0,
+     13
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.696,
+    "pass": false
+   },
+   "ridge +휴일 vs ridge": {
+    "n": 40,
+    "ridge +휴일": 7.2471,
+    "ridge": 7.3031,
+    "better_equal_worse": [
+     23,
+     5,
+     12
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.861,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일 vs DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 (ridge+MLP) +휴일": 6.9988,
+    "DL v2 (ridge+MLP)": 7.2233,
+    "better_equal_worse": [
+     28,
+     5,
+     7
+    ],
+    "blocks": [
+     4,
+     0,
+     0
+    ],
+    "boot_share": 0.993,
+    "pass": true
+   },
+   "ridge 4주수준 vs ridge": {
+    "n": 40,
+    "ridge 4주수준": 7.6258,
+    "ridge": 7.3031,
+    "better_equal_worse": [
+     21,
+     0,
+     19
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.08,
+    "pass": false
+   },
+   "DL v2 4주수준 vs DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 4주수준": 7.2844,
+    "DL v2 (ridge+MLP)": 7.2233,
+    "better_equal_worse": [
+     23,
+     0,
+     17
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.345,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일 vs ridge +휴일": {
+    "n": 40,
+    "ridge 4주수준 +휴일": 7.5406,
+    "ridge +휴일": 7.2471,
+    "better_equal_worse": [
+     20,
+     0,
+     20
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.124,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일 vs DL v2 (ridge+MLP) +휴일": {
+    "n": 40,
+    "DL v2 4주수준 +휴일": 7.0484,
+    "DL v2 (ridge+MLP) +휴일": 6.9988,
+    "better_equal_worse": [
+     23,
+     0,
+     17
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.382,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외) vs ridge": {
+    "n": 40,
+    "ridge 4주수준(이상구간 직후 제외)": 7.247,
+    "ridge": 7.3031,
+    "better_equal_worse": [
+     7,
+     33,
+     0
+    ],
+    "blocks": [
+     2,
+     2,
+     0
+    ],
+    "boot_share": 1.0,
+    "pass": true
+   }
+  },
+  "wape416_feature": {
+   "DL v2 (ridge+MLP) vs ridge": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 6.8498,
+    "ridge": 7.0166,
+    "better_equal_worse": [
+     22,
+     0,
+     12
+    ],
+    "blocks": [
+     4,
+     0,
+     1
+    ],
+    "boot_share": 0.984,
+    "pass": true
+   },
+   "ridge +휴일 vs ridge": {
+    "n": 34,
+    "ridge +휴일": 6.9863,
+    "ridge": 7.0166,
+    "better_equal_worse": [
+     20,
+     2,
+     12
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.7,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일 vs DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 6.7872,
+    "DL v2 (ridge+MLP)": 6.8498,
+    "better_equal_worse": [
+     23,
+     2,
+     9
+    ],
+    "blocks": [
+     4,
+     1,
+     0
+    ],
+    "boot_share": 0.872,
+    "pass": false
+   },
+   "ridge 4주수준 vs ridge": {
+    "n": 34,
+    "ridge 4주수준": 7.2813,
+    "ridge": 7.0166,
+    "better_equal_worse": [
+     19,
+     0,
+     15
+    ],
+    "blocks": [
+     1,
+     0,
+     4
+    ],
+    "boot_share": 0.204,
+    "pass": false
+   },
+   "DL v2 4주수준 vs DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 4주수준": 6.8846,
+    "DL v2 (ridge+MLP)": 6.8498,
+    "better_equal_worse": [
+     24,
+     0,
+     10
+    ],
+    "blocks": [
+     3,
+     0,
+     2
+    ],
+    "boot_share": 0.416,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일 vs ridge +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 7.2202,
+    "ridge +휴일": 6.9863,
+    "better_equal_worse": [
+     19,
+     0,
+     15
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.236,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일 vs DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 6.8078,
+    "DL v2 (ridge+MLP) +휴일": 6.7872,
+    "better_equal_worse": [
+     25,
+     0,
+     9
+    ],
+    "blocks": [
+     3,
+     0,
+     2
+    ],
+    "boot_share": 0.456,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외) vs ridge": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 6.9951,
+    "ridge": 7.0166,
+    "better_equal_worse": [
+     9,
+     20,
+     5
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.736,
+    "pass": false
+   }
+  },
+  "emerging_vs_blend": {
+   "ridge": {
+    "n": 34,
+    "ridge": 0.6305,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     21,
+     7,
+     6
+    ],
+    "blocks": [
+     3,
+     2,
+     0
+    ],
+    "boot_share": 0.98,
+    "pass": true,
+    "spearman_diff": 0.0268,
+    "cond1_4": true
+   },
+   "DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 0.6425,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     24,
+     6,
+     4
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.996,
+    "pass": true,
+    "spearman_diff": 0.0325,
+    "cond1_4": true
+   },
+   "MLP": {
+    "n": 34,
+    "MLP": 0.6278,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     20,
+     5,
+     9
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.956,
+    "pass": true,
+    "spearman_diff": 0.0116,
+    "cond1_4": true
+   },
+   "DL v2 (원래 MLP 파일)": {
+    "n": 34,
+    "DL v2 (원래 MLP 파일)": 0.6406,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     23,
+     6,
+     5
+    ],
+    "blocks": [
+     4,
+     0,
+     1
+    ],
+    "boot_share": 0.998,
+    "pass": true,
+    "spearman_diff": 0.0308,
+    "cond1_4": true
+   },
+   "ridge 4주수준": {
+    "n": 34,
+    "ridge 4주수준": 0.6131,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     21,
+     7,
+     6
+    ],
+    "blocks": [
+     4,
+     1,
+     0
+    ],
+    "boot_share": 1.0,
+    "pass": true,
+    "spearman_diff": 0.0324,
+    "cond1_4": true
+   },
+   "DL v2 4주수준": {
+    "n": 34,
+    "DL v2 4주수준": 0.6305,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     23,
+     5,
+     6
+    ],
+    "blocks": [
+     5,
+     0,
+     0
+    ],
+    "boot_share": 1.0,
+    "pass": true,
+    "spearman_diff": 0.0404,
+    "cond1_4": true
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 0.6333,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     21,
+     9,
+     4
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.99,
+    "pass": true,
+    "spearman_diff": 0.0353,
+    "cond1_4": true
+   },
+   "ridge +휴일": {
+    "n": 34,
+    "ridge +휴일": 0.6186,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     16,
+     10,
+     8
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.888,
+    "pass": false,
+    "spearman_diff": 0.0225,
+    "cond1_4": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 0.6296,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     21,
+     7,
+     6
+    ],
+    "blocks": [
+     4,
+     0,
+     1
+    ],
+    "boot_share": 0.957,
+    "pass": true,
+    "spearman_diff": 0.0291,
+    "cond1_4": true
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 0.5974,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     18,
+     7,
+     9
+    ],
+    "blocks": [
+     4,
+     1,
+     0
+    ],
+    "boot_share": 0.935,
+    "pass": true,
+    "spearman_diff": 0.0297,
+    "cond1_4": true
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 0.6186,
+    "blend": 0.5892,
+    "better_equal_worse": [
+     22,
+     6,
+     6
+    ],
+    "blocks": [
+     4,
+     1,
+     0
+    ],
+    "boot_share": 1.0,
+    "pass": true,
+    "spearman_diff": 0.0371,
+    "cond1_4": true
+   }
+  },
+  "emerging_vs_ridge": {
+   "DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 0.6425,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     14,
+     13,
+     7
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.899,
+    "pass": false
+   },
+   "MLP": {
+    "n": 34,
+    "MLP": 0.6278,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     13,
+     6,
+     15
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.429,
+    "pass": false
+   },
+   "DL v2 (원래 MLP 파일)": {
+    "n": 34,
+    "DL v2 (원래 MLP 파일)": 0.6406,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     11,
+     17,
+     6
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.873,
+    "pass": false
+   },
+   "ridge 4주수준": {
+    "n": 34,
+    "ridge 4주수준": 0.6131,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     11,
+     9,
+     14
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.251,
+    "pass": false
+   },
+   "DL v2 4주수준": {
+    "n": 34,
+    "DL v2 4주수준": 0.6305,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     15,
+     7,
+     12
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.502,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 0.6333,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     5,
+     24,
+     5
+    ],
+    "blocks": [
+     1,
+     3,
+     1
+    ],
+    "boot_share": 0.681,
+    "pass": false
+   },
+   "ridge +휴일": {
+    "n": 34,
+    "ridge +휴일": 0.6186,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     4,
+     15,
+     15
+    ],
+    "blocks": [
+     0,
+     1,
+     4
+    ],
+    "boot_share": 0.0,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 0.6296,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     9,
+     13,
+     12
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.397,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 0.5974,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     10,
+     6,
+     18
+    ],
+    "blocks": [
+     1,
+     2,
+     2
+    ],
+    "boot_share": 0.051,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 0.6186,
+    "ridge": 0.6305,
+    "better_equal_worse": [
+     12,
+     8,
+     14
+    ],
+    "blocks": [
+     3,
+     0,
+     2
+    ],
+    "boot_share": 0.208,
+    "pass": false
+   }
+  }
+ },
+ "fill_lastyear": {
+  "level_vs_baseline_v2": {
+   "ridge": {
+    "n": 40,
+    "ridge": 7.7388,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.342,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 (ridge+MLP)": 7.7347,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     14,
+     0,
+     26
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.308,
+    "pass": false
+   },
+   "MLP": {
+    "n": 40,
+    "MLP": 8.4537,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     6,
+     0,
+     34
+    ],
+    "blocks": [
+     0,
+     0,
+     4
+    ],
+    "boot_share": 0.0,
+    "pass": false
+   },
+   "ridge 4주수준": {
+    "n": 40,
+    "ridge 4주수준": 8.0435,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     13,
+     0,
+     27
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.073,
+    "pass": false
+   },
+   "DL v2 4주수준": {
+    "n": 40,
+    "DL v2 4주수준": 7.8254,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     15,
+     0,
+     25
+    ],
+    "blocks": [
+     1,
+     0,
+     3
+    ],
+    "boot_share": 0.067,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 40,
+    "ridge 4주수준(이상구간 직후 제외)": 7.7367,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     15,
+     0,
+     25
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.331,
+    "pass": false
+   },
+   "ridge +휴일": {
+    "n": 40,
+    "ridge +휴일": 7.7075,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     18,
+     0,
+     22
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.393,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 40,
+    "DL v2 (ridge+MLP) +휴일": 7.5336,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.73,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 40,
+    "ridge 4주수준 +휴일": 8.0041,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     15,
+     0,
+     25
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.14,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 40,
+    "DL v2 4주수준 +휴일": 7.6216,
+    "baseline_v2": 7.6623,
+    "better_equal_worse": [
+     18,
+     0,
+     22
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.559,
+    "pass": false
+   }
+  },
+  "level_feature": {
+   "DL v2 (ridge+MLP) vs ridge": {
+    "n": 40,
+    "DL v2 (ridge+MLP)": 7.7347,
+    "ridge": 7.7388,
+    "better_equal_worse": [
+     19,
+     0,
+     21
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.539,
+    "pass": false
+   },
+   "ridge +휴일 vs ridge": {
+    "n": 40,
+    "ridge +휴일": 7.7075,
+    "ridge": 7.7388,
+    "better_equal_worse": [
+     20,
+     5,
+     15
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.723,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일 vs DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 (ridge+MLP) +휴일": 7.5336,
+    "DL v2 (ridge+MLP)": 7.7347,
+    "better_equal_worse": [
+     28,
+     5,
+     7
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.979,
+    "pass": true
+   },
+   "ridge 4주수준 vs ridge": {
+    "n": 40,
+    "ridge 4주수준": 8.0435,
+    "ridge": 7.7388,
+    "better_equal_worse": [
+     14,
+     0,
+     26
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.004,
+    "pass": false
+   },
+   "DL v2 4주수준 vs DL v2 (ridge+MLP)": {
+    "n": 40,
+    "DL v2 4주수준": 7.8254,
+    "DL v2 (ridge+MLP)": 7.7347,
+    "better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.08,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일 vs ridge +휴일": {
+    "n": 40,
+    "ridge 4주수준 +휴일": 8.0041,
+    "ridge +휴일": 7.7075,
+    "better_equal_worse": [
+     15,
+     0,
+     25
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "boot_share": 0.004,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일 vs DL v2 (ridge+MLP) +휴일": {
+    "n": 40,
+    "DL v2 4주수준 +휴일": 7.6216,
+    "DL v2 (ridge+MLP) +휴일": 7.5336,
+    "better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "boot_share": 0.102,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외) vs ridge": {
+    "n": 40,
+    "ridge 4주수준(이상구간 직후 제외)": 7.7367,
+    "ridge": 7.7388,
+    "better_equal_worse": [
+     5,
+     29,
+     6
+    ],
+    "blocks": [
+     1,
+     1,
+     2
+    ],
+    "boot_share": 0.512,
+    "pass": false
+   }
+  },
+  "wape416_feature": {
+   "DL v2 (ridge+MLP) vs ridge": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 7.5261,
+    "ridge": 7.8051,
+    "better_equal_worse": [
+     27,
+     0,
+     7
+    ],
+    "blocks": [
+     4,
+     0,
+     1
+    ],
+    "boot_share": 1.0,
+    "pass": true
+   },
+   "ridge +휴일 vs ridge": {
+    "n": 34,
+    "ridge +휴일": 7.8583,
+    "ridge": 7.8051,
+    "better_equal_worse": [
+     11,
+     2,
+     21
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.076,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일 vs DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 7.5421,
+    "DL v2 (ridge+MLP)": 7.5261,
+    "better_equal_worse": [
+     15,
+     2,
+     17
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.345,
+    "pass": false
+   },
+   "ridge 4주수준 vs ridge": {
+    "n": 34,
+    "ridge 4주수준": 8.1782,
+    "ridge": 7.8051,
+    "better_equal_worse": [
+     11,
+     0,
+     23
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.006,
+    "pass": false
+   },
+   "DL v2 4주수준 vs DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 4주수준": 7.6487,
+    "DL v2 (ridge+MLP)": 7.5261,
+    "better_equal_worse": [
+     12,
+     0,
+     22
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.037,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일 vs ridge +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 8.2298,
+    "ridge +휴일": 7.8583,
+    "better_equal_worse": [
+     11,
+     0,
+     23
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.005,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일 vs DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 7.6686,
+    "DL v2 (ridge+MLP) +휴일": 7.5421,
+    "better_equal_worse": [
+     12,
+     0,
+     22
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.035,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외) vs ridge": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 7.8959,
+    "ridge": 7.8051,
+    "better_equal_worse": [
+     5,
+     20,
+     9
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.111,
+    "pass": false
+   }
+  },
+  "emerging_vs_blend": {
+   "ridge": {
+    "n": 34,
+    "ridge": 0.5423,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     19,
+     5,
+     10
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.909,
+    "pass": true,
+    "spearman_diff": 0.0324,
+    "cond1_4": true
+   },
+   "DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 0.5625,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     19,
+     6,
+     9
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.955,
+    "pass": false,
+    "spearman_diff": 0.0471,
+    "cond1_4": false
+   },
+   "MLP": {
+    "n": 34,
+    "MLP": 0.5487,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     21,
+     3,
+     10
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.901,
+    "pass": false,
+    "spearman_diff": 0.0324,
+    "cond1_4": false
+   },
+   "ridge 4주수준": {
+    "n": 34,
+    "ridge 4주수준": 0.5221,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     16,
+     6,
+     12
+    ],
+    "blocks": [
+     3,
+     1,
+     1
+    ],
+    "boot_share": 0.737,
+    "pass": false,
+    "spearman_diff": 0.0188,
+    "cond1_4": false
+   },
+   "DL v2 4주수준": {
+    "n": 34,
+    "DL v2 4주수준": 0.5441,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     21,
+     5,
+     8
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.936,
+    "pass": true,
+    "spearman_diff": 0.0409,
+    "cond1_4": true
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 0.5395,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     19,
+     6,
+     9
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.875,
+    "pass": false,
+    "spearman_diff": 0.0272,
+    "cond1_4": false
+   },
+   "ridge +휴일": {
+    "n": 34,
+    "ridge +휴일": 0.5303,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     17,
+     4,
+     13
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.74,
+    "pass": false,
+    "spearman_diff": 0.0266,
+    "cond1_4": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 0.546,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     17,
+     5,
+     12
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.855,
+    "pass": false,
+    "spearman_diff": 0.0424,
+    "cond1_4": false
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 0.5064,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     8,
+     9,
+     17
+    ],
+    "blocks": [
+     2,
+     0,
+     3
+    ],
+    "boot_share": 0.152,
+    "pass": false,
+    "spearman_diff": 0.0132,
+    "cond1_4": false
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 0.5386,
+    "blend": 0.5165,
+    "better_equal_worse": [
+     18,
+     7,
+     9
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.892,
+    "pass": false,
+    "spearman_diff": 0.0363,
+    "cond1_4": false
+   }
+  },
+  "emerging_vs_ridge": {
+   "DL v2 (ridge+MLP)": {
+    "n": 34,
+    "DL v2 (ridge+MLP)": 0.5625,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     17,
+     11,
+     6
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.969,
+    "pass": true
+   },
+   "MLP": {
+    "n": 34,
+    "MLP": 0.5487,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     12,
+     9,
+     13
+    ],
+    "blocks": [
+     1,
+     1,
+     3
+    ],
+    "boot_share": 0.661,
+    "pass": false
+   },
+   "ridge 4주수준": {
+    "n": 34,
+    "ridge 4주수준": 0.5221,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     8,
+     12,
+     14
+    ],
+    "blocks": [
+     3,
+     0,
+     2
+    ],
+    "boot_share": 0.04,
+    "pass": false
+   },
+   "DL v2 4주수준": {
+    "n": 34,
+    "DL v2 4주수준": 0.5441,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     10,
+     17,
+     7
+    ],
+    "blocks": [
+     1,
+     2,
+     2
+    ],
+    "boot_share": 0.536,
+    "pass": false
+   },
+   "ridge 4주수준(이상구간 직후 제외)": {
+    "n": 34,
+    "ridge 4주수준(이상구간 직후 제외)": 0.5395,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     3,
+     26,
+     5
+    ],
+    "blocks": [
+     2,
+     2,
+     1
+    ],
+    "boot_share": 0.206,
+    "pass": false
+   },
+   "ridge +휴일": {
+    "n": 34,
+    "ridge +휴일": 0.5303,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     0,
+     21,
+     13
+    ],
+    "blocks": [
+     0,
+     2,
+     3
+    ],
+    "boot_share": 0.0,
+    "pass": false
+   },
+   "DL v2 (ridge+MLP) +휴일": {
+    "n": 34,
+    "DL v2 (ridge+MLP) +휴일": 0.546,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     10,
+     12,
+     12
+    ],
+    "blocks": [
+     2,
+     1,
+     2
+    ],
+    "boot_share": 0.638,
+    "pass": false
+   },
+   "ridge 4주수준 +휴일": {
+    "n": 34,
+    "ridge 4주수준 +휴일": 0.5064,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     4,
+     11,
+     19
+    ],
+    "blocks": [
+     1,
+     1,
+     3
+    ],
+    "boot_share": 0.0,
+    "pass": false
+   },
+   "DL v2 4주수준 +휴일": {
+    "n": 34,
+    "DL v2 4주수준 +휴일": 0.5386,
+    "ridge": 0.5423,
+    "better_equal_worse": [
+     9,
+     17,
+     8
+    ],
+    "blocks": [
+     1,
+     2,
+     2
+    ],
+    "boot_share": 0.274,
+    "pass": false
+   }
+  }
+ }
+}
