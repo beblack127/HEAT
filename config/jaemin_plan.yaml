@@ -1,0 +1,94 @@
+# 재민 attention-model plan, committed BEFORE any result (2026-12-03).
+# Team decision (2026-12-03): each member tries about two models of their choice; 재민 takes attention-based models.
+# Candidates: TFT (Temporal Fusion Transformer) and TimeXer. Judged against the current emerging representative,
+# 준혁 ridge v2_final, with config/selection_rule.yaml and the revised condition 5 agreed on Slack (재현 search plan).
+# Change only with a note in experiments/log.csv and on Slack.
+
+models:
+  tft:
+    paper: "Lim et al. 2019, Temporal Fusion Transformers for interpretable multi-horizon time series forecasting"
+    why: "static inputs (dong), known future inputs (holidays, semester, last year's same week) and past inputs are separate;
+          multi-horizon quantile output gives an 80% range; variable importance can explain a rank on the dong page"
+  timexer:
+    paper: "Wang et al. 2024 (NeurIPS), TimeXer: empowering Transformers for time series forecasting with exogenous variables"
+    why: "patch self-attention on the target series and cross-attention to exogenous series; same inputs as TFT, a
+          different attention design"
+  implementation: "neuralforecast (Nixtla) TFT and TimeXer, CPU; package install only after the user's approval"
+
+target:
+  series: "per dong, weekly daily-mean arrivals (20-39, purposes 4+5+7), S4-corrected input (panel.load_weekly_extended C)"
+  formulation: "residual on a known base: log(y + 1) - log(base + 1), base = baseline_v2 forecast at the origin
+                (recent 13-week mean + per-dong pooled w x holiday-aligned same week last year), so the model learns only
+                what the base misses (as 경호 DL learns a residual on the 1:1 default)"
+  horizon_weeks: 13
+  quantiles: [0.1, 0.5, 0.9]   # median for scores, 0.1/0.9 for the 80% range
+
+inputs:
+  static: ["dong id (embedding)", "log size 2023", "dong type from the seasonal profile (4 groups, k-means on 2023 weekly share pattern)"]
+  known_future: ["holiday-aligned same week last year / recent 13-week mean (log)", "seollal/chuseok week offsets -1..+1",
+                 "weekday public holidays in the week", "semester flags (in term, start week)", "week of year sin/cos"]
+  past_observed: ["log Seoul share, last 52 weeks", "4-week and 13-week change vs a year earlier",
+                  "change 26-39 weeks earlier (재현 leading-signal finding, 2026-12-03)"]
+  not_used: ["2026 data", "2025-09.. data", "search, subway, card (no gain in earlier checks)"]
+
+training:
+  scope: "one global model over all dongs (dong embedding gives per-dong adjustment)"
+  walk_forward: "refit at every 4th weekly origin; in between, the last fitted model is applied with updated inputs
+                 (never a model fitted after the origin)"
+  labels: "only weeks up to the origin; anomaly-window weeks get zero loss weight"
+  early_stopping: "the two 13-week blocks before the origin (as 경호 / 준혁)"
+  hyperparameters: "library defaults for a small model, fixed in advance: hidden 32, heads 4, dropout 0.1, lr 1e-3,
+                    max 300 steps, input size 52; no tuning on the scored origins"
+  seeds: 3   # the candidate is the mean of the three seeds' medians
+
+scoring:
+  method: "masked truth (src/masked/run_masked_eval.py truth()), raw data, weeks dropped in pairs; data to 2025-08"
+  emerging: "13 weeks, 34 masked origins, size floor minus count-transfer dongs (main); also reported without
+             level-step dongs (reports/steps) and on the 11 origins not used to choose ridge v2_final"
+  level: "WAPE on masked weeks, 40 origins (reports/partial_pool), vs baseline_v2; 80% range coverage vs range C"
+  rule_vs_ridge_v2_final:
+    - "mean P@10 higher than ridge v2_final"
+    - "moving block bootstrap (block 13 origins, 10000 draws, seed 0) of P@10 difference: share above 0 >= 0.90"
+    - "13-week blocks won >= lost"
+    - "mean spearman not lower by more than 0.01"
+    - "revised condition 5: bootstrap share >= 0.80 under at least 3 of the 4 input corrections
+       (none, /1.52, per-dong, S4); other corrections run with 1 seed to limit compute"
+  level_rule: "replaces baseline_v2 only if mean WAPE lower, bootstrap share >= 0.90, 13-week blocks won >= lost"
+
+reporting:
+  - "report a tie as a tie: 'attention models did not beat ridge on ~2.5 years of data' is a valid result"
+  - "known shared limitations: S4 factors use whole anomaly windows; the data are assumed known up to the origin
+     (재현: monthly files arrive 5-9 days into the next month, about a 4-week lag in practice)"
+  - "a 4-week publication-lag variant is proposed to the team as a common check; not part of this judgement unless agreed"
+
+amendments_before_results:   # 2026-12-03, after a 2-origin smoke test that only checked the code runs (no scores looked at)
+  - "input_size 26 instead of 52: at the first origin (2024-03-25) there are 65 weeks of data; 52 + 13 + 26 validation
+     weeks do not fit. A 26-week input still holds last year's same weeks through the ly_log future input."
+  - "target: log1p(weekly value) with last year's same week (holiday-aligned) as an input, instead of a residual on
+     baseline_v2; baseline_v2 depends on the origin and cannot be defined for neuralforecast's sliding training windows"
+  - "TimeXer in neuralforecast takes no future inputs: the same known values 13 weeks ahead (lead13_ly_log,
+     lead13_hol_week) enter as history inputs"
+  - "compute: server CPU (16 threads per process, nice 10), GPU left to its owner's job; refit every 4 origins as planned"
+  - "dong id embedding dropped (neuralforecast TFT/TimeXer static inputs only): static inputs are size and 4 dong types"
+  - "TimeXer light (2026-12-03, user's choice, before any TimeXer score): on CPU the full TimeXer took about 20 s per
+     training step (neuralforecast builds tokens for every dong's exogenous inputs), about 100 hours in all. Light run:
+     history inputs only lead13_ly_log and lead13_hol_week, no static inputs, max_steps 100, refit every 8 origins
+     (about 3 s per step). TFT keeps the planned setting."
+  - "Kaggle GPU (2026-12-03, user's choice, before any score): the server used for the CPU runs was destroyed before any
+     output was copied (TFT had finished seed 0, TimeXer light had just started; no score was looked at). Runs move to
+     a Kaggle notebook with T4 GPUs (run_attn.py --device gpu). With a GPU the TimeXer light setting is no longer
+     needed, so TimeXer returns to the planned setting (history inputs chg4, chg13, chg26_39 and the two lead13 inputs,
+     static inputs, max_steps 300, refit every 4 origins). TFT keeps the planned setting. GPU results may differ
+     slightly from CPU for the same seed."
+
+posthoc_after_tft_result:   # 2026-12-05, AFTER the TFT result (TFT 0.528 vs ridge 0.631). Post-hoc checks only:
+                            # reported, never used to replace ridge without a fresh check (release lag, new seeds).
+  diagnosis: "src/attn/diagnose_tft.py: TFT does not follow the recent year-over-year change (rank corr 0.59 vs ridge 0.87)
+              and ranks below that input alone; the weekly log-level loss is dominated by week-to-week noise"
+  runs:        # exactly these two, S4, seeds 0, 1, 2, everything else as the main TFT run
+    A_yoy_target: "target z_t = log1p(y_t) - log1p(holiday-aligned same week last year), forecast y = expm1(z + ly_log);
+                   persistence of z is 'last year x current year-over-year ratio', the structure ridge has built in.
+                   2023 weeks keep the 2023-mean fallback for last year (ly_missing = 1 as an input)"
+    B_yoy_target_agg_loss: "A plus an aggregate loss: weekly multi-quantile loss + the mean of the same loss on the masked
+                            means of z over the first 1, 4 and 13 forecast weeks (emerging is judged on the 13-week sum)"
+  scoring: "same as the main run (src/attn/score_attn.py, src/attn/score_attn_all.py S4 4 / 8 / 13 weeks)"

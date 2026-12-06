@@ -1,0 +1,211 @@
+{
+ "dongs": 424,
+ "filled_with_median": [],
+ "border_dongs(km>0.3)": 85,
+ "river_dongs(km>0.3)": 27,
+ "group_attr": {
+  "0": {
+   "n": 14,
+   "examples": [
+    "중구 명동",
+    "용산구 이태원1동",
+    "중구 을지로동",
+    "중구 광희동",
+    "종로구 종로1·2·3·4가동"
+   ],
+   "fnb_per_km2": 1061.895,
+   "stations_500m": 5.5,
+   "sk_baldal_share": 0.443,
+   "sk_golmok_share": 0.118,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 2.867
+  },
+  "1": {
+   "n": 119,
+   "examples": [
+    "노원구 상계2동",
+    "강북구 수유3동",
+    "관악구 신림동",
+    "중랑구 상봉2동",
+    "마포구 망원1동"
+   ],
+   "fnb_per_km2": 408.357,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.014,
+   "sk_golmok_share": 0.454,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 10.146
+  },
+  "2": {
+   "n": 41,
+   "examples": [
+    "금천구 독산1동",
+    "성북구 석관동",
+    "서초구 방배2동",
+    "중랑구 망우본동",
+    "강동구 둔촌2동"
+   ],
+   "fnb_per_km2": 77.903,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.0,
+   "sk_golmok_share": 0.073,
+   "border_km": 2.114,
+   "river_km": 0.0,
+   "center_km": 13.685
+  },
+  "3": {
+   "n": 128,
+   "examples": [
+    "동대문구 회기동",
+    "강서구 화곡6동",
+    "관악구 은천동",
+    "서대문구 남가좌1동",
+    "동대문구 이문1동"
+   ],
+   "fnb_per_km2": 153.487,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.0,
+   "sk_golmok_share": 0.118,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 9.839
+  },
+  "4": {
+   "n": 93,
+   "examples": [
+    "마포구 서교동",
+    "마포구 연남동",
+    "강남구 역삼1동",
+    "강남구 대치4동",
+    "종로구 사직동"
+   ],
+   "fnb_per_km2": 439.828,
+   "stations_500m": 4.0,
+   "sk_baldal_share": 0.182,
+   "sk_golmok_share": 0.197,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 6.605
+  },
+  "5": {
+   "n": 29,
+   "examples": [
+    "강남구 신사동",
+    "강남구 압구정동",
+    "마포구 합정동",
+    "강남구 청담동",
+    "광진구 자양4동"
+   ],
+   "fnb_per_km2": 205.717,
+   "stations_500m": 3.0,
+   "sk_baldal_share": 0.05,
+   "sk_golmok_share": 0.116,
+   "border_km": 0.0,
+   "river_km": 0.862,
+   "center_km": 7.567
+  }
+ },
+ "group_behavior": {
+  "0": {
+   "n": 176,
+   "examples": [
+    "노원구 상계2동",
+    "강북구 수유3동",
+    "관악구 신림동",
+    "중랑구 상봉2동",
+    "구로구 구로4동"
+   ],
+   "fnb_per_km2": 196.272,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.0,
+   "sk_golmok_share": 0.225,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 10.789
+  },
+  "1": {
+   "n": 172,
+   "examples": [
+    "마포구 서교동",
+    "중구 명동",
+    "마포구 연남동",
+    "용산구 이태원1동",
+    "강남구 역삼1동"
+   ],
+   "fnb_per_km2": 418.604,
+   "stations_500m": 3.0,
+   "sk_baldal_share": 0.126,
+   "sk_golmok_share": 0.209,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 9.276
+  },
+  "2": {
+   "n": 2,
+   "examples": [
+    "용산구 이촌2동",
+    "서초구 반포본동"
+   ],
+   "fnb_per_km2": 83.02,
+   "stations_500m": 1.5,
+   "sk_baldal_share": 0.025,
+   "sk_golmok_share": 0.084,
+   "border_km": 0.0,
+   "river_km": 0.876,
+   "center_km": 5.949
+  },
+  "3": {
+   "n": 40,
+   "examples": [
+    "종로구 창신2동",
+    "광진구 자양4동",
+    "성북구 삼선동",
+    "영등포구 여의동",
+    "종로구 가회동"
+   ],
+   "fnb_per_km2": 158.099,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.012,
+   "sk_golmok_share": 0.157,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 6.82
+  },
+  "4": {
+   "n": 9,
+   "examples": [
+    "종로구 이화동",
+    "동작구 노량진2동",
+    "마포구 신수동",
+    "도봉구 창2동",
+    "성북구 월곡1동"
+   ],
+   "fnb_per_km2": 272.251,
+   "stations_500m": 2.0,
+   "sk_baldal_share": 0.0,
+   "sk_golmok_share": 0.24,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 7.662
+  },
+  "5": {
+   "n": 25,
+   "examples": [
+    "광진구 군자동",
+    "동대문구 회기동",
+    "서대문구 신촌동",
+    "용산구 청파동",
+    "동대문구 제기동"
+   ],
+   "fnb_per_km2": 296.503,
+   "stations_500m": 3.0,
+   "sk_baldal_share": 0.0,
+   "sk_golmok_share": 0.214,
+   "border_km": 0.0,
+   "river_km": 0.0,
+   "center_km": 6.0
+  }
+ }
+}

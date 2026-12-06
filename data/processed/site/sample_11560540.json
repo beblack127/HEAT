@@ -1,0 +1,403 @@
+{
+ "meta": {
+  "schema_version": "0.1-draft",
+  "origin_week": "2025-05-26",
+  "data_end": "2025-06-01",
+  "forecast_weeks": [
+   "2025-06-02",
+   "2025-06-09",
+   "2025-06-16",
+   "2025-06-23",
+   "2025-06-30",
+   "2025-07-07",
+   "2025-07-14",
+   "2025-07-21",
+   "2025-07-28",
+   "2025-08-04",
+   "2025-08-11",
+   "2025-08-18",
+   "2025-08-25"
+  ],
+  "unit": "daily mean arrivals, ages 20-39, purposes shopping/leisure/eating (4+5+7), Seoul living-mobility data",
+  "week_key": "Monday of a Monday-Sunday week",
+  "model": "baseline_v2: recent 13-week mean + w_dong x (same week last year - recent mean), w pulled toward the pooled value (lam=4); same week last year aligned to 설·추석 (panel.holiday_ref_week)",
+  "range": "80%, from walk-forward log errors scaled per dong (reports/site_prep, variant C)",
+  "emerging_probability_by_rank_13w": {
+   "1-10": 0.735,
+   "11-20": 0.557,
+   "21-32": 0.399,
+   "33-48": 0.258,
+   "49-80": 0.14,
+   "81+": 0.024
+  },
+  "reliability_cut_points_wape": [
+   0.0521,
+   0.0817
+  ],
+  "forecast_scored": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "has_actual": true,
+  "emerging_representative": "junhyeok_ridge",
+  "models": {
+   "junhyeok_ridge": {
+    "label": "준혁 ML (ridge v2_final)",
+    "use": "emerging only; level forecast and range stay baseline_v2 (config/selection_rule.yaml)",
+    "model": "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp, blend_aligned_level = (ridge + holiday/level-aligned same week last year) / 2, S4 input, alpha tuned on the two 13-week blocks before the origin",
+    "origin_week": "2025-05-26",
+    "origin_sunday": "2025-06-01",
+    "forecast_weeks": [
+     "2025-06-02",
+     "2025-06-09",
+     "2025-06-16",
+     "2025-06-23",
+     "2025-06-30",
+     "2025-07-07",
+     "2025-07-14",
+     "2025-07-21",
+     "2025-07-28",
+     "2025-08-04",
+     "2025-08-11",
+     "2025-08-18",
+     "2025-08-25"
+    ],
+    "scored_weeks": [
+     "2025-06-02",
+     "2025-06-09",
+     "2025-06-16",
+     "2025-06-23",
+     "2025-06-30",
+     "2025-07-07",
+     "2025-07-14",
+     "2025-07-21"
+    ],
+    "scored_weeks_note": "weeks whose year-earlier week is in an anomaly window are left out, as in the masked truth",
+    "emerging_score": "log Seoul share of the scored forecast weeks - log share of the same weeks a year earlier",
+    "emerging_probability_by_rank_13w": {
+     "1-10": 0.791,
+     "11-20": 0.565,
+     "21-32": 0.504,
+     "33-48": 0.277,
+     "49-80": 0.124,
+     "81+": 0.017
+    },
+    "probability_from": "23 masked 13-week origins that ended by this origin (2024-03-25 .. 2024-12-02 Monday keys), transfer dongs not ranked",
+    "ranked_dongs": "size floor minus count-transfer dongs (재민 transfer_affected)",
+    "unranked_codes_not_in_424": [],
+    "units_added_to_424": [
+     "11230536"
+    ],
+    "units_added_note": "재민's 424 leave these out (codes changed in his daily data); the page joins them. Their shares use the 424-dong total as denominator, so the 424 dongs' scores are unchanged. S4 used the Seoul factor for them in the anomaly windows; probability by rank group still counts on the 424 backtest",
+    "forecast_file": "heat_ml/common/runs/s4/ridge_2025-06-01.csv.gz",
+    "parts_method": "heat_ml/common/ridge_parts.py: ridge refit at the origin (alpha 1000, max rel diff to the saved forecast 3.9e-05); per feature group, movement against the same point a year earlier, weighted over the scored weeks, against the 424-dong average, half weight (1:1 blend); base_effect = log share of the year-ago ridge forecast - log share of the year-ago actual, half weight. drivers = up to 3 largest by size, at least 0.01; parts_common = the part all ranked dongs share (median of score - sum of by_group; it moves no rank); residual = score - sum of by_group - parts_common; residual_large = the residual is at least as large as every group (the reasons do not explain the score)",
+    "parts_common": 0.0063,
+    "parts_groups": {
+     "recent_4w": {
+      "label": "최근 4주 흐름",
+      "features": [
+       "lag0",
+       "lag1",
+       "lag2",
+       "lag3",
+       "lag4",
+       "mean4"
+      ]
+     },
+     "recent_13w": {
+      "label": "최근 13주 평균",
+      "features": [
+       "lag13",
+       "mean13"
+      ]
+     },
+     "last_year": {
+      "label": "작년 이맘때 값",
+      "features": [
+       "lag52_aligned",
+       "target_lag52_aligned"
+      ]
+     },
+     "season": {
+      "label": "계절 흐름",
+      "features": [
+       "h",
+       "sin1",
+       "cos1",
+       "sin2",
+       "cos2",
+       "sin3",
+       "cos3"
+      ]
+     },
+     "holiday": {
+      "label": "명절·공휴일",
+      "features": [
+       "holiday_weekdays",
+       "seollal_pre",
+       "seollal_week",
+       "seollal_post",
+       "chuseok_pre",
+       "chuseok_week",
+       "chuseok_post"
+      ]
+     },
+     "festival": {
+      "label": "행사 민감도",
+      "features": [
+       "festival_sens",
+       "festival_sens_x_week"
+      ]
+     },
+     "semester": {
+      "label": "학기",
+      "features": [
+       "in_semester",
+       "semester_start",
+       "term_week",
+       "semester_amp",
+       "semester_amp_x_term",
+       "semester_amp_x_start"
+      ]
+     },
+     "ly_level_half": {
+      "label": "작년 대비 13주 증가율",
+      "features": [
+       "seasonal_aligned_level (blend half)"
+      ]
+     },
+     "base_effect": {
+      "label": "작년 같은 기간 기저 효과",
+      "features": [
+       "year-ago ridge forecast vs year-ago actual (log share)"
+      ]
+     }
+    },
+    "actual_at_this_origin": {
+     "dongs": 316,
+     "top10pct": 32,
+     "scored_weeks": 8,
+     "ridge": {
+      "P@10": 0.812,
+      "spearman": 0.851
+     },
+     "blend": {
+      "P@10": 0.75,
+      "spearman": 0.867
+     }
+    },
+    "selection_check": "reports/ml_common/REPORT_2026-11-30.md: S4 P@10 0.631 vs blend 0.589, bootstrap 0.98, all 5 checks pass",
+    "status": "candidate representative emerging model; the team has not confirmed it yet"
+   }
+  },
+  "notes": [
+   "page origin chosen by the team on 2026-12-02 (main 2025-05-26, latest 2025-08-25 with data caution)",
+   "emerging representative: 준혁 ridge v2_final (config/selection_rule.yaml); blend kept for comparison",
+   "forecast_scored = false: the week a year earlier is in an anomaly window, so the emerging score leaves it out",
+   "dongs with a count transfer to or from a nearby dong in the weeks the emerging score reads are not ranked (data_issue)",
+   "peak event names are candidates matched by date and place from Seoul culture events and KOPIS (src/site_prep/match_peak_events.py); confirm before relying on them",
+   "출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)"
+  ]
+ },
+ "history_axis": {
+  "weeks": [
+   "2025-08-04",
+   "2025-08-11",
+   "2025-08-18",
+   "2025-08-25",
+   "..."
+  ]
+ },
+ "dong": {
+  "code": "11560540",
+  "name": "영등포구 여의동",
+  "size_2023": 61454.6,
+  "in_emerging_set": true,
+  "history": {
+   "y": [
+    62697.1,
+    57805.4,
+    61975.5,
+    64268.8,
+    "..."
+   ],
+   "y_corrected": [
+    62697.1,
+    57805.4,
+    61975.5,
+    64268.8,
+    "..."
+   ]
+  },
+  "forecast": {
+   "y_hat": [
+    69245.6,
+    68171.7,
+    67275.0,
+    69274.4,
+    63656.9,
+    64063.3,
+    61028.5,
+    63345.3,
+    71390.2,
+    68235.4,
+    67393.4,
+    68681.7,
+    74097.1
+   ],
+   "lo80": [
+    61372.8,
+    60292.1,
+    59444.0,
+    61037.9,
+    55913.5,
+    56089.4,
+    53302.6,
+    55056.1,
+    61793.4,
+    58642.3,
+    57659.0,
+    58511.1,
+    62981.2
+   ],
+   "hi80": [
+    83990.2,
+    83236.5,
+    82248.7,
+    84725.9,
+    77915.3,
+    78315.4,
+    74400.6,
+    77326.1,
+    87172.7,
+    83427.4,
+    82693.2,
+    84917.6,
+    92610.5
+   ],
+   "parts": {
+    "recent_13w_mean": 68926.2,
+    "same_week_last_year": [
+     69508.4,
+     67551.2,
+     65916.7,
+     69560.9,
+     59322.4,
+     60063.1,
+     54532.0,
+     58754.5,
+     73417.2,
+     67667.1,
+     66132.5,
+     68480.6,
+     78350.7
+    ],
+    "w_last_year": 0.549,
+    "last_year_mean": 66096.7,
+    "last_year_mean_raw": 83146.6,
+    "last_year_share_gap": -0.051
+   }
+  },
+  "emerging": {
+   "horizon_weeks": 13,
+   "score": -0.0578,
+   "rank": 238,
+   "of": 316,
+   "rank_group": "81+",
+   "probability": 0.024,
+   "band": "low",
+   "parts": {
+    "change_4w": -0.0576,
+    "base_step_x0.25": -0.0001
+   },
+   "correction": "not_top",
+   "actual": {
+    "share_change": -0.0533,
+    "rank": 235,
+    "in_true_top10pct": false
+   }
+  },
+  "reliability": {
+   "past_wape": 0.1296,
+   "label": "large",
+   "warn": true
+  },
+  "data_issue": null,
+  "actual": {
+   "y": [
+    58818.0,
+    60922.4,
+    60879.0,
+    64644.5,
+    61495.6,
+    61468.7,
+    58339.8,
+    63593.7,
+    63291.4,
+    62697.1,
+    57805.4,
+    61975.5,
+    64268.8
+   ]
+  },
+  "models": {
+   "junhyeok_ridge": {
+    "emerging": {
+     "horizon_weeks": 13,
+     "score": -0.0308,
+     "rank": 185,
+     "of": 316,
+     "rank_group": "81+",
+     "probability": 0.017,
+     "band": "low",
+     "rank_change_vs_blend": 53,
+     "parts": {
+      "ridge_half": -0.0263,
+      "last_year_aligned_half": -0.0046,
+      "drivers": [
+       {
+        "key": "recent_4w",
+        "label": "최근 4주 흐름",
+        "direction": "down",
+        "value": -0.0446
+       }
+      ],
+      "by_group": {
+       "recent_4w": -0.0446,
+       "recent_13w": 0.0063,
+       "last_year": -0.002,
+       "season": 0.0,
+       "holiday": -0.0,
+       "festival": 0.0014,
+       "semester": 0.0007,
+       "ly_level_half": -0.0046,
+       "base_effect": 0.0059
+      },
+      "residual": -0.0001,
+      "residual_large": false
+     },
+     "actual": {
+      "share_change": -0.0535,
+      "rank": 235,
+      "in_true_top10pct": false
+     }
+    }
+   }
+  },
+  "context": {
+   "holiday_weeks": {},
+   "last_year_peaks": []
+  }
+ }
+}

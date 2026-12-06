@@ -1,0 +1,117 @@
+h,origin,model,spearman,emerging_P@10
+4,2025-04-28,change_4w,0.7723,0.6875
+4,2025-04-28,linear own (4),0.7501,0.7500
+4,2025-04-28,linear own + events (known),0.7498,0.7500
+4,2025-04-28,linear own + events (oracle),0.7500,0.7500
+4,2025-05-05,change_4w,0.7562,0.7812
+4,2025-05-05,linear own (4),0.7451,0.7500
+4,2025-05-05,linear own + events (known),0.7431,0.7500
+4,2025-05-05,linear own + events (oracle),0.7443,0.7500
+4,2025-05-12,change_4w,0.8386,0.7500
+4,2025-05-12,linear own (4),0.8118,0.7500
+4,2025-05-12,linear own + events (known),0.8128,0.7500
+4,2025-05-12,linear own + events (oracle),0.8119,0.7500
+4,2025-05-19,change_4w,0.8718,0.8438
+4,2025-05-19,linear own (4),0.8445,0.8438
+4,2025-05-19,linear own + events (known),0.8444,0.8438
+4,2025-05-19,linear own + events (oracle),0.8437,0.8438
+4,2025-05-26,change_4w,0.8838,0.7812
+4,2025-05-26,linear own (4),0.8695,0.8125
+4,2025-05-26,linear own + events (known),0.8689,0.8125
+4,2025-05-26,linear own + events (oracle),0.8678,0.8125
+4,2025-06-02,change_4w,0.8912,0.7812
+4,2025-06-02,linear own (4),0.8882,0.8438
+4,2025-06-02,linear own + events (known),0.8867,0.8438
+4,2025-06-02,linear own + events (oracle),0.8872,0.8438
+4,2025-06-09,change_4w,0.8527,0.7812
+4,2025-06-09,linear own (4),0.8581,0.7812
+4,2025-06-09,linear own + events (known),0.8571,0.7812
+4,2025-06-09,linear own + events (oracle),0.8571,0.7812
+4,2025-06-16,change_4w,0.8358,0.8750
+4,2025-06-16,linear own (4),0.8400,0.8750
+4,2025-06-16,linear own + events (known),0.8390,0.8750
+4,2025-06-16,linear own + events (oracle),0.8385,0.8750
+4,2025-06-23,change_4w,0.8211,0.8438
+4,2025-06-23,linear own (4),0.8211,0.8438
+4,2025-06-23,linear own + events (known),0.8208,0.8750
+4,2025-06-23,linear own + events (oracle),0.8196,0.8750
+4,2025-06-30,change_4w,0.8161,0.7500
+4,2025-06-30,linear own (4),0.8198,0.7500
+4,2025-06-30,linear own + events (known),0.8212,0.7500
+4,2025-06-30,linear own + events (oracle),0.8210,0.7500
+4,2025-07-07,change_4w,0.7697,0.6875
+4,2025-07-07,linear own (4),0.7758,0.6875
+4,2025-07-07,linear own + events (known),0.7744,0.6875
+4,2025-07-07,linear own + events (oracle),0.7757,0.6875
+4,2025-07-14,change_4w,0.7127,0.6250
+4,2025-07-14,linear own (4),0.7179,0.6250
+4,2025-07-14,linear own + events (known),0.7197,0.6250
+4,2025-07-14,linear own + events (oracle),0.7209,0.6250
+4,2025-07-21,change_4w,0.6822,0.5000
+4,2025-07-21,linear own (4),0.6745,0.5000
+4,2025-07-21,linear own + events (known),0.6765,0.5000
+4,2025-07-21,linear own + events (oracle),0.6783,0.5000
+4,2025-07-28,change_4w,0.7204,0.5312
+4,2025-07-28,linear own (4),0.7068,0.5625
+4,2025-07-28,linear own + events (known),0.7086,0.5312
+4,2025-07-28,linear own + events (oracle),0.7079,0.5312
+8,2025-04-28,change_4w,0.7452,0.7188
+8,2025-04-28,linear own (4),0.7150,0.7500
+8,2025-04-28,linear own + events (known),0.7141,0.7812
+8,2025-04-28,linear own + events (oracle),0.7146,0.7500
+8,2025-05-05,change_4w,0.7730,0.7812
+8,2025-05-05,linear own (4),0.7557,0.7500
+8,2025-05-05,linear own + events (known),0.7535,0.7500
+8,2025-05-05,linear own + events (oracle),0.7539,0.7500
+8,2025-05-12,change_4w,0.8390,0.7812
+8,2025-05-12,linear own (4),0.8126,0.7500
+8,2025-05-12,linear own + events (known),0.8132,0.7500
+8,2025-05-12,linear own + events (oracle),0.8130,0.7500
+8,2025-05-19,change_4w,0.8551,0.8438
+8,2025-05-19,linear own (4),0.8309,0.8125
+8,2025-05-19,linear own + events (known),0.8303,0.8125
+8,2025-05-19,linear own + events (oracle),0.8303,0.7812
+8,2025-05-26,change_4w,0.8608,0.8125
+8,2025-05-26,linear own (4),0.8493,0.8438
+8,2025-05-26,linear own + events (known),0.8466,0.8125
+8,2025-05-26,linear own + events (oracle),0.8469,0.8125
+8,2025-06-02,change_4w,0.8633,0.7500
+8,2025-06-02,linear own (4),0.8572,0.8125
+8,2025-06-02,linear own + events (known),0.8558,0.8125
+8,2025-06-02,linear own + events (oracle),0.8561,0.8125
+8,2025-06-09,change_4w,0.8387,0.7812
+8,2025-06-09,linear own (4),0.8398,0.8125
+8,2025-06-09,linear own + events (known),0.8383,0.8125
+8,2025-06-09,linear own + events (oracle),0.8379,0.8125
+8,2025-06-16,change_4w,0.8116,0.7812
+8,2025-06-16,linear own (4),0.8096,0.7500
+8,2025-06-16,linear own + events (known),0.8069,0.7500
+8,2025-06-16,linear own + events (oracle),0.8078,0.7500
+8,2025-06-23,change_4w,0.7717,0.7188
+8,2025-06-23,linear own (4),0.7616,0.7188
+8,2025-06-23,linear own + events (known),0.7607,0.7500
+8,2025-06-23,linear own + events (oracle),0.7626,0.7500
+8,2025-06-30,change_4w,0.7475,0.6562
+8,2025-06-30,linear own (4),0.7384,0.6562
+8,2025-06-30,linear own + events (known),0.7395,0.6562
+8,2025-06-30,linear own + events (oracle),0.7414,0.6562
+13,2025-04-28,change_4w,0.7254,0.6562
+13,2025-04-28,linear own (4),0.7046,0.6875
+13,2025-04-28,linear own + events (known),0.7038,0.7188
+13,2025-04-28,linear own + events (oracle),0.7051,0.6875
+13,2025-05-05,change_4w,0.7475,0.7188
+13,2025-05-05,linear own (4),0.7352,0.6875
+13,2025-05-05,linear own + events (known),0.7309,0.6875
+13,2025-05-05,linear own + events (oracle),0.7333,0.6875
+13,2025-05-12,change_4w,0.7917,0.6875
+13,2025-05-12,linear own (4),0.7745,0.6875
+13,2025-05-12,linear own + events (known),0.7714,0.6875
+13,2025-05-12,linear own + events (oracle),0.7728,0.6875
+13,2025-05-19,change_4w,0.7863,0.7812
+13,2025-05-19,linear own (4),0.7687,0.7500
+13,2025-05-19,linear own + events (known),0.7670,0.7500
+13,2025-05-19,linear own + events (oracle),0.7677,0.7500
+13,2025-05-26,change_4w,0.7811,0.7188
+13,2025-05-26,linear own (4),0.7652,0.7188
+13,2025-05-26,linear own + events (known),0.7604,0.7188
+13,2025-05-26,linear own + events (oracle),0.7633,0.7188
