@@ -6,7 +6,7 @@ python -m src.events.weekly_event_features
   data/processed/events/event_days.csv            동·날 행사 (원인 이름, 종류, 좌석, 발표 방식, KOPIS 등록일)
   reports/events_jh/A_event_days_with_ratio.csv   행사 날 배율(같은 요일 앞뒤 4주 중앙값 대비)
 출력 (data/processed/events/)
-  event_effect_table.csv          종류×좌석 구간 배율 중앙값. **2024-03-24까지의 날만**으로 정함(첫 예측 시점 2024-03-31 전)
+  event_effect_table.csv          종류×좌석 구간 배율 중앙값(ratio, 모델 입력)과 범위 p10·p25·p75·p90(화면 설명용). **2024-03-24까지의 날만**으로 정함(첫 예측 시점 2024-03-31 전)
   event_weeks_known.csv.gz        origin, unit, week_end, ev_mult, ev_seat_days, ev_days, ev_names
                                   예측 시점(origin, 일요일)마다 그 시점에 **이미 발표된** 행사만으로 만든 미래 13주 값
   event_weeks_history.csv         unit, week_end, 같은 열. 지나간 주(이미 일어난 행사 전부). week_end <= origin인 주에 씀
@@ -89,7 +89,11 @@ def main():
     tr["key"] = tr.cat + "|" + tr.seat_bin.fillna("-").astype(str)
     by_key = tr.groupby("key").ratio.agg(["median", "size"])
     by_cat = tr.groupby("cat").ratio.agg(["median", "size"])
-    table = pd.concat([by_key.assign(level="cat|seat"), by_cat.assign(level="cat")]).rename(columns={"median": "ratio", "size": "days"})
+    q = lambda g, p: g.ratio.quantile(p)
+    spread = lambda g: pd.DataFrame({"p10": q(g, .1), "p25": q(g, .25), "p75": q(g, .75), "p90": q(g, .9)})
+    table = pd.concat([by_key.join(spread(tr.groupby("key"))).assign(level="cat|seat"),
+                       by_cat.join(spread(tr.groupby("cat"))).assign(level="cat")]).rename(columns={"median": "ratio", "size": "days"})
+    table = table[["level", "days", "ratio", "p10", "p25", "p75", "p90"]]   # ratio(중앙값)는 모델 입력, p10~p90은 화면 설명용
     table.index.name = "key"
     table.round(4).to_csv(OUT / "event_effect_table.csv", encoding="utf-8-sig")
     key = ev.cat + "|" + ev.seat_bin.fillna("-").astype(str)
