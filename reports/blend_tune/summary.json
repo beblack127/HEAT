@@ -1,0 +1,73 @@
+{
+ "check_reference_k13_max_rel_gap": 2.1758162318418863e-16,
+ "emerging_walk_forward": {
+  "origins": 23,
+  "chosen_mean": 0.5774,
+  "current_mean": 0.6005,
+  "better_equal_worse": [
+   4,
+   11,
+   8
+  ],
+  "blocks_better_equal_worse": [
+   0,
+   0,
+   2
+  ],
+  "bootstrap_95": [
+   -0.0435,
+   -0.0027
+  ],
+  "bootstrap_share_better": 0.01,
+  "choices": [
+   {
+    "w": 0.4,
+    "k": 13,
+    "n": 11
+   },
+   {
+    "w": 0.5,
+    "k": 8,
+    "n": 12
+   }
+  ]
+ },
+ "level_walk_forward": {
+  "origins": 40,
+  "chosen_mean": 7.5298,
+  "current_mean": 7.3031,
+  "better_equal_worse": [
+   5,
+   4,
+   31
+  ],
+  "blocks_better_equal_worse": [
+   0,
+   0,
+   4
+  ],
+  "bootstrap_95": [
+   -0.4728,
+   -0.044
+  ],
+  "bootstrap_share_better": 0.0,
+  "choices": [
+   {
+    "w": 0.4,
+    "k": 8,
+    "n": 12
+   },
+   {
+    "w": 0.4,
+    "k": 13,
+    "n": 24
+   },
+   {
+    "w": 0.5,
+    "k": 13,
+    "n": 4
+   }
+  ]
+ },
+ "level_baseline_v2_pooled_wape": 7.269
+}

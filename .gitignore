@@ -26,3 +26,6 @@ venv/
 # DL plan forecasts (config/dl_plan.yaml, ~130MB). Regenerate with heat_ml/common/run_dl_plan.sh; scores are in reports/dl_v2/
 heat_ml/common/runs/models/*
 !heat_ml/common/runs/models/last_year_aligned/
+# Step-change refits (experiments/shift_plan_2026-12-06.md, ~24MB). Regenerate with heat_ml.common.run_shift; scores in reports/shift/
+heat_ml/common/runs/shift_adjust/
+heat_ml/common/runs/shift_p7/
