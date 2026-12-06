@@ -1,0 +1,28 @@
+# 행사 입력 실험 + a_ens 시차·위약 실험 계획 (재현, 2026-12-06). 결과를 보기 전에 커밋한다.
+# 실행 부탁: docs/requests/REQUEST_2026-12-06.md
+
+common:
+  setting: "공개 시차 fill_lastyear (팀 주 결과), S4 입력, 원 정답, 2025-08-31까지. 2025-09 이후·2026 자료 안 씀"
+  scoring: "재민 src/common_score/score_common.py (config/common_scoring.yaml, 합의 지표) 그대로"
+  seed: 42
+
+E_event:   # 챔피언 ridge + 행사 입력
+  model: "ridge v2_final 조건 + event (event_mult, event_mult_ly), src/events/run_ridge_event_lag.py"
+  inputs: "data/processed/events/event_weeks_known.csv.gz (예측 시점에 발표된 행사만), event_weeks_history.csv (작년 주)"
+  effect_table: "2024-03-24까지의 행사 날만으로 정한 종류×좌석 배율 (src/events/weekly_event_features.py)"
+  compare_to: ["ridge v2_final (s4_lag_fill_lastyear)", "ref_adjust가 채택되면 ref_adjust 상대로도 같은 비교"]
+  emerging_rule: "합의 규칙: P@10 +0.02, 부트스트랩 >= 0.90, 13주 묶음 이김 >= 짐, spearman -0.01 이내"
+  level_rule: "e13 중앙값 평균 낮음, 부트스트랩 >= 0.90, 묶음 이김 >= 짐"
+  also_report: "행사 주(event_mult > 0)만의 주간 WAPE와 e13, 작년 행사 주(event_mult_ly > 0)만의 주간 WAPE. 판정에는 안 씀"
+  expectation_written_before: "떠오름 순위 효과는 작다(행사장 동이 적음). 행사 주의 수준 오차가 줄면 성공으로 본다"
+
+A_lag:     # a_ens를 시차 조건으로
+  model: "src/gt_types/run_types_lag.py --mode fill_lastyear, 유형 표 data/processed/types/dong_types.csv (k3~k6, 2024-03-24까지 자료로 고정)"
+  compare_to: "ridge v2_final, 같은 규칙. ref_adjust가 채택되면 a_ens standalone + ref_adjust 상대로도"
+
+A_random:  # 위약: 유형 대신 같은 크기의 무작위 묶음
+  model: "run_types_lag.py --types data/processed/types/dong_types_random.csv (seed 42로 k3~k6 열을 각각 섞음, 묶음 크기 같음)"
+  question: "a_ens 이득이 '유형별 학습' 때문인가 '모델 여러 개 평균' 때문인가"
+  reading: "A_random이 A_lag와 비슷하면 이득은 평균 효과다(유형 의미 없음). A_random이 ridge와 비슷하고 A_lag만 나으면 유형 효과다"
+
+multiple_testing: "E_event, A_lag 두 후보를 판정한다(A_random은 해석용). 통과해도 후보 수를 함께 적는다"

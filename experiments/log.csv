@@ -77,3 +77,4 @@ time,step,git,spec_version,plan,seed,note,extra
 2026-12-04 13:57:08,events_jh_sports,10ac70b,,events,42,행사 달력에 KBO·K리그 추가 후 재분석,야구 1.8배 K리그 2만+ 2.3배; 3배+ 튄 날 53% 설명; 2025 주 효과 MAE 0.123->0.079
 2026-12-04 18:17:31,exp3_types,0ffbeb2,,type_plan,42,실험3 동 유형별 ridge S4 채점,a_ens P@10 0.6443 vs 0.6305 boot 0.992 조건1~4 통과 WAPE 8.20; b_inter 0.6314 boot 0.52 탈락
 2026-12-06 02:53:49,exp3_types_cond5,0a2b050,,type_plan,42,실험3 a_ens 보정 4가지 채점(조건 5),S4 0.644/0.631 b0.992; none 0.618/0.584 b0.996; legacy 0.622/0.597 b0.998; per-dong 0.617/0.620 b0.359; 조건1~5 통과; WAPE 8.20
+2026-12-06 17:57:12,event_weekly_table,10e598e,,event_type_plan,42,행사 동·주 표(발표 규칙) + 시차 a_ens·위약·행사 ridge 실행 스크립트와 계획(결과 전),known rows 9864; 효과표 2024-03-24까지
