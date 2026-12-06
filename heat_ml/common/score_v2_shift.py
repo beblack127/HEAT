@@ -33,14 +33,8 @@ H, LAM = 13, 4
 VARIANTS = ("v2", "v2_ly", "v2_ly_m")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=Path, required=True)
-    args = ap.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
-    panel = S4Panel()
-    M = Masked(panel)
-    LH = LagHistory(M)
+def make(panel, M, LH):
+    """Returns forecasts(mode, variant) -> {origin index: (13 x dongs)}, factor(ia), info_end(o, mode)."""
     weeks, W, n = M.weeks, M.W, M.n
     widx = {w: i for i, w in enumerate(weeks)}
     ref = lambda t: widx[pd.Timestamp(holiday_ref_week((weeks[t] - timedelta(days=6)).date())) + timedelta(days=6)]
@@ -87,6 +81,19 @@ def main():
             out[o] = F
         return out
 
+    return forecasts, factor, info_end
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    panel = S4Panel()
+    M = Masked(panel)
+    LH = LagHistory(M)
+    weeks, W = M.weeks, M.W
+    forecasts, factor, info_end = make(panel, M, LH)
     rows = []
     for mode in ("none", *MODES):
         fc = {v: forecasts(mode, v) for v in VARIANTS}
