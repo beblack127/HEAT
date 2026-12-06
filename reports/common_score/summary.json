@@ -139,6 +139,34 @@
    "gate_switched": NaN
   },
   {
+   "mode": "fill_lastyear",
+   "candidate": "v2_ly",
+   "e13_median": 0.05,
+   "e13_within_10": 0.7887,
+   "wape_weekly": 7.4986,
+   "wape_weekly_old": 7.4986,
+   "e13_median_trusted": 0.0461,
+   "e13_median_flagged": 0.0907,
+   "wape_trusted": 6.8664,
+   "wape_flagged": 14.0029,
+   "n_dongs": 421.45,
+   "gate_switched": NaN
+  },
+  {
+   "mode": "fill_lastyear",
+   "candidate": "v2_ly+gate (diag)",
+   "e13_median": 0.05,
+   "e13_within_10": 0.7887,
+   "wape_weekly": 7.469,
+   "wape_weekly_old": 7.469,
+   "e13_median_trusted": 0.046,
+   "e13_median_flagged": 0.0894,
+   "wape_trusted": 6.8612,
+   "wape_flagged": 13.7071,
+   "n_dongs": 421.45,
+   "gate_switched": NaN
+  },
+  {
    "mode": "none",
    "candidate": "DL v2",
    "e13_median": 0.0533,
@@ -191,6 +219,34 @@
    "e13_median_flagged": 0.0854,
    "wape_trusted": 6.7427,
    "wape_flagged": 12.3216,
+   "n_dongs": 421.45,
+   "gate_switched": NaN
+  },
+  {
+   "mode": "none",
+   "candidate": "v2_ly",
+   "e13_median": 0.047,
+   "e13_within_10": 0.8155,
+   "wape_weekly": 7.2544,
+   "wape_weekly_old": 7.2544,
+   "e13_median_trusted": 0.0434,
+   "e13_median_flagged": 0.0863,
+   "wape_trusted": 6.6299,
+   "wape_flagged": 12.9934,
+   "n_dongs": 421.45,
+   "gate_switched": NaN
+  },
+  {
+   "mode": "none",
+   "candidate": "v2_ly+gate (diag)",
+   "e13_median": 0.047,
+   "e13_within_10": 0.8158,
+   "wape_weekly": 7.2295,
+   "wape_weekly_old": 7.2295,
+   "e13_median_trusted": 0.0435,
+   "e13_median_flagged": 0.0841,
+   "wape_trusted": 6.63,
+   "wape_flagged": 12.71,
    "n_dongs": 421.45,
    "gate_switched": NaN
   }
@@ -474,6 +530,106 @@
      1
     ],
     "bootstrap_share": 0.996,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly vs baseline_v2|e13_median": {
+    "origins": 40,
+    "mean": [
+     0.05,
+     0.0505
+    ],
+    "diff": 0.0004,
+    "origins_better_equal_worse": [
+     24,
+     3,
+     13
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "bootstrap_share": 0.887,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": false,
+     "3_blocks": true
+    },
+    "replaces": false
+   },
+   "level|v2_ly vs baseline_v2|wape_weekly (old)": {
+    "origins": 40,
+    "mean": [
+     7.4986,
+     7.6623
+    ],
+    "diff": 0.1638,
+    "origins_better_equal_worse": [
+     35,
+     0,
+     5
+    ],
+    "blocks": [
+     4,
+     0,
+     0
+    ],
+    "bootstrap_share": 1.0,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly+gate (diag) vs baseline_v2|e13_median": {
+    "origins": 40,
+    "mean": [
+     0.05,
+     0.0505
+    ],
+    "diff": 0.0004,
+    "origins_better_equal_worse": [
+     29,
+     0,
+     11
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "bootstrap_share": 0.931,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly+gate (diag) vs baseline_v2|wape_weekly (old)": {
+    "origins": 40,
+    "mean": [
+     7.469,
+     7.6623
+    ],
+    "diff": 0.1933,
+    "origins_better_equal_worse": [
+     29,
+     0,
+     11
+    ],
+    "blocks": [
+     2,
+     0,
+     2
+    ],
+    "bootstrap_share": 0.997,
     "checks": {
      "1_mean": true,
      "2_bootstrap>=0.90": true,
@@ -858,6 +1014,106 @@
      4,
      0,
      0
+    ],
+    "bootstrap_share": 1.0,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly vs baseline_v2|e13_median": {
+    "origins": 40,
+    "mean": [
+     0.047,
+     0.0481
+    ],
+    "diff": 0.001,
+    "origins_better_equal_worse": [
+     29,
+     0,
+     11
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "bootstrap_share": 0.99,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly vs baseline_v2|wape_weekly (old)": {
+    "origins": 40,
+    "mean": [
+     7.2544,
+     7.3801
+    ],
+    "diff": 0.1257,
+    "origins_better_equal_worse": [
+     35,
+     0,
+     5
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "bootstrap_share": 1.0,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly+gate (diag) vs baseline_v2|e13_median": {
+    "origins": 40,
+    "mean": [
+     0.047,
+     0.0481
+    ],
+    "diff": 0.0011,
+    "origins_better_equal_worse": [
+     29,
+     0,
+     11
+    ],
+    "blocks": [
+     3,
+     0,
+     1
+    ],
+    "bootstrap_share": 0.992,
+    "checks": {
+     "1_mean": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks": true
+    },
+    "replaces": true
+   },
+   "level|v2_ly+gate (diag) vs baseline_v2|wape_weekly (old)": {
+    "origins": 40,
+    "mean": [
+     7.2295,
+     7.3801
+    ],
+    "diff": 0.1507,
+    "origins_better_equal_worse": [
+     35,
+     0,
+     5
+    ],
+    "blocks": [
+     3,
+     0,
+     1
     ],
     "bootstrap_share": 1.0,
     "checks": {

@@ -106,6 +106,13 @@ def level_models(mode):
     return out
 
 
+# 준혁 v2_ly (junhyeok-common 4a8b8e7 / 26320ec, heat_ml/common/score_v2_shift.make), added 2026-12-06 at his request
+try:
+    from heat_ml.common.score_v2_shift import make as _v2make
+    V2SHIFT = _v2make(s4, M, LH)[0]
+except ImportError:
+    V2SHIFT = None
+
 # ---- scoring ---------------------------------------------------------------------------------------------------
 em_rows, lv_rows = [], []
 for mode in MODES:
@@ -138,12 +145,18 @@ for mode in MODES:
             em_rows.append(r)
     # level
     LV = level_models(mode)
+    V2LY = V2SHIFT(mode, "v2_ly") if V2SHIFT else {}
     for o, d in LV.items():
         origin = weeks[o]; t = np.arange(o + 1, o + H + 1); Y = M.W[t]; rows = [int(x) for x in t if not M.mask[x]]
         base, _, _ = excl(o, rows)
         keep = ~np.isin(dongs, list(base))
         flag = d["past_wape"] >= np.quantile(d["past_wape"][keep], 0.85)
         cs = {"baseline_v2": d["baseline_v2"], "gate x=0.40": d["gate"]}
+        if o in V2LY:
+            cs["v2_ly"] = V2LY[o]
+            # diagnostic only (made after seeing v2_ly vs gate, 2026-12-06): gate's shape-only forecast on its switched
+            # dongs, v2_ly elsewhere; not a judged candidate
+            cs["v2_ly+gate (diag)"] = np.where(d["gate"] != d["baseline_v2"], d["gate"], V2LY[o])
         cs.update(cands(origin))
         old = ~np.isin(dongs, list(M.transfer_affected(o, H)))
         for name, P in cs.items():
