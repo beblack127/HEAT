@@ -15,6 +15,10 @@ The reference does not depend on the model, so the two ref_adjust rows differ on
 on ref_adjust too). No refit is needed for it.
 Event subsets (reported, not judged): dong-weeks with event_mult > 0 (events announced by the origin) and with
 event_mult_ly > 0 (event in the year-earlier week), weekly WAPE pooled and e13 median over the dongs that have them.
+
+Other candidates in the run_ridge_lag format can be scored the same way (재현 request #3, a_ens), e.g.
+  --cand a_ens --cand-dir heat_ml/types/runs/a_ens/s4_lag_fill_lastyear --cand-cond <COND> --ref-name ref_adjust+a_ens
+Only origins with a candidate file are scored; the event subsets still come from the ridge+event runs (inputs only).
 """
 
 import argparse
@@ -42,6 +46,11 @@ ap.add_argument("--peaks", required=True)
 ap.add_argument("--source", required=True)
 ap.add_argument("--steps", required=True, help="재민 data/processed/steps/steps.csv (jaemin branch)")
 ap.add_argument("--out", type=Path, default=ROOT / "reports/event_ridge")
+ap.add_argument("--cand", default="ridge+event")
+ap.add_argument("--cand-dir", default=f"heat_ml/common/runs/s4_lag_{MODE}_event")
+ap.add_argument("--cand-cond", default=ECOND, help="column prefix in the candidate files")
+ap.add_argument("--ref-name", default="ref_adjust+event")
+ap.add_argument("--plan", default="config/event_type_plan_2026-12-06.yaml (jaehyun-search 88dc889), E_event")
 A = ap.parse_args()
 OUT = A.out
 OUT.mkdir(parents=True, exist_ok=True)
@@ -82,11 +91,12 @@ def candidates():
     panel = lag_panel(MODE)
     base = load_runs(ROOT / f"heat_ml/common/runs/s4_lag_{MODE}")
     ev = load_runs(ROOT / f"heat_ml/common/runs/s4_lag_{MODE}_event")
+    cand = load_runs(ROOT / A.cand_dir)
     out, gap = {}, 0.0
     for origin, f in base.items():
-        if origin not in ev:
+        if origin not in ev or origin not in cand:
             continue
-        g = ev[origin]
+        e, g = ev[origin], cand[origin]
         a = last_known_week(origin)
         known = panel.s4.loc[:a]
         hist = panel.corrected(origin)
@@ -98,12 +108,12 @@ def candidates():
         g = g.merge(f[["unit", "week_end", "ref_adj"]], on=["unit", "week_end"], how="left")
         part = mat(f, "ref_adj", units)
         c = {}
-        for name, frame, cond in (("ridge v2_final", f, COND), ("ridge+event", g, ECOND)):
+        for name, frame, cond, rname in (("ridge v2_final", f, COND, "ref_adjust"), (A.cand, g, A.cand_cond, A.ref_name)):
             s, bl = mat(frame, f"{cond}|standalone", units), mat(frame, f"{cond}|blend_aligned_level", units)
             ra = (s + part) / 2
             c[name] = np.where(np.isfinite(bl), bl, s)[:, jcols]
-            c["ref_adjust" + ("+event" if cond == ECOND else "")] = np.where(np.isfinite(ra), ra, s)[:, jcols]
-        out[origin] = (c, mat(g, "event_mult", units)[:, jcols], mat(g, "event_mult_ly", units)[:, jcols])
+            c[rname] = np.where(np.isfinite(ra), ra, s)[:, jcols]
+        out[origin] = (c, mat(e, "event_mult", units)[:, jcols], mat(e, "event_mult_ly", units)[:, jcols])
     return out, gap
 
 
@@ -207,8 +217,8 @@ pooled = {}
 for tag in ("event", "event_ly"):
     s = lv.groupby("candidate")[[f"wape_{tag}_abs", f"wape_{tag}_y"]].sum()
     pooled[tag] = (100 * s.iloc[:, 0] / s.iloc[:, 1]).round(3).to_dict()
-pairs = [("ridge+event", "ridge v2_final"), ("ref_adjust+event", "ref_adjust")]
-summ = {"plan": "config/event_type_plan_2026-12-06.yaml (jaehyun-search 88dc889), E_event", "mode": MODE,
+pairs = [(A.cand, "ridge v2_final"), (A.ref_name, "ref_adjust")]
+summ = {"plan": A.plan, "mode": MODE, "candidate_dir": A.cand_dir,
         "scoring": "재민 score_common.py (jaemin 7a76143) metrics, fill_lastyear only",
         "check_reference_rebuild_max_rel_gap": ref_gap,
         "emerging_mean": em.groupby("candidate").mean(numeric_only=True).round(4).to_dict(orient="index"),
@@ -222,7 +232,7 @@ for cand, champ in pairs:
         summ["judgement"][f"emerging|{cand} vs {champ}|{col}"] = judge(em, cand, champ, col, True, 0.02, "spearman_clean")
     summ["judgement"][f"level|{cand} vs {champ}|e13_median"] = judge(lv, cand, champ, "e13_median", False)
     summ["judgement"][f"level|{cand} vs {champ}|wape_weekly"] = judge(lv, cand, champ, "wape_weekly", False)
-for cand in ("ridge+event", "ref_adjust+event"):
+for cand in (A.cand, A.ref_name):
     summ["judgement"][f"emerging|{cand} vs blend|P@10_clean"] = judge(em, cand, "blend", "P@10_clean", True, 0.02, "spearman_clean")
     summ["judgement"][f"level|{cand} vs baseline_v2|e13_median"] = judge(lv, cand, "baseline_v2", "e13_median", False)
 (OUT / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
