@@ -1,0 +1,29 @@
+--- a/heat_ml/kr_calendar.py
++++ b/heat_ml/kr_calendar.py
+@@ -5,6 +5,8 @@
+ was read; check them against the official calendar before the final run.
+ """
+ 
++import os
++
+ import pandas as pd
+ 
+ SEOLLAL = pd.to_datetime([
+@@ -28,7 +30,17 @@
+     "2025-06-03", "2025-06-06", "2025-08-15", "2025-10-03", "2025-10-09", "2025-12-25",
+     "2026-01-01", "2026-03-01", "2026-03-02", "2026-05-05", "2026-05-24", "2026-05-25", "2026-06-03",
+     "2026-06-06", "2026-08-15", "2026-08-17", "2026-10-03", "2026-10-05", "2026-10-09",
++    "2026-05-01", "2026-07-17",   # 노동절·제헌절: 2026년 새 공휴일 (재현 확인 2026-12-09, 인사혁신처 2026-04-29 보도자료)
+ ])
++# Holidays created by a law promulgated during the test. Before that date a forecaster could not know them.
++# 제헌절: 공휴일에 관한 법률 개정 법률 제21338호 2026-02-10 공포. 노동절: 법률 제21543호 2026-04-09 공포.
++ANNOUNCED = {pd.Timestamp("2026-07-17"): pd.Timestamp("2026-02-10"),
++             pd.Timestamp("2026-05-01"): pd.Timestamp("2026-04-09")}
++# HEAT_CALENDAR_ASOF=YYYY-MM-DD drops holidays announced after that date (final test: run origins before
++# 2026-04-09 with HEAT_CALENDAR_ASOF set to the origin; unset = every listed holiday, as before).
++_ASOF = os.environ.get("HEAT_CALENDAR_ASOF")
++if _ASOF:
++    OTHER_HOLIDAYS = OTHER_HOLIDAYS[[ANNOUNCED.get(d, pd.Timestamp.min) <= pd.Timestamp(_ASOF) for d in OTHER_HOLIDAYS]]
+ HOLIDAYS = SEOLLAL.union(CHUSEOK).union(OTHER_HOLIDAYS)
+ FESTIVALS = SEOLLAL.union(CHUSEOK)
+ # The festival day itself (Seollal / Chuseok day); its Monday–Sunday week is the anchor week.
