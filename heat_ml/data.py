@@ -1,5 +1,6 @@
 """Read and harmonize mobility and optionally released covariates."""
 
+import os
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -19,7 +20,8 @@ COMMON = _REPO / "results/gt/unit_metrics.parquet"
 MERGE = {"11230515": "11230536", "11230533": "11230536"}
 MOBILITY_MAP = {**MERGE, "11680740": "11680675"}
 START = pd.Timestamp("2023-01-08")
-FINAL = pd.Timestamp("2025-12-28")
+# The final 2026 test sets HEAT_DATA_END (config/final_test_2026.yaml); otherwise the panel ends 2025-12-28 as before.
+FINAL = max(pd.Timestamp("2025-12-28"), pd.Timestamp(os.environ.get("HEAT_DATA_END", "2025-12-28")))
 HORIZON = 13
 WEEK = pd.Timedelta(weeks=1)
 ORIGINS = tuple(pd.to_datetime(["2024-10-27", "2025-01-26", "2025-04-27", "2025-07-27"]))

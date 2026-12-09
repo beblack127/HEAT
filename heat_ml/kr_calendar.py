@@ -1,8 +1,8 @@
 """Korean public holidays, semester starts, and anomaly windows used by the v2 experiments.
 
 Holiday lists follow the official public-holiday calendar (including substitute and temporary
-holidays). The 2026 entries cover only the forecast period; check them against the official
-calendar before the final run.
+holidays). The 2026 entries cover the final test (targets to 2026-10-25), added 2026-12-09 before any 2026 data
+was read; check them against the official calendar before the final run.
 """
 
 import pandas as pd
@@ -17,6 +17,7 @@ CHUSEOK = pd.to_datetime([
     "2023-09-28", "2023-09-29", "2023-09-30",
     "2024-09-16", "2024-09-17", "2024-09-18",
     "2025-10-05", "2025-10-06", "2025-10-07", "2025-10-08",
+    "2026-09-24", "2026-09-25", "2026-09-26",
 ])
 OTHER_HOLIDAYS = pd.to_datetime([
     "2023-01-01", "2023-03-01", "2023-05-05", "2023-05-27", "2023-05-29", "2023-06-06",
@@ -25,19 +26,20 @@ OTHER_HOLIDAYS = pd.to_datetime([
     "2024-06-06", "2024-08-15", "2024-10-01", "2024-10-03", "2024-10-09", "2024-12-25",
     "2025-01-01", "2025-01-27", "2025-03-01", "2025-03-03", "2025-05-05", "2025-05-06",
     "2025-06-03", "2025-06-06", "2025-08-15", "2025-10-03", "2025-10-09", "2025-12-25",
-    "2026-01-01", "2026-03-01", "2026-03-02",
+    "2026-01-01", "2026-03-01", "2026-03-02", "2026-05-05", "2026-05-24", "2026-05-25", "2026-06-03",
+    "2026-06-06", "2026-08-15", "2026-08-17", "2026-10-03", "2026-10-05", "2026-10-09",
 ])
 HOLIDAYS = SEOLLAL.union(CHUSEOK).union(OTHER_HOLIDAYS)
 FESTIVALS = SEOLLAL.union(CHUSEOK)
 # The festival day itself (Seollal / Chuseok day); its Monday–Sunday week is the anchor week.
 FESTIVAL_DAYS = {
     "seollal": pd.to_datetime(["2022-02-01", "2023-01-22", "2024-02-10", "2025-01-29", "2026-02-17"]),
-    "chuseok": pd.to_datetime(["2022-09-10", "2023-09-29", "2024-09-17", "2025-10-06"]),
+    "chuseok": pd.to_datetime(["2022-09-10", "2023-09-29", "2024-09-17", "2025-10-06", "2026-09-25"]),
 }
 # First weekday of March that is not a holiday.
 SEMESTER_START = pd.to_datetime(["2023-03-02", "2024-03-04", "2025-03-04", "2026-03-03"])
 # Fall semester: first weekday of September that is not a holiday.
-FALL_START = pd.to_datetime(["2023-09-01", "2024-09-02", "2025-09-01"])
+FALL_START = pd.to_datetime(["2023-09-01", "2024-09-02", "2025-09-01", "2026-09-01"])
 TERM_WEEKS = 16
 
 # Data anomalies identified from the daily index (2026_modeling_preprocessing_features.md, D-1).

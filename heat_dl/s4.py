@@ -13,6 +13,7 @@
 """
 
 import math
+import os
 from datetime import timedelta
 from pathlib import Path
 
@@ -23,10 +24,12 @@ from heat_ml.data import START, load_target
 from heat_ml.features import Panel
 
 ROOT = Path(__file__).resolve().parents[1]
-S4_TARGET = ROOT / "data/processed/mobility/target_2023_2025_s4.csv"
+# The final 2026 test (config/final_test_2026.yaml) sets HEAT_S4_TARGET / HEAT_DATA_END; nothing else does, so every
+# earlier result keeps the 2025-08-31 end.
+S4_TARGET = Path(os.environ.get("HEAT_S4_TARGET", ROOT / "data/processed/mobility/target_2023_2025_s4.csv"))
 TRANSFERS = ROOT / "data/processed/transfers/transfers.csv"
 COMMON_416 = ROOT / "reports/gt_midterm/tables/t11_search_by_dong.csv"
-DATA_END = pd.Timestamp("2025-08-31")          # Sunday of 재민's DATA_END week (Monday 2025-08-25)
+DATA_END = pd.Timestamp(os.environ.get("HEAT_DATA_END", "2025-08-31"))   # Sunday of 재민's DATA_END week (Monday 2025-08-25)
 LAG = 52
 O_MIN = 12 + LAG
 # 재민 panel.ANOMALIES (Monday keys) -> Sunday keys
