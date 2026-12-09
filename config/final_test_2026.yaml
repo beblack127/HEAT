@@ -90,7 +90,10 @@ experiment_4_hypotheses: "[미정] 재현 docs/experiments/type_routing_plan.md 
                           2025로 정한 유형별 배정을 커밋 해시로 적는다"
 
 code:   # 2026-12-09 준혁. 리허설(2025 시점)로 2025 숫자 재현을 확인한 뒤 이 커밋에 함께 넣는다
-  calendar: "heat_ml/kr_calendar.py, src/gt_refine/panel.py에 2026 공휴일·추석·2학기 시작을 더함 (2026 자료 읽기 전)"
+  calendar: "heat_ml/kr_calendar.py, src/gt_refine/panel.py에 2026 공휴일·추석·2학기 시작을 더함 (2026 자료 읽기 전).
+             재현이 공식 달력과 대조함 (2026-12-09, 인사혁신처 2026-04-29 보도자료)"
+  calendar_new_holidays: "노동절·제헌절은 2026-02~04에 공포됐지만 모든 시점에 공휴일로 넣었다(영향: 2/1~4/5 10개 시점의 하루).
+                          팀 규칙(공휴일 더미는 시차 없이)을 따름. 재현 패치 jaehyun-search 84d08df"
   data: "heat_ml/common/build_target_2026.py: 2025-12-29 ~ 2026-10-25 생활이동 zip → 주 단위, S4 표 뒤에 붙임(보정 없음)"
   run: "heat_ml/common/final_test.py run: 시험 시점마다 ridge v2_final 실행 (공개 시차 확인 포함)"
   score: "heat_ml/common/final_test.py score: 대표·도전자·기준선 예측, 지표, 위 규칙의 판정, 95% 구간"
