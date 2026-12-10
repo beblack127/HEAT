@@ -19,7 +19,7 @@
   --red:#D4003B; --redwash:#FBEAEE; --grn:#00A84D; --grnwash:#E6F5EC;
   --r1:#FBEDEF; --r2:#F5C6CF; --r3:#EC8FA1; --r4:#DE4E6A; --r5:#D4003B; --r6:#8F0028;
   --g1:#ECF7F0; --g2:#C3E8D0; --g3:#8DD3A6; --g4:#45B873; --g5:#00A84D; --g6:#00703A;
-  --na:#E1E2E5; --band:#D4003B; --hist:#7D838C; --ev:#C79A00; --hol:#F3E3A6; --water:#7FB2E0;
+  --fixc:#EEEFF1; --na:#E1E2E5; --band:#D4003B; --hist:#7D838C; --ev:#C79A00; --hol:#F3E3A6; --water:#7FB2E0;
   --warn:#8A4A00; --warnbg:#FFF4DE; --on:#FFFFFF;
   --title:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
@@ -29,7 +29,7 @@
   --red:#FF4D6D; --redwash:#3A1820; --grn:#2BCB74; --grnwash:#14301F;
   --r1:#24181B; --r2:#45202A; --r3:#6E2537; --r4:#A42644; --r5:#E0284F; --r6:#FF6B86;
   --g1:#152019; --g2:#18372A; --g3:#1C5534; --g4:#1E7C45; --g5:#22A65A; --g6:#55DB8C;
-  --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
+  --fixc:#1E2126; --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
   --warn:#FFC266; --warnbg:#33270F; --on:#121417;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme=light]){
@@ -37,7 +37,7 @@
   --red:#FF4D6D; --redwash:#3A1820; --grn:#2BCB74; --grnwash:#14301F;
   --r1:#24181B; --r2:#45202A; --r3:#6E2537; --r4:#A42644; --r5:#E0284F; --r6:#FF6B86;
   --g1:#152019; --g2:#18372A; --g3:#1C5534; --g4:#1E7C45; --g5:#22A65A; --g6:#55DB8C;
-  --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
+  --fixc:#1E2126; --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
   --warn:#FFC266; --warnbg:#33270F; --on:#121417;
 }}
 *{box-sizing:border-box;min-width:0}
@@ -172,6 +172,10 @@ details.help b{color:var(--ink)}
 .warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:12.5px;margin:12px 0 0}
 .sec{margin:24px 0 0}
 .sec h3{font-family:var(--title);font-weight:400;font-size:18px;margin:0 0 8px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.span{display:flex;gap:2px;border:1.5px solid var(--ink);border-radius:999px;padding:2px}
+.span button{border:0;background:none;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;color:var(--sub)}
+.span button.on{background:var(--ink);color:var(--bg);font-weight:600}
 .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--sub);margin:0 0 6px}
 .keys i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
 svg.chart{display:block;width:100%;height:auto;overflow:visible}
@@ -237,7 +241,8 @@ const HOL = {seollal: '설', chuseok: '추석'};
 const INFO = {}; D.geo.dongs.features.forEach(f => INFO[f.properties.dong_code8] = f.properties);
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let TAB = 'fall', MODE = 'hot', GU = '', SEL = null, FOUND = null, T = D.tabs.fall;
+let TAB = 'fall', MODE = 'hot', GU = '', SEL = null, FOUND = null, FULL = false, T = D.tabs.fall;
+const inFix = w => D.fix.some(([a, b]) => w >= addDays(a, -6) && w <= b);
 const rec = c => T.dongs[c] || null;
 const isHot = r => r && r.lr <= T.hot_n;
 const isEm = r => r && r.er != null && r.er <= T.em_n;
@@ -398,25 +403,28 @@ const tip = document.getElementById('ctip'), CH = {};
 const mondayOf = s => { const d = new Date(s + 'T00:00:00Z'), k = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - k); return d.toISOString().slice(0, 10); };
 function chart(c, r, W){
   const H = 230, ml = 44, mr = 10, mt = 18, mb = 22, pw = W - ml - mr, ph = H - mt - mb;
-  const nh = r.h.length, weeks = T.hw.concat(T.fw), n = weeks.length;
-  const vals = r.h.concat(r.lo, r.hi, r.a || []).filter(v => v != null);
+  const s0 = FULL ? 0 : Math.max(0, T.oi - 51), hy = D.hist.y[c].slice(s0, T.oi + 1), hw = D.hist.ax.slice(s0, T.oi + 1);
+  const nh = hy.length, weeks = hw.concat(T.fw), n = weeks.length;
+  const vals = hy.concat(r.lo, r.hi, r.a || []).filter(v => v != null);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .08; lo = Math.max(0, lo - pad); hi += pad;
   const X = i => ml + i / (n - 1) * pw, Y = v => mt + ph - (v - lo) / (hi - lo) * ph, bw = pw / (n - 1);
   const step = (() => { const raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / p; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 5 ? 5 : 10) * p; })();
   let g = '';
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
     g += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${css('--rule')}"/><text x="${ml - 6}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${css('--sub')}">${v >= 10000 ? +(v / 10000).toFixed(1) + '만' : v >= 1000 ? +(v / 1000).toFixed(1) + '천' : v}</text>`;
+  let fx = -1; weeks.slice(0, nh).forEach((w, i) => { if (inFix(w)) { if (fx < 0) fx = i; } else if (fx >= 0) { g += fixRect(fx, i - 1); fx = -1; } }); if (fx >= 0) g += fixRect(fx, nh - 1);
+  function fixRect(a, b){ return `<rect x="${(X(a) - bw / 2).toFixed(1)}" y="${mt}" width="${(X(b) - X(a) + bw).toFixed(1)}" height="${ph}" fill="${css('--fixc')}"/>`; }
   Object.keys(r.hol).forEach(w => { const i = weeks.indexOf(w); if (i >= 0) g += `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${mt}" width="${bw.toFixed(1)}" height="${ph}" fill="${css('--hol')}" opacity=".7"/>`; });
-  weeks.forEach((w, i) => { if (i % 13 === 0 || i === nh) g += `<text x="${X(i).toFixed(1)}" y="${H - 5}" font-size="10.5" fill="${css('--sub')}" text-anchor="${i === 0 ? 'start' : 'middle'}">${w.slice(2, 4)}.${+w.slice(5, 7)}</text>`; });
+  weeks.forEach((w, i) => { if (FULL ? (+w.slice(8, 10) <= 7 && (w.slice(5, 7) === '01' || w.slice(5, 7) === '07') && Math.abs(i - nh) > 8) || i === nh : i % 13 === 0 || i === nh) g += `<text x="${X(i).toFixed(1)}" y="${H - 5}" font-size="10.5" fill="${css('--sub')}" text-anchor="${i === 0 ? 'start' : 'middle'}">${w.slice(2, 4)}.${+w.slice(5, 7)}</text>`; });
   g += `<path d="M${r.hi.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}L${r.lo.slice().reverse().map((v, k) => X(n - 1 - k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}Z" fill="${css('--band')}" opacity=".14"/>`;
-  g += `<path d="M${r.h.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--hist')}" stroke-width="1.6" stroke-linejoin="round"/>`;
-  g += `<path d="M${X(nh - 1).toFixed(1)},${Y(r.h[nh - 1]).toFixed(1)}L${r.f.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--red')}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  if (r.a) g += `<path d="M${X(nh - 1).toFixed(1)},${Y(r.h[nh - 1]).toFixed(1)}L${r.a.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  g += `<path d="M${hy.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--hist')}" stroke-width="${FULL ? 1.2 : 1.6}" stroke-linejoin="round"/>`;
+  g += `<path d="M${X(nh - 1).toFixed(1)},${Y(hy[nh - 1]).toFixed(1)}L${r.f.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--red')}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if (r.a) g += `<path d="M${X(nh - 1).toFixed(1)},${Y(hy[nh - 1]).toFixed(1)}L${r.a.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   const evw = {}; (r.ev || []).forEach(e => { const i = weeks.indexOf(mondayOf(e.d)); if (i >= 0) (evw[i] = evw[i] || []).push(e); });
   Object.keys(evw).forEach(i => g += `<path d="M${X(+i).toFixed(1)},${mt - 3}l4,-7h-8z" fill="${css('--ev')}"/>`);
   g += `<line x1="${X(nh - 0.5).toFixed(1)}" x2="${X(nh - 0.5).toFixed(1)}" y1="${mt}" y2="${mt + ph}" stroke="${css('--ink')}" stroke-dasharray="3 3" opacity=".5"/>`;
   g += `<text x="${(X(nh - 0.5) + 5).toFixed(1)}" y="${mt + 11}" font-size="11" fill="${css('--ink')}">예측</text>`;
-  const id = 'c' + c; CH[id] = {ml, pw, n, weeks, nh, r, evw};
+  const id = 'c' + c; CH[id] = {ml, pw, n, weeks, nh, r, evw, hy};
   return `<svg class="chart" data-cid="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="주별 하루 평균 방문과 예측">${g}<line class="hv" x1="0" x2="0" y1="${mt}" y2="${mt + ph}" stroke="${css('--sub')}" style="display:none"/><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="transparent"/></svg>`;
 }
 const shortName = n => n.length > 36 ? n.slice(0, 35) + '…' : n;
@@ -430,7 +438,7 @@ document.addEventListener('mousemove', e => {
   const hv = sv.querySelector('.hv'), hx = c.ml + i / (c.n - 1) * c.pw; hv.setAttribute('x1', hx); hv.setAttribute('x2', hx); hv.style.display = '';
   const w = c.weeks[i], h = c.r.hol[w];
   let t = `<b>${ymd(w)} 주</b>${h ? ', ' + h.map(x => HOL[x] || x).join(', ') + ' 연휴' : ''}`;
-  if (i < c.nh) t += `<br><i style="background:${css('--hist')}"></i>실제 ${fmtn(c.r.h[i])}건`;
+  if (i < c.nh) t += `<br><i style="background:${css('--hist')}"></i>실제 ${fmtn(c.hy[i])}건${inFix(w) ? ' (자료 이상 구간이라 보정한 값)' : ''}`;
   else { const k = i - c.nh;
     t += `<br><i style="background:${css('--red')}"></i>예측 ${fmtn(c.r.f[k])}건<br><i style="background:${css('--band')};opacity:.4"></i>범위 ${fmtn(c.r.lo[k])} ~ ${fmtn(c.r.hi[k])}건`;
     if (c.r.a) t += `<br><i style="background:${css('--ink')}"></i>실제 ${fmtn(c.r.a[k])}건`; }
@@ -474,7 +482,7 @@ function detailHTML(c, found){
   if (r.a) { const am = mean(r.a), inR = am >= mean(r.lo) && am <= mean(r.hi);
     h += `<div class="check">실제 결과는 하루 평균 <b>${fmtn(am)}건</b>이었어요. 예측보다 ${fmtp(am / m13 - 1)}, ${inR ? '범위 안' : '범위 밖'}이에요. 방문 <b>${r.ar}위</b>${r.ar <= T.hot_n ? '로 핫플 ✓' : ''}${r.ea ? `, 뜨는 곳 <b>${r.ea[0]}위</b>${r.ea[1] ? ' ✓' : ''}` : ''}.</div>`; }
   if (r.warn) h += `<div class="warn">예측이 자주 빗나간 동이에요. 범위를 넉넉히 보세요.</div>`;
-  h += `<div class="sec"><h3>주별 하루 평균 방문</h3><div class="keys"><span><i style="background:var(--hist)"></i>지난 1년</span><span><i style="background:var(--red)"></i>예측</span><span><i style="background:var(--band);height:8px;opacity:.3"></i>범위</span>${r.a ? '<span><i style="background:var(--ink)"></i>실제(점선)</span>' : ''}${Object.keys(r.hol).length ? '<span><i style="background:var(--hol);height:8px"></i>명절</span>' : ''}${r.ev ? `<span><span style="color:var(--ev)">▼</span> 행사</span>` : ''}</div>${chart(c, r, W)}</div>`;
+  h += `<div class="sec"><div class="sechead"><h3>주별 하루 평균 방문</h3><div class="span" id="span"><button data-v="1y" class="${FULL ? '' : 'on'}">최근 1년</button><button data-v="all" class="${FULL ? 'on' : ''}">2023년부터</button></div></div><div class="keys"><span><i style="background:var(--hist)"></i>지난 값</span><span><i style="background:var(--red)"></i>예측</span><span><i style="background:var(--band);height:8px;opacity:.3"></i>범위</span>${r.a ? '<span><i style="background:var(--ink)"></i>실제(점선)</span>' : ''}${Object.keys(r.hol).length ? '<span><i style="background:var(--hol);height:8px"></i>명절</span>' : ''}${r.ev ? `<span><span style="color:var(--ev)">▼</span> 행사</span>` : ''}<span><i style="background:var(--fixc);height:8px"></i>보정 구간</span></div><div id="chartbox">${chart(c, r, W)}</div></div>`;
   const evs = groupEvents(r.ev || []), hol = Object.entries(r.hol).filter(([w]) => T.fw.includes(w));
   h += '<div class="sec"><h3>예정된 일</h3>';
   if (evs.length || hol.length) {
@@ -523,6 +531,9 @@ function select(c, fly, found, quiet){
   const el = document.getElementById('detail'); el.innerHTML = detailHTML(c, FOUND);
   document.getElementById('back').addEventListener('click', unselect);
   el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => select(b.dataset.go, true, FOUND)));
+  el.querySelector('#span').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FULL = b.dataset.v === 'all';
+    el.querySelectorAll('#span button').forEach(x => x.classList.toggle('on', x === b));
+    el.querySelector('#chartbox').innerHTML = chart(c, rec(c), Math.max(300, document.getElementById('aside').clientWidth - 48)); });
   if (window.innerWidth <= 760 && !quiet) document.getElementById('aside').scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'});
   else if (!quiet) document.getElementById('aside').scrollTop = 0;
 }

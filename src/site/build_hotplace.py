@@ -234,6 +234,7 @@ def clean_event_name(s):
 # ---------------- 시점별 예측 ----------------
 tabs = {}
 meta_out = {}
+HIST = None
 for key, path in TABS:
     F = json.loads(path.read_text(encoding="utf-8"))
     M, AX, R = F["meta"], F["history_axis"]["weeks"], F["dongs"]
@@ -265,7 +266,6 @@ for key, path in TABS:
         e = (r.get("models") or {}).get("junhyeok_ridge", {}).get("emerging")
         di = r.get("data_issue") or {}
         rec = {
-            "h": [rnd(v) for v in r["history"]["y_corrected"][OI - HIST_WEEKS + 1:OI + 1]],
             "f": [rnd(v) for v in f["y_hat"]], "lo": [rnd(v) for v in f["lo80"]], "hi": [rnd(v) for v in f["hi80"]],
             "rec13": rnd(f["parts"]["recent_13w_mean"]), "ly13": rnd(f["parts"]["last_year_mean"]),
             "lr": lvl_rank[c], "warn": bool(r["reliability"]["warn"]),
@@ -302,8 +302,12 @@ for key, path in TABS:
     for k, c in enumerate(elig, 1):
         D[c]["er0"], D[c]["er"], D[c]["eof"] = D[c]["er"], k, len(elig)
     n_em = len(elig)
+    # 과거 전체(2023-01부터): 두 시점 파일의 겹치는 주는 값이 같아(확인함) 가장 긴 것 하나만 넣고, 각 탭은 oi까지만 쓴다
+    if HIST is None or len(AX) > len(HIST["ax"]):
+        HIST = {"ax": AX, "y": {c: [rnd(v) for v in R[c]["history"]["y_corrected"]] for c in R}}
+    assert HIST["ax"][:len(AX)] == AX or AX[:len(HIST["ax"])] == HIST["ax"]
     tabs[key] = {"origin": M["origin_week"], "osun": osun.isoformat(), "fw": FW,
-                 "hw": AX[OI - HIST_WEEKS + 1:OI + 1], "has_actual": bool(M.get("has_actual")),
+                 "oi": OI, "has_actual": bool(M.get("has_actual")),
                  "prob": prob, "hot_n": hot_n, "em_n": int(round(n_em * EM_TOP)),
                  "s_last": str(s_last), "f_last": str(f_last), "dongs": D}
     meta_out[key] = {"origin": M["origin_week"], "types": type_src, "events": int(len(E)), "event_dongs": int(E.unit.nunique()),
@@ -315,6 +319,7 @@ data = {
                 {"type": "Feature", "properties": {"n": f["properties"]["gwon"]}, "geometry": round_geom(f["geometry"])} for f in S["gwon"]["features"]]},
             "st": [{"n": s["name"], "ll": [round(s["lat"], 5), round(s["lon"], 5)]} for s in S["stations"]]},
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
+    "hist": HIST, "fix": [["2024-08-01", "2024-10-31"], ["2025-01-01", "2025-01-31"], ["2025-03-01", "2025-04-30"]],
 }
 tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
 title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py
