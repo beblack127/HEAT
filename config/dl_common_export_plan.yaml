@@ -1,0 +1,53 @@
+# DL 시차 예측(51시점) 팀 공통 형식 내보내기 및 재민 Scorer 검증 계획 (경호, 2026-12-10)
+# 결과 생성·채점 전에 먼저 커밋한다. 모델 재학습 없음, 2025-09 이후·2026 자료는 읽지 않는다.
+
+status: planned
+owner: kyungho
+branch: kyungho-next
+mode: fill_lastyear
+data_scope: "S4 입력, 원자료 정답, 2025-08-31까지 (2025-09 이후·2026 자료 미사용)"
+
+sources:
+  ridge:
+    ref: "junhyeok-common (3a76216)"
+    dir: "heat_ml/common/runs/s4_lag_fill_lastyear"
+    col: "ridge|base_lag0_aligned+holiday+festival_sens+semester+semester_amp|blend_aligned_level"
+  mlp:
+    ref: "origin/kyungho-lag (bed660e)"
+    dir: "heat_dl/runs/s4_lag_fill_lastyear"
+    pattern: "c_mlp_<origin>.csv.gz"
+    aggregation: "mean(seed42, seed43, seed44)"
+  scorer:
+    ref: "origin/jaemin (cde0420)"
+    module: "src/common_score/scoring.py (Scorer, by_type_table)"
+  types:
+    ref: "origin/jaehyun-search (b05f8aa)"
+    path: "data/processed/types/cause_types_by_origin.csv"
+
+outputs:
+  format: "팀 공통 형식 (heat_ml/common/export_common.py, Scorer.load_dir 호환)"
+  filename: "ridge_<origin>.csv.gz + ridge_<origin>.json"
+  columns: ["origin", "unit", "week_end", "h", "y", "<model>"]
+  models:
+    dl_v2:
+      dir: "heat_ml/dl_v2/runs/s4_lag_fill_lastyear"
+      definition: "0.5 * ridge_v2_final(blend_aligned_level) + 0.5 * mean(c_mlp seed42..44)"
+    mlp_c:
+      dir: "heat_ml/mlp_c/runs/s4_lag_fill_lastyear"
+      definition: "mean(c_mlp seed42..44)"
+  report: "reports/dl_common_export/REPORT_2026-12-10.md"
+
+verification:
+  completeness: "51시점, 시점당 426단위 × 13주 = 5,538행(총 282,438행), 유한값 100%"
+  release_lag_audit: "51시점 모두 last_label <= known_week 확인 후 .json에 기록"
+  reproduce_kyungho_1205:
+    dl_v2_level_wape_40: 7.73
+    mlp_c_level_wape_40: 8.45
+    dl_v2_emerging_p10_34: 0.563
+    mlp_c_emerging_p10_34: 0.549
+  reproduce_jaemin_1205:
+    dl_v2_emerging_p10_clean: 0.5625
+    dl_v2_emerging_spearman_clean: 0.623
+    dl_v2_level_e13_median: 0.0589
+    dl_v2_level_within_10pct: 0.763
+  extra_diagnostic: "2025 설명용 유형별 성적표 (cause_types_by_origin.csv, Scorer by_type_table)"
