@@ -75,11 +75,15 @@ def main():
     ap.add_argument("--model", choices=["huber", "lightgbm"], required=True)
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--only")
+    ap.add_argument("--final2026", action="store_true", help="2026 최종 시험 시점 30개(2026-01-04~07-26). HEAT_DATA_END 설정 필요")
     ap.add_argument("--out", type=Path, default=ROOT / "heat_ml/ml/runs")
     a = ap.parse_args()
     check_calendar()
     import pandas as pd
     origins = sorted(set(origin_dates("masked13")) | set(origin_dates("pool40")))
+    if a.final2026:
+        import pandas as pd
+        origins = list(pd.date_range("2026-01-04", "2026-07-26", freq="W-SUN"))
     if a.only:
         origins = [pd.Timestamp(a.only)]
     k, n = map(int, a.shard.split("/"))

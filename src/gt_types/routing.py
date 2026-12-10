@@ -33,9 +33,24 @@ CHAMP = {"level": "baseline_v2", "emerging": "ridge v2_final"}
 MIN_DIFF = 0.0005
 
 
+def apply_assignment(preds, champion, unit_types, assignment):
+    """2026 시험용: 한 시점의 합친 예측.
+    preds: {모델 이름: (13 x 동) 예측}, champion: 그 영역 챔피언 이름, unit_types: 동 순서대로 유형 이름 배열,
+    assignment: config/type_routing_assignment.yaml의 assignment[영역]. 배정 모델 예측이 없으면 챔피언 값을 쓴다."""
+    X = np.array(preds[champion], dtype=float, copy=True)
+    for t, m in assignment.items():
+        if m in preds and preds[m] is not None:
+            cols = np.asarray(unit_types) == t
+            X[:, cols] = np.asarray(preds[m])[:, cols]
+    return X
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jc", type=Path, required=True)
+    ap.add_argument("--variant", choices=["A", "B"], default="B",
+                    help="A: 작은 유형은 가설표대로(e6c0f10). B(2026-12-10 재현 결정): 작은 유형도 2025 유형 안 e13 평균이 "
+                         "가장 낮은 모델(결과로 고친 배정, 운이 섞일 수 있음을 보고에 적음). 큰 유형 규칙은 둘이 같음")
     a = ap.parse_args()
     sys.path.insert(0, str(a.jc))
     from src.common_score.scoring import Scorer
@@ -75,8 +90,15 @@ def main():
         ok = {c: r for c, r in res.items() if r["replaces"]}
         pick = min(ok, key=lambda c: ok[c]["mean"][0]) if ok else CHAMP["level"]
         selection[t] = {"pick": pick, "passed": sorted(ok), "results": res}
-    assign = {"level": {**HYPOTHESIS, **{t: selection[t]["pick"] for t in LARGE}},
-              "emerging": {**HYPOTHESIS, **{t: CHAMP["emerging"] for t in LARGE}}}
+    small = dict(HYPOTHESIS)
+    if a.variant == "B":
+        bt = lv[lv.type.isin(list(HYPOTHESIS)) & ~lv.candidate.eq("gate x=0.40")].groupby(["type", "candidate"]).e13_median.mean()
+        for t in HYPOTHESIS:
+            small[t] = bt.loc[t].idxmin()
+            selection[t] = {"pick": small[t], "by": "2025 유형 안 e13 평균 최저 (B, 결과로 고친 배정)",
+                            "means": bt.loc[t].sort_values().round(5).to_dict()}
+    assign = {"level": {**small, **{t: selection[t]["pick"] for t in LARGE}},
+              "emerging": {**small, **{t: CHAMP["emerging"] for t in LARGE}}}
 
     # --- 합친 예측 -----------------------------------------------------------------------------------------------------
     out_judge = {}
@@ -97,7 +119,7 @@ def main():
                 X[:, cols] = src[:, cols]
             R[o] = X
         routed[area] = R
-        d = ROOT / f"heat_ml/types/runs/routed_{area}/s4_lag_fill_lastyear"
+        d = ROOT / f"heat_ml/types/runs/routed{'' if a.variant == 'A' else '_B'}_{area}/s4_lag_fill_lastyear"
         d.mkdir(parents=True, exist_ok=True)
         for o, X in R.items():
             wk = pd.date_range(o + pd.Timedelta(weeks=1), periods=13, freq="W-SUN")
@@ -117,15 +139,15 @@ def main():
 
     rep = ROOT / "reports/types_exp4"
     rep.mkdir(parents=True, exist_ok=True)
-    (rep / "routing_selection.json").write_text(json.dumps(selection, ensure_ascii=False, indent=1, default=str))
-    (rep / "routing_judge.json").write_text(json.dumps(out_judge, ensure_ascii=False, indent=1, default=str))
-    em.to_csv(rep / "routing_emerging.csv", index=False)
-    lvl.to_csv(rep / "routing_level.csv", index=False)
+    (rep / f"routing_selection_{a.variant}.json").write_text(json.dumps(selection, ensure_ascii=False, indent=1, default=str))
+    (rep / f"routing_judge_{a.variant}.json").write_text(json.dumps(out_judge, ensure_ascii=False, indent=1, default=str))
+    em.to_csv(rep / f"routing_emerging_{a.variant}.csv", index=False)
+    lvl.to_csv(rep / f"routing_level_{a.variant}.csv", index=False)
     import yaml
     (ROOT / "config/type_routing_assignment.yaml").write_text(yaml.safe_dump({
         "note": "실험 4 유형별 맞춤 모델 배정 (2025로 정함, 2026 시험에 그대로 씀). 유형: data/processed/types/cause_types_by_origin.csv "
                 "규칙(src/gt_types/cause_types.py)을 2026 시점마다 다시 계산. 배정된 모델 예측이 없으면 그 영역 챔피언.",
-        "small_types_by_hypothesis": HYPOTHESIS, "large_types_selected_on_2025_level": {t: selection[t]["pick"] for t in LARGE},
+        "variant": a.variant, "small_types": small, "small_types_hypothesis_A": HYPOTHESIS, "large_types_selected_on_2025_level": {t: selection[t]["pick"] for t in LARGE},
         "assignment": assign, "champions": CHAMP, "level_min_diff": MIN_DIFF}, allow_unicode=True, sort_keys=False))
     print(json.dumps({t: {k: v for k, v in s.items() if k != "results"} for t, s in selection.items()}, ensure_ascii=False))
     print(json.dumps(out_judge, ensure_ascii=False, indent=1, default=str))
