@@ -317,7 +317,8 @@ data = {
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
 }
 tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
-html = (tpl.replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{LEAFLET_JS}}", leaflet_js)
+title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py
+html = (tpl.replace("{{TITLE_FONT}}", title_font).replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{LEAFLET_JS}}", leaflet_js)
         .replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
 assert "{{" not in html
 OUT.write_text(html, encoding="utf-8")
