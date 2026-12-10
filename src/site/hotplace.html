@@ -341,24 +341,18 @@ L.geoJSON(D.geo.river, {pane: 'water', interactive: false, style: () => ({color:
 const guLine = L.geoJSON(D.geo.gus, {pane: 'over', interactive: false, style: () => ({color: css('--ink'), weight: 1.3, opacity: .55, fill: false})}).addTo(map);
 const guLabels = L.layerGroup(D.geo.gu_labels.map(g => L.marker([g.lat, g.lon], {interactive: false, keyboard: false,
   icon: L.divIcon({className: '', html: `<div class="gulabel">${g.gu}</div>`, iconSize: [0, 0]})}))).addTo(map);
-const gwonLayer = L.geoJSON(D.geo.gwon, {pane: 'over', interactive: false, style: () => ({color: css('--ink'), weight: 1.5, dashArray: '2 4', fill: false})});
-const stLayer = L.layerGroup(D.geo.st.map(s => L.circleMarker(s.ll, {pane: 'over', radius: 4, color: css('--ink'), weight: 2, fillColor: css('--bg'), fillOpacity: 1, interactive: false})));
+const stLayer = L.layerGroup(D.geo.st.map(s => L.circleMarker(s.ll, {pane: 'over', radius: 2.5, color: css('--ink'), weight: 1.5, fillColor: css('--bg'), fillOpacity: 1, interactive: false}))).addTo(map);
 const stLabels = L.layerGroup(D.geo.st.map(s => L.marker(s.ll, {interactive: false, keyboard: false,
   icon: L.divIcon({className: '', html: `<div class="stlabel">${esc(s.n)}</div>`, iconSize: [0, 0], iconAnchor: [-7, 8]})})));
 const selLayer = L.layerGroup().addTo(map), hoverLayer = L.layerGroup().addTo(map);
-const lay = L.control({position: 'topright'});
-lay.onAdd = () => { const d = L.DomUtil.create('div', 'layers');
-  d.innerHTML = '<label><input type="checkbox" id="l_st" checked> 지하철역</label><label><input type="checkbox" id="l_gw"> 상권 영역</label>';
-  L.DomEvent.disableClickPropagation(d); return d; };
-lay.addTo(map);
+// 지하철역 점은 늘 보이고, 역 이름은 확대했을 때만 (서울 전체에서는 글자가 겹친다)
 function syncOverlays(){
-  const z = map.getZoom(), st = document.getElementById('l_st').checked, gw = document.getElementById('l_gw').checked;
-  [[stLayer, st && z >= 13], [stLabels, st && z >= 14], [gwonLayer, gw]].forEach(([l, on]) => on ? l.addTo(map) : map.removeLayer(l));
+  const z = map.getZoom();
+  stLayer.eachLayer(m => m.setRadius(z >= 14 ? 4 : z >= 13 ? 3.5 : 2.5));
+  z >= 13 ? stLabels.addTo(map) : map.removeLayer(stLabels);
   z >= 14 ? map.removeLayer(guLabels) : guLabels.addTo(map);
 }
 map.on('zoomend', syncOverlays);
-document.getElementById('l_st').addEventListener('change', syncOverlays);
-document.getElementById('l_gw').addEventListener('change', syncOverlays);
 const legend = L.control({position: 'bottomleft'});
 legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
 legend.addTo(map);

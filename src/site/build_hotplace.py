@@ -315,8 +315,6 @@ for key, path in TABS:
 
 data = {
     "geo": {"dongs": S["dongs"], "gus": S["gus"], "gu_labels": S["gu_labels"], "river": S["river"],
-            "gwon": {"type": "FeatureCollection", "features": [
-                {"type": "Feature", "properties": {"n": f["properties"]["gwon"]}, "geometry": round_geom(f["geometry"])} for f in S["gwon"]["features"]]},
             "st": [{"n": s["name"], "ll": [round(s["lat"], 5), round(s["lon"], 5)]} for s in S["stations"]]},
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
     "hist": HIST, "fix": [["2024-08-01", "2024-10-31"], ["2025-01-01", "2025-01-31"], ["2025-03-01", "2025-04-30"]],
