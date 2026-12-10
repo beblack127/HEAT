@@ -409,7 +409,7 @@ function drawList(){
   if (MODE === 'hot') {
     list = codes.sort((a, b) => rec(a).lr - rec(b).lr).slice(0, 10);
     document.getElementById('lt').textContent = GU ? `${GU} 핫플` : '핫플 10곳';
-    document.getElementById('def').textContent = `다음 13주 하루 평균 방문이 많은 순서예요. 서울 상위 10%(${T.hot_n}곳)가 핫플이에요.`;
+    document.getElementById('def').textContent = '';
     html = list.map((c, i) => { const r = rec(c), a = T.has_actual && r.ar != null ? r.ar <= T.hot_n : null;
       return `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b>${mk(a)}<span class="s">${esc(INFO[c].gu)} / ${nearLine(c)}</span></span><span class="v">${fmtn(fm(r))}<small>${GU ? `서울 ${r.lr}위` : '건, 하루 평균'}</small></span></li>`; }).join('');
   } else {
