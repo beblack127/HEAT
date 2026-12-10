@@ -1,0 +1,42 @@
+note: '실험 4 유형별 맞춤 모델 배정 (2025로 정함, 2026 시험에 그대로 씀). 유형: data/processed/types/cause_types_by_origin.csv
+  규칙(src/gt_types/cause_types.py)을 2026 시점마다 다시 계산. 배정된 모델 예측이 없으면 그 영역 챔피언.'
+variant: B
+small_types:
+  행사장: fourier
+  대학가: lightgbm_blend
+  업무지구: baseline_v2
+  관광·도심: v2_ly
+  발달상권: baseline_v2
+small_types_hypothesis_A:
+  행사장: ridge_event
+  대학가: ridge v2_final
+  업무지구: baseline_v2
+  관광·도심: ets_yoy
+  발달상권: ridge v2_final
+large_types_selected_on_2025_level:
+  한강·공원: baseline_v2
+  신흥 변화: baseline_v2
+  주거: baseline_v2
+assignment:
+  level:
+    행사장: fourier
+    대학가: lightgbm_blend
+    업무지구: baseline_v2
+    관광·도심: v2_ly
+    발달상권: baseline_v2
+    한강·공원: baseline_v2
+    신흥 변화: baseline_v2
+    주거: baseline_v2
+  emerging:
+    행사장: fourier
+    대학가: lightgbm_blend
+    업무지구: baseline_v2
+    관광·도심: v2_ly
+    발달상권: baseline_v2
+    한강·공원: ridge v2_final
+    신흥 변화: ridge v2_final
+    주거: ridge v2_final
+champions:
+  level: baseline_v2
+  emerging: ridge v2_final
+level_min_diff: 0.0005
