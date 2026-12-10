@@ -970,7 +970,7 @@ const nDong = () => Object.keys(T.dongs).length;
 // ---------------- 지도 ----------------
 const Z0 = 11, ZP = [50, 75, 100, 150, 200, 300, 400, 600, 800, 1600];   // 100% = 처음 서울 전체 화면
 const pctOf = z => Math.round(100 * Math.pow(2, z - Z0)), zOf = p => Z0 + Math.log2(p / 100);
-const map = L.map('map', {zoomControl: false, minZoom: zOf(50), maxZoom: zOf(1600), zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 120}).setView([37.5565, 126.99], Z0);
+const map = L.map('map', {zoomControl: false, minZoom: zOf(50), maxZoom: zOf(1600), zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 15, wheelDebounceTime: 20}).setView([37.5565, 126.99], Z0);
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('경계 vuski/admdongkor, 한강 © OpenStreetMap, 자료 서울시 생활이동');
 map.createPane('water'); map.getPane('water').style.zIndex = 420; map.getPane('water').style.pointerEvents = 'none';
