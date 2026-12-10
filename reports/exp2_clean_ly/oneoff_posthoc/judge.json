@@ -1,0 +1,25 @@
+{
+ "origins": 40,
+ "mean": [
+  0.0503,
+  0.0505
+ ],
+ "diff": 0.0002,
+ "origins_better_equal_worse": [
+  24,
+  0,
+  16
+ ],
+ "blocks": [
+  3,
+  0,
+  1
+ ],
+ "bootstrap_share": 0.917,
+ "checks": {
+  "1_mean": false,
+  "2_bootstrap>=0.90": true,
+  "3_blocks": true
+ },
+ "replaces": false
+}

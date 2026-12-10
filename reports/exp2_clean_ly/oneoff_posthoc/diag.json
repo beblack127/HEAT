@@ -1,0 +1,21 @@
+{
+ "check_orig_equals_scorer_baseline_v2_maxabs": 0.0,
+ "dong_weeks_cleaned_total": 61,
+ "ly_event_cells_scored": 165,
+ "ly_event_weeks_wape": {
+  "orig": 17.367,
+  "clean": 22.301
+ },
+ "amplitude_ratio": {
+  "orig": 0.455,
+  "clean": 0.462
+ },
+ "shape_corr": {
+  "orig": 0.573,
+  "clean": 0.572
+ },
+ "w_median": {
+  "orig": 0.474,
+  "clean": 0.482
+ }
+}
