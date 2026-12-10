@@ -54,7 +54,8 @@ button,input,select{font:inherit;color:inherit}
 .tmid{flex:1}
 .tlab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.tlab b{font-family:var(--title);font-weight:400;font-size:15px}.tlab span{font-size:12px;color:var(--sub)}
 .tbar input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--red)}
-.tbar.past input[type=range]{accent-color:var(--ink)}
+.tbar.em input[type=range]{accent-color:var(--grn)}
+.def:empty,.note:empty{display:none}
 .tends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
 .tends button{border:0;background:none;padding:0;color:var(--sub);cursor:pointer;font-size:11.5px;visibility:hidden}
 .tbar.past .tends button{visibility:visible;color:var(--ink);text-decoration:underline}
@@ -63,8 +64,7 @@ aside{background:var(--bg);border-left:1px solid var(--rule);overflow-y:auto;pad
   .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
   .top2 .find{margin:0}
   .top2{margin:0 0 20px}
-  #home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 36px}
-  #home .side{padding-top:58px}
+  #home .main{max-width:620px}
   .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 32px;align-items:start}
   .dgrid .cc,.dgrid .cd{margin-top:4px}
 }
@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
 .lines{display:flex;gap:4px;flex:none;padding-bottom:6px}
 .lines i{width:14px;height:14px;border-radius:50%;border:3.5px solid var(--red);background:var(--bg)}
 .lines i+i{border-color:var(--grn)}
-.tabs{display:flex;gap:18px;border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--rule);margin:0 0 16px}
 .tabs button{border:0;background:none;padding:8px 0 9px;color:var(--sub);cursor:pointer;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .when{font-size:12.5px;color:var(--sub);margin:8px 0 14px}
@@ -111,12 +111,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
 </style>
     <div class="brand"><div><h1 class="t">HEAT 서울 핫플 지도</h1><p>20~39세가 다음 13주 동안 많이 찾을 동네와 새로 뜨는 동네</p></div><span class="lines" aria-hidden="true"><i></i><i></i></span></div>
     <div class="tabs" id="tab" role="tablist"><button data-v="fall" class="on">2025 가을 예측</button><button data-v="summer">2025 여름, 실제와 비교</button></div>
-    <p class="when" id="when"></p>
     <div class="top2"><div class="find">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
       <input id="q" type="search" autocomplete="off" placeholder="홍대입구역, 성수동카페거리, 잠실" aria-label="동네, 역, 상권, 명소 이름으로 찾기">
       <ul class="sugg" id="sugg" role="listbox"></ul>
-    </div><p class="none" style="font-size:12.5px">동네, 역, 상권, 명소 이름으로 찾을 수 있어요. 지도 아래 막대를 끌면 지난 기간의 핫플도 볼 수 있어요.</p></div>
+    </div></div>
 <style>
 #detail{display:none}
 body.sel #detail{display:block}
@@ -161,13 +160,7 @@ details.help b{color:var(--ink)}
       <div class="listhead"><h2 class="t" id="lt"></h2><select id="gu" aria-label="구 고르기"><option value="">서울 전체</option></select></div>
       <p class="def" id="def"></p>
       <ol class="top" id="top"></ol>
-      </div><div class="side"><p class="note" id="lnote"></p>
-      <details class="help" open><summary>이 지도 보는 법</summary>
-        <p><b>핫플</b>: 다음 13주 동안 하루 평균 방문이 서울 동 가운데 상위 10%인 곳이에요.</p>
-        <p><b>뜨는 곳</b>: 다음 13주의 방문이 작년 같은 때보다 가장 많이 늘 것으로 보이는 상위 10%예요. 서울 전체가 같이 늘어난 몫은 빼고, 서울 안에서 차지하는 비중으로 비교해요. 방문이 아주 적은 동은 판정하지 않아요.</p>
-        <p><b>방문 수</b>: 서울시 생활이동 자료에서 20~39세가 쇼핑, 여가, 식사 같은 목적으로 그 동에 도착한 이동의 하루 평균이에요. 한 사람이 두 번 오면 두 번 세서, 사람 수와는 달라요.</p>
-        <p><b>범위</b>: 실제 값이 10번 중 8번 정도 들어오는 범위예요. 과거 예측이 틀린 정도로 만들었어요.</p>
-      </details></div>
+      <p class="note" id="lnote"></p></div>
     </section>
 <style>
 .back{border:0;background:none;color:var(--sub);padding:0;cursor:pointer;font-size:13px;margin:0 0 12px}
@@ -355,7 +348,7 @@ const selLayer = L.layerGroup().addTo(map), hoverLayer = L.layerGroup().addTo(ma
 // 확대 조절기: − [배율] +
 const zc = L.control({position: 'topleft'});
 zc.onAdd = () => { const d = L.DomUtil.create('div', 'zoomer');
-  d.innerHTML = `<button id="zout" aria-label="축소">−</button><select id="zsel" aria-label="지도 배율"><option value="" hidden></option>${ZP.map(p => `<option value="${p}">${p}%</option>`).join('')}</select><button id="zin" aria-label="확대">+</button><span id="zhint">역은 ${ST_P}%부터</span>`;
+  d.innerHTML = `<button id="zout" aria-label="축소">−</button><select id="zsel" aria-label="지도 배율"><option value="" hidden></option>${ZP.map(p => `<option value="${p}">${p}%</option>`).join('')}</select><button id="zin" aria-label="확대">+</button>`;
   L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; };
 zc.addTo(map);
 const zsel = document.getElementById('zsel');
@@ -369,7 +362,6 @@ function syncOverlays(){
   pc >= 800 ? map.removeLayer(guLabels) : guLabels.addTo(map);
   const hit = ZP.find(p => Math.abs(p - pc) <= 1);
   if (hit) zsel.value = String(hit); else { zsel.options[0].textContent = pc + '%'; zsel.value = ''; }
-  document.getElementById('zhint').style.display = on ? 'none' : '';
 }
 map.on('zoomend', syncOverlays);
 const legend = L.control({position: 'bottomleft'});
@@ -422,7 +414,7 @@ function drawList(){
   } else {
     list = codes.filter(c => rec(c).er != null).sort((a, b) => rec(a).er - rec(b).er).slice(0, 10);
     document.getElementById('lt').textContent = GU ? `${GU} 뜨는 곳` : '뜨는 곳 10곳';
-    document.getElementById('def').textContent = `작년 같은 때보다 방문이 가장 많이 늘 것으로 보이는 순서예요. 서울 상위 10%(${T.em_n}곳)가 뜨는 곳이에요.`;
+    document.getElementById('def').textContent = '';
     html = list.map((c, i) => { const r = rec(c), a = r.ea ? r.ea[1] : null;
       const sub = TAB === 'summer' ? `뜰 가능성 ${Math.round(r.ep * 100)}%` : GU ? `서울 ${r.er}위` : '작년보다';
       return `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b>${mk(a)}<span class="s">${esc(INFO[c].gu)} / ${nearLine(c)}</span></span><span class="v">${fmtp(Math.expm1(r.es))}<small>${sub}</small></span></li>`; }).join('');
@@ -431,9 +423,7 @@ function drawList(){
   let note = '';
   if (T.has_actual) { const hit = list.filter(c => MODE === 'hot' ? rec(c).ar <= T.hot_n : rec(c).ea && rec(c).ea[1]).length;
     note = `✓는 실제로도 ${MODE === 'hot' ? '핫플' : '뜨는 곳'}이었던 곳이에요. 이 목록에서 ${list.length}곳 중 ${hit}곳이에요.`; }
-  if (MODE === 'em') note += (note ? ' ' : '') + (TAB === 'fall'
-    ? '작년 가을 자료에 이상이 있어 보정한 값과 비교했어요. 그래서 가을의 뜨는 곳은 참고 순위로 봐 주세요.'
-    : '이 시점은 잘 맞은 편이에요. 과거 여러 시점 평균으로는 뜨는 곳으로 고른 동의 약 54%가 실제로 떴어요(아무렇게나 고르면 10%). 뜰 가능성은 과거에 같은 순위였던 동이 실제로 뜬 비율이에요.') + ' 오른쪽 숫자는 서울 안 비중이 작년보다 늘 것으로 보는 정도예요.';
+  if (MODE === 'em' && TAB === 'summer') note += (note ? ' ' : '') + '이 시점은 잘 맞은 편이에요. 과거 여러 시점 평균으로는 뜨는 곳으로 고른 동의 약 54%가 실제로 떴어요(아무렇게나 고르면 10%). 뜰 가능성은 과거에 같은 순위였던 동이 실제로 뜬 비율이에요.';
   document.getElementById('lnote').textContent = note;
 }
 const topEl = document.getElementById('top');
@@ -451,10 +441,8 @@ const segs = (id, fn) => document.getElementById(id).addEventListener('click', e
 segs('tab', v => { setTab(v); if (SEL) select(SEL, false, FOUND, true); });
 segs('mode', v => { MODE = v; redraw(); });
 function setTab(k){ TAB = k; T = D.tabs[k]; SLI = null; stopPlay(); syncBar();
-  const a = T.fw[0], b = addDays(T.fw[T.fw.length - 1], 6);
-  document.getElementById('when').textContent = `${ymd(a)} ~ ${ymd(b)} 예측, ${ymd(T.osun)}까지 자료 기준` + (T.has_actual ? '. 실제 결과와 비교할 수 있어요.' : '');
   redraw(); }
-function redraw(){ dongLayer.setStyle(style); drawLegend(); drawList(); }
+function redraw(){ dongLayer.setStyle(style); drawLegend(); drawList(); document.getElementById('tbar').classList.toggle('em', MODE === 'em'); }
 // ---------------- 시간 막대 ----------------
 const rng = document.getElementById('trange'), tlab = document.getElementById('tlab'), tplay = document.getElementById('tplay');
 let raf = 0, timer = 0;
