@@ -44,16 +44,46 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.55 var(--body)}
 button,input,select{font:inherit;color:inherit}
 .t{font-family:var(--title);font-weight:400;letter-spacing:0}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 430px;height:100vh}
+.app{display:grid;grid-template-columns:minmax(0,1fr) min(860px,50vw);height:100vh}
 #map{height:100%;background:var(--map)}
-aside{background:var(--bg);border-left:1px solid var(--rule);overflow-y:auto;padding:22px 24px 44px;position:relative}
+.mapwrap{position:relative;height:100%}
+.tbar{position:absolute;z-index:1000;right:14px;bottom:24px;width:min(560px,calc(100% - 240px));display:flex;gap:12px;align-items:center;
+  background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:10px 14px}
+.tplay{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tplay svg{width:13px;height:13px}.tplay.on{background:var(--ink);color:var(--bg)}
+.tmid{flex:1}
+.tlab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.tlab b{font-family:var(--title);font-weight:400;font-size:15px}.tlab span{font-size:12px;color:var(--sub)}
+.tbar input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--red)}
+.tbar.past input[type=range]{accent-color:var(--ink)}
+.tends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
+.tends button{border:0;background:none;padding:0;color:var(--sub);cursor:pointer;font-size:11.5px;visibility:hidden}
+.tbar.past .tends button{visibility:visible;color:var(--ink);text-decoration:underline}
+aside{background:var(--bg);border-left:1px solid var(--rule);overflow-y:auto;padding:24px 32px 44px;position:relative;container-type:inline-size}
+@container (min-width:640px){
+  .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+  .top2 .find{margin:0}
+  .top2{margin:0 0 20px}
+  #home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 36px}
+  #home .side{padding-top:58px}
+  .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 32px;align-items:start}
+  .dgrid .cc,.dgrid .cd{margin-top:4px}
+}
+.top2 > p{display:none}
+@container (min-width:640px){ .top2 > p{display:block;margin:0} .dgrid .cb .sec:first-child{margin-top:18px} }
 button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <div id="map" aria-label="서울 행정동 지도"></div>
+  <div class="mapwrap"><div id="map" aria-label="서울 행정동 지도"></div>
+    <div class="tbar" id="tbar">
+      <button class="tplay" id="tplay" aria-label="자동으로 넘기기"></button>
+      <div class="tmid"><div class="tlab" id="tlab"></div>
+        <input type="range" id="trange" min="12" max="13" value="13" aria-label="지도에 보여 줄 13주 고르기">
+        <div class="tends"><span id="tstart"></span><button id="tnow">예측으로 돌아가기</button></div></div>
+    </div>
+  </div>
   <aside id="aside">
 <style>
 .brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 16px}
@@ -82,11 +112,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
     <div class="brand"><div><h1 class="t">HEAT 서울 핫플 지도</h1><p>20~39세가 다음 13주 동안 많이 찾을 동네와 새로 뜨는 동네</p></div><span class="lines" aria-hidden="true"><i></i><i></i></span></div>
     <div class="tabs" id="tab" role="tablist"><button data-v="fall" class="on">2025 가을 예측</button><button data-v="summer">2025 여름, 실제와 비교</button></div>
     <p class="when" id="when"></p>
-    <div class="find">
+    <div class="top2"><div class="find">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
       <input id="q" type="search" autocomplete="off" placeholder="홍대입구역, 성수동카페거리, 잠실" aria-label="동네, 역, 상권, 명소 이름으로 찾기">
       <ul class="sugg" id="sugg" role="listbox"></ul>
-    </div>
+    </div><p class="none" style="font-size:12.5px">동네, 역, 상권, 명소 이름으로 찾을 수 있어요. 지도 아래 막대를 끌면 지난 기간의 핫플도 볼 수 있어요.</p></div>
 <style>
 #detail{display:none}
 body.sel #detail{display:block}
@@ -127,17 +157,17 @@ details.help p{font-size:12.5px;color:var(--sub);margin:7px 0}
 details.help b{color:var(--ink)}
 </style>
     <section id="home">
-      <div class="modes" id="mode"><button data-v="hot" class="on"><i></i>핫플</button><button data-v="em"><i></i>뜨는 곳</button></div>
+      <div class="main"><div class="modes" id="mode"><button data-v="hot" class="on"><i></i>핫플</button><button data-v="em"><i></i>뜨는 곳</button></div>
       <div class="listhead"><h2 class="t" id="lt"></h2><select id="gu" aria-label="구 고르기"><option value="">서울 전체</option></select></div>
       <p class="def" id="def"></p>
       <ol class="top" id="top"></ol>
-      <p class="note" id="lnote"></p>
-      <details class="help"><summary>이 지도 보는 법</summary>
+      </div><div class="side"><p class="note" id="lnote"></p>
+      <details class="help" open><summary>이 지도 보는 법</summary>
         <p><b>핫플</b>: 다음 13주 동안 하루 평균 방문이 서울 동 가운데 상위 10%인 곳이에요.</p>
         <p><b>뜨는 곳</b>: 다음 13주의 방문이 작년 같은 때보다 가장 많이 늘 것으로 보이는 상위 10%예요. 서울 전체가 같이 늘어난 몫은 빼고, 서울 안에서 차지하는 비중으로 비교해요. 방문이 아주 적은 동은 판정하지 않아요.</p>
         <p><b>방문 수</b>: 서울시 생활이동 자료에서 20~39세가 쇼핑, 여가, 식사 같은 목적으로 그 동에 도착한 이동의 하루 평균이에요. 한 사람이 두 번 오면 두 번 세서, 사람 수와는 달라요.</p>
         <p><b>범위</b>: 실제 값이 10번 중 8번 정도 들어오는 범위예요. 과거 예측이 틀린 정도로 만들었어요.</p>
-      </details>
+      </details></div>
     </section>
 <style>
 .back{border:0;background:none;color:var(--sub);padding:0;cursor:pointer;font-size:13px;margin:0 0 12px}
@@ -217,7 +247,9 @@ ul.ev em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-
   padding:8px 10px;font-size:12px;display:none;max-width:290px;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px rgba(0,0,0,.1)}
 .ctip i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:3px}
 @media (max-width:760px){
-  .app{grid-template-columns:1fr;grid-template-rows:54vh auto;height:auto}
+  .app{grid-template-columns:1fr;grid-template-rows:60vh auto;height:auto}
+  .tbar{width:calc(100% - 20px);right:10px;bottom:24px;padding:8px 10px}
+  .leaflet-bottom.leaflet-left{bottom:108px}
   aside{border-left:0;border-top:1px solid var(--rule);overflow:visible;padding:18px 16px 40px}
   .legend{font-size:10.5px;padding:6px 8px}.legend b{font-size:12px}.legend i{width:11px;height:8px}.layers{font-size:11.5px;padding:6px 9px}
   .brand h1,.dhead h2{font-size:25px}.big b{font-size:38px}.lines{display:none}
@@ -260,8 +292,30 @@ map.createPane('sel'); map.getPane('sel').style.zIndex = 440; map.getPane('sel')
 const HOTC = ['--r6', '--r5', '--r4', '--r3', '--r2', '--r1'], HOTB = [0.10, 0.20, 0.35, 0.55, 0.75];
 const EMC = ['--g6', '--g5', '--g4', '--g3', '--g2', '--g1'];
 const emB = () => [10, 20, T.em_n, 48, 80];
+// 시간 막대: SLI = 과거 주 번호(그 주까지 13주 실제), null이면 다음 13주 예측
+let SLI = null;
+const atFc = () => SLI == null || SLI > T.oi;
+const PS = {};
+function past(i){   // 그 주까지 13주 실제 평균으로 핫플 순위, 1년 전 같은 13주 대비 서울 안 비중 변화로 뜨는 곳 순위
+  const key = TAB + i; if (PS[key]) return PS[key];
+  const avg = (y, j) => { if (j < 12) return null; let s = 0, n = 0; for (let k = j - 12; k <= j; k++) if (y[k] != null) { s += y[k]; n++; } return n >= 10 ? s / n : null; };
+  const m = {}, ly = {}; Object.keys(T.dongs).forEach(c => { const y = D.hist.y[c]; m[c] = avg(y, i); ly[c] = avg(y, i - 52); });
+  const cs = Object.keys(m).filter(c => m[c] != null).sort((a, b) => m[b] - m[a]);
+  const lr = {}; cs.forEach((c, k) => lr[c] = k + 1);
+  const sum = o => Object.values(o).reduce((s, v) => s + (v || 0), 0), sm = sum(m), sl = sum(ly);
+  const small = cs[Math.floor(cs.length * 0.75)] ? m[cs[Math.floor(cs.length * 0.75)]] : 0;
+  const g = {}, er = {};
+  if (i >= 64) { const el = cs.filter(c => ly[c] > 0 && rec(c).er != null && m[c] >= small);
+    el.forEach(c => g[c] = (m[c] / sm) / (ly[c] / sl) - 1);
+    el.sort((a, b) => g[b] - g[a]).forEach((c, k) => er[c] = k + 1); }
+  return PS[key] = {m, lr, n: cs.length, g, er, emN: Math.round(Object.keys(er).length * 0.1), hotN: Math.round(cs.length * 0.1)};
+}
+const win = i => [D.hist.ax[i - 12], addDays(D.hist.ax[i], 6)];
 function fill(c){
   const r = rec(c); if (!r) return css('--na');
+  if (!atFc()) { const P = past(SLI);
+    if (MODE === 'hot') { if (P.lr[c] == null) return css('--na'); const q = P.lr[c] / P.n; let k = 0; while (k < 5 && q > HOTB[k]) k++; return css(HOTC[k]); }
+    if (P.er[c] == null) return css('--na'); const B = [10, 20, P.emN, 48, 80]; let k = 0; while (k < 5 && P.er[c] > B[k]) k++; return css(EMC[k]); }
   if (MODE === 'hot') { const q = r.lr / nDong(); let k = 0; while (k < 5 && q > HOTB[k]) k++; return css(HOTC[k]); }
   if (r.er == null) return css('--na');
   const B = emB(); let k = 0; while (k < 5 && r.er > B[k]) k++; return css(EMC[k]);
@@ -276,6 +330,9 @@ const layerOf = {}; dongLayer.eachLayer(l => layerOf[l.feature.properties.dong_c
 function tipText(c){
   const p = INFO[c], r = rec(c); let s = `<b>${esc(p.dong_name)}</b> <span style="color:${css('--sub')}">${esc(p.gu)}</span>`;
   if (!r) return s;
+  if (!atFc()) { const P = past(SLI);
+    if (MODE === 'hot') return s + (P.m[c] != null ? `<br>그 13주 하루 평균 ${fmtn(P.m[c])}건<br>방문 서울 ${P.lr[c]}위` : '<br>자료 없음');
+    return s + (P.er[c] != null ? `<br>뜨는 곳 서울 ${P.er[c]}위<br>1년 전보다 ${fmtp(P.g[c])}` : '<br>뜨는 곳 판정 안 함'); }
   if (MODE === 'hot') s += `<br>하루 평균 ${fmtn(fm(r))}건<br>방문 서울 ${r.lr}위`;
   else s += r.er != null ? `<br>뜨는 곳 서울 ${r.er}위<br>작년보다 ${fmtp(Math.expm1(r.es))}` : '<br>뜨는 곳 판정 안 함';
   return s;
@@ -308,8 +365,9 @@ legend.addTo(map);
 function drawLegend(){
   const el = document.getElementById('legend'); if (!el) return;
   const row = (c, t) => `<div class="row"><i style="background:var(${c})"></i>${t}</div>`;
-  if (MODE === 'hot') el.innerHTML = '<b>다음 13주 방문 순위</b>' + row('--r6', '상위 10%, 핫플') + row('--r5', '10~20%') + row('--r4', '20~35%') + row('--r3', '35~55%') + row('--r2', '55~75%') + row('--r1', '나머지');
-  else el.innerHTML = '<b>작년보다 늘어나는 정도</b>' + row('--g6', '1~10위') + row('--g5', '11~20위') + row('--g4', `21~${T.em_n}위, 여기까지 뜨는 곳`) + row('--g3', '48위까지') + row('--g2', '80위까지') + row('--g1', '81위부터') + row('--na', '판정 안 함');
+  const fc = atFc(), P = fc ? null : past(SLI), emN = fc ? T.em_n : P.emN;
+  if (MODE === 'hot') el.innerHTML = `<b>${fc ? '다음 13주' : '그 13주'} 방문 순위</b>` + row('--r6', '상위 10%, 핫플') + row('--r5', '10~20%') + row('--r4', '20~35%') + row('--r3', '35~55%') + row('--r2', '55~75%') + row('--r1', '나머지');
+  else el.innerHTML = `<b>${fc ? '작년보다 늘어나는 정도' : '1년 전보다 늘어난 정도'}</b>` + row('--g6', '1~10위') + row('--g5', '11~20위') + row('--g4', `21~${emN}위, 여기까지 뜨는 곳`) + row('--g3', '48위까지') + row('--g2', '80위까지') + row('--g1', '81위부터') + row('--na', '판정 안 함');
 }
 // 목록에 마우스를 올리면 지도에서 그 동을 띄워 보여 준다
 function hover(c){
@@ -326,6 +384,22 @@ function drawList(){
   const codes = Object.keys(T.dongs).filter(c => INFO[c] && (!GU || INFO[c].gu === GU));
   const ol = document.getElementById('top'); ol.classList.toggle('em', MODE === 'em');
   let list, html;
+  if (!atFc()) {
+    const P = past(SLI), [a, b] = win(SLI), span = `${ymd(a)} ~ ${ymd(b)}`;
+    const row = (c, i, v, sub) => `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b><span class="s">${esc(INFO[c].gu)} / ${nearLine(c)}</span></span><span class="v">${v}<small>${sub}</small></span></li>`;
+    if (MODE === 'hot') { list = codes.filter(c => P.lr[c] != null).sort((x, y) => P.lr[x] - P.lr[y]).slice(0, 10);
+      document.getElementById('lt').textContent = GU ? `${GU} 핫플` : '핫플 10곳';
+      document.getElementById('def').textContent = `${span} 13주 동안 실제 하루 평균 방문이 많았던 순서예요. 서울 상위 10%(${P.hotN}곳)가 그때의 핫플이에요.`;
+      html = list.map((c, i) => row(c, i, fmtn(P.m[c]), GU ? `서울 ${P.lr[c]}위` : '건, 하루 평균')).join('');
+    } else { list = codes.filter(c => P.er[c] != null).sort((x, y) => P.er[x] - P.er[y]).slice(0, 10);
+      document.getElementById('lt').textContent = GU ? `${GU} 뜨는 곳` : '뜨는 곳 10곳';
+      document.getElementById('def').textContent = SLI >= 64 ? `${span} 13주의 방문이 1년 전 같은 13주보다 가장 많이 늘었던 순서예요. 서울 상위 10%(${P.emN}곳)가 그때의 뜨는 곳이에요.` : '뜨는 곳은 1년 전과 비교해야 해서 2024년 3월부터 볼 수 있어요.';
+      html = list.map((c, i) => row(c, i, fmtp(P.g[c]), GU ? `서울 ${P.er[c]}위` : '1년 전보다')).join(''); }
+    ol.innerHTML = html || `<li class="none">${MODE === 'em' && SLI < 64 ? '이 시기는 비교할 1년 전 자료가 없어요.' : '이 구에는 해당하는 동이 없어요.'}</li>`;
+    const fx = D.hist.ax.slice(SLI - 12, SLI + 1).concat(MODE === 'em' ? D.hist.ax.slice(Math.max(0, SLI - 64), SLI - 51) : []).some(inFix);
+    document.getElementById('lnote').textContent = '실제 기록이에요.' + (fx ? ' 이 기간에는 자료 이상 구간이 섞여 있어 보정한 값으로 계산했어요.' : '') + (MODE === 'em' ? ' 오른쪽 숫자는 서울 안 비중이 1년 전보다 늘어난 정도예요.' : '');
+    return;
+  }
   if (MODE === 'hot') {
     list = codes.sort((a, b) => rec(a).lr - rec(b).lr).slice(0, 10);
     document.getElementById('lt').textContent = GU ? `${GU} 핫플` : '핫플 10곳';
@@ -363,11 +437,34 @@ const segs = (id, fn) => document.getElementById(id).addEventListener('click', e
   document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
 segs('tab', v => { setTab(v); if (SEL) select(SEL, false, FOUND, true); });
 segs('mode', v => { MODE = v; redraw(); });
-function setTab(k){ TAB = k; T = D.tabs[k];
+function setTab(k){ TAB = k; T = D.tabs[k]; SLI = null; stopPlay(); syncBar();
   const a = T.fw[0], b = addDays(T.fw[T.fw.length - 1], 6);
   document.getElementById('when').textContent = `${ymd(a)} ~ ${ymd(b)} 예측, ${ymd(T.osun)}까지 자료 기준` + (T.has_actual ? '. 실제 결과와 비교할 수 있어요.' : '');
   redraw(); }
 function redraw(){ dongLayer.setStyle(style); drawLegend(); drawList(); }
+// ---------------- 시간 막대 ----------------
+const rng = document.getElementById('trange'), tlab = document.getElementById('tlab'), tplay = document.getElementById('tplay');
+let raf = 0, timer = 0;
+function syncBar(){
+  rng.min = 12; rng.max = T.oi + 1; rng.value = SLI == null ? T.oi + 1 : SLI;
+  const fc = atFc();
+  if (fc) tlab.innerHTML = `<b>다음 13주 예측</b><span>${ymd(T.fw[0])} ~ ${ymd(addDays(T.fw[T.fw.length - 1], 6))}</span>`;
+  else { const [a, b] = win(SLI); tlab.innerHTML = `<b>${ymd(b)}까지 13주 실제</b><span>${ymd(a)}부터${D.hist.ax.slice(SLI - 12, SLI + 1).some(inFix) ? ', 보정 구간 포함' : ''}</span>`; }
+  document.getElementById('tbar').classList.toggle('past', !fc);
+  document.getElementById('tstart').textContent = `${D.hist.ax[0].slice(0, 4)}.${+D.hist.ax[0].slice(5, 7)}부터`;
+}
+function onSlide(){ const v = +rng.value; SLI = v > T.oi ? null : v; syncBar();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) redrawChart(); }); }
+rng.addEventListener('input', () => { stopPlay(); onSlide(); });
+function stopPlay(){ clearInterval(timer); timer = 0; tplay.classList.remove('on'); tplay.setAttribute('aria-label', '자동으로 넘기기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>'; }
+tplay.addEventListener('click', () => {
+  if (timer) { stopPlay(); return; }
+  if (atFc()) rng.value = 12;
+  tplay.classList.add('on'); tplay.setAttribute('aria-label', '멈추기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>';
+  onSlide();
+  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > T.oi) stopPlay(); }, still() ? 600 : 260);
+});
+document.getElementById('tnow').addEventListener('click', () => { stopPlay(); rng.value = T.oi + 1; onSlide(); });
 
 // ---------------- 찾기 ----------------
 const KORD = {'행정동': 0, '역': 1, '상권': 2, '명소': 3, '동네': 4};
@@ -423,6 +520,8 @@ function chart(c, r, W){
   if (r.a) g += `<path d="M${X(nh - 1).toFixed(1)},${Y(hy[nh - 1]).toFixed(1)}L${r.a.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   const evw = {}; (r.ev || []).forEach(e => { const i = weeks.indexOf(mondayOf(e.d)); if (i >= 0) (evw[i] = evw[i] || []).push(e); });
   Object.keys(evw).forEach(i => g += `<path d="M${X(+i).toFixed(1)},${mt - 3}l4,-7h-8z" fill="${css('--ev')}"/>`);
+  if (!atFc() && SLI - s0 >= 0) { const a = Math.max(0, SLI - 12 - s0), b = SLI - s0;
+    g += `<rect x="${(X(a) - bw / 2).toFixed(1)}" y="${mt}" width="${(X(b) - X(a) + bw).toFixed(1)}" height="${ph}" fill="none" stroke="${css('--ink')}" stroke-width="1.5" rx="3"/><text x="${((X(a) + X(b)) / 2).toFixed(1)}" y="${mt + ph - 5}" text-anchor="middle" font-size="10.5" fill="${css('--ink')}">지도에서 보는 13주</text>`; }
   g += `<line x1="${X(nh - 0.5).toFixed(1)}" x2="${X(nh - 0.5).toFixed(1)}" y1="${mt}" y2="${mt + ph}" stroke="${css('--ink')}" stroke-dasharray="3 3" opacity=".5"/>`;
   g += `<text x="${(X(nh - 0.5) + 5).toFixed(1)}" y="${mt + 11}" font-size="11" fill="${css('--ink')}">예측</text>`;
   const id = 'c' + c; CH[id] = {ml, pw, n, weeks, nh, r, evw, hy};
@@ -475,6 +574,7 @@ function detailHTML(c, found){
   const tags = (isHot(r) ? `<span class="tag hot"><i></i>핫플, 서울 ${r.lr}위</span>` : '') + (isEm(r) ? `<span class="tag em"><i></i>뜨는 곳, 서울 ${r.er}위</span>` : '') + (ty[1] ? `<span class="tag ty">${ty[0]}</span>` : '');
   if (tags) h += `<div class="tags">${tags}</div>`;
   if (ty[1]) h += `<p class="tydesc">${ty[1]}</p>`;
+  h += `<div class="dgrid"><div class="ca">`;
   h += `<div class="big"><small>다음 13주 하루 평균 방문</small><b>${fmtn(m13)}<em>건</em></b><span>10번 중 8번은 ${fmtn(mean(r.lo))}건에서 ${fmtn(mean(r.hi))}건 사이</span></div>`;
   h += `<div class="stats"><div><small>작년 같은 때보다</small><b class="${vsLy > 0.03 ? 'up' : ''}">${fmtp(vsLy)}</b><span>최근 13주보다 ${fmtp(vsRec)}</span></div>`
     + `<div><small>방문 순위</small><b>${r.lr}위</b><span>서울 ${nDong()}개 동 중</span></div>`
@@ -483,7 +583,8 @@ function detailHTML(c, found){
   if (r.a) { const am = mean(r.a), inR = am >= mean(r.lo) && am <= mean(r.hi);
     h += `<div class="check">실제 결과는 하루 평균 <b>${fmtn(am)}건</b>이었어요. 예측보다 ${fmtp(am / m13 - 1)}, ${inR ? '범위 안' : '범위 밖'}이에요. 방문 <b>${r.ar}위</b>${r.ar <= T.hot_n ? '로 핫플 ✓' : ''}${r.ea ? `, 뜨는 곳 <b>${r.ea[0]}위</b>${r.ea[1] ? ' ✓' : ''}` : ''}.</div>`; }
   if (r.warn) h += `<div class="warn">예측이 자주 빗나간 동이에요. 범위를 넉넉히 보세요.</div>`;
-  h += `<div class="sec"><div class="sechead"><h3>주별 하루 평균 방문</h3><div class="span" id="span"><button data-v="1y" class="${FULL ? '' : 'on'}">최근 1년</button><button data-v="all" class="${FULL ? 'on' : ''}">2023년부터</button></div></div><div class="keys"><span><i style="background:var(--hist)"></i>지난 값</span><span><i style="background:var(--red)"></i>예측</span><span><i style="background:var(--band);height:8px;opacity:.3"></i>범위</span>${r.a ? '<span><i style="background:var(--ink)"></i>실제(점선)</span>' : ''}${Object.keys(r.hol).length ? '<span><i style="background:var(--hol);height:8px"></i>명절</span>' : ''}${r.ev ? `<span><span style="color:var(--ev)">▼</span> 행사</span>` : ''}<span><i style="background:var(--fixc);height:8px"></i>보정 구간</span></div><div id="chartbox">${chart(c, r, W)}</div></div>`;
+  h += '</div><div class="cb">';
+  h += `<div class="sec"><div class="sechead"><h3>주별 하루 평균 방문</h3><div class="span" id="span"><button data-v="1y" class="${FULL ? '' : 'on'}">최근 1년</button><button data-v="all" class="${FULL ? 'on' : ''}">2023년부터</button></div></div><div class="keys"><span><i style="background:var(--hist)"></i>지난 값</span><span><i style="background:var(--red)"></i>예측</span><span><i style="background:var(--band);height:8px;opacity:.3"></i>범위</span>${r.a ? '<span><i style="background:var(--ink)"></i>실제(점선)</span>' : ''}${Object.keys(r.hol).length ? '<span><i style="background:var(--hol);height:8px"></i>명절</span>' : ''}${r.ev ? `<span><span style="color:var(--ev)">▼</span> 행사</span>` : ''}<span><i style="background:var(--fixc);height:8px"></i>보정 구간</span></div><div id="chartbox"></div></div></div><div class="cc">`;
   const evs = groupEvents(r.ev || []), hol = Object.entries(r.hol).filter(([w]) => T.fw.includes(w));
   h += '<div class="sec"><h3>예정된 일</h3>';
   if (evs.length || hol.length) {
@@ -495,6 +596,7 @@ function detailHTML(c, found){
     if (evs.length) h += '<p class="note">이 시점에 이미 발표된 행사만 적었어요. 배수는 비슷한 규모 행사의 과거 반응이고, 일정은 바뀔 수 있어요. 행사 하루는 13주 평균에는 크게 영향을 주지 않아요.</p>';
   } else h += '<p class="none">이 기간에 미리 알려진 큰 행사나 명절이 없어요.</p>';
   h += '</div>';
+  h += '</div><div class="cd">';
   const nr = [['역', n.st], ['상권', n.gw], ['동네', n.bj], ['명소', n.lm]].filter(x => x[1].length);
   if (nr.length) h += '<div class="sec"><h3>이 동에 있는 곳</h3><div class="near">' + nr.map(([k, xs]) => `<div><span>${k}</span><span>${xs.map(esc).join(', ')}</span></div>`).join('') + '</div></div>';
   const sr = r.sr, fn = r.fn;
@@ -504,6 +606,7 @@ function detailHTML(c, found){
     if (fn) h += `<div class="mini"><small>음식점 1년 증감</small><b>${fmtp(fn.chg)}</b><span>새로 연 곳 ${fmtn(fn.open12)}, 문 닫은 곳 ${fmtn(fn.close12)}, 지금 ${fmtn(fn.now)}곳</span>${spark(fn.v, css('--grn'))}<span>${ym(fn.m)} ~ ${ym(lastMonth(fn.m, fn.v.length))}</span></div>`;
     h += '</div><p class="note">예측에는 쓰지 않은 참고 값이에요. 검색은 동네, 역, 상권 이름으로 맛집이나 카페 등을 찾은 양이고, 음식점은 서울시 인허가 자료로 한꺼번에 정리된 폐업 신고는 뺐어요.</p></div>';
   }
+  h += '</div></div>';
   h += `<p class="foot">방문 수는 서울시 생활이동 자료의 20~39세 쇼핑, 여가, 식사 목적 도착 이동 하루 평균이에요(사람 수 아님). 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 행사 정보: 서울시 문화행사 정보(서울 열린데이터광장). 검색: 네이버 데이터랩.</p>`;
   return h;
 }
@@ -529,15 +632,17 @@ function select(c, fly, found, quiet){
     else { map.once('moveend', done); map.flyTo(b.getCenter(), z, {duration: 0.9}); }
   } else drawOutline(c);
   document.body.classList.add('sel');
-  const el = document.getElementById('detail'); el.innerHTML = detailHTML(c, FOUND);
+  const el = document.getElementById('detail'); el.innerHTML = detailHTML(c, FOUND); redrawChart();
   document.getElementById('back').addEventListener('click', unselect);
   el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => select(b.dataset.go, true, FOUND)));
   el.querySelector('#span').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FULL = b.dataset.v === 'all';
     el.querySelectorAll('#span button').forEach(x => x.classList.toggle('on', x === b));
-    el.querySelector('#chartbox').innerHTML = chart(c, rec(c), Math.max(300, document.getElementById('aside').clientWidth - 48)); });
+    redrawChart(); });
   if (window.innerWidth <= 760 && !quiet) document.getElementById('aside').scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'});
   else if (!quiet) document.getElementById('aside').scrollTop = 0;
 }
+function redrawChart(){ const box = document.getElementById('chartbox'); if (box && SEL) box.innerHTML = chart(SEL, rec(SEL), Math.max(300, box.clientWidth || 380)); }
+window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redrawChart); });
 function unselect(){ SEL = null; FOUND = null; selLayer.clearLayers(); document.body.classList.remove('sel'); qEl.value = ''; }
 const rethemed = () => { dongLayer.setStyle(style); guLine.setStyle(() => ({color: css('--ink'), weight: 1.3, opacity: .55, fill: false})); drawLegend(); if (SEL) select(SEL, false, FOUND, true); };
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rethemed);
