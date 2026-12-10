@@ -1,0 +1,463 @@
+{
+  "by_h": {
+    "4": {
+      "train_origins": 54,
+      "train_range": [
+        "2024-03-25",
+        "2025-03-31"
+      ],
+      "test_origins": 14,
+      "rules": {
+        "change_4w (yoy_4)": {
+          "train_spearman": 0.794,
+          "train_P@10": 0.642,
+          "test_spearman": 0.802,
+          "test_P@10": 0.73,
+          "test_top10_in_top20": 0.902,
+          "test_P@10_by_origin": [
+            0.688,
+            0.781,
+            0.75,
+            0.844,
+            0.781,
+            0.781,
+            0.781,
+            0.875,
+            0.844,
+            0.75,
+            0.688,
+            0.625,
+            0.5,
+            0.531
+          ]
+        },
+        "level_4 (current share persists)": {
+          "train_spearman": 0.765,
+          "train_P@10": 0.592,
+          "test_spearman": 0.803,
+          "test_P@10": 0.636,
+          "test_top10_in_top20": 0.906,
+          "test_P@10_by_origin": [
+            0.719,
+            0.719,
+            0.719,
+            0.844,
+            0.688,
+            0.562,
+            0.438,
+            0.438,
+            0.531,
+            0.5,
+            0.656,
+            0.719,
+            0.656,
+            0.719
+          ]
+        },
+        "best yoy window (k=4)": {
+          "train_spearman": 0.794,
+          "train_P@10": 0.642,
+          "test_spearman": 0.802,
+          "test_P@10": 0.73,
+          "test_top10_in_top20": 0.902,
+          "test_P@10_by_origin": [
+            0.688,
+            0.781,
+            0.75,
+            0.844,
+            0.781,
+            0.781,
+            0.781,
+            0.875,
+            0.844,
+            0.75,
+            0.688,
+            0.625,
+            0.5,
+            0.531
+          ]
+        },
+        "blend (k=4, a=0.25)": {
+          "train_spearman": 0.811,
+          "train_P@10": 0.655,
+          "test_spearman": 0.829,
+          "test_P@10": 0.737,
+          "test_top10_in_top20": 0.931,
+          "test_P@10_by_origin": [
+            0.656,
+            0.781,
+            0.812,
+            0.875,
+            0.812,
+            0.781,
+            0.781,
+            0.812,
+            0.844,
+            0.75,
+            0.688,
+            0.594,
+            0.531,
+            0.594
+          ]
+        },
+        "blend + shrink (k=4, a=0.25, lam=10)": {
+          "train_spearman": 0.813,
+          "train_P@10": 0.65,
+          "test_spearman": 0.829,
+          "test_P@10": 0.739,
+          "test_top10_in_top20": 0.915,
+          "test_P@10_by_origin": [
+            0.656,
+            0.75,
+            0.812,
+            0.875,
+            0.812,
+            0.781,
+            0.75,
+            0.781,
+            0.844,
+            0.781,
+            0.75,
+            0.625,
+            0.531,
+            0.594
+          ]
+        }
+      },
+      "train_spearman_vs_a_k4": {
+        "0": 0.794,
+        "0.25": 0.811,
+        "0.5": 0.808,
+        "0.75": 0.79,
+        "1.0": 0.765
+      },
+      "train_spearman_vs_lam_best": {
+        "0": 0.811,
+        "1": 0.812,
+        "3": 0.812,
+        "10": 0.813,
+        "30": 0.81,
+        "100": 0.795
+      }
+    },
+    "8": {
+      "train_origins": 50,
+      "train_range": [
+        "2024-03-25",
+        "2025-03-03"
+      ],
+      "test_origins": 10,
+      "rules": {
+        "change_4w (yoy_4)": {
+          "train_spearman": 0.786,
+          "train_P@10": 0.598,
+          "test_spearman": 0.811,
+          "test_P@10": 0.762,
+          "test_top10_in_top20": 0.947,
+          "test_P@10_by_origin": [
+            0.719,
+            0.781,
+            0.781,
+            0.844,
+            0.812,
+            0.75,
+            0.781,
+            0.781,
+            0.719,
+            0.656
+          ]
+        },
+        "level_4 (current share persists)": {
+          "train_spearman": 0.715,
+          "train_P@10": 0.54,
+          "test_spearman": 0.758,
+          "test_P@10": 0.55,
+          "test_top10_in_top20": 0.881,
+          "test_P@10_by_origin": [
+            0.656,
+            0.688,
+            0.688,
+            0.594,
+            0.562,
+            0.469,
+            0.406,
+            0.406,
+            0.438,
+            0.594
+          ]
+        },
+        "best yoy window (k=4)": {
+          "train_spearman": 0.786,
+          "train_P@10": 0.598,
+          "test_spearman": 0.811,
+          "test_P@10": 0.762,
+          "test_top10_in_top20": 0.947,
+          "test_P@10_by_origin": [
+            0.719,
+            0.781,
+            0.781,
+            0.844,
+            0.812,
+            0.75,
+            0.781,
+            0.781,
+            0.719,
+            0.656
+          ]
+        },
+        "blend (k=4, a=0.25)": {
+          "train_spearman": 0.792,
+          "train_P@10": 0.605,
+          "test_spearman": 0.824,
+          "test_P@10": 0.769,
+          "test_top10_in_top20": 0.966,
+          "test_P@10_by_origin": [
+            0.719,
+            0.75,
+            0.812,
+            0.844,
+            0.812,
+            0.719,
+            0.75,
+            0.781,
+            0.812,
+            0.688
+          ]
+        },
+        "blend + shrink (k=4, a=0.25, lam=10)": {
+          "train_spearman": 0.793,
+          "train_P@10": 0.607,
+          "test_spearman": 0.824,
+          "test_P@10": 0.762,
+          "test_top10_in_top20": 0.944,
+          "test_P@10_by_origin": [
+            0.688,
+            0.75,
+            0.844,
+            0.844,
+            0.812,
+            0.719,
+            0.75,
+            0.75,
+            0.781,
+            0.688
+          ]
+        }
+      },
+      "train_spearman_vs_a_k4": {
+        "0": 0.786,
+        "0.25": 0.792,
+        "0.5": 0.775,
+        "0.75": 0.748,
+        "1.0": 0.715
+      },
+      "train_spearman_vs_lam_best": {
+        "0": 0.792,
+        "1": 0.792,
+        "3": 0.792,
+        "10": 0.793,
+        "30": 0.79,
+        "100": 0.774
+      }
+    },
+    "13": {
+      "train_origins": 45,
+      "train_range": [
+        "2024-03-25",
+        "2025-01-27"
+      ],
+      "test_origins": 5,
+      "rules": {
+        "change_4w (yoy_4)": {
+          "train_spearman": 0.759,
+          "train_P@10": 0.57,
+          "test_spearman": 0.766,
+          "test_P@10": 0.713,
+          "test_top10_in_top20": 0.9,
+          "test_P@10_by_origin": [
+            0.656,
+            0.719,
+            0.688,
+            0.781,
+            0.719
+          ]
+        },
+        "level_4 (current share persists)": {
+          "train_spearman": 0.675,
+          "train_P@10": 0.504,
+          "test_spearman": 0.744,
+          "test_P@10": 0.525,
+          "test_top10_in_top20": 0.85,
+          "test_P@10_by_origin": [
+            0.531,
+            0.562,
+            0.594,
+            0.5,
+            0.438
+          ]
+        },
+        "best yoy window (k=4)": {
+          "train_spearman": 0.759,
+          "train_P@10": 0.57,
+          "test_spearman": 0.766,
+          "test_P@10": 0.713,
+          "test_top10_in_top20": 0.9,
+          "test_P@10_by_origin": [
+            0.656,
+            0.719,
+            0.688,
+            0.781,
+            0.719
+          ]
+        },
+        "blend (k=4, a=0.25)": {
+          "train_spearman": 0.765,
+          "train_P@10": 0.588,
+          "test_spearman": 0.793,
+          "test_P@10": 0.719,
+          "test_top10_in_top20": 0.912,
+          "test_P@10_by_origin": [
+            0.656,
+            0.719,
+            0.719,
+            0.781,
+            0.719
+          ]
+        },
+        "blend + shrink (k=4, a=0.25, lam=10)": {
+          "train_spearman": 0.766,
+          "train_P@10": 0.591,
+          "test_spearman": 0.793,
+          "test_P@10": 0.706,
+          "test_top10_in_top20": 0.912,
+          "test_P@10_by_origin": [
+            0.625,
+            0.688,
+            0.75,
+            0.75,
+            0.719
+          ]
+        }
+      },
+      "train_spearman_vs_a_k4": {
+        "0": 0.759,
+        "0.25": 0.765,
+        "0.5": 0.746,
+        "0.75": 0.715,
+        "1.0": 0.675
+      },
+      "train_spearman_vs_lam_best": {
+        "0": 0.765,
+        "1": 0.765,
+        "3": 0.765,
+        "10": 0.766,
+        "30": 0.764,
+        "100": 0.747
+      }
+    }
+  },
+  "stack": {
+    "4": {
+      "yoy4 + yoy13": {
+        "test_spearman": 0.795,
+        "test_P@10": 0.737,
+        "test_top10_in_top20": 0.906,
+        "coef_mean": [
+          0.684,
+          0.185
+        ]
+      },
+      "+ base step (4, 13)": {
+        "test_spearman": 0.83,
+        "test_P@10": 0.752,
+        "test_top10_in_top20": 0.931,
+        "coef_mean": [
+          0.713,
+          0.186,
+          0.196,
+          -0.01
+        ]
+      },
+      "+ base step + base centre": {
+        "test_spearman": 0.828,
+        "test_P@10": 0.752,
+        "test_top10_in_top20": 0.935,
+        "coef_mean": [
+          0.715,
+          0.182,
+          0.199,
+          -0.022,
+          -0.012
+        ]
+      }
+    },
+    "8": {
+      "yoy4 + yoy13": {
+        "test_spearman": 0.795,
+        "test_P@10": 0.762,
+        "test_top10_in_top20": 0.963,
+        "coef_mean": [
+          0.61,
+          0.252
+        ]
+      },
+      "+ base step (4, 13)": {
+        "test_spearman": 0.815,
+        "test_P@10": 0.778,
+        "test_top10_in_top20": 0.956,
+        "coef_mean": [
+          0.627,
+          0.269,
+          0.159,
+          0.012
+        ]
+      },
+      "+ base step + base centre": {
+        "test_spearman": 0.817,
+        "test_P@10": 0.775,
+        "test_top10_in_top20": 0.956,
+        "coef_mean": [
+          0.62,
+          0.283,
+          0.152,
+          0.047,
+          0.033
+        ]
+      }
+    },
+    "13": {
+      "yoy4 + yoy13": {
+        "test_spearman": 0.743,
+        "test_P@10": 0.7,
+        "test_top10_in_top20": 0.912,
+        "coef_mean": [
+          0.606,
+          0.241
+        ]
+      },
+      "+ base step (4, 13)": {
+        "test_spearman": 0.778,
+        "test_P@10": 0.694,
+        "test_top10_in_top20": 0.906,
+        "coef_mean": [
+          0.584,
+          0.306,
+          0.094,
+          0.078
+        ]
+      },
+      "+ base step + base centre": {
+        "test_spearman": 0.784,
+        "test_P@10": 0.7,
+        "test_top10_in_top20": 0.9,
+        "coef_mean": [
+          0.575,
+          0.342,
+          0.089,
+          0.161,
+          0.088
+        ]
+      }
+    }
+  }
+}
