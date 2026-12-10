@@ -17,7 +17,7 @@
 :root{
   --bg:#FFFFFF; --map:#F6F6F4; --ink:#15171B; --sub:#5C626B; --faint:#959BA3; --rule:#E4E5E8; --wash:#F3F4F5;
   --red:#D4003B; --redwash:#FBEAEE; --grn:#00A84D; --grnwash:#E6F5EC;
-  --r1:#FBEDEF; --r2:#F5C6CF; --r3:#EC8FA1; --r4:#DE4E6A; --r5:#D4003B; --r6:#8F0028;
+  --r1:#F2F2F0; --r2:#E6E6E3; --r3:#D8D8D4; --r4:#F2A3B3; --r5:#E04466; --r6:#A8002F;
   --g1:#ECF7F0; --g2:#C3E8D0; --g3:#8DD3A6; --g4:#45B873; --g5:#00A84D; --g6:#00703A;
   --fixc:#EEEFF1; --na:#E1E2E5; --band:#D4003B; --hist:#7D838C; --ev:#C79A00; --hol:#F3E3A6; --water:#7FB2E0;
   --warn:#8A4A00; --warnbg:#FFF4DE; --on:#FFFFFF;
@@ -27,7 +27,7 @@
 :root[data-theme=dark]{
   --bg:#121417; --map:#0D0F11; --ink:#ECEDEF; --sub:#A1A7AF; --faint:#6E747C; --rule:#2A2E34; --wash:#1B1E22;
   --red:#FF4D6D; --redwash:#3A1820; --grn:#2BCB74; --grnwash:#14301F;
-  --r1:#24181B; --r2:#45202A; --r3:#6E2537; --r4:#A42644; --r5:#E0284F; --r6:#FF6B86;
+  --r1:#1E2023; --r2:#26292D; --r3:#30343A; --r4:#6E2537; --r5:#C42346; --r6:#FF5A78;
   --g1:#152019; --g2:#18372A; --g3:#1C5534; --g4:#1E7C45; --g5:#22A65A; --g6:#55DB8C;
   --fixc:#1E2126; --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
   --warn:#FFC266; --warnbg:#33270F; --on:#121417;
@@ -35,7 +35,7 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme=light]){
   --bg:#121417; --map:#0D0F11; --ink:#ECEDEF; --sub:#A1A7AF; --faint:#6E747C; --rule:#2A2E34; --wash:#1B1E22;
   --red:#FF4D6D; --redwash:#3A1820; --grn:#2BCB74; --grnwash:#14301F;
-  --r1:#24181B; --r2:#45202A; --r3:#6E2537; --r4:#A42644; --r5:#E0284F; --r6:#FF6B86;
+  --r1:#1E2023; --r2:#26292D; --r3:#30343A; --r4:#6E2537; --r5:#C42346; --r6:#FF5A78;
   --g1:#152019; --g2:#18372A; --g3:#1C5534; --g4:#1E7C45; --g5:#22A65A; --g6:#55DB8C;
   --fixc:#1E2126; --na:#24282D; --band:#FF4D6D; --hist:#8D939B; --ev:#E8B923; --hol:#4A4120; --water:#3F6E98;
   --warn:#FFC266; --warnbg:#33270F; --on:#121417;
@@ -212,6 +212,7 @@ ul.ev em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-
 .leaflet-control-attribution{background:var(--bg)!important;color:var(--sub)!important}
 .leaflet-bar a{background:var(--bg);color:var(--ink);border-color:var(--rule)}
 .drawn{transition:stroke-dashoffset .8s ease-out}
+.leaflet-container path:focus,.leaflet-interactive:focus,.leaflet-container svg:focus{outline:none}
 .ctip{position:fixed;z-index:2000;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;
   padding:8px 10px;font-size:12px;display:none;max-width:290px;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px rgba(0,0,0,.1)}
 .ctip i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:3px}
