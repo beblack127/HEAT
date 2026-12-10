@@ -284,7 +284,7 @@ const Z0 = 11, ZP = [50, 75, 100, 150, 200, 300, 400, 600, 800, 1600];   // 100%
 const pctOf = z => Math.round(100 * Math.pow(2, z - Z0)), zOf = p => Z0 + Math.log2(p / 100);
 const map = L.map('map', {zoomControl: false, minZoom: zOf(50), maxZoom: zOf(1600), zoomSnap: 0, zoomDelta: 0.5, wheelPxPerZoomLevel: 15, wheelDebounceTime: 20}).setView([37.5565, 126.99], Z0);
 map.attributionControl.setPrefix(false);
-map.attributionControl.addAttribution('경계 vuski/admdongkor, 한강 © OpenStreetMap, 자료 서울시 생활이동');
+map.attributionControl.addAttribution('경계 vuski/admdongkor, 한강 © OpenStreetMap, 자료 서울시 생활이동, 공연 KOPIS(www.kopis.or.kr), 검색 네이버 데이터랩');
 map.createPane('water'); map.getPane('water').style.zIndex = 420; map.getPane('water').style.pointerEvents = 'none';
 map.createPane('over'); map.getPane('over').style.zIndex = 430; map.getPane('over').style.pointerEvents = 'none';
 map.createPane('sel'); map.getPane('sel').style.zIndex = 440; map.getPane('sel').style.pointerEvents = 'none';
@@ -372,6 +372,7 @@ function drawLegend(){
   const row = (c, t) => `<div class="row"><i style="background:var(${c})"></i>${t}</div>`;
   const fc = atFc(), P = fc ? null : past(SLI), emN = fc ? T.em_n : P.emN;
   if (MODE === 'hot') el.innerHTML = `<b>${fc ? '다음 13주' : '그 13주'} 방문 순위</b>` + row('--r6', '상위 10%, 핫플') + row('--r5', '10~20%') + row('--r4', '20~35%') + row('--r3', '35~55%') + row('--r2', '55~75%') + row('--r1', '나머지');
+  else if (!fc && SLI < 64) el.innerHTML = '<b>1년 전보다 늘어난 정도</b>' + row('--na', '비교할 1년 전 자료 없음');
   else el.innerHTML = `<b>${fc ? '작년보다 늘어나는 정도' : '1년 전보다 늘어난 정도'}</b>` + row('--g6', '1~10위') + row('--g5', '11~20위') + row('--g4', `21~${emN}위, 여기까지 뜨는 곳`) + row('--g3', '48위까지') + row('--g2', '80위까지') + row('--g1', '81위부터') + row('--na', '판정 안 함');
 }
 // 목록에 마우스를 올리면 지도에서 그 동을 띄워 보여 준다
@@ -390,19 +391,18 @@ function drawList(){
   const ol = document.getElementById('top'); ol.classList.toggle('em', MODE === 'em');
   let list, html;
   if (!atFc()) {
-    const P = past(SLI), [a, b] = win(SLI), span = `${ymd(a)} ~ ${ymd(b)}`;
+    const P = past(SLI);
     const row = (c, i, v, sub) => `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b><span class="s">${esc(INFO[c].gu)} / ${nearLine(c)}</span></span><span class="v">${v}<small>${sub}</small></span></li>`;
     if (MODE === 'hot') { list = codes.filter(c => P.lr[c] != null).sort((x, y) => P.lr[x] - P.lr[y]).slice(0, 10);
       document.getElementById('lt').textContent = GU ? `${GU} 핫플` : '핫플 10곳';
-      document.getElementById('def').textContent = `${span} 13주 동안 실제 하루 평균 방문이 많았던 순서예요. 서울 상위 10%(${P.hotN}곳)가 그때의 핫플이에요.`;
+      document.getElementById('def').textContent = '';
       html = list.map((c, i) => row(c, i, fmtn(P.m[c]), GU ? `서울 ${P.lr[c]}위` : '건, 하루 평균')).join('');
     } else { list = codes.filter(c => P.er[c] != null).sort((x, y) => P.er[x] - P.er[y]).slice(0, 10);
       document.getElementById('lt').textContent = GU ? `${GU} 뜨는 곳` : '뜨는 곳 10곳';
-      document.getElementById('def').textContent = SLI >= 64 ? `${span} 13주의 방문이 1년 전 같은 13주보다 가장 많이 늘었던 순서예요. 서울 상위 10%(${P.emN}곳)가 그때의 뜨는 곳이에요.` : '뜨는 곳은 1년 전과 비교해야 해서 2024년 3월부터 볼 수 있어요.';
+      document.getElementById('def').textContent = '';
       html = list.map((c, i) => row(c, i, fmtp(P.g[c]), GU ? `서울 ${P.er[c]}위` : '1년 전보다')).join(''); }
     ol.innerHTML = html || `<li class="none">${MODE === 'em' && SLI < 64 ? '이 시기는 비교할 1년 전 자료가 없어요.' : '이 구에는 해당하는 동이 없어요.'}</li>`;
-    const fx = D.hist.ax.slice(SLI - 12, SLI + 1).concat(MODE === 'em' ? D.hist.ax.slice(Math.max(0, SLI - 64), SLI - 51) : []).some(inFix);
-    document.getElementById('lnote').textContent = '실제 기록이에요.' + (fx ? ' 이 기간에는 자료 이상 구간이 섞여 있어 보정한 값으로 계산했어요.' : '') + (MODE === 'em' ? ' 오른쪽 숫자는 서울 안 비중이 1년 전보다 늘어난 정도예요.' : '');
+    document.getElementById('lnote').textContent = '';
     return;
   }
   if (MODE === 'hot') {
@@ -420,11 +420,7 @@ function drawList(){
       return `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b>${mk(a)}<span class="s">${esc(INFO[c].gu)} / ${nearLine(c)}</span></span><span class="v">${fmtp(Math.expm1(r.es))}<small>${sub}</small></span></li>`; }).join('');
   }
   ol.innerHTML = html || '<li class="none">이 구에는 해당하는 동이 없어요.</li>';
-  let note = '';
-  if (T.has_actual) { const hit = list.filter(c => MODE === 'hot' ? rec(c).ar <= T.hot_n : rec(c).ea && rec(c).ea[1]).length;
-    note = `✓는 실제로도 ${MODE === 'hot' ? '핫플' : '뜨는 곳'}이었던 곳이에요. 이 목록에서 ${list.length}곳 중 ${hit}곳이에요.`; }
-  if (MODE === 'em' && TAB === 'summer') note += (note ? ' ' : '') + '이 시점은 잘 맞은 편이에요. 과거 여러 시점 평균으로는 뜨는 곳으로 고른 동의 약 54%가 실제로 떴어요(아무렇게나 고르면 10%). 뜰 가능성은 과거에 같은 순위였던 동이 실제로 뜬 비율이에요.';
-  document.getElementById('lnote').textContent = note;
+  document.getElementById('lnote').textContent = '';
 }
 const topEl = document.getElementById('top');
 topEl.addEventListener('click', e => { const li = e.target.closest('li[data-c]'); if (li) { hover(null); select(li.dataset.c, true); } });
@@ -605,10 +601,9 @@ function detailHTML(c, found){
     h += '<div class="sec"><h3>참고: 검색과 가게</h3><div class="minis">';
     if (sr) h += `<div class="mini"><small>네이버 검색 관심</small><b>${fmtp(sr.chg)}</b><span>최근 3개월, 작년 같은 때와 비교(서울 안 비중)</span>${spark(sr.v, css('--ink'))}<span>${ym(sr.m)} ~ ${ym(lastMonth(sr.m, sr.v.length))}</span></div>`;
     if (fn) h += `<div class="mini"><small>음식점 1년 증감</small><b>${fmtp(fn.chg)}</b><span>새로 연 곳 ${fmtn(fn.open12)}, 문 닫은 곳 ${fmtn(fn.close12)}, 지금 ${fmtn(fn.now)}곳</span>${spark(fn.v, css('--grn'))}<span>${ym(fn.m)} ~ ${ym(lastMonth(fn.m, fn.v.length))}</span></div>`;
-    h += '</div><p class="note">예측에는 쓰지 않은 참고 값이에요. 검색은 동네, 역, 상권 이름으로 맛집이나 카페 등을 찾은 양이고, 음식점은 서울시 인허가 자료로 한꺼번에 정리된 폐업 신고는 뺐어요.</p></div>';
+    h += '</div></div>';
   }
   h += '</div></div>';
-  h += `<p class="foot">방문 수는 서울시 생활이동 자료의 20~39세 쇼핑, 여가, 식사 목적 도착 이동 하루 평균이에요(사람 수 아님). 2024-08~10, 2025-01, 2025-03~04의 자료 이상 구간은 보정한 값으로 그렸어요. 공연 정보 출처: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 행사 정보: 서울시 문화행사 정보(서울 열린데이터광장). 검색: 네이버 데이터랩.</p>`;
   return h;
 }
 // 동을 고르면 지도가 그 동으로 날아가고, 다 오면 테두리가 한 번 그려진다
