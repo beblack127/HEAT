@@ -1,0 +1,6 @@
+mode,candidate,hot_hit,entry_hit,exit_hit,rel_mae,shape_corr,amp_ratio,amp_abslog,sched_err,sched_err_hol,sched_err_ev
+fill_lastyear,baseline_v2,0.9351,0.4081,0.2797,0.9305,0.5763,0.4521,0.8022,0.0873,0.0616,0.1757
+fill_lastyear,gate x=0.40,0.9345,0.4081,0.2797,0.9294,0.578,0.4553,0.7952,0.0872,0.0616,0.1754
+fill_lastyear,last_year,0.9321,0.5419,0.5514,1.0,0.5781,0.9536,0.2825,0.089,0.056,0.2164
+fill_lastyear,persistence,0.9292,0.0,0.0,1.2074,,0.0,,0.1013,0.0831,0.1733
+fill_lastyear,ridge v2_final,0.9387,0.3392,0.3919,0.9627,0.6232,0.6187,0.5196,0.0817,0.0543,0.1797
