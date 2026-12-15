@@ -5,8 +5,9 @@
 
 가져오는 것
 - 지도 바탕, 역, 상권 영역, 명소, 이름표, 검색량, 음식점 개폐업: maps/HEAT_system.html (중간발표 지도)
-- 예측(수준 baseline_v2 + 80% 범위, 떠오름 준혁 ridge v2_final): 재민 data/processed/site/dongs.json
-  (2025-05-26 시점, 실제 값 포함)과 origin_2025-08-25/dongs.json (최신 시점)
+- 예측(최종 모델: 수준 v2_ly + 게이트, 떠오름 ridge v2_final, 80% 범위, 뜰 가능성, 2026 실제):
+  data/processed/site/final_site.json.gz (src/site/make_final_site_data.py가 준혁 final-test-2026 예측·실측으로 만듦)
+  탭: 2026 실제와 비교(2026-03-29 ~ 07-26 다섯 시점), 다음 13주 예측(2026-11-29 시점)
 - 예정 행사: data/processed/events/screen_event_table.csv (show = 1, 예측 시점에 발표된 것만)
 - 동 유형: data/processed/types/cause_flags.csv + 음식점 12개월 증가율(시점마다, src/gt_types/cause_types.py와 같은 규칙)
 
@@ -17,6 +18,7 @@
 
 사용법: python src/site/build_hotplace.py [out_html]
 """
+import gzip
 import json
 import re
 import sys
@@ -32,10 +34,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "maps" / "HEAT_hotplace.html"
 SITE = ROOT / "data" / "processed" / "site"
-TABS = [("fall", SITE / "origin_2025-08-25" / "dongs.json"), ("summer", SITE / "dongs.json")]
-HIST_WEEKS = 52
-HOT_TOP = 0.10        # 핫플 = 다음 13주 평균 상위 10% (README 현재 핫스팟 정의)
-EM_TOP = 0.10         # 뜨는 곳 = 떠오름 상위 10%
 TYPE_TEXT = {
     "C1": ("행사장", "큰 공연장이나 경기장이 있는 동이에요. 행사가 있는 날 방문이 크게 늘어서 주마다 출렁임이 커요."),
     "C2": ("한강·공원", "한강공원이나 큰 공원과 맞닿은 동이에요. 날씨와 계절을 많이 타요."),
@@ -231,60 +229,27 @@ def clean_event_name(s):
     return re.sub(r"\s+", " ", str(s)).strip()
 
 
-# ---------------- 시점별 예측 ----------------
-tabs = {}
-meta_out = {}
-HIST = None
-for key, path in TABS:
-    F = json.loads(path.read_text(encoding="utf-8"))
-    M, AX, R = F["meta"], F["history_axis"]["weeks"], F["dongs"]
-    ow = date.fromisoformat(M["origin_week"])
-    osun = ow + timedelta(days=6)
-    OI = AX.index(M["origin_week"])
-    FW = M["forecast_weeks"]
-    fw0, fw1 = date.fromisoformat(FW[0]), date.fromisoformat(FW[-1]) + timedelta(days=6)
-    rm = M["models"]["junhyeok_ridge"]
-    prob = rm["emerging_probability_by_rank_13w"]
-    s_last = month_of(osun) if (osun + timedelta(days=1)).month != osun.month else month_of(osun) - 1
-    f_last = month_of(osun - timedelta(days=35)) - 1
+# ---------------- 시점별 예측 (최종 모델, make_final_site_data.py) ----------------
+FS = json.loads(gzip.open(SITE / "final_site.json.gz", "rt", encoding="utf-8").read())
+# 명절 주 (heat_ml/kr_calendar.py SEOLLAL·CHUSEOK, 2027 패치 포함). 월요일 키
+FEST = {"seollal": ["2023-01-21", "2023-01-24", "2024-02-09", "2024-02-12", "2025-01-28", "2025-01-30", "2026-02-16", "2026-02-18", "2027-02-06", "2027-02-09"],
+        "chuseok": ["2023-09-28", "2023-10-03", "2024-09-16", "2024-09-18", "2025-10-03", "2025-10-09", "2026-09-24", "2026-09-26"]}
+HOLW = {}
+for name, ds in FEST.items():
+    for a, b in zip(ds[::2], ds[1::2]):
+        for d in pd.date_range(a, b):
+            HOLW.setdefault((d - timedelta(days=d.weekday())).strftime("%Y-%m-%d"), set()).add(name)
+S_LAST, F_LAST = s_months[-1], f_months[-1]
+tabs, meta_out = {}, {}
+for key, T in FS["tabs"].items():
+    osun = date.fromisoformat(T["osun"])
+    fw0, fw1 = date.fromisoformat(T["fw"][0]), date.fromisoformat(T["fw"][-1]) + timedelta(days=6)
+    s_last = min(month_of(osun) if (osun + timedelta(days=1)).month != osun.month else month_of(osun) - 1, S_LAST)
+    f_last = min(month_of(osun - timedelta(days=35)) - 1, F_LAST)
     types, type_src = types_at(osun)
     E = ev[(ev.known_from <= osun) & (ev.date >= fw0) & (ev.date <= fw1)]
-
-    # 핫플: 다음 13주 예측 평균 순위 (모든 동)
-    fm = {c: float(np.mean(r["forecast"]["y_hat"])) for c, r in R.items()}
-    order = sorted(fm, key=lambda c: -fm[c])
-    hot_n = int(round(len(order) * HOT_TOP))
-    lvl_rank = {c: i + 1 for i, c in enumerate(order)}
-    act_rank = {}
-    if M.get("has_actual"):
-        am = {c: float(np.mean(r["actual"]["y"])) for c, r in R.items() if r.get("actual")}
-        act_rank = {c: i + 1 for i, c in enumerate(sorted(am, key=lambda c: -am[c]))}
-
-    D = {}
-    for c, r in R.items():
-        f = r["forecast"]
-        e = (r.get("models") or {}).get("junhyeok_ridge", {}).get("emerging")
-        di = r.get("data_issue") or {}
-        rec = {
-            "f": [rnd(v) for v in f["y_hat"]], "lo": [rnd(v) for v in f["lo80"]], "hi": [rnd(v) for v in f["hi80"]],
-            "rec13": rnd(f["parts"]["recent_13w_mean"]), "ly13": rnd(f["parts"]["last_year_mean"]),
-            "lr": lvl_rank[c], "warn": bool(r["reliability"]["warn"]),
-            "hol": {w: [x.split("_")[0] for x in v] for w, v in r["context"]["holiday_weeks"].items()},
-            "ty": types.get(c, "C8"),
-        }
-        if e and not di.get("flag") and not di.get("emerging_excluded"):
-            rec["er"], rec["eof"] = e["rank"], e["of"]
-            rec["es"] = rnd(e["score"], 4)
-            rec["ep"] = rnd(e["probability"], 3)
-            if e.get("actual"):
-                rec["ea"] = [e["actual"]["rank"], bool(e["actual"]["in_true_top10pct"])]
-        elif e:
-            rec["eskip"] = "data"   # 자료 집계가 바뀐 동: 뜨는 곳 순위에서 뺌
-        else:
-            rec["eskip"] = "transfer" if di.get("emerging_excluded") else "small"
-        if r.get("actual"):
-            rec["a"] = [rnd(v) for v in r["actual"]["y"]]
-            rec["ar"] = act_rank.get(c)
+    for c, rec in T["dongs"].items():
+        rec["ty"] = types.get(c, "C8")
         e_rows = E[E.unit.eq(c)].sort_values("date")
         if len(e_rows):
             rec["ev"] = [{"d": d.isoformat(), "n": clean_event_name(n), "g": event_group(clean_event_name(n), cat), "lo": rnd(a, 1), "hi": rnd(b, 1)}
@@ -295,29 +260,21 @@ for key, path in TABS:
         fs = fnb_series(c, f_last)
         if fs:
             rec["fn"] = fs
-        D[c] = rec
-    # 뜨는 곳 순위: 자료 집계가 바뀐 동을 뺀 뒤 1위부터 다시 매긴다 (모델 순위는 er0로 남김).
-    # 확률(ep)은 모델 순위대에서 정해진 값이라 그대로 둔다.
-    elig = sorted((c for c in D if "er" in D[c]), key=lambda c: D[c]["er"])
-    for k, c in enumerate(elig, 1):
-        D[c]["er0"], D[c]["er"], D[c]["eof"] = D[c]["er"], k, len(elig)
-    n_em = len(elig)
-    # 과거 전체(2023-01부터): 두 시점 파일의 겹치는 주는 값이 같아(확인함) 가장 긴 것 하나만 넣고, 각 탭은 oi까지만 쓴다
-    if HIST is None or len(AX) > len(HIST["ax"]):
-        HIST = {"ax": AX, "y": {c: [rnd(v) for v in R[c]["history"]["y_corrected"]] for c in R}}
-    assert HIST["ax"][:len(AX)] == AX or AX[:len(HIST["ax"])] == HIST["ax"]
-    tabs[key] = {"origin": M["origin_week"], "osun": osun.isoformat(), "fw": FW,
-                 "oi": OI, "has_actual": bool(M.get("has_actual")),
-                 "prob": prob, "hot_n": hot_n, "em_n": int(round(n_em * EM_TOP)),
-                 "s_last": str(s_last), "f_last": str(f_last), "dongs": D}
-    meta_out[key] = {"origin": M["origin_week"], "types": type_src, "events": int(len(E)), "event_dongs": int(E.unit.nunique()),
-                     "hot_n": hot_n, "em_n": tabs[key]["em_n"], "dongs": len(D)}
+    T["hol"] = {w: sorted(HOLW[w]) for w in T["fw"] if w in HOLW}
+    T["s_last"], T["f_last"] = str(s_last), str(f_last)
+    tabs[key] = T
+    meta_out[key] = {"types": type_src, "events": int(len(E)), "event_dongs": int(E.unit.nunique()), "hot_n": T["hot_n"], "em_n": T["em_n"],
+                     "dongs": len(T["dongs"]), "search_to": str(s_last), "fnb_to": str(f_last), "coverage80": T["coverage80"]}
+
+# 2026 시험 성적 (준혁 final-test-2026 heat_ml/final/test2026/summary.json, 판정 그대로): 2026 탭에 한 줄로 보여 준다
+SCORE2026 = {"em_p10": 0.626, "em_random": 0.10, "e13": 0.0858, "e13_ly": 0.0712, "hot": 0.935, "hot_persist": 0.928,
+             "cover80": 0.549}
 
 data = {
     "geo": {"dongs": S["dongs"], "gus": S["gus"], "gu_labels": S["gu_labels"], "river": S["river"],
             "st": [{"n": s["name"], "ll": [round(s["lat"], 5), round(s["lon"], 5)]} for s in S["stations"]]},
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
-    "hist": HIST, "fix": [["2024-08-01", "2024-10-31"], ["2025-01-01", "2025-01-31"], ["2025-03-01", "2025-04-30"]],
+    "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
 }
 tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
 title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py
