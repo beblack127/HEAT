@@ -22,8 +22,10 @@
   sched_err          예정된 굴곡 오차: 명절·공휴일 주(kr_calendar.HOLIDAYS)와 예측 시점에 발표된 행사 주(ev_mult >= 0.05)의
                      칸에서 |log(P_w / P평균) - log(Y_w / Y평균)| 평균. sched_err_hol, sched_err_ev는 나눠 본 값.
                      persistence 행은 굴곡을 하나도 안 그리는 모델이라 "행사 무시" 기준선이 된다.
-떠오름 쪽 (extra_emerging): 깨끗한 정답 집합에서 개수 기준 P@5n / P@10n / P@20n (상위 K개 중 맞힌 비율).
-  발표의 "예측 상위 10개 중 몇 개 적중"이 P@10n × 10이다. 팀 P@10(상위 10%)과는 다르다.
+떠오름 쪽 (extra_emerging): 깨끗한 정답 집합에서
+  P@5n / P@10n / P@20n  예측 1~K위 중 실제 1~K위 안에 든 비율 (개수 기준, 엄격)
+  top10_in_true10pct    예측 1~10위 중 실제 상위 10% 안에 든 개수 (0~10). 발표의 "예측 상위 10개 중 몇 개 적중"이 이것이다(재민 12/15)
+  팀 P@10(예측 상위 10% 중 실제 상위 10% 비율)과는 셋 다 다르다.
 """
 from datetime import timedelta
 
@@ -161,6 +163,8 @@ def extra_emerging(S, cands, mode, ks=(5, 10, 20), blend=True):
                 tt = set(np.argsort(-gi, kind="stable")[:K])
                 pp = set(np.argsort(-pi, kind="stable")[:K])
                 r[f"P@{K}n"] = len(tt & pp) / K
+            t10 = S.topk(gi)                                      # 실제 상위 10% (팀 정의와 같은 반올림)
+            r["top10_in_true10pct"] = len(set(np.argsort(-pi, kind="stable")[:10]) & t10)
             rows.append(r)
     return pd.DataFrame(rows)
 
@@ -173,5 +177,5 @@ def summary(lv=None, em=None):
         out["level"] = lv.groupby(["mode", "candidate"])[c].mean().round(4)
         out["level_counts"] = lv.groupby(["mode", "candidate"])[["n_entry", "n_exit", "n_entry_boundary", "n_sched_cells"]].sum()
     if em is not None:
-        out["emerging"] = em.groupby(["mode", "candidate"])[[x for x in em.columns if x.startswith("P@")]].mean().round(4)
+        out["emerging"] = em.groupby(["mode", "candidate"])[[x for x in em.columns if x.startswith("P@") or x == "top10_in_true10pct"]].mean().round(4)
     return out
