@@ -1,5 +1,10 @@
 {
  "tag": "rehearsal2025",
+ "routing": {
+  "assignment": "config/type_routing_assignment.yaml",
+  "variant": "B",
+  "origins_with_routed": 51
+ },
  "config": "config/final_test_2026.yaml",
  "data_end": "2025-08-31",
  "origins": {
@@ -13,6 +18,20 @@
    "P@5_clean": 0.44301,
    "P@20_clean": 0.53501,
    "spearman_clean": 0.57627
+  },
+  "exp4 routed (emerging)": {
+   "n_dongs": 316.35294,
+   "P@10_clean": 0.5386,
+   "P@5_clean": 0.45404,
+   "P@20_clean": 0.55229,
+   "spearman_clean": 0.60099
+  },
+  "exp4 routed (level)": {
+   "n_dongs": 316.04348,
+   "P@10_clean": 0.50815,
+   "P@5_clean": 0.375,
+   "P@20_clean": 0.55072,
+   "spearman_clean": 0.56491
   },
   "ref_adjust": {
    "n_dongs": 316.35294,
@@ -39,6 +58,28 @@
    "wape_flagged15": 15.55325,
    "e13_median_trusted": 0.04623,
    "e13_median_flagged": 0.09396,
+   "gate_share": NaN
+  },
+  "exp4 routed (emerging)": {
+   "hot_hit": 0.93571,
+   "n_dongs": 421.45,
+   "e13_median": 0.05603,
+   "e13_within_10": 0.7563,
+   "wape_weekly": 7.54768,
+   "wape_flagged15": 13.13189,
+   "e13_median_trusted": 0.05295,
+   "e13_median_flagged": 0.08916,
+   "gate_share": NaN
+  },
+  "exp4 routed (level)": {
+   "hot_hit": 0.93512,
+   "n_dongs": 421.45,
+   "e13_median": 0.04988,
+   "e13_within_10": 0.79088,
+   "wape_weekly": 7.50257,
+   "wape_flagged15": 14.79974,
+   "e13_median_trusted": 0.04578,
+   "e13_median_flagged": 0.09266,
    "gate_share": NaN
   },
   "gate x=0.40": {
@@ -131,7 +172,7 @@
   }
  },
  "judgement": {
-  "emerging: ref_adjust vs ridge v2_final (P@10_clean)": {
+  "emerging: ref_adjust vs ridge v2_final": {
    "origins": 34,
    "mean": [
     0.5432,
@@ -160,9 +201,42 @@
     "spearman": true
    },
    "spearman_diff": 0.00232,
+   "bootstrap_min": 0.95,
    "replaces": false
   },
-  "level: v2_ly+gate vs baseline_v2 (e13_median)": {
+  "emerging: exp4 routed (emerging) vs ridge v2_final": {
+   "origins": 34,
+   "mean": [
+    0.5386,
+    0.54228
+   ],
+   "diff_better": -0.00368,
+   "ci95_diff_better": [
+    -0.01471,
+    0.00827
+   ],
+   "origins_better_equal_worse": [
+    9,
+    13,
+    12
+   ],
+   "blocks_won_tied_lost": [
+    0,
+    3,
+    2
+   ],
+   "bootstrap_share": 0.253,
+   "checks": {
+    "min_diff": false,
+    "bootstrap": false,
+    "blocks": false,
+    "spearman": true
+   },
+   "spearman_diff": -0.00765,
+   "bootstrap_min": 0.95,
+   "replaces": false
+  },
+  "level: v2_ly+gate vs baseline_v2": {
    "origins": 40,
    "mean": [
     0.05004,
@@ -186,10 +260,41 @@
    "bootstrap_share": 0.931,
    "checks": {
     "min_diff": false,
+    "bootstrap": false,
+    "blocks": true
+   },
+   "bootstrap_min": 0.95,
+   "replaces": false
+  },
+  "level: exp4 routed (level) vs baseline_v2": {
+   "origins": 40,
+   "mean": [
+    0.04988,
+    0.05048
+   ],
+   "diff_better": 0.0006,
+   "ci95_diff_better": [
+    0.00017,
+    0.0011
+   ],
+   "origins_better_equal_worse": [
+    23,
+    6,
+    11
+   ],
+   "blocks_won_tied_lost": [
+    4,
+    0,
+    0
+   ],
+   "bootstrap_share": 0.998,
+   "checks": {
+    "min_diff": true,
     "bootstrap": true,
     "blocks": true
    },
-   "replaces": false
+   "bootstrap_min": 0.95,
+   "replaces": true
   }
  },
  "reported_not_judged": {
@@ -222,6 +327,7 @@
     "spearman": true
    },
    "spearman_diff": 0.03237,
+   "bootstrap_min": 0.9,
    "replaces": true
   },
   "level: v2_ly vs baseline_v2": {
@@ -251,6 +357,7 @@
     "bootstrap": false,
     "blocks": true
    },
+   "bootstrap_min": 0.9,
    "replaces": false
   },
   "level: gate x=0.40 vs baseline_v2": {
@@ -280,11 +387,12 @@
     "bootstrap": true,
     "blocks": true
    },
+   "bootstrap_min": 0.9,
    "replaces": false
   }
  },
  "final_models": {
   "emerging": "ridge v2_final",
-  "level": "baseline_v2"
+  "level": "exp4 routed (level)"
  }
 }

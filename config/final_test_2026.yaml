@@ -1,11 +1,11 @@
-# 2026 최종 시험 마감 (freeze) — 초안, 준혁 2026-12-09
+# 2026 최종 시험 마감 (freeze) — 준혁 2026-12-09 초안, 2026-12-10 마감 (브랜치 final-test-2026)
 # 이 파일을 커밋한 뒤에는 2026 자료를 처음 읽는다. 커밋 후에는 아래 어떤 값도 바꾸지 않는다.
-# 합의 출처: Slack #agent 2026-12-05 ~ 12-08 (지표 스레드, 준혁 17:00 글 스레드의 재민·경호·재현 답, 실험 4 스레드).
+# 합의 출처: Slack #agent 2026-12-05 ~ 12-10 (지표 스레드, 준혁 17:00 글 스레드의 재민·경호·재현 답, 실험 4 스레드).
 # 채점 정의는 재민 config/common_scoring.yaml (jaemin 7a76143)을 그대로 따르고, 여기에는 2026에서 달라지는 것만 적는다.
-# [미정] 표시는 팀이 정해야 커밋할 수 있다.
 
-status: draft            # 커밋할 때 frozen으로 바꾼다
-freeze_commit_deadline: "[미정] 사람들이 정함. 발표 자료 마감 2026-12-14 전에 시험 실행·정리 시간을 남긴다"
+status: frozen
+freeze_commit: "2026-12-10 이 커밋. 실험 4 자리는 A안(영역마다 도전자 둘, 재현 결정)으로 확정. 더 진행할 실험 없음(팀 확인).
+                2026 생활이동 zip은 이 커밋 뒤에 처음 연다"
 
 # ---------------------------------------------------------------------------------------------------------------
 test:
@@ -36,37 +36,53 @@ champions:   # 2025 판정 결과 그대로. 2026에서 아래 규칙을 넘는 
     name: "baseline_v2"
     definition: "F = M + w_j (LY − M), λ = 4 (heat_ml/common/score_lag.py)"
 
-challengers:   # 영역마다 하나 (12/8 합의). 2025 숫자는 결과를 본 뒤라 모두 "설명용"
+challengers:   # 영역마다 둘: 기존 하나(12/8 합의) + 실험 4 맞춤 모델(12/10 재현). 2025 숫자는 결과를 본 뒤라 모두 "설명용"
   emerging:
     - name: "ref_adjust"
       definition: "(ridge v2_final standalone + 계단 보정 이력으로 만든 섞는 상대) / 2,
                    계단은 heat_ml.level.detect_shifts (heat_ml/common/score_shift_lag.py, junhyeok-common 5119014)"
       note_2025: "깨끗한 정답 P@10 0.543 vs 0.542 (설명용)"
+    - name: "exp4 routed (emerging)"
+      definition: "재현 실험 4 유형별 맞춤 모델. 시점마다 동의 원인 유형(생활이동 없이 계산)에 배정된 모델의 예측을 쓴다:
+                   행사장 fourier, 대학가 lightgbm_blend, 업무지구·발달상권 baseline_v2, 관광·도심 v2_ly,
+                   한강·공원·신흥 변화·주거 ridge v2_final. 배정 모델 예측이 없으면 ridge v2_final"
+      note_2025: "깨끗한 정답 P@10 0.539 vs 0.542, 부트스트랩 0.25 (설명용)"
   level:
     - name: "v2_ly + gate (x = 0.40)"
       definition: "gate가 바꾸는 동(|log(M/LYM) − 서울 중앙값| > 0.40)은 gate의 모양 예측 M·(LY/LYM)^clip(w2, 0, 1.5),
                    나머지 동은 v2_ly (= baseline_v2의 LY를 계단 보정 이력에서 가져옴, heat_ml/common/score_v2_shift.py,
                    junhyeok-common 4a8b8e7). 조합 방식은 재민 score_common.py (jaemin 48a513b) 'v2_ly+gate'와 같다"
       note_2025: "e13 5.00% vs 5.05%, 차이 0.0445%p, 부트스트랩 0.931 (결과를 보고 만든 조합, 설명용)"
-  experiment_4: "[미정] 재현 실험 4 유형별 맞춤 모델의 자리. 안: 영역마다 도전자 두 개 허용 / 기존 도전자와 교체 /
-                 설명용만. 두 개를 허용하면 아래 multiple_challengers 규칙을 함께 정한다"
+    - name: "exp4 routed (level)"
+      definition: "떠오름과 같은 배정에서 한강·공원·신흥 변화·주거만 baseline_v2. 배정 모델 예측이 없으면 baseline_v2"
+      note_2025: "e13 4.99% vs 5.05%, 차이 0.06%p, 부트스트랩 0.998, 13주 묶음 4승 0패 (설명용, 낙관적)"
+  experiment_4: "두 번째 도전자로 넣는다 (12/10 재현). 배정은 config/type_routing_assignment.yaml (jaehyun-search 972e509,
+                 B안)이고 2026에 그대로 쓴다. 유형은 data/processed/types/cause_types_by_origin.csv (2026 시점 포함,
+                 신흥 변화형은 음식점 자료 5주 지연 규칙). lightgbm_blend = (LightGBM standalone + 작년 같은 주 × 최근 13주 수준) / 2"
+  experiment_4_selection_note: "B안은 2025 결과를 보고 고친 배정이다. 고정한 가설표(e6c0f10)는 동 30개 미만 유형을 가설대로
+                                배정했고(A안), A안은 2025에서 두 영역 모두 대표에 졌다(P@10 0.521 vs 0.542, e13 5.13% vs 5.05%).
+                                B안은 작은 유형도 2025 유형 안 e13이 가장 낮은 모델을 골랐다. 같은 2025 자료로 고르고 평가했으므로
+                                2025 수준 결과(4.99%)는 낙관적이고, 2026이 처음으로 공정한 평가다"
 
 # ---------------------------------------------------------------------------------------------------------------
 rules:   # 30개 시점에 그대로 적용. 결과를 본 뒤 기준이나 도전자를 바꾸지 않는다
   bootstrap: "moving block bootstrap, 블록 13주, 10000번, seed 0. '도전자가 나음' 비율"
   emerging: "도전자가 대표를 바꾸는 조건 (모두 만족):
              깨끗한 정답 P@10 시점 평균 ≥ 대표 + 0.02;
-             부트스트랩 ≥ 0.90;
+             부트스트랩 ≥ 0.90 (도전자가 둘이면 0.95, 아래 multiple_challengers);
              13주 묶음 이김 ≥ 짐;
              Spearman이 대표보다 0.01 넘게 낮지 않음"
   level: "도전자가 대표를 바꾸는 조건 (모두 만족):
           시점별 e13 중앙값의 30개 시점 평균이 대표보다 0.05%p 이상 낮음;
-          부트스트랩 ≥ 0.90;
+          부트스트랩 ≥ 0.90 (도전자가 둘이면 0.95);
           13주 묶음 이김 ≥ 짐"
   level_min_diff_basis: "0.05%p = 바닥값(baseline_v2 λ 2~8만 바꿔도 0.013~0.033%p)보다 크고, 검출 한계(v2_ly 정도의
                          흔들림에서 부트스트랩 0.90에 필요한 차이, 30개 시점 약 0.06%p)보다 작다. 2025 효과 크기
                          (v2_ly 0.0435%p)에 맞춰 고른 값이 아니다 (경호 analysis/level_min_diff/, 12/8)"
-  multiple_challengers: "[미정] 도전자가 영역마다 둘이면 어떻게 판정할지 (실험 4 자리와 함께 정함)"
+  multiple_challengers: "영역마다 도전자 2개(기존 + 실험 4). 각 도전자를 대표와 따로 비교하고 부트스트랩 기준은 0.95
+                         (도전자가 둘이라 우연히 통과할 확률을 하나일 때 수준으로 맞춤). 나머지 조건은 위와 같다.
+                         둘 다 통과하면 대표 대비 주 지표 개선 폭이 큰 쪽(떠오름 깨끗한 정답 P@10, 수준 e13)을 최종 모델로 한다.
+                         둘 다 못 넘으면 대표를 유지하고 두 도전자의 2026 점수·차이·95% 구간을 모두 보고한다 (12/10 재현)"
 
 # ---------------------------------------------------------------------------------------------------------------
 reporting:
@@ -82,21 +98,26 @@ reporting:
     shape: ["예정된 굴곡 오차 (행사·공휴일 주)"]
   appendix: "relative MAE(작년 같은 주 대비 오차 비율), 들고 나는 동 적중률(순위 ±3 경계 이동 따로 표시),
              굴곡 상관, 출렁임 비율, P@5·P@20, 위험 동(상위 15%) WAPE, 주간 WAPE. 방향 적중률은 이번에 뺀다"
-  metric_code: "[미정] 재민 score_common.py 함수 모음 정리본 + 재현 보조 지표 PR의 커밋 해시를 여기 적는다"
+  metric_code: "판정 지표(P@10·Spearman·e13)는 final_test.py가 계산한다(리허설로 재민 숫자 재현 확인). 보조 지표는 재민 src/common_score/scoring.py (jaemin cde0420) + 재현 보조 지표 PR(판정에 쓰지 않는 부록, 시험 뒤에 붙인다)"
   label_2025: "2025 시점 숫자는 모두 '설명용'으로 표시한다"
 
 # ---------------------------------------------------------------------------------------------------------------
-experiment_4_hypotheses: "[미정] 재현 docs/experiments/type_routing_plan.md 가설표 (jaehyun-search e6c0f10에서 고정)와
-                          2025로 정한 유형별 배정을 커밋 해시로 적는다"
+experiment_4_hypotheses: "가설표: 재현 docs/experiments/type_routing_plan.md (jaehyun-search e6c0f10에서 고정).
+                          유형별 배정: config/type_routing_assignment.yaml (jaehyun-search 972e509, B안). 2025 성적표와 판정:
+                          jaehyun-search reports/types_exp4/ (1d6cff4, b05f8aa, 972e509). 위 experiment_4_selection_note 참고"
 
 code:   # 2026-12-09 준혁. 리허설(2025 시점)로 2025 숫자 재현을 확인한 뒤 이 커밋에 함께 넣는다
   calendar: "heat_ml/kr_calendar.py, src/gt_refine/panel.py에 2026 공휴일·추석·2학기 시작을 더함 (2026 자료 읽기 전).
              재현이 공식 달력과 대조함 (2026-12-09, 인사혁신처 2026-04-29 보도자료)"
   calendar_new_holidays: "노동절·제헌절은 2026-02~04에 공포됐지만 모든 시점에 공휴일로 넣었다(영향: 2/1~4/5 10개 시점의 하루).
                           팀 규칙(공휴일 더미는 시차 없이)을 따름. 재현 패치 jaehyun-search 84d08df"
+  fourier_numerics: "fourier(SARIMAX)는 이 컴퓨터(statsmodels 0.15.0)에서 다시 돌리면 같은 값이지만 재현 컴퓨터 결과와
+                     중앙값 0.15%·최대 2.8% 다르다(2024-09-01 확인). 2025 리허설은 재현 파일, 2026은 이 컴퓨터 실행"
   data: "heat_ml/common/build_target_2026.py: 2025-12-29 ~ 2026-10-25 생활이동 zip → 주 단위, S4 표 뒤에 붙임(보정 없음)"
-  run: "heat_ml/common/final_test.py run: 시험 시점마다 ridge v2_final 실행 (공개 시차 확인 포함)"
-  score: "heat_ml/common/final_test.py score: 대표·도전자·기준선 예측, 지표, 위 규칙의 판정, 95% 구간"
+  run: "heat_ml/common/final_test.py run --model ridge|lightgbm|fourier: 시험 시점마다 ridge v2_final, 실험 4 입력인
+        LightGBM(재현 run_ml_lag.forecast)과 fourier(재현 run_stat_models.run_origin) 실행 (공개 시차 확인 포함)"
+  score: "heat_ml/common/final_test.py score: 대표·도전자·기준선 예측, 실험 4 합친 예측(src/gt_types/routing.apply_assignment),
+          지표, 위 규칙의 판정, 95% 구간"
 
 machine:   # final_test.py가 읽는 값. 위 글과 같아야 한다
   origins: ["2026-01-04", "2026-07-26"]
@@ -107,12 +128,16 @@ machine:   # final_test.py가 읽는 값. 위 글과 같아야 한다
   emerging_margin: 0.02
   spearman_tolerance: 0.01
   level_min_diff: 0.0005       # e13 비율 단위 (0.05%p)
-  bootstrap_min: 0.90
+  bootstrap_min: 0.90          # 도전자가 하나일 때 (지금은 쓰지 않음)
+  bootstrap_min_two: 0.95      # 영역마다 도전자 둘 (multiple_challengers)
   bootstrap: {block: 13, draws: 10000, seed: 0}
   gate_x: 0.40
   lam: 4
+  routing:
+    assignment: config/type_routing_assignment.yaml
+    types: data/processed/types/cause_types_by_origin.csv
 
 before_run_checklist:
   - "2026 생활이동 자료(2025-12-29 이후 주)를 시험 실행 때 처음 읽는다 (이 커밋 전에는 읽지 않음)"
   - "대표·도전자 코드가 2026 시점을 받는지 확인: 시점 목록, 공개 주 a(origin), detect_shifts, w_j 추정 시점"
-  - "1개 시점으로 시험 실행해서 마지막 학습 정답 주 ≤ 공개 주인지 확인한 뒤 30개 전체 실행"
+  - "1개 시점으로 시험 실행해서 마지막 학습 정답 주 ≤ 공개 주인지 확인한 뒤 30개 전체 실행 (ridge, lightgbm, fourier 모두)"

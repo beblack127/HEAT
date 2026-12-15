@@ -1,0 +1,15 @@
+{
+  "origin": "2026-11-29",
+  "last_label": "2026-11-29",
+  "data_end": "2026-11-29",
+  "run_date": "2026-12-15",
+  "live_release_lag": "none",
+  "level_historical_calibration": "fill_lastyear",
+  "ridge_training_rows": 1090986,
+  "ridge_params": {
+    "alpha": 1000
+  },
+  "calendar_patch": "b78da17",
+  "ridge_units": 426,
+  "level_units": 424
+}

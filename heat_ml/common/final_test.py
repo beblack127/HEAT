@@ -1,7 +1,9 @@
 """2026 final test (config/final_test_2026.yaml): run the champions and challengers once, apply the frozen rules.
 
-  python -m heat_ml.common.final_test run   --tag test2026 [--shard 0/4] [--only 2026-03-22]
+  python -m heat_ml.common.final_test run   --tag test2026 [--model ridge|lightgbm|fourier] [--shard 0/4] [--only 2026-03-22]
   python -m heat_ml.common.final_test score --tag test2026
+
+run once per model: ridge (champion and ref_adjust), lightgbm and fourier (inputs of 재현's experiment 4 routed model).
 
 For the test set HEAT_S4_TARGET=<table from build_target_2026.py> and HEAT_DATA_END=2026-10-25 before BOTH steps
 (heat_dl.s4 reads them at import). Without them nothing past 2025-08-31 is read.
@@ -17,6 +19,14 @@ Candidates (13 x 424 forecasts per origin, release lag fill_lastyear):
   level     champion baseline_v2; challenger v2_ly+gate (gate dongs: gate's shape forecast, others v2_ly, as 재민
             score_common 'v2_ly+gate'); also gate, v2_ly, ridge v2_final, ref_adjust (reported, not judged);
             baselines last year same week (holiday aligned), Naive (last published week)
+  both      second challenger 'exp4 routed': 재현's experiment 4 type routing (config/type_routing_assignment.yaml,
+            jaehyun-search 972e509). Per origin, each dong takes the forecast of the model assigned to its cause type
+            (data/processed/types/cause_types_by_origin.csv, computed without mobility data) and the area champion
+            where that model has no forecast (src.gt_types.routing.apply_assignment). Models: ridge v2_final,
+            baseline_v2, v2_ly, fourier (재현 M5), lightgbm_blend = (lightgbm standalone + ly_level) / 2 (M7).
+            Rehearsal must reproduce 재현's reports/types_exp4/routing_judge_B.json (P@10 0.5386, e13 0.0499).
+Two challengers per area: each is judged against the champion alone with bootstrap >= bootstrap_min_two (0.95);
+if both pass, the larger improvement on the main metric wins.
 Scoring follows config/common_scoring.yaml (jaemin 7a76143): clean dong sets (transfer dongs per origin and the 39
 source-change dongs once the window reaches 2025-09), 재민 masked truth (heat_dl.s4.Masked), e13 = 13-week mean error
 per dong, median over dongs, mean over origins. The 'no steps' / 'no spikes' emerging variants are not computed: their
@@ -44,6 +54,7 @@ from .run_ridge import CONDITION, POOL40
 from .score_rule import COND, blocks, load_runs, mat
 from .score_shift_lag import adjust, reference
 from .score_v2_shift import make as v2_make
+from src.gt_types.routing import NAMES as TYPE_NAMES, apply_assignment
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = yaml.safe_load(open(ROOT / "config/final_test_2026.yaml", encoding="utf-8"))["machine"]
@@ -51,6 +62,11 @@ H, MODE, LAM, XG = CFG["horizon"], CFG["mode"], CFG["lam"], CFG["gate_x"]
 NAME = f"ridge|{CONDITION}"
 KEYS = ["origin", "unit", "week_end"]
 REHEARSAL = "rehearsal2025"
+ROUTE = yaml.safe_load(open(ROOT / CFG["routing"]["assignment"], encoding="utf-8"))
+EXP4 = "exp4 routed"
+# saved 2025 runs used by the rehearsal (same origins as 재현's experiment 4: masked13 + pool40)
+SAVED_2025 = {"lightgbm": ROOT / "heat_ml/ml/runs/lightgbm/s4_lag_fill_lastyear",
+              "fourier": ROOT / "heat_ml/stat/runs/fourier/s4_lag_fill_lastyear"}
 
 
 def out_dir(tag):
@@ -72,7 +88,7 @@ def check_data_end(tag):
 def run(args):
     check_data_end(args.tag)
     check_calendar()
-    out = out_dir(args.tag) / "runs"
+    out = run_dir(args.tag, args.model)
     out.mkdir(parents=True, exist_ok=True)
     origins = [pd.Timestamp(args.only)] if args.only else test_origins()
     if args.tag == REHEARSAL and not args.only:
@@ -85,6 +101,9 @@ def run(args):
     for origin in todo:
         if origin + timedelta(weeks=H) > DATA_END:
             raise SystemExit(f"{origin.date()}: target weeks pass the data end {DATA_END.date()}")
+        if args.model != "ridge":
+            run_other(panel, origin, args.model, out)
+            continue
         t0 = time.time()
         pred, future, audit = forecast_lag(panel, origin, CONDITION)
         if pd.Timestamp(audit["last_label"]) > pd.Timestamp(audit["known_week"]):
@@ -100,6 +119,37 @@ def run(args):
         audit.update(mode=MODE, seconds=round(time.time() - t0, 1), data_end=str(DATA_END.date()))
         (out / f"ridge_{origin.date()}.json").write_text(json.dumps(audit, default=str))
         print(origin.date(), audit, flush=True)
+
+
+def run_dir(tag, model):
+    return out_dir(tag) / ("runs" if model == "ridge" else f"runs_{model}")
+
+
+def run_other(panel, origin, model, out):
+    """재현's experiment 4 inputs, same code as src.gt_types.run_ml_lag / run_stat_models (only the origins differ)."""
+    t0 = time.time()
+    if model == "lightgbm":
+        from src.gt_types.run_ml_lag import KEYS as MK, forecast
+        pred, future, audit = forecast(panel, origin, "lightgbm")
+        frame = future[MK].copy()
+        frame["pred"] = pred
+    else:
+        from src.gt_types.run_stat_models import run_origin
+        res, fails = run_origin(panel, origin)
+        frame = res["fourier"]
+        audit = {"fails": fails["fourier"], "known_week": str(last_known_week(origin).date()),
+                 "history": "panel.corrected(origin): published to known_week, later weeks fill_lastyear"}
+    if not np.isfinite(frame.pred).all():
+        raise AssertionError(f"{model} {origin.date()}: non-finite forecasts")
+    if "last_label" in audit and pd.Timestamp(audit["last_label"]) > pd.Timestamp(audit["known_week"]):
+        raise AssertionError(f"{model} {origin.date()}: training label after the last published week")
+    path = out / f"ridge_{origin.date()}.csv.gz"
+    tmp = path.with_suffix(".tmp.gz")
+    frame.to_csv(tmp, index=False, compression="gzip")
+    tmp.replace(path)
+    audit.update(model=model, mode=MODE, seconds=round(time.time() - t0, 1), data_end=str(DATA_END.date()))
+    (out / f"ridge_{origin.date()}.json").write_text(json.dumps(audit, default=str))
+    print(model, origin.date(), audit, flush=True)
 
 
 # ---- score: forecasts ------------------------------------------------------------------------------------------
@@ -191,6 +241,45 @@ def level_candidates(c):
     return out
 
 
+def load_types():
+    t = pd.read_csv(ROOT / CFG["routing"]["types"], dtype={"unit": str}, parse_dates=["origin"])
+    t["type"] = t.ctype.map(TYPE_NAMES)
+    if t.type.isna().any():
+        raise ValueError("unknown cause type code")
+    return {o: g.set_index("unit").type for o, g in t.groupby("origin")}
+
+
+def add_routed(c, R, LV, runs, other):
+    """Adds 'exp4 routed (emerging)' / 'exp4 routed (level)' to R[origin] (13 x 424, c.dongs order).
+    Champion where the assigned model has no forecast at that origin (as 재현's routing.py)."""
+    tmap = load_types()
+    n = 0
+    for origin, f in runs.items():
+        if origin not in R:
+            continue
+        if origin not in tmap:
+            raise ValueError(f"{origin.date()}: no cause types")
+        ty = tmap[origin].reindex(c.dongs)
+        if ty.isna().any():
+            raise ValueError(f"{origin.date()}: {int(ty.isna().sum())} dongs without a cause type")
+        P = {"ridge v2_final": R[origin]["ridge v2_final"]}
+        lyl = mat(f, "seasonal_aligned_level", c.units)[:, c.jcols]
+        if origin in other["fourier"]:
+            P["fourier"] = mat(other["fourier"][origin], "pred", c.units)[:, c.jcols]
+        if origin in other["lightgbm"]:
+            P["lightgbm_blend"] = (mat(other["lightgbm"][origin], "pred", c.units)[:, c.jcols] + lyl) / 2
+        o = int(c.weeks.get_loc(origin))
+        if o in LV:
+            P["baseline_v2"] = LV[o]["forecasts"]["baseline_v2"]
+            P["v2_ly"] = LV[o]["forecasts"]["v2_ly"]
+        A = ROUTE["assignment"]
+        R[origin][f"{EXP4} (emerging)"] = apply_assignment(P, ROUTE["champions"]["emerging"], ty.to_numpy(), A["emerging"])
+        if "baseline_v2" in P:
+            R[origin][f"{EXP4} (level)"] = apply_assignment(P, ROUTE["champions"]["level"], ty.to_numpy(), A["level"])
+        n += 1
+    return n
+
+
 # ---- score: metrics --------------------------------------------------------------------------------------------
 def emerging_rows(c, origins, R):
     M, rows = c.M, []
@@ -263,7 +352,7 @@ def mbb(d):
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5)), float((means > 0).mean())
 
 
-def judge(df, cand, champ, col, higher, margin, sp=None):
+def judge(df, cand, champ, col, higher, margin, sp=None, bmin=None):
     """Frozen rule: mean better by >= margin, bootstrap share >= bootstrap_min, 13-week blocks won >= lost,
     (emerging) spearman not lower by more than spearman_tolerance. d > 0 means the challenger is better."""
     p = df.pivot_table(index="origin", columns="candidate", values=[col] + ([sp] if sp else []), dropna=False)
@@ -276,13 +365,20 @@ def judge(df, cand, champ, col, higher, margin, sp=None):
          "origins_better_equal_worse": [int((d > 1e-9).sum()), int((abs(d) <= 1e-9).sum()), int((d < -1e-9).sum())],
          "blocks_won_tied_lost": list(bl), "bootstrap_share": round(share, 3),
          "checks": {"min_diff": bool(d.mean() >= margin) if margin else bool(d.mean() > 0),
-                    "bootstrap": bool(share >= CFG["bootstrap_min"]), "blocks": bool(bl[0] >= bl[2])}}
+                    "bootstrap": bool(share >= (bmin or CFG["bootstrap_min"])), "blocks": bool(bl[0] >= bl[2])}}
     if sp:
         ds = (p[sp][cand] - p[sp][champ]).mean()
         r["spearman_diff"] = None if pd.isna(ds) else round(float(ds), 5)
         r["checks"]["spearman"] = bool(ds >= -CFG["spearman_tolerance"])   # NaN (undefined) fails
+    r["bootstrap_min"] = bmin or CFG["bootstrap_min"]
     r["replaces"] = all(r["checks"].values())
     return r
+
+
+def pick(champ, results):
+    """Final model of one area: the champion unless a challenger passes; if several pass, the largest improvement."""
+    ok = {name: r for name, r in results.items() if r["replaces"]}
+    return max(ok, key=lambda k: ok[k]["diff_better"]) if ok else champ
 
 
 def score(args):
@@ -295,38 +391,46 @@ def score(args):
         em_origins = [c.weeks[o] for o in c.M.origins(H)]
         lo, hi = map(pd.Timestamp, POOL40)
         lv_origins = [w for w in c.weeks if lo <= w <= hi]
+        other = {m: load_runs(d) for m, d in SAVED_2025.items()}
     else:
         runs = load_runs(out / "runs")
+        other = {m: load_runs(run_dir(args.tag, m)) for m in ("lightgbm", "fourier")}
         origins = test_origins()
-        missing = [o.date() for o in origins if o not in runs]
-        if missing:
-            raise SystemExit(f"ridge runs missing for {len(missing)} origins, e.g. {missing[:3]}: run first")
+        for m, rr in {"ridge": runs, **other}.items():
+            missing = [o.date() for o in origins if o not in rr]
+            if missing:
+                raise SystemExit(f"{m} runs missing for {len(missing)} origins, e.g. {missing[:3]}: run first")
         em_origins = [o for o in origins if c.M.truth(int(c.weeks.get_loc(o)), H)[0] is not None]
         lv_origins = origins
     R = ridge_candidates(c, runs)
     LV = level_candidates(c)
+    n_routed = add_routed(c, R, LV, runs, other)
     em = emerging_rows(c, em_origins, R)
     lv = level_rows(c, lv_origins, R, LV)
     em.to_csv(out / "emerging_by_origin.csv", index=False, encoding="utf-8-sig", float_format="%.6f")
     lv.to_csv(out / "level_by_origin.csv", index=False, encoding="utf-8-sig", float_format="%.6f")
+    b2 = CFG["bootstrap_min_two"]
+    J = {"emerging": {"ref_adjust": judge(em, "ref_adjust", "ridge v2_final", "P@10_clean", True, CFG["emerging_margin"],
+                                          "spearman_clean", b2),
+                      f"{EXP4} (emerging)": judge(em, f"{EXP4} (emerging)", "ridge v2_final", "P@10_clean", True,
+                                                  CFG["emerging_margin"], "spearman_clean", b2)},
+         "level": {"v2_ly+gate": judge(lv, "v2_ly+gate", "baseline_v2", "e13_median", False, CFG["level_min_diff"], bmin=b2),
+                   f"{EXP4} (level)": judge(lv, f"{EXP4} (level)", "baseline_v2", "e13_median", False,
+                                            CFG["level_min_diff"], bmin=b2)}}
     summ = {
-        "tag": args.tag, "config": "config/final_test_2026.yaml", "data_end": str(DATA_END.date()),
+        "tag": args.tag, "routing": {"assignment": CFG["routing"]["assignment"], "variant": ROUTE["variant"],
+                                     "origins_with_routed": n_routed}, "config": "config/final_test_2026.yaml", "data_end": str(DATA_END.date()),
         "origins": {"emerging": len(em.origin.unique()), "level": len(lv.origin.unique())},
         "emerging_mean": em.groupby("candidate").mean(numeric_only=True).round(5).to_dict(orient="index"),
         "level_mean": lv.groupby("candidate").mean(numeric_only=True).round(5).to_dict(orient="index"),
-        "judgement": {
-            "emerging: ref_adjust vs ridge v2_final (P@10_clean)":
-                judge(em, "ref_adjust", "ridge v2_final", "P@10_clean", True, CFG["emerging_margin"], "spearman_clean"),
-            "level: v2_ly+gate vs baseline_v2 (e13_median)":
-                judge(lv, "v2_ly+gate", "baseline_v2", "e13_median", False, CFG["level_min_diff"])},
+        "judgement": {f"{area}: {k} vs {'ridge v2_final' if area == 'emerging' else 'baseline_v2'}": v
+                      for area, d in J.items() for k, v in d.items()},
         "reported_not_judged": {
             "emerging: ridge v2_final vs blend": judge(em, "ridge v2_final", "blend", "P@10_clean", True, CFG["emerging_margin"], "spearman_clean"),
             "level: v2_ly vs baseline_v2": judge(lv, "v2_ly", "baseline_v2", "e13_median", False, CFG["level_min_diff"]),
             "level: gate x=0.40 vs baseline_v2": judge(lv, "gate x=0.40", "baseline_v2", "e13_median", False, CFG["level_min_diff"])},
     }
-    summ["final_models"] = {
-        "emerging": "ref_adjust" if summ["judgement"]["emerging: ref_adjust vs ridge v2_final (P@10_clean)"]["replaces"] else "ridge v2_final",
-        "level": "v2_ly+gate" if summ["judgement"]["level: v2_ly+gate vs baseline_v2 (e13_median)"]["replaces"] else "baseline_v2"}
+    summ["final_models"] = {"emerging": pick("ridge v2_final", J["emerging"]), "level": pick("baseline_v2", J["level"])}
     (out / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1, default=str))
 
@@ -335,6 +439,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["run", "score"])
     ap.add_argument("--tag", required=True, help=f"test2026 or {REHEARSAL}")
+    ap.add_argument("--model", choices=["ridge", "lightgbm", "fourier"], default="ridge", help="run step only")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--only")
     args = ap.parse_args()
