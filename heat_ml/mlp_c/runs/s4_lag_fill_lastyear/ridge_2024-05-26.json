@@ -1,0 +1,1 @@
+{"model": "mlp_c", "definition": "c_mlp mean(seed42..44) under release lag fill_lastyear", "mode": "fill_lastyear", "origin": "2024-05-26", "known_week": "2024-04-28", "last_label": "2024-04-28", "mlp_source": "origin/kyungho-lag (bed660e)", "mlp_early_stopping": true, "mlp_seeds": [42, 43, 44]}

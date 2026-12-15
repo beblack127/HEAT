@@ -1,0 +1,41 @@
+﻿,mode,type,candidate,e13_median,e13_within_10,wape_weekly,n_dongs
+0,fill_lastyear,관광·도심,baseline_v2,0.0438,0.8678,6.7297,16.4250
+1,fill_lastyear,관광·도심,dl_v2,0.0455,0.8796,6.9147,16.4250
+2,fill_lastyear,관광·도심,gate x=0.40,0.0438,0.8678,6.7297,16.4250
+3,fill_lastyear,관광·도심,mlp_c,0.0442,0.8848,7.0742,16.4250
+4,fill_lastyear,관광·도심,ridge v2_final,0.0454,0.8529,7.1448,16.4250
+5,fill_lastyear,대학가,baseline_v2,0.0580,0.7724,6.7157,19.0000
+6,fill_lastyear,대학가,dl_v2,0.0452,0.8829,5.9324,19.0000
+7,fill_lastyear,대학가,gate x=0.40,0.0580,0.7724,6.7157,19.0000
+8,fill_lastyear,대학가,mlp_c,0.0515,0.8197,6.6066,19.0000
+9,fill_lastyear,대학가,ridge v2_final,0.0426,0.8842,6.2901,19.0000
+10,fill_lastyear,발달상권,baseline_v2,0.0448,0.8140,6.9458,26.2500
+11,fill_lastyear,발달상권,dl_v2,0.0527,0.8025,7.3457,26.2500
+12,fill_lastyear,발달상권,gate x=0.40,0.0447,0.8158,6.9255,26.2500
+13,fill_lastyear,발달상권,mlp_c,0.0568,0.7719,8.4101,26.2500
+14,fill_lastyear,발달상권,ridge v2_final,0.0536,0.8112,7.0372,26.2500
+15,fill_lastyear,신흥 변화,baseline_v2,0.0603,0.7223,8.3892,38.0500
+16,fill_lastyear,신흥 변화,dl_v2,0.0681,0.7151,7.8221,38.0500
+17,fill_lastyear,신흥 변화,gate x=0.40,0.0589,0.7269,7.7609,38.0500
+18,fill_lastyear,신흥 변화,mlp_c,0.0735,0.6744,8.4936,38.0500
+19,fill_lastyear,신흥 변화,ridge v2_final,0.0666,0.7042,7.7311,38.0500
+20,fill_lastyear,업무지구,baseline_v2,0.0382,0.8943,6.4310,24.5250
+21,fill_lastyear,업무지구,dl_v2,0.0476,0.8729,7.0296,24.5250
+22,fill_lastyear,업무지구,gate x=0.40,0.0382,0.8943,6.4310,24.5250
+23,fill_lastyear,업무지구,mlp_c,0.0495,0.8464,8.0886,24.5250
+24,fill_lastyear,업무지구,ridge v2_final,0.0483,0.8518,6.8401,24.5250
+25,fill_lastyear,주거,baseline_v2,0.0522,0.7797,8.3696,258.2000
+26,fill_lastyear,주거,dl_v2,0.0627,0.7409,8.4497,258.2000
+27,fill_lastyear,주거,gate x=0.40,0.0520,0.7819,7.9826,258.2000
+28,fill_lastyear,주거,mlp_c,0.0690,0.7020,9.1880,258.2000
+29,fill_lastyear,주거,ridge v2_final,0.0606,0.7281,8.3552,258.2000
+30,fill_lastyear,한강·공원,baseline_v2,0.0476,0.8037,6.9545,34.0000
+31,fill_lastyear,한강·공원,dl_v2,0.0479,0.7963,7.4675,34.0000
+32,fill_lastyear,한강·공원,gate x=0.40,0.0483,0.7963,6.9871,34.0000
+33,fill_lastyear,한강·공원,mlp_c,0.0532,0.7382,8.0435,34.0000
+34,fill_lastyear,한강·공원,ridge v2_final,0.0455,0.7890,7.7932,34.0000
+35,fill_lastyear,행사장,baseline_v2,0.1638,0.4450,19.0047,5.0000
+36,fill_lastyear,행사장,dl_v2,0.1256,0.4400,17.7518,5.0000
+37,fill_lastyear,행사장,gate x=0.40,0.1534,0.4550,18.9295,5.0000
+38,fill_lastyear,행사장,mlp_c,0.1363,0.4600,18.2257,5.0000
+39,fill_lastyear,행사장,ridge v2_final,0.1249,0.4350,18.0541,5.0000
