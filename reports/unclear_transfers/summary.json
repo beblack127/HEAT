@@ -1,0 +1,269 @@
+{
+ "unclear_dongs": [
+  "11230545",
+  "11290685",
+  "11290705",
+  "11290715",
+  "11320512",
+  "11320660",
+  "11350570"
+ ],
+ "rule": {
+  "emerging_dongs_min_max": [
+   315,
+   317
+  ],
+  "P@10": {
+   "blend": 0.5892,
+   "ridge standalone": 0.534,
+   "ridge v2_final": 0.6305
+  },
+  "spearman": {
+   "blend": 0.6993,
+   "ridge standalone": 0.6899,
+   "ridge v2_final": 0.7261
+  },
+  "ridge_vs_blend_P@10": {
+   "diff": 0.0414,
+   "better_equal_worse": [
+    21,
+    7,
+    6
+   ],
+   "blocks": [
+    3,
+    2,
+    0
+   ],
+   "bootstrap_95": [
+    0.0018,
+    0.0855
+   ],
+   "bootstrap_share_better": 0.98
+  },
+  "level_dongs_min_max": [
+   420,
+   422
+  ],
+  "mean_wape": {
+   "baseline_v2": 7.38,
+   "ridge standalone": 8.498,
+   "ridge v2_final": 7.303,
+   "ridge+v2": 7.388
+  },
+  "pooled_wape": {
+   "baseline_v2": 7.269,
+   "ridge standalone": 8.342,
+   "ridge v2_final": 7.225,
+   "ridge+v2": 7.278
+  },
+  "ridge v2_final_vs_baseline_v2_wape": {
+   "diff": 0.077,
+   "better_equal_worse": [
+    21,
+    0,
+    19
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.4543,
+    0.6301
+   ],
+   "bootstrap_share_better": 0.601
+  },
+  "ridge+v2_vs_baseline_v2_wape": {
+   "diff": -0.0084,
+   "better_equal_worse": [
+    26,
+    0,
+    14
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.5124,
+    0.4216
+   ],
+   "bootstrap_share_better": 0.503
+  }
+ },
+ "window": {
+  "emerging_dongs_min_max": [
+   310,
+   314
+  ],
+  "P@10": {
+   "blend": 0.5825,
+   "ridge standalone": 0.5266,
+   "ridge v2_final": 0.629
+  },
+  "spearman": {
+   "blend": 0.6921,
+   "ridge standalone": 0.6859,
+   "ridge v2_final": 0.7208
+  },
+  "ridge_vs_blend_P@10": {
+   "diff": 0.0465,
+   "better_equal_worse": [
+    22,
+    6,
+    6
+   ],
+   "blocks": [
+    4,
+    1,
+    0
+   ],
+   "bootstrap_95": [
+    0.0028,
+    0.0939
+   ],
+   "bootstrap_share_better": 0.986
+  },
+  "level_dongs_min_max": [
+   415,
+   418
+  ],
+  "mean_wape": {
+   "baseline_v2": 7.336,
+   "ridge standalone": 8.463,
+   "ridge v2_final": 7.266,
+   "ridge+v2": 7.352
+  },
+  "pooled_wape": {
+   "baseline_v2": 7.225,
+   "ridge standalone": 8.305,
+   "ridge v2_final": 7.188,
+   "ridge+v2": 7.241
+  },
+  "ridge v2_final_vs_baseline_v2_wape": {
+   "diff": 0.0698,
+   "better_equal_worse": [
+    21,
+    0,
+    19
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.456,
+    0.6132
+   ],
+   "bootstrap_share_better": 0.592
+  },
+  "ridge+v2_vs_baseline_v2_wape": {
+   "diff": -0.0163,
+   "better_equal_worse": [
+    25,
+    0,
+    15
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.517,
+    0.4091
+   ],
+   "bootstrap_share_better": 0.491
+  }
+ },
+ "always": {
+  "emerging_dongs_min_max": [
+   308,
+   310
+  ],
+  "P@10": {
+   "blend": 0.5844,
+   "ridge standalone": 0.5285,
+   "ridge v2_final": 0.6319
+  },
+  "spearman": {
+   "blend": 0.6921,
+   "ridge standalone": 0.686,
+   "ridge v2_final": 0.7216
+  },
+  "ridge_vs_blend_P@10": {
+   "diff": 0.0474,
+   "better_equal_worse": [
+    22,
+    5,
+    7
+   ],
+   "blocks": [
+    4,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    0.0,
+    0.0958
+   ],
+   "bootstrap_share_better": 0.976
+  },
+  "level_dongs_min_max": [
+   413,
+   415
+  ],
+  "mean_wape": {
+   "baseline_v2": 7.328,
+   "ridge standalone": 8.455,
+   "ridge v2_final": 7.26,
+   "ridge+v2": 7.345
+  },
+  "pooled_wape": {
+   "baseline_v2": 7.214,
+   "ridge standalone": 8.297,
+   "ridge v2_final": 7.18,
+   "ridge+v2": 7.231
+  },
+  "ridge v2_final_vs_baseline_v2_wape": {
+   "diff": 0.0684,
+   "better_equal_worse": [
+    21,
+    0,
+    19
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.4573,
+    0.6128
+   ],
+   "bootstrap_share_better": 0.59
+  },
+  "ridge+v2_vs_baseline_v2_wape": {
+   "diff": -0.0167,
+   "better_equal_worse": [
+    25,
+    0,
+    15
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_95": [
+    -0.5173,
+    0.4089
+   ],
+   "bootstrap_share_better": 0.49
+  }
+ }
+}

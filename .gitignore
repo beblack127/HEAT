@@ -26,3 +26,9 @@ venv/
 # search_v2 모델 실행 결과(시점별 예측, 로컬). 요약은 reports/search_v2
 runs/
 runs_attn_gpu/
+# DL plan forecasts (config/dl_plan.yaml, ~130MB). Regenerate with heat_ml/common/run_dl_plan.sh; scores are in reports/dl_v2/
+heat_ml/common/runs/models/*
+!heat_ml/common/runs/models/last_year_aligned/
+# Step-change refits (experiments/shift_plan_2026-12-06.md, ~24MB). Regenerate with heat_ml.common.run_shift; scores in reports/shift/
+heat_ml/common/runs/shift_adjust/
+heat_ml/common/runs/shift_p7/

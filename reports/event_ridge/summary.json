@@ -1,0 +1,460 @@
+{
+ "plan": "config/event_type_plan_2026-12-06.yaml (jaehyun-search 88dc889), E_event",
+ "mode": "fill_lastyear",
+ "scoring": "재민 score_common.py (jaemin 7a76143) metrics, fill_lastyear only",
+ "check_reference_rebuild_max_rel_gap": 0.0,
+ "emerging_mean": {
+  "blend": {
+   "P@10_clean": 0.5165,
+   "P@10_clean_no_steps": 0.5,
+   "P@10_clean_no_spikes": 0.5082,
+   "spearman_clean": 0.5763
+  },
+  "ref_adjust": {
+   "P@10_clean": 0.5432,
+   "P@10_clean_no_steps": 0.5304,
+   "P@10_clean_no_spikes": 0.5456,
+   "spearman_clean": 0.611
+  },
+  "ref_adjust+event": {
+   "P@10_clean": 0.5395,
+   "P@10_clean_no_steps": 0.5313,
+   "P@10_clean_no_spikes": 0.5447,
+   "spearman_clean": 0.6122
+  },
+  "ridge v2_final": {
+   "P@10_clean": 0.5423,
+   "P@10_clean_no_steps": 0.5304,
+   "P@10_clean_no_spikes": 0.5447,
+   "spearman_clean": 0.6086
+  },
+  "ridge+event": {
+   "P@10_clean": 0.5404,
+   "P@10_clean_no_steps": 0.5323,
+   "P@10_clean_no_spikes": 0.5437,
+   "spearman_clean": 0.61
+  }
+ },
+ "level_mean": {
+  "baseline_v2": {
+   "e13_median": 0.0505,
+   "e13_within_10": 0.7842,
+   "wape_weekly": 7.6623,
+   "e13_median_trusted": 0.0462,
+   "e13_median_flagged": 0.094,
+   "e13_median_event": 0.1038
+  },
+  "ref_adjust": {
+   "e13_median": 0.0574,
+   "e13_within_10": 0.7523,
+   "wape_weekly": 7.7037,
+   "e13_median_trusted": 0.0543,
+   "e13_median_flagged": 0.0866,
+   "e13_median_event": 0.0961
+  },
+  "ref_adjust+event": {
+   "e13_median": 0.0575,
+   "e13_within_10": 0.7505,
+   "wape_weekly": 7.6832,
+   "e13_median_trusted": 0.0542,
+   "e13_median_flagged": 0.0871,
+   "e13_median_event": 0.0825
+  },
+  "ridge v2_final": {
+   "e13_median": 0.0574,
+   "e13_within_10": 0.7513,
+   "wape_weekly": 7.7388,
+   "e13_median_trusted": 0.0543,
+   "e13_median_flagged": 0.0887,
+   "e13_median_event": 0.096
+  },
+  "ridge+event": {
+   "e13_median": 0.0574,
+   "e13_within_10": 0.7495,
+   "wape_weekly": 7.7177,
+   "e13_median_trusted": 0.0542,
+   "e13_median_flagged": 0.0885,
+   "e13_median_event": 0.0821
+  }
+ },
+ "event_cells_pooled_weekly_wape": {
+  "event": {
+   "baseline_v2": 15.208,
+   "ref_adjust": 13.772,
+   "ref_adjust+event": 12.868,
+   "ridge v2_final": 13.8,
+   "ridge+event": 12.885
+  },
+  "event_ly": {
+   "baseline_v2": 14.037,
+   "ref_adjust": 12.769,
+   "ref_adjust+event": 12.19,
+   "ridge v2_final": 12.798,
+   "ridge+event": 12.207
+  }
+ },
+ "event_cells_per_origin_mean": {
+  "n_cells_event": 26.5,
+  "n_cells_event_ly": 45.7
+ },
+ "judgement": {
+  "emerging|ridge+event vs ridge v2_final|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5404,
+    0.5423
+   ],
+   "diff": -0.0018,
+   "origins_better_equal_worse": [
+    10,
+    15,
+    9
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.411,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ridge+event vs ridge v2_final|P@10_clean_no_steps": {
+   "origins": 34,
+   "mean": [
+    0.5323,
+    0.5304
+   ],
+   "diff": 0.0019,
+   "origins_better_equal_worse": [
+    7,
+    22,
+    5
+   ],
+   "blocks": [
+    2,
+    2,
+    1
+   ],
+   "bootstrap_share": 0.628,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ridge+event vs ridge v2_final|P@10_clean_no_spikes": {
+   "origins": 34,
+   "mean": [
+    0.5437,
+    0.5447
+   ],
+   "diff": -0.001,
+   "origins_better_equal_worse": [
+    6,
+    21,
+    7
+   ],
+   "blocks": [
+    4,
+    0,
+    1
+   ],
+   "bootstrap_share": 0.412,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ridge+event vs ridge v2_final|e13_median": {
+   "origins": 40,
+   "mean": [
+    0.0574,
+    0.0574
+   ],
+   "diff": -0.0,
+   "origins_better_equal_worse": [
+    22,
+    0,
+    18
+   ],
+   "blocks": [
+    2,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.44,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true
+   },
+   "replaces": false
+  },
+  "level|ridge+event vs ridge v2_final|wape_weekly": {
+   "origins": 40,
+   "mean": [
+    7.7177,
+    7.7388
+   ],
+   "diff": 0.021,
+   "origins_better_equal_worse": [
+    31,
+    0,
+    9
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_share": 0.965,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": true,
+    "3_blocks": true
+   },
+   "replaces": true
+  },
+  "emerging|ref_adjust+event vs ref_adjust|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5395,
+    0.5432
+   ],
+   "diff": -0.0037,
+   "origins_better_equal_worse": [
+    9,
+    15,
+    10
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.332,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+event vs ref_adjust|P@10_clean_no_steps": {
+   "origins": 34,
+   "mean": [
+    0.5313,
+    0.5304
+   ],
+   "diff": 0.0009,
+   "origins_better_equal_worse": [
+    6,
+    23,
+    5
+   ],
+   "blocks": [
+    2,
+    2,
+    1
+   ],
+   "bootstrap_share": 0.547,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+event vs ref_adjust|P@10_clean_no_spikes": {
+   "origins": 34,
+   "mean": [
+    0.5447,
+    0.5456
+   ],
+   "diff": -0.0009,
+   "origins_better_equal_worse": [
+    4,
+    25,
+    5
+   ],
+   "blocks": [
+    2,
+    2,
+    1
+   ],
+   "bootstrap_share": 0.464,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+event vs ref_adjust|e13_median": {
+   "origins": 40,
+   "mean": [
+    0.0575,
+    0.0574
+   ],
+   "diff": -0.0001,
+   "origins_better_equal_worse": [
+    26,
+    0,
+    14
+   ],
+   "blocks": [
+    2,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.393,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+event vs ref_adjust|wape_weekly": {
+   "origins": 40,
+   "mean": [
+    7.6832,
+    7.7037
+   ],
+   "diff": 0.0205,
+   "origins_better_equal_worse": [
+    31,
+    0,
+    9
+   ],
+   "blocks": [
+    3,
+    0,
+    1
+   ],
+   "bootstrap_share": 0.958,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": true,
+    "3_blocks": true
+   },
+   "replaces": true
+  },
+  "emerging|ridge+event vs blend|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5404,
+    0.5165
+   ],
+   "diff": 0.0239,
+   "origins_better_equal_worse": [
+    18,
+    5,
+    11
+   ],
+   "blocks": [
+    2,
+    2,
+    1
+   ],
+   "bootstrap_share": 0.84,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ridge+event vs baseline_v2|e13_median": {
+   "origins": 40,
+   "mean": [
+    0.0574,
+    0.0505
+   ],
+   "diff": -0.0069,
+   "origins_better_equal_worse": [
+    16,
+    0,
+    24
+   ],
+   "blocks": [
+    1,
+    0,
+    3
+   ],
+   "bootstrap_share": 0.089,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+event vs blend|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5395,
+    0.5165
+   ],
+   "diff": 0.023,
+   "origins_better_equal_worse": [
+    17,
+    6,
+    11
+   ],
+   "blocks": [
+    2,
+    2,
+    1
+   ],
+   "bootstrap_share": 0.841,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+event vs baseline_v2|e13_median": {
+   "origins": 40,
+   "mean": [
+    0.0575,
+    0.0505
+   ],
+   "diff": -0.007,
+   "origins_better_equal_worse": [
+    15,
+    0,
+    25
+   ],
+   "blocks": [
+    1,
+    0,
+    3
+   ],
+   "bootstrap_share": 0.083,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  }
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "plan": "config/event_type_plan_2026-12-06.yaml (jaehyun-search 88dc889), A_lag",
+ "mode": "fill_lastyear",
+ "candidate_dir": "heat_ml/types/runs/a_ens/s4_lag_fill_lastyear",
+ "scoring": "재민 score_common.py (jaemin 7a76143) metrics, fill_lastyear only",
+ "check_reference_rebuild_max_rel_gap": 0.0,
+ "emerging_mean": {
+  "a_ens": {
+   "P@10_clean": 0.545,
+   "P@10_clean_no_steps": 0.5304,
+   "P@10_clean_no_spikes": 0.5388,
+   "spearman_clean": 0.6015
+  },
+  "blend": {
+   "P@10_clean": 0.5165,
+   "P@10_clean_no_steps": 0.5,
+   "P@10_clean_no_spikes": 0.5082,
+   "spearman_clean": 0.5763
+  },
+  "ref_adjust": {
+   "P@10_clean": 0.5432,
+   "P@10_clean_no_steps": 0.5304,
+   "P@10_clean_no_spikes": 0.5456,
+   "spearman_clean": 0.611
+  },
+  "ref_adjust+a_ens": {
+   "P@10_clean": 0.5469,
+   "P@10_clean_no_steps": 0.5313,
+   "P@10_clean_no_spikes": 0.5398,
+   "spearman_clean": 0.6041
+  },
+  "ridge v2_final": {
+   "P@10_clean": 0.5423,
+   "P@10_clean_no_steps": 0.5304,
+   "P@10_clean_no_spikes": 0.5447,
+   "spearman_clean": 0.6086
+  }
+ },
+ "level_mean": {
+  "a_ens": {
+   "e13_median": 0.0938,
+   "e13_within_10": 0.5331,
+   "wape_weekly": 10.7303,
+   "e13_median_trusted": 0.0906,
+   "e13_median_flagged": 0.1248,
+   "e13_median_event": 0.136
+  },
+  "baseline_v2": {
+   "e13_median": 0.0503,
+   "e13_within_10": 0.7829,
+   "wape_weekly": 7.5728,
+   "e13_median_trusted": 0.0468,
+   "e13_median_flagged": 0.0914,
+   "e13_median_event": 0.0868
+  },
+  "ref_adjust": {
+   "e13_median": 0.0659,
+   "e13_within_10": 0.7026,
+   "wape_weekly": 7.971,
+   "e13_median_trusted": 0.063,
+   "e13_median_flagged": 0.0911,
+   "e13_median_event": 0.0854
+  },
+  "ref_adjust+a_ens": {
+   "e13_median": 0.0936,
+   "e13_within_10": 0.5359,
+   "wape_weekly": 10.6561,
+   "e13_median_trusted": 0.0906,
+   "e13_median_flagged": 0.1184,
+   "e13_median_event": 0.1355
+  },
+  "ridge v2_final": {
+   "e13_median": 0.066,
+   "e13_within_10": 0.7003,
+   "wape_weekly": 8.0312,
+   "e13_median_trusted": 0.063,
+   "e13_median_flagged": 0.0958,
+   "e13_median_event": 0.0854
+  }
+ },
+ "event_cells_pooled_weekly_wape": {
+  "event": {
+   "a_ens": 17.362,
+   "baseline_v2": 14.94,
+   "ref_adjust": 13.852,
+   "ref_adjust+a_ens": 17.329,
+   "ridge v2_final": 13.885
+  },
+  "event_ly": {
+   "a_ens": 16.345,
+   "baseline_v2": 13.823,
+   "ref_adjust": 12.917,
+   "ref_adjust+a_ens": 16.31,
+   "ridge v2_final": 12.951
+  }
+ },
+ "event_cells_per_origin_mean": {
+  "n_cells_event": 38.2,
+  "n_cells_event_ly": 61.8
+ },
+ "judgement": {
+  "emerging|a_ens vs ridge v2_final|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.545,
+    0.5423
+   ],
+   "diff": 0.0028,
+   "origins_better_equal_worse": [
+    15,
+    7,
+    12
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.539,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|a_ens vs ridge v2_final|P@10_clean_no_steps": {
+   "origins": 34,
+   "mean": [
+    0.5304,
+    0.5304
+   ],
+   "diff": -0.0,
+   "origins_better_equal_worse": [
+    15,
+    6,
+    13
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.491,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|a_ens vs ridge v2_final|P@10_clean_no_spikes": {
+   "origins": 34,
+   "mean": [
+    0.5388,
+    0.5447
+   ],
+   "diff": -0.0058,
+   "origins_better_equal_worse": [
+    13,
+    6,
+    15
+   ],
+   "blocks": [
+    3,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.388,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|a_ens vs ridge v2_final|e13_median": {
+   "origins": 23,
+   "mean": [
+    0.0938,
+    0.066
+   ],
+   "diff": -0.0278,
+   "origins_better_equal_worse": [
+    1,
+    0,
+    22
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "level|a_ens vs ridge v2_final|wape_weekly": {
+   "origins": 23,
+   "mean": [
+    10.7303,
+    8.0312
+   ],
+   "diff": -2.6991,
+   "origins_better_equal_worse": [
+    0,
+    0,
+    23
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+a_ens vs ref_adjust|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5469,
+    0.5432
+   ],
+   "diff": 0.0037,
+   "origins_better_equal_worse": [
+    15,
+    7,
+    12
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.55,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+a_ens vs ref_adjust|P@10_clean_no_steps": {
+   "origins": 34,
+   "mean": [
+    0.5313,
+    0.5304
+   ],
+   "diff": 0.0009,
+   "origins_better_equal_worse": [
+    16,
+    5,
+    13
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.507,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+a_ens vs ref_adjust|P@10_clean_no_spikes": {
+   "origins": 34,
+   "mean": [
+    0.5398,
+    0.5456
+   ],
+   "diff": -0.0058,
+   "origins_better_equal_worse": [
+    13,
+    6,
+    15
+   ],
+   "blocks": [
+    3,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.399,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+a_ens vs ref_adjust|e13_median": {
+   "origins": 23,
+   "mean": [
+    0.0936,
+    0.0659
+   ],
+   "diff": -0.0277,
+   "origins_better_equal_worse": [
+    1,
+    0,
+    22
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+a_ens vs ref_adjust|wape_weekly": {
+   "origins": 23,
+   "mean": [
+    10.6561,
+    7.971
+   ],
+   "diff": -2.685,
+   "origins_better_equal_worse": [
+    0,
+    0,
+    23
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "emerging|a_ens vs blend|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.545,
+    0.5165
+   ],
+   "diff": 0.0285,
+   "origins_better_equal_worse": [
+    15,
+    7,
+    12
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.812,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|a_ens vs baseline_v2|e13_median": {
+   "origins": 23,
+   "mean": [
+    0.0938,
+    0.0503
+   ],
+   "diff": -0.0435,
+   "origins_better_equal_worse": [
+    0,
+    0,
+    23
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  },
+  "emerging|ref_adjust+a_ens vs blend|P@10_clean": {
+   "origins": 34,
+   "mean": [
+    0.5469,
+    0.5165
+   ],
+   "diff": 0.0303,
+   "origins_better_equal_worse": [
+    16,
+    7,
+    11
+   ],
+   "blocks": [
+    3,
+    1,
+    1
+   ],
+   "bootstrap_share": 0.833,
+   "checks": {
+    "1_mean": true,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": true,
+    "4_spearman": true
+   },
+   "replaces": false
+  },
+  "level|ref_adjust+a_ens vs baseline_v2|e13_median": {
+   "origins": 23,
+   "mean": [
+    0.0936,
+    0.0503
+   ],
+   "diff": -0.0433,
+   "origins_better_equal_worse": [
+    0,
+    0,
+    23
+   ],
+   "blocks": [
+    0,
+    0,
+    2
+   ],
+   "bootstrap_share": 0.0,
+   "checks": {
+    "1_mean": false,
+    "2_bootstrap>=0.90": false,
+    "3_blocks": false
+   },
+   "replaces": false
+  }
+ }
+}

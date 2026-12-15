@@ -1,0 +1,41 @@
+# Release-lag re-evaluation of the champion (준혁 ridge v2_final). Committed BEFORE any lagged result is seen.
+# Asked by 재현 (Slack #agent 2026-12-04 02:00): add release_lag to the common evaluation, take filled values as input,
+# re-evaluate the champion. Data from 재현 jaehyun-search 9d8bb9a (release_calendar.csv, subway_weekly.csv.gz).
+
+problem: >
+  Living-mobility monthly files are published around the 5th-9th of the next month (calendar: the 10th,
+  conservative). At an origin o the last known week is a(o) = release_calendar.mobility_last_week, 2-6 weeks
+  (mean 4) before o. Every model so far used weeks a(o)+1..o as if known.
+
+rule (applies to every origin, the forecast origin and every training / tuning origin alike):
+  inputs: history at origin p uses S4 weeks <= a(p); weeks a(p)+1..p are replaced as the mode says
+  labels: a model fit at origin c learns only from labels <= a(c)
+  tuning: the two 13-week alpha blocks end at a(c) (they ended at c before), so validation labels are known at c
+  unchanged: truth / masked scoring, the 34 emerging origins and 40 level origins, S4 input, data to 2025-08-31,
+             year-earlier weeks (always published), calendar features
+
+modes:
+  fill_lastyear:            # MAIN (pre-specified: 재현 12-03 asked for 경호's method; it was not chosen on results)
+    gap week w = same week a year earlier x (last 4 known weeks / the same 4 weeks a year earlier)
+  fill_avg:                 # secondary: mean of lastyear and subway fills (재현 12-04; chosen after seeing fill WAPE,
+    gap week w = (lastyear + subway) / 2   # so reported, never used to choose)
+    subway = alighting(w) x (last 4 known mobility weeks / same 4 subway weeks); the origin's own week uses Mon-Thu
+    no station: lastyear; no year-earlier value: mean of the last 4 known weeks (as 재현 fill.py)
+  shift:                    # secondary: no filling; features from a(p), forecast weeks p+1..p+13 at distance h = w - a(p)
+    (h runs up to 19; ridge has h as a numeric input)
+
+baselines under the same modes (for the comparison table):
+  blend (emerging): change_4w and base step from the mode's history (shift: from a(o), as 재현 'stale')
+  baseline_v2 (level): recent 13-week mean from the mode's history; per-dong w fit only on earlier origins whose
+    13 target weeks ended by a(o), each with its own lagged mean
+
+judgement (MAIN mode, S4, transfer dongs out, config/selection_rule.yaml unchanged):
+  emerging: ridge vs blend, conditions 1-4 of the rule (mean P@10, block bootstrap >= 0.90, 13-week blocks won >= lost,
+            spearman not lower by > 0.01). Condition 5 (four input corrections) is NOT re-run under lag (compute);
+            it passed without lag and is reported as not re-checked.
+  level: ridge vs baseline_v2 on the 40 level origins, the rule's level conditions
+  report: all three modes and the no-lag numbers side by side; the main result is fill_lastyear
+
+limits known before running:
+  - S4 factors were set once from whole anomaly windows (as before)
+  - the calendar assumes the 10th; actual release days were the 5th-9th

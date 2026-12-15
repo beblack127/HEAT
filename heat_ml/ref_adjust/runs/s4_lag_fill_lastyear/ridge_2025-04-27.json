@@ -1,0 +1,1 @@
+{"params": {"alpha": 1000}, "training_rows": 609180, "last_label": "2025-03-30", "known_week": "2025-03-30", "mode": "fill_lastyear", "seconds": 118.1, "model": "ref_adjust", "ridge": "ridge v2_final standalone (saved run)", "shifted_dongs": 30}

@@ -1,0 +1,1 @@
+{"params": {"num_leaves": 31, "min_data_in_leaf": 50, "learning_rate": 0.07}, "iterations": 456, "known_week": "2025-04-27", "last_label": "2025-04-27", "training_rows": 631332, "seconds": 310.8}

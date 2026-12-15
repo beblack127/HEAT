@@ -1,0 +1,301 @@
+{
+ "sanity_blend_nolag_max_gap": 0.0,
+ "mean_gap_weeks_34_origins": 4.03,
+ "baseline_v2_fit_origins_min_max": {
+  "none": [
+   10,
+   47
+  ],
+  "fill_lastyear": [
+   5,
+   42
+  ],
+  "fill_avg": [
+   5,
+   42
+  ],
+  "shift": [
+   5,
+   42
+  ]
+ },
+ "emerging_mean": {
+  "fill_avg|blend": {
+   "P@10": 0.5368,
+   "spearman": 0.5828
+  },
+  "fill_avg|ridge v2_final": {
+   "P@10": 0.5662,
+   "spearman": 0.6203
+  },
+  "fill_lastyear|blend": {
+   "P@10": 0.5165,
+   "spearman": 0.5763
+  },
+  "fill_lastyear|ridge v2_final": {
+   "P@10": 0.5423,
+   "spearman": 0.6086
+  },
+  "none|blend": {
+   "P@10": 0.5892,
+   "spearman": 0.6993
+  },
+  "none|ridge v2_final": {
+   "P@10": 0.6305,
+   "spearman": 0.7261
+  },
+  "shift|blend": {
+   "P@10": 0.5239,
+   "spearman": 0.578
+  },
+  "shift|ridge v2_final": {
+   "P@10": 0.5487,
+   "spearman": 0.6376
+  }
+ },
+ "level_mean_wape": {
+  "fill_avg|baseline_v2": 7.703,
+  "fill_avg|ridge v2_final": 8.058,
+  "fill_lastyear|baseline_v2": 7.662,
+  "fill_lastyear|ridge v2_final": 7.739,
+  "none|baseline_v2": 7.38,
+  "none|ridge v2_final": 7.303,
+  "shift|baseline_v2": 7.657,
+  "shift|ridge v2_final": 8.15
+ },
+ "judgement": {
+  "none": {
+   "emerging_ridge_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.6305,
+     0.5892
+    ],
+    "spearman": [
+     0.7261,
+     0.6993
+    ],
+    "origins_better_equal_worse": [
+     21,
+     7,
+     6
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     2,
+     0
+    ],
+    "bootstrap_95": [
+     0.0018,
+     0.0855
+    ],
+    "bootstrap_share_above_0": 0.98,
+    "checks": {
+     "1_mean_P@10_higher": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks_won>=lost": true,
+     "4_spearman_not_lower_by_0.01": true
+    },
+    "condition_5": "not re-run under lag (plan)"
+   },
+   "level_ridge_vs_baseline_v2": {
+    "origins": 40,
+    "mean_wape": {
+     "baseline_v2": 7.38,
+     "ridge v2_final": 7.303
+    },
+    "origins_better_equal_worse": [
+     21,
+     0,
+     19
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     0,
+     1
+    ],
+    "bootstrap_95": [
+     -0.454,
+     0.63
+    ],
+    "bootstrap_share_above_0": 0.601,
+    "ridge_replaces_baseline_v2": false
+   }
+  },
+  "fill_lastyear": {
+   "emerging_ridge_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.5423,
+     0.5165
+    ],
+    "spearman": [
+     0.6086,
+     0.5763
+    ],
+    "origins_better_equal_worse": [
+     19,
+     5,
+     10
+    ],
+    "blocks_better_equal_worse": [
+     2,
+     1,
+     2
+    ],
+    "bootstrap_95": [
+     -0.0101,
+     0.0616
+    ],
+    "bootstrap_share_above_0": 0.909,
+    "checks": {
+     "1_mean_P@10_higher": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks_won>=lost": true,
+     "4_spearman_not_lower_by_0.01": true
+    },
+    "condition_5": "not re-run under lag (plan)"
+   },
+   "level_ridge_vs_baseline_v2": {
+    "origins": 40,
+    "mean_wape": {
+     "baseline_v2": 7.662,
+     "ridge v2_final": 7.739
+    },
+    "origins_better_equal_worse": [
+     16,
+     0,
+     24
+    ],
+    "blocks_better_equal_worse": [
+     2,
+     0,
+     2
+    ],
+    "bootstrap_95": [
+     -0.429,
+     0.318
+    ],
+    "bootstrap_share_above_0": 0.342,
+    "ridge_replaces_baseline_v2": false
+   }
+  },
+  "fill_avg": {
+   "emerging_ridge_vs_blend": {
+    "origins": 34,
+    "P@10": [
+     0.5662,
+     0.5368
+    ],
+    "spearman": [
+     0.6203,
+     0.5828
+    ],
+    "origins_better_equal_worse": [
+     20,
+     7,
+     7
+    ],
+    "blocks_better_equal_worse": [
+     3,
+     0,
+     2
+    ],
+    "bootstrap_95": [
+     -0.0101,
+     0.068
+    ],
+    "bootstrap_share_above_0": 0.918,
+    "checks": {
+     "1_mean_P@10_higher": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks_won>=lost": true,
+     "4_spearman_not_lower_by_0.01": true
+    },
+    "condition_5": "not re-run under lag (plan)"
+   },
+   "level_ridge_vs_baseline_v2": {
+    "origins": 40,
+    "mean_wape": {
+     "baseline_v2": 7.703,
+     "ridge v2_final": 8.058
+    },
+    "origins_better_equal_worse": [
+     13,
+     0,
+     27
+    ],
+    "blocks_better_equal_worse": [
+     2,
+     0,
+     2
+    ],
+    "bootstrap_95": [
+     -0.754,
+     0.055
+    ],
+    "bootstrap_share_above_0": 0.047,
+    "ridge_replaces_baseline_v2": false
+   }
+  },
+  "shift": {
+   "emerging_ridge_vs_blend": {
+    "origins": 32,
+    "P@10": [
+     0.5732,
+     0.5273
+    ],
+    "spearman": [
+     0.6376,
+     0.5791
+    ],
+    "origins_better_equal_worse": [
+     14,
+     6,
+     12
+    ],
+    "blocks_better_equal_worse": [
+     2,
+     0,
+     3
+    ],
+    "bootstrap_95": [
+     -0.0137,
+     0.0977
+    ],
+    "bootstrap_share_above_0": 0.932,
+    "checks": {
+     "1_mean_P@10_higher": true,
+     "2_bootstrap>=0.90": true,
+     "3_blocks_won>=lost": false,
+     "4_spearman_not_lower_by_0.01": true
+    },
+    "condition_5": "not re-run under lag (plan)"
+   },
+   "level_ridge_vs_baseline_v2": {
+    "origins": 40,
+    "mean_wape": {
+     "baseline_v2": 7.657,
+     "ridge v2_final": 8.15
+    },
+    "origins_better_equal_worse": [
+     11,
+     0,
+     29
+    ],
+    "blocks_better_equal_worse": [
+     0,
+     0,
+     4
+    ],
+    "bootstrap_95": [
+     -0.829,
+     -0.191
+    ],
+    "bootstrap_share_above_0": 0.0,
+    "ridge_replaces_baseline_v2": false
+   }
+  }
+ },
+ "main_mode": "fill_lastyear"
+}
