@@ -250,7 +250,11 @@ ul.ev em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-
 <style>
 .legend,.layers{background:var(--bg);color:var(--ink);border-radius:12px;border:1px solid var(--rule);padding:9px 12px;font-size:12px}
 .legend b{display:block;margin:0 0 5px;font-family:var(--title);font-weight:400;font-size:14px}
-.legend .row{display:flex;align-items:center;gap:7px;margin:2px 0}
+.legend .row{display:flex;align-items:center;gap:7px;margin:1px -6px;padding:2px 6px;width:calc(100% + 12px);border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:6px}
+.legend .row:hover{background:var(--rule)}
+.legend.picking .row{opacity:.45}.legend.picking .row.on{opacity:1;font-weight:600}
+.legend .row.on i{outline:2px solid var(--ink);outline-offset:1px}
+.lreset{margin:6px 0 0;padding:0;border:0;background:none;color:var(--sub);font:inherit;text-decoration:underline;cursor:pointer}
 .legend i{display:inline-block;width:16px;height:10px;border-radius:2px}
 .layers label{display:flex;align-items:center;gap:6px;cursor:pointer;margin:2px 0}
 .layers input{accent-color:var(--ink)}
@@ -339,17 +343,20 @@ function past(i){   // 그 주까지 13주 실제 평균으로 핫플 순위, 1�
   return PS[key] = {m, lr, n: cs.length, g, er, emN: Math.round(Object.keys(er).length * 0.1), hotN: Math.round(cs.length * 0.1)};
 }
 const win = i => [D.hist.ax[i - 12], addDays(D.hist.ax[i], 6)];
-function fill(c){
-  const r = rec(c); if (!r) return css('--na');
+function cls(c){   // 범례 칸 이름(--r6 등)
+  const r = rec(c); if (!r) return '--na';
   if (!atFc()) { const P = past(SLI);
-    if (MODE === 'hot') { if (P.lr[c] == null) return css('--na'); const q = P.lr[c] / P.n; let k = 0; while (k < 5 && q > HOTB[k]) k++; return css(HOTC[k]); }
-    if (P.er[c] == null) return css('--na'); const B = [10, 20, P.emN, 48, 80]; let k = 0; while (k < 5 && P.er[c] > B[k]) k++; return css(EMC[k]); }
-  if (MODE === 'hot') { const q = r.lr / nDong(); let k = 0; while (k < 5 && q > HOTB[k]) k++; return css(HOTC[k]); }
-  if (r.er == null) return css('--na');
-  const B = emB(); let k = 0; while (k < 5 && r.er > B[k]) k++; return css(EMC[k]);
+    if (MODE === 'hot') { if (P.lr[c] == null) return '--na'; const q = P.lr[c] / P.n; let k = 0; while (k < 5 && q > HOTB[k]) k++; return HOTC[k]; }
+    if (P.er[c] == null) return '--na'; const B = [10, 20, P.emN, 48, 80]; let k = 0; while (k < 5 && P.er[c] > B[k]) k++; return EMC[k]; }
+  if (MODE === 'hot') { const q = r.lr / nDong(); let k = 0; while (k < 5 && q > HOTB[k]) k++; return HOTC[k]; }
+  if (r.er == null) return '--na';
+  const B = emB(); let k = 0; while (k < 5 && r.er > B[k]) k++; return EMC[k];
 }
-const style = f => { const dim = GU && f.properties.gu !== GU;
-  return {color: css('--bg'), weight: 0.8, fillColor: fill(f.properties.dong_code8), fillOpacity: dim ? 0.22 : 0.92}; };
+const fill = c => css(cls(c));
+// 범례에서 고른 칸(여러 개 가능). 비어 있으면 모두 보인다
+const PICK = new Set();
+const style = f => { const c = f.properties.dong_code8, k = cls(c), dim = GU && f.properties.gu !== GU, off = PICK.size && !PICK.has(k);
+  return {color: css('--bg'), weight: 0.8, fillColor: off ? css('--na') : css(k), fillOpacity: off ? 0.12 : dim ? 0.22 : 0.92}; };
 const dongLayer = L.geoJSON(D.geo.dongs, {style, onEachFeature: (f, layer) => {
   layer.on('click', () => select(f.properties.dong_code8, false));
   layer.bindTooltip(() => tipText(f.properties.dong_code8), {sticky: true, direction: 'top'});
@@ -395,15 +402,22 @@ function syncOverlays(){
 }
 map.on('zoomend', syncOverlays);
 const legend = L.control({position: 'bottomleft'});
-legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend'; return d; };
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.id = 'legend';
+  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('lreset')) PICK.clear(); else { const k = b.dataset.k; PICK.has(k) ? PICK.delete(k) : PICK.add(k); }
+    redraw(); });
+  return d; };
 legend.addTo(map);
 function drawLegend(){
   const el = document.getElementById('legend'); if (!el) return;
-  const row = (c, t) => `<div class="row"><i style="background:var(${c})"></i>${t}</div>`;
+  const row = (c, t) => `<button type="button" class="row${PICK.has(c) ? ' on' : ''}" data-k="${c}" aria-pressed="${PICK.has(c)}"><i style="background:var(${c})"></i>${t}</button>`;
   const fc = atFc(), P = fc ? null : past(SLI), emN = fc ? T.em_n : P.emN;
   if (MODE === 'hot') el.innerHTML = `<b>${fc ? (T.has_actual ? '예측한 13주' : '다음 13주') : '그 13주'} 방문 순위</b>` + row('--r6', '상위 10%, 핫플') + row('--r5', '10~20%') + row('--r4', '20~35%') + row('--r3', '35~55%') + row('--r2', '55~75%') + row('--r1', '나머지');
   else if (!fc && SLI < 64) el.innerHTML = '<b>1년 전보다 늘어난 정도</b>' + row('--na', '비교할 1년 전 자료 없음');
   else el.innerHTML = `<b>${fc ? '작년보다 늘어나는 정도' : '1년 전보다 늘어난 정도'}</b>` + row('--g6', '1~10위') + row('--g5', '11~20위') + row('--g4', `21~${emN}위, 여기까지 뜨는 곳`) + row('--g3', '48위까지') + row('--g2', '80위까지') + row('--g1', '81위부터') + row('--na', '판정 안 함');
+  el.classList.toggle('picking', PICK.size > 0);
+  if (PICK.size) el.innerHTML += '<button type="button" class="lreset">모두 보기</button>';
 }
 // 목록에 마우스를 올리면 지도에서 그 동을 띄워 보여 준다
 function hover(c){
@@ -469,7 +483,7 @@ const orgEl = document.getElementById('org');
 orgEl.innerHTML = D.test.map(k => { const t = D.tabs[k]; return `<option value="${k}">${+k.slice(5, 7)}월 말 시점</option>`; }).join('');
 orgEl.value = ORG;
 orgEl.addEventListener('change', () => { ORG = orgEl.value; setTab('test'); if (SEL) select(SEL, false, FOUND, true); });
-segs('mode', v => { MODE = v; redraw(); });
+segs('mode', v => { MODE = v; PICK.clear(); redraw(); });
 function setTab(k){ TAB = k; T = D.tabs[k === 'live' ? D.live : ORG]; SLI = null; stopPlay(); syncBar();
   document.getElementById('org').hidden = k !== 'test';
   redraw(); }
