@@ -446,7 +446,7 @@ function drawList(){
     document.getElementById('lt').textContent = GU ? `${GU} 뜨는 곳` : '뜨는 곳 10곳';
     document.getElementById('def').textContent = '';
     html = list.map((c, i) => { const r = rec(c), a = r.ea ? r.ea[1] : null;
-      const sub = r.ep != null ? `뜰 가능성 ${Math.round(r.ep * 100)}%` : GU ? `서울 ${r.er}위` : '작년보다';
+      const sub = GU ? `서울 ${r.er}위` : '작년보다';
       return `<li tabindex="0" data-c="${c}"><span class="st">${i + 1}</span><span class="nm"><b>${esc(INFO[c].dong_name)}</b>${mk(a)}<span class="s">${esc(INFO[c].gu)}${nearLine(c) ? ' / ' + nearLine(c) : ''}</span></span><span class="v">${fmtp(Math.expm1(r.es))}<small>${sub}</small></span></li>`; }).join('');
   }
   ol.innerHTML = html || `<li class="none">${MODE === 'em' && T.em_none ? '이 시점은 비교할 1년 전 자료(2025년 1~4월)가 이상 구간이라 뜨는 곳을 계산하지 않아요. 방문 수와 핫플만 비교해요.' : '이 구에는 해당하는 동이 없어요.'}</li>`;
@@ -623,7 +623,7 @@ function detailHTML(c, found){
   h += `<div class="big"><small>${T.has_actual ? '그때 예측한 13주 하루 평균 방문' : '다음 13주 하루 평균 방문'}</small><b>${fmtn(m13)}<em>건</em></b><span>10번 중 8번은 ${fmtn(mean(r.lo))}건에서 ${fmtn(mean(r.hi))}건 사이</span></div>`;
   h += `<div class="stats"><div><small>작년 같은 때보다</small><b class="${vsLy > 0.03 ? 'up' : ''}">${fmtp(vsLy)}</b><span>최근 13주보다 ${fmtp(vsRec)}</span></div>`
     + `<div><small>방문 순위</small><b>${r.lr}위</b><span>서울 ${nDong()}개 동 중</span></div>`
-    + `<div><small>뜨는 곳 순위</small>${r.er != null ? `<b class="${isEm(r) ? 'grn' : ''}">${r.er}위</b><span>${r.ep != null ? `뜰 가능성 ${Math.round(r.ep * 100)}%` : `${r.eof}개 동 중`}</span>`
+    + `<div><small>뜨는 곳 순위</small>${r.er != null ? `<b class="${isEm(r) ? 'grn' : ''}">${r.er}위</b><span>${r.eof}개 동 중</span>`
         : `<b>–</b><span>${r.eskip === 'small' ? '방문이 적어 판정 안 함' : r.eskip === 'nodata' ? '1년 전 비교 자료가 없어 계산 안 함' : '자료 집계가 바뀌어 판정 안 함'}</span>`}</div></div>`;
   if (r.a) { const am = mean(r.a), inR = am >= mean(r.lo) && am <= mean(r.hi);
     h += `<div class="check">실제 결과는 하루 평균 <b>${fmtn(am)}건</b>이었어요. 예측보다 ${fmtp(am / m13 - 1)}, ${inR ? '범위 안' : '범위 밖'}이에요. 방문 <b>${r.ar}위</b>${r.ar <= T.hot_n ? '로 핫플 ✓' : ''}${r.ea ? `, 뜨는 곳 <b>${r.ea[0]}위</b>${r.ea[1] ? ' ✓' : ''}` : ''}.</div>`; }
