@@ -1,0 +1,711 @@
+{
+ "emerging": {
+  "4": {
+   "origins": 30,
+   "range": [
+    "2024-06-24",
+    "2025-07-07"
+   ],
+   "a_pooled_first_last": [
+    0.626,
+    0.42
+   ],
+   "a_own_iqr_last": [
+    0.23,
+    0.66
+   ],
+   "all_origins": {
+    "change_4w": {
+     "P@10": 0.6687,
+     "spearman": 0.7627
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.6781,
+     "spearman": 0.7786
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.6781,
+     "spearman": 0.7672
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.6781,
+     "spearman": 0.7735
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.6792,
+     "spearman": 0.7788
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.6823,
+     "spearman": 0.7816
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.6771,
+     "spearman": 0.7807
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.6646,
+     "spearman": 0.7782
+    }
+   },
+   "first_half": {
+    "origins": [
+     "2024-06-24",
+     "2025-01-20",
+     15
+    ],
+    "change_4w": {
+     "P@10": 0.5896,
+     "spearman": 0.7464
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.6083,
+     "spearman": 0.7628
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.5896,
+     "spearman": 0.7477
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.5958,
+     "spearman": 0.7554
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.5979,
+     "spearman": 0.7611
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.6042,
+     "spearman": 0.7646
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.6021,
+     "spearman": 0.765
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.5979,
+     "spearman": 0.7633
+    }
+   },
+   "second_half": {
+    "origins": [
+     "2025-01-27",
+     "2025-07-07",
+     15
+    ],
+    "change_4w": {
+     "P@10": 0.7479,
+     "spearman": 0.7791
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.7479,
+     "spearman": 0.7945
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.7667,
+     "spearman": 0.7866
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.7604,
+     "spearman": 0.7916
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.7604,
+     "spearman": 0.7964
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.7604,
+     "spearman": 0.7987
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.7521,
+     "spearman": 0.7964
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.7312,
+     "spearman": 0.793
+    }
+   },
+   "lam_picked_on_first_half": "per-dong a, lam=16",
+   "second_half_picked": {
+    "P@10": 0.7521,
+    "spearman": 0.7964
+   },
+   "vs_fixed_blend_spearman_better_of": {
+    "per-dong a, lam=0": [
+     9,
+     30
+    ],
+    "per-dong a, lam=0.25": [
+     11,
+     30
+    ],
+    "per-dong a, lam=1": [
+     15,
+     30
+    ],
+    "per-dong a, lam=4": [
+     17,
+     30
+    ],
+    "per-dong a, lam=16": [
+     17,
+     30
+    ],
+    "per-dong a, pooled (lam=inf)": [
+     17,
+     30
+    ]
+   }
+  },
+  "8": {
+   "origins": 30,
+   "range": [
+    "2024-09-30",
+    "2025-06-23"
+   ],
+   "a_pooled_first_last": [
+    0.34,
+    0.367
+   ],
+   "a_own_iqr_last": [
+    0.12,
+    0.7
+   ],
+   "all_origins": {
+    "change_4w": {
+     "P@10": 0.6406,
+     "spearman": 0.7294
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.6292,
+     "spearman": 0.7383
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.6104,
+     "spearman": 0.7129
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.626,
+     "spearman": 0.7224
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.6302,
+     "spearman": 0.7307
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.6312,
+     "spearman": 0.7363
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.6333,
+     "spearman": 0.7365
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.6219,
+     "spearman": 0.7336
+    }
+   },
+   "first_half": {
+    "origins": [
+     "2024-09-30",
+     "2025-01-06",
+     15
+    ],
+    "change_4w": {
+     "P@10": 0.5583,
+     "spearman": 0.7167
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.5479,
+     "spearman": 0.7232
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.5104,
+     "spearman": 0.6949
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.5375,
+     "spearman": 0.7069
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.5479,
+     "spearman": 0.7155
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.55,
+     "spearman": 0.7213
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.55,
+     "spearman": 0.7214
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.5479,
+     "spearman": 0.7171
+    }
+   },
+   "second_half": {
+    "origins": [
+     "2025-01-13",
+     "2025-06-23",
+     15
+    ],
+    "change_4w": {
+     "P@10": 0.7229,
+     "spearman": 0.7421
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.7104,
+     "spearman": 0.7534
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.7104,
+     "spearman": 0.7309
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.7146,
+     "spearman": 0.738
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.7125,
+     "spearman": 0.7458
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.7125,
+     "spearman": 0.7513
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.7167,
+     "spearman": 0.7516
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.6958,
+     "spearman": 0.75
+    }
+   },
+   "lam_picked_on_first_half": "per-dong a, lam=16",
+   "second_half_picked": {
+    "P@10": 0.7167,
+    "spearman": 0.7516
+   },
+   "vs_fixed_blend_spearman_better_of": {
+    "per-dong a, lam=0": [
+     3,
+     30
+    ],
+    "per-dong a, lam=0.25": [
+     5,
+     30
+    ],
+    "per-dong a, lam=1": [
+     6,
+     30
+    ],
+    "per-dong a, lam=4": [
+     16,
+     30
+    ],
+    "per-dong a, lam=16": [
+     16,
+     30
+    ],
+    "per-dong a, pooled (lam=inf)": [
+     15,
+     30
+    ]
+   }
+  },
+  "13": {
+   "origins": 23,
+   "range": [
+    "2024-09-16",
+    "2025-05-26"
+   ],
+   "a_pooled_first_last": [
+    0.379,
+    0.33
+   ],
+   "a_own_iqr_last": [
+    0.06,
+    0.78
+   ],
+   "all_origins": {
+    "change_4w": {
+     "P@10": 0.5448,
+     "spearman": 0.6405
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.5503,
+     "spearman": 0.655
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.5394,
+     "spearman": 0.6308
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.5476,
+     "spearman": 0.6424
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.553,
+     "spearman": 0.6533
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.5611,
+     "spearman": 0.6591
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.5516,
+     "spearman": 0.6581
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.5476,
+     "spearman": 0.653
+    }
+   },
+   "first_half": {
+    "origins": [
+     "2024-09-16",
+     "2024-11-25",
+     11
+    ],
+    "change_4w": {
+     "P@10": 0.4233,
+     "spearman": 0.6261
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.429,
+     "spearman": 0.6283
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.429,
+     "spearman": 0.6139
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.4261,
+     "spearman": 0.6222
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.4318,
+     "spearman": 0.6305
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.4432,
+     "spearman": 0.6326
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.4318,
+     "spearman": 0.6294
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.4233,
+     "spearman": 0.6223
+    }
+   },
+   "second_half": {
+    "origins": [
+     "2024-12-02",
+     "2025-05-26",
+     12
+    ],
+    "change_4w": {
+     "P@10": 0.6562,
+     "spearman": 0.6537
+    },
+    "blend a=0.25 (fixed)": {
+     "P@10": 0.6615,
+     "spearman": 0.6795
+    },
+    "per-dong a, lam=0": {
+     "P@10": 0.6406,
+     "spearman": 0.6463
+    },
+    "per-dong a, lam=0.25": {
+     "P@10": 0.6589,
+     "spearman": 0.6608
+    },
+    "per-dong a, lam=1": {
+     "P@10": 0.6641,
+     "spearman": 0.6742
+    },
+    "per-dong a, lam=4": {
+     "P@10": 0.6693,
+     "spearman": 0.6834
+    },
+    "per-dong a, lam=16": {
+     "P@10": 0.6615,
+     "spearman": 0.6843
+    },
+    "per-dong a, pooled (lam=inf)": {
+     "P@10": 0.6615,
+     "spearman": 0.6813
+    }
+   },
+   "lam_picked_on_first_half": "per-dong a, lam=4",
+   "second_half_picked": {
+    "P@10": 0.6693,
+    "spearman": 0.6834
+   },
+   "vs_fixed_blend_spearman_better_of": {
+    "per-dong a, lam=0": [
+     3,
+     23
+    ],
+    "per-dong a, lam=0.25": [
+     5,
+     23
+    ],
+    "per-dong a, lam=1": [
+     10,
+     23
+    ],
+    "per-dong a, lam=4": [
+     18,
+     23
+    ],
+    "per-dong a, lam=16": [
+     16,
+     23
+    ],
+    "per-dong a, pooled (lam=inf)": [
+     13,
+     23
+    ]
+   }
+  }
+ },
+ "level": {
+  "origins": 40,
+  "range": [
+   "2024-08-26",
+   "2025-05-26"
+  ],
+  "dongs": 424,
+  "all_origins": {
+   "1:1 (w=0.5, midterm baseline)": 0.0791,
+   "recent 13-week mean (w=0)": 0.0937,
+   "last year same week (w=1)": 0.093,
+   "per-dong w, lam=0": 0.0818,
+   "per-dong w, lam=0.25": 0.0792,
+   "per-dong w, lam=1": 0.077,
+   "per-dong w, lam=4": 0.0763,
+   "per-dong w, lam=16": 0.0776,
+   "per-dong w, pooled (lam=inf)": 0.0801
+  },
+  "first_half": {
+   "origins": [
+    "2024-08-26",
+    "2025-01-06",
+    20
+   ],
+   "1:1 (w=0.5, midterm baseline)": 0.0826,
+   "recent 13-week mean (w=0)": 0.0992,
+   "last year same week (w=1)": 0.0982,
+   "per-dong w, lam=0": 0.0874,
+   "per-dong w, lam=0.25": 0.0838,
+   "per-dong w, lam=1": 0.0813,
+   "per-dong w, lam=4": 0.0806,
+   "per-dong w, lam=16": 0.0819,
+   "per-dong w, pooled (lam=inf)": 0.084
+  },
+  "second_half": {
+   "origins": [
+    "2025-01-13",
+    "2025-05-26",
+    20
+   ],
+   "1:1 (w=0.5, midterm baseline)": 0.0761,
+   "recent 13-week mean (w=0)": 0.089,
+   "last year same week (w=1)": 0.0886,
+   "per-dong w, lam=0": 0.0771,
+   "per-dong w, lam=0.25": 0.0753,
+   "per-dong w, lam=1": 0.0734,
+   "per-dong w, lam=4": 0.0727,
+   "per-dong w, lam=16": 0.0741,
+   "per-dong w, pooled (lam=inf)": 0.0769
+  },
+  "lam_picked_on_first_half": "per-dong w, lam=4",
+  "second_half_picked": 0.0727,
+  "dongs_better_than_1to1": {
+   "recent 13-week mean (w=0)": [
+    113,
+    424
+   ],
+   "last year same week (w=1)": [
+    93,
+    424
+   ],
+   "per-dong w, lam=0": [
+    145,
+    424
+   ],
+   "per-dong w, lam=0.25": [
+    163,
+    424
+   ],
+   "per-dong w, lam=1": [
+    179,
+    424
+   ],
+   "per-dong w, lam=4": [
+    196,
+    424
+   ],
+   "per-dong w, lam=16": [
+    193,
+    424
+   ],
+   "per-dong w, pooled (lam=inf)": [
+    183,
+    424
+   ]
+  },
+  "dong_wape_median": {
+   "1:1 (w=0.5, midterm baseline)": 0.0671,
+   "recent 13-week mean (w=0)": 0.0761,
+   "last year same week (w=1)": 0.0793,
+   "per-dong w, lam=0": 0.0724,
+   "per-dong w, lam=0.25": 0.0678,
+   "per-dong w, lam=1": 0.0657,
+   "per-dong w, lam=4": 0.0667,
+   "per-dong w, lam=16": 0.0678,
+   "per-dong w, pooled (lam=inf)": 0.068
+  },
+  "wape_by_size_tercile_small_mid_large": {
+   "1:1 (w=0.5, midterm baseline)": [
+    0.1015,
+    0.0897,
+    0.0734
+   ],
+   "recent 13-week mean (w=0)": [
+    0.1056,
+    0.0995,
+    0.0906
+   ],
+   "last year same week (w=1)": [
+    0.131,
+    0.1076,
+    0.0843
+   ],
+   "per-dong w, lam=0": [
+    0.1148,
+    0.0986,
+    0.0731
+   ],
+   "per-dong w, lam=0.25": [
+    0.1095,
+    0.0951,
+    0.071
+   ],
+   "per-dong w, lam=1": [
+    0.1038,
+    0.0914,
+    0.0697
+   ],
+   "per-dong w, lam=4": [
+    0.098,
+    0.088,
+    0.0704
+   ],
+   "per-dong w, lam=16": [
+    0.0938,
+    0.0875,
+    0.0729
+   ],
+   "per-dong w, pooled (lam=inf)": [
+    0.0986,
+    0.0891,
+    0.0754
+   ]
+  },
+  "dongs_better_by_size_tercile": {
+   "per-dong w, lam=0": [
+    43,
+    46,
+    56
+   ],
+   "per-dong w, lam=0.25": [
+    47,
+    52,
+    64
+   ],
+   "per-dong w, lam=1": [
+    56,
+    52,
+    71
+   ],
+   "per-dong w, lam=4": [
+    78,
+    51,
+    67
+   ],
+   "per-dong w, lam=16": [
+    77,
+    52,
+    64
+   ],
+   "per-dong w, pooled (lam=inf)": [
+    77,
+    51,
+    55
+   ]
+  },
+  "vs_1to1_origins_better_of": {
+   "1:1 (w=0.5, midterm baseline)": [
+    0,
+    40
+   ],
+   "recent 13-week mean (w=0)": [
+    1,
+    40
+   ],
+   "last year same week (w=1)": [
+    3,
+    40
+   ],
+   "per-dong w, lam=0": [
+    9,
+    40
+   ],
+   "per-dong w, lam=0.25": [
+    17,
+    40
+   ],
+   "per-dong w, lam=1": [
+    31,
+    40
+   ],
+   "per-dong w, lam=4": [
+    38,
+    40
+   ],
+   "per-dong w, lam=16": [
+    37,
+    40
+   ],
+   "per-dong w, pooled (lam=inf)": [
+    7,
+    40
+   ]
+  },
+  "w_last_origin": {
+   "pooled": 0.358,
+   "lam=0": [
+    -0.021,
+    0.403,
+    0.88
+   ],
+   "lam=1": [
+    0.111,
+    0.376,
+    0.663
+   ],
+   "lam=4": [
+    0.24,
+    0.365,
+    0.509
+   ]
+  }
+ }
+}

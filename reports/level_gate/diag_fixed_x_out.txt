@@ -1,0 +1,8 @@
+nolag         x=0.10 v2 7.473 gate 7.509 better/worse 18/22 switched 0.311
+nolag         x=0.20 v2 7.473 gate 7.343 better/worse 32/8 switched 0.098
+nolag         x=0.30 v2 7.473 gate 7.353 better/worse 33/7 switched 0.044
+nolag         x=0.40 v2 7.473 gate 7.347 better/worse 40/0 switched 0.025
+fill_lastyear x=0.10 v2 7.761 gate 7.915 better/worse 15/25 switched 0.329
+fill_lastyear x=0.20 v2 7.761 gate 7.664 better/worse 20/20 switched 0.109
+fill_lastyear x=0.30 v2 7.761 gate 7.568 better/worse 28/12 switched 0.046
+fill_lastyear x=0.40 v2 7.761 gate 7.553 better/worse 31/9 switched 0.026

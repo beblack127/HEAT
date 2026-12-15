@@ -1,0 +1,52 @@
+# Common scoring with the metrics agreed on Slack #agent (2026-12-05: 재민 proposal 18:47, 재현 and 준혁 replies).
+# Committed BEFORE any candidate is scored with it. Change only with a note in experiments/log.csv.
+# Builds on 준혁 heat_ml/common/score_lag.py (junhyeok-common 9dc38f9): same truth, masks, lag history, blend and baseline_v2,
+# so the old metrics reproduce his numbers; only the agreed metrics and the clean dong sets are added.
+
+settings:
+  main: fill_lastyear          # release lag, team rule; final numbers are reported in this setting
+  reference: none              # no lag, shown next to it
+  data: "S4 input, raw truth, to the week ending 2025-08-31; no 2025-09.. and no 2026 data"
+
+dong_sets:
+  emerging: "318 size-floor dongs, per origin minus transfer-affected dongs (as now) minus the 39 dongs with the 2025-09
+             source step (재현 diagnose_source_change.json; no effect before 2025-09, listed for the 2026 test)"
+  level: "424 dongs, per origin minus transfer-affected dongs minus the same 39"
+
+emerging:   # 34 origins, 13 weeks
+  main: "P@10 on the clean set (above)"
+  secondary:
+    - "spearman on the clean set"
+    - "P@10 also without non-seasonal step dongs (steps.csv kind single/pair, step week in the transfer window o-64..o+13)
+       (재현: drop them; 준혁: drop only data-confirmed steps or report both -> both are reported, team to decide)"
+    - "P@10 also without dongs that have an unexplained or data-change spike day (재현 B_peaks_explained.csv:
+       '설명 안 됨', '2025-09 자료 변경 전후') in the scored weeks or their year-earlier weeks (reported with and without)"
+  not_computed: "Brier / calibration: no candidate gives probabilities"
+  rule_vs_champion: "candidate replaces ridge v2_final if: mean P@10 >= champion + 0.02; moving block bootstrap (13, 10000,
+                     seed 0) share > 0 >= 0.90; 13-week blocks won >= lost; spearman not lower by more than 0.01.
+                     Condition 5 (four corrections) not re-run."
+  also_reported: "ridge v2_final vs blend under the same rule (준혁: if ridge fails +0.02 vs blend, go back to blend; team decision)"
+
+level:      # 40 origins, 13 weeks
+  main: "13-week mean error per dong-origin e13 = |sum_S Y - sum_S F| / sum_S Y over the scored weeks S; per origin the median
+         over dongs; candidate score = mean over origins"
+  secondary:
+    - "share of dong-origins with e13 <= 10%"
+    - "weekly WAPE (the old metric)"
+    - "confidence tiers: 'large error' = top 15% of dongs by baseline_v2 weekly WAPE over the earlier origins whose 13 target
+       weeks ended by the last published week (the screen's rule, no leak); e13 median and weekly WAPE on the trusted 85%
+       and on the flagged 15%, same tiers for every candidate"
+  not_computed: "interval score: candidates give point forecasts only (agreed: secondary)"
+  rule_vs_champion: "candidate replaces baseline_v2 if: mean main lower; bootstrap share better >= 0.90; blocks won >= lost"
+
+candidates:
+  emerging: ["blend", "ridge v2_final (champion)", "DL v2 = 0.5 ridge + 0.5 MLP c seed mean (경호 kyungho-lag bed660e)",
+             "a_ens (재현) when runs/types/a_ens is published; skipped otherwise"]
+  level: ["baseline_v2 (champion)", "ridge v2_final", "DL v2",
+          "gate x = 0.40 fixed (재민 proposal for 2026): shape-only M*(LY/LYM)^clip(w2,0,1.5) for dongs with
+           |log(M/LYM) - Seoul median| > 0.40, else baseline_v2; x was chosen on these 40 origins, so its row here is
+           information only, its judgement is on the 2026 test"]
+
+limits:
+  - "DL v2 and the gate were already looked at on these origins with the old metric"
+  - "S4 factors use whole anomaly windows (shared limitation)"

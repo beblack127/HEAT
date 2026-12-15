@@ -1,0 +1,39 @@
+# Level-shift gate for baseline_v2, committed BEFORE any score of this run (2026-12-05).
+# Origin: post-hoc check reports/review/HARD_DONGS_2026-12-05.md (gate 0.20 gave 7.28 vs 7.40 with no lag, thresholds tried
+# after seeing results). This run fixes the threshold choice walk-forward and adds the release lag and the four corrections.
+# Change only with a note in experiments/log.csv.
+
+question: "Does switching dongs whose level moved during the past year to a last-year-shape-only forecast lower level error?"
+
+method:
+  base: "baseline_v2: F = M + w_j (LY - M); M = mean of the 13 weeks ending at the origin (input correction, release-lag
+         history), LY = holiday-aligned same week last year, w_j per-dong pooled toward the common value (lambda 4)"
+  shape_only: "F = M x (LY / LYM)^clip(w2_j, 0, 1.5); LYM = mean of the 13 weeks ending 52 weeks before the origin;
+               w2_j fit like w_j with (LY - LYM) in place of (LY - M) (exactly the 'mult' variant of the post-hoc check)"
+  gate: "g_j = |log(M_j / LYM_j) - median over dongs of log(M / LYM)|; forecast = shape_only if g_j > x, else base"
+  x: "one value per origin from {0.10, 0.15, 0.20, 0.25, 0.30, 0.40, off}, chosen by pooled in-sample WAPE on the
+      training origins (those whose 13 target weeks ended by the last published week a(o)), with w and w2 fit on the
+      same origins; 'off' is baseline_v2"
+
+scoring:
+  data: "data to 2025-08-25 week, raw truth, anomaly-window target weeks not scored, no 2025-09.. and no 2026 data"
+  origins: "the 40 level origins (2024-08-26 .. 2025-05-26, Monday keys), 424 dongs, 13 weeks"
+  release_lag: "MAIN fill_lastyear (team rule, heat_ml/common/release_lag.py on junhyeok-common): published on the 10th of the
+                next month; a week is known if its Sunday <= a(o); gap weeks = C[w-52] x sum C[a-3..a] / sum C[a-55..a-52]
+                (fallback: last-4-week mean); training origins only those whose targets ended by a(o), each with its own
+                lagged M. Also reported: no lag."
+  corrections: "s4 (main), none, legacy (/1.52 on the first window), perdong (S4 with pull 0)"
+  metrics: ["mean over origins of weekly WAPE (main)", "pooled WAPE",
+            "13-week mean error per dong-origin: median and share within 10% (team metric agreed on Slack 2026-12-05, secondary)",
+            "chosen x by origin, share of dong-origins switched", "WAPE on step / transfer / other dongs"]
+  rule_vs_baseline_v2: "MAIN (fill_lastyear, s4): 1 mean WAPE lower; 2 moving block bootstrap (block 13, 10000, seed 0) share
+                        better >= 0.90; 3 13-week blocks won >= lost; 4 bootstrap >= 0.80 in at least 3 of the 4 corrections
+                        (fill_lastyear). All four needed."
+  context: "ridge v2_final level (blend_aligned_level, 준혁 runs s4 and s4_lag_fill_lastyear) scored on the same cells; not part
+            of the rule"
+
+limits:
+  - "the gate idea and the 'mult' form came from a post-hoc look at the same 40 origins; only the threshold choice is made honest
+     here, so a pass is weaker than a fresh idea (to be confirmed on the 2026 test)"
+  - "S4 factors use whole anomaly windows (shared limitation)"
+  - "Monday-keyed weeks; the team's ridge uses Sunday week_end (same 7 days, week_end = Monday + 6)"

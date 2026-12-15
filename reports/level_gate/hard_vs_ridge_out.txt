@@ -1,0 +1,2 @@
+nolag v2: all 7.40 hard 21.85 rest 6.43 | gate: all 7.27 hard 20.18 rest 6.40 | ridge: all 7.35 hard 17.99 rest 6.64
+fill_lastyear v2: all 7.70 hard 23.14 rest 6.66 | gate: all 7.51 hard 21.35 rest 6.58 | ridge: all 7.95 hard 20.55 rest 7.11

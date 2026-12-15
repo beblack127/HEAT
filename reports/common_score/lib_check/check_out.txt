@@ -1,0 +1,49 @@
+OK   P@10 ridge 0.5423
+OK   P@10 blend 0.5165
+OK   e13 baseline_v2 0.0505
+OK   type true_top sums to Seoul-wide top 10%
+OK   type hits / true_top = P@10
+OK   type dong counts sum to clean set (emerging)
+OK   type dong counts sum to clean set (level)
+             mode type       candidate  true_top  pred_top   hits  n_clean  hit_rate  spearman_clean
+0   fill_lastyear   C1           blend      37.0      55.0   16.0      170    0.4324          0.3059
+1   fill_lastyear   C1  ridge v2_final      37.0      58.0   19.0      170    0.5135          0.2912
+2   fill_lastyear   C2           blend      46.0      73.0   13.0     1020    0.2826          0.5228
+3   fill_lastyear   C2  ridge v2_final      46.0      78.0   17.0     1020    0.3696          0.5847
+4   fill_lastyear   C3           blend      55.0      89.0   44.0      646    0.8000          0.6320
+5   fill_lastyear   C3  ridge v2_final      55.0     103.0   46.0      646    0.8364          0.6865
+6   fill_lastyear   C4           blend      52.0      49.0   12.0      837    0.2308          0.5801
+7   fill_lastyear   C4  ridge v2_final      52.0      54.0   15.0      837    0.2885          0.6257
+8   fill_lastyear   C5           blend      29.0      60.0   10.0      568    0.3448          0.3502
+9   fill_lastyear   C5  ridge v2_final      29.0      44.0   10.0      568    0.3448          0.4296
+10  fill_lastyear   C6           blend     117.0     113.0   62.0      868    0.5299          0.5656
+11  fill_lastyear   C6  ridge v2_final     117.0     110.0   66.0      868    0.5641          0.5850
+12  fill_lastyear   C7           blend     215.0     190.0   99.0      915    0.4605          0.5855
+13  fill_lastyear   C7  ridge v2_final     215.0     176.0  105.0      915    0.4884          0.6400
+14  fill_lastyear   C8           blend     537.0     459.0  306.0     5732    0.5698          0.6188
+15  fill_lastyear   C8  ridge v2_final     537.0     465.0  312.0     5732    0.5810          0.6477
+             mode type       candidate  e13_median  e13_within_10  wape_weekly  n_dongs
+0   fill_lastyear   C1     baseline_v2      0.1638         0.4450      19.0047    5.000
+1   fill_lastyear   C1     gate x=0.40      0.1534         0.4550      18.9295    5.000
+2   fill_lastyear   C1  ridge v2_final      0.1249         0.4350      18.0541    5.000
+3   fill_lastyear   C2     baseline_v2      0.0476         0.8037       6.9545   34.000
+4   fill_lastyear   C2     gate x=0.40      0.0483         0.7963       6.9871   34.000
+5   fill_lastyear   C2  ridge v2_final      0.0455         0.7890       7.7932   34.000
+6   fill_lastyear   C3     baseline_v2      0.0580         0.7724       6.7157   19.000
+7   fill_lastyear   C3     gate x=0.40      0.0580         0.7724       6.7157   19.000
+8   fill_lastyear   C3  ridge v2_final      0.0426         0.8842       6.2901   19.000
+9   fill_lastyear   C4     baseline_v2      0.0382         0.8943       6.4310   24.525
+10  fill_lastyear   C4     gate x=0.40      0.0382         0.8943       6.4310   24.525
+11  fill_lastyear   C4  ridge v2_final      0.0483         0.8518       6.8401   24.525
+12  fill_lastyear   C5     baseline_v2      0.0438         0.8678       6.7297   16.425
+13  fill_lastyear   C5     gate x=0.40      0.0438         0.8678       6.7297   16.425
+14  fill_lastyear   C5  ridge v2_final      0.0454         0.8529       7.1448   16.425
+15  fill_lastyear   C6     baseline_v2      0.0448         0.8140       6.9458   26.250
+16  fill_lastyear   C6     gate x=0.40      0.0447         0.8158       6.9255   26.250
+17  fill_lastyear   C6  ridge v2_final      0.0536         0.8112       7.0372   26.250
+18  fill_lastyear   C7     baseline_v2      0.0603         0.7223       8.3892   38.050
+19  fill_lastyear   C7     gate x=0.40      0.0589         0.7269       7.7609   38.050
+20  fill_lastyear   C7  ridge v2_final      0.0666         0.7042       7.7311   38.050
+21  fill_lastyear   C8     baseline_v2      0.0522         0.7797       8.3696  258.200
+22  fill_lastyear   C8     gate x=0.40      0.0520         0.7819       7.9826  258.200
+23  fill_lastyear   C8  ridge v2_final      0.0606         0.7281       8.3552  258.200

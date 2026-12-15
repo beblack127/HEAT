@@ -1,0 +1,57 @@
+{
+ "s4_h4": {
+  "origins": 32,
+  "tft_P@10": 0.5967,
+  "ridge_P@10": 0.6533,
+  "tft_spearman": 0.6683,
+  "ridge_spearman": 0.7786,
+  "origin_better_equal_worse": [
+   5,
+   5,
+   22
+  ],
+  "bootstrap_share_above_0": 0.0,
+  "blocks": [
+   2,
+   1,
+   8
+  ]
+ },
+ "s4_h8": {
+  "origins": 37,
+  "tft_P@10": 0.5785,
+  "ridge_P@10": 0.6478,
+  "tft_spearman": 0.6449,
+  "ridge_spearman": 0.7562,
+  "origin_better_equal_worse": [
+   4,
+   5,
+   28
+  ],
+  "bootstrap_share_above_0": 0.0,
+  "blocks": [
+   0,
+   2,
+   5
+  ]
+ },
+ "s4_h13": {
+  "origins": 34,
+  "tft_P@10": 0.5368,
+  "ridge_P@10": 0.6305,
+  "tft_spearman": 0.594,
+  "ridge_spearman": 0.7261,
+  "origin_better_equal_worse": [
+   1,
+   4,
+   29
+  ],
+  "bootstrap_share_above_0": 0.0,
+  "blocks": [
+   0,
+   0,
+   5
+  ]
+ },
+ "condition5_corrections_with_bootstrap_ge_0.80": "0 of 1"
+}

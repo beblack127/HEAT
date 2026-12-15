@@ -1,0 +1,42 @@
+{
+ "tft": {
+  "seeds": 3,
+  "emerging": {
+   "origins": 34,
+   "P@10": 0.5368,
+   "ridge_P@10": 0.6305,
+   "blend_P@10": 0.5891,
+   "spearman": 0.594,
+   "ridge_spearman": 0.7261,
+   "origin_better_equal_worse": [
+    1,
+    4,
+    29
+   ],
+   "bootstrap_share_above_0": 0.0,
+   "blocks_13w": [
+    0,
+    0,
+    5
+   ],
+   "not_seen_in_choice": {
+    "origins": 11,
+    "P@10": 0.6136,
+    "ridge_P@10": 0.6932
+   },
+   "rule_S4_conditions_1_to_4": {
+    "1_mean_higher": false,
+    "2_bootstrap_ge_0.90": false,
+    "3_blocks_won_ge_lost": false,
+    "4_spearman_within_0.01": false
+   }
+  },
+  "level": {
+   "origins": 40,
+   "wape": 0.0831,
+   "wape_baseline_v2": 0.0747,
+   "bootstrap_share_better": 0.078,
+   "coverage80": 0.56
+  }
+ }
+}

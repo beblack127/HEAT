@@ -1,0 +1,49 @@
+worst 42 dongs vs rest (median), and Spearman with dong WAPE over all 424
+wape               hard     0.191  rest     0.060  rho +1.00
+bias               hard    -0.113  rest    -0.020  rho -0.36
+level_share        hard     0.956  rest     0.793  rho +0.43
+spike_err_share    hard     0.040  rest     0.000  rho +0.23
+size23             hard  3404.249  rest  4126.862  rho -0.13
+wk_noise23         hard     0.041  rest     0.035  rho +0.42
+spike_rate23       hard     0.000  rest     0.000  rho +0.22
+yoy_repeat         hard     0.256  rest     0.371  rho +0.01
+growth_23_24       hard     0.067  rest     0.041  rho +0.26
+n_steps            hard     0.000  rest     0.000  rho +0.31
+fnb_per_km2        hard   170.473  rest   324.185  rho -0.21
+stations_500m      hard     2.000  rest     2.000  rho +0.01
+sk_golmok_share    hard     0.179  rest     0.211  rho -0.10
+sk_baldal_share    hard     0.007  rest     0.034  rho -0.17
+sk_market_share    hard     0.001  rest     0.005  rho -0.05
+sk_tourist_share   hard     0.000  rest     0.000  rho -0.01
+water_share        hard     0.000  rest     0.000  rho +0.03
+border_km          hard     0.000  rest     0.000  rho +0.01
+river_km           hard     0.000  rest     0.000  rho +0.04
+center_km          hard     9.801  rest     9.378  rho -0.14
+transfer hard 6 of 42 | rest 5 of 382
+event_venue hard 4 of 42 | rest 0 of 382
+below_floor hard 17 of 42 | rest 89 of 382
+bias sign among hard: over 10 under 32
+group_behavior counts hard: {0: 16, 1: 9, 2: 2, 3: 9, 4: 4, 5: 2} all: {0: 176, 1: 172, 2: 2, 3: 40, 4: 9, 5: 25}
+2023-only score (noise+spikes-repeat-size): top 42 contains 0.29 of true hard dongs; rho with WAPE +0.38
+  wk_noise23 alone: top 42 contains 0.31
+  spike_rate23 alone: top 42 contains 0.25
+  yoy_repeat alone: top 42 contains 0.29
+  size23 alone: top 42 contains 0.17
+
+worst 15:
+        name  wape   bias  level_share  spike_err_share   size23  yoy_repeat  n_steps  transfer
+0   강동구 둔촌1동 0.591  0.134        0.999            0.009  835.667      -0.347        2     False
+1   강서구 우장산동 0.525  0.523        0.996            0.001 5231.963      -0.268        2     False
+2    마포구 신수동 0.433  0.386        0.941            0.085 3559.205       0.463        2      True
+3   강동구 암사1동 0.313 -0.313        1.000            0.000 3308.434       0.051        1     False
+4    마포구 염리동 0.313 -0.303        0.970            0.151 5208.725       0.372        2      True
+5   중랑구 상봉1동 0.257 -0.053        0.979            0.078 2307.981      -0.330        1     False
+6   송파구 잠실2동 0.254 -0.028        0.857            0.217 9187.171       0.782        1     False
+7   용산구 이촌2동 0.253 -0.168        0.666            0.657 1686.918       0.811        0     False
+8   노원구 월계3동 0.248 -0.042        0.947            0.205 3500.065      -0.377        1     False
+9   구로구 개봉3동 0.240 -0.098        0.856            0.105 1832.832      -0.449        1      True
+10  노원구 하계2동 0.231  0.008        0.950            0.069 1586.923       0.269        0     False
+11  구로구 고척1동 0.230 -0.157        0.783            0.607 6862.434       0.610        0     False
+12   송파구 오륜동 0.229 -0.065        0.772            0.601 6078.095       0.393        1     False
+13    중구 황학동 0.215  0.195        0.960            0.000 3775.551       0.424        0     False
+14  성북구 월곡1동 0.215  0.209        0.984            0.000 3723.879      -0.490        1      True

@@ -1,0 +1,364 @@
+{
+  "events_mapped": 15808,
+  "events_unmapped": 490,
+  "events_2023_2025": 12914,
+  "events_per_year": {
+    "2021": 189,
+    "2022": 2705,
+    "2023": 3468,
+    "2024": 5531,
+    "2025": 3915
+  },
+  "share_registered_28d_before": 0.206,
+  "by_h": {
+    "4": {
+      "test_origins": 14,
+      "change_4w": {
+        "emerging_P@10": 0.73,
+        "spearman": 0.802
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.741,
+        "spearman": 0.795
+      },
+      "linear own + events (known)": {
+        "emerging_P@10": 0.741,
+        "spearman": 0.794
+      },
+      "linear own + events (oracle)": {
+        "emerging_P@10": 0.741,
+        "spearman": 0.795
+      },
+      "event_coef_known": [
+        0.009,
+        -0.013,
+        0.001
+      ],
+      "event_coef_oracle": [
+        0.013,
+        -0.005,
+        0.002
+      ]
+    },
+    "8": {
+      "test_origins": 10,
+      "change_4w": {
+        "emerging_P@10": 0.762,
+        "spearman": 0.811
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.766,
+        "spearman": 0.797
+      },
+      "linear own + events (known)": {
+        "emerging_P@10": 0.769,
+        "spearman": 0.796
+      },
+      "linear own + events (oracle)": {
+        "emerging_P@10": 0.762,
+        "spearman": 0.796
+      },
+      "event_coef_known": [
+        0.007,
+        -0.021,
+        0.006
+      ],
+      "event_coef_oracle": [
+        0.018,
+        -0.01,
+        0.006
+      ]
+    },
+    "13": {
+      "test_origins": 5,
+      "change_4w": {
+        "emerging_P@10": 0.713,
+        "spearman": 0.766
+      },
+      "linear own (4)": {
+        "emerging_P@10": 0.706,
+        "spearman": 0.75
+      },
+      "linear own + events (known)": {
+        "emerging_P@10": 0.713,
+        "spearman": 0.747
+      },
+      "linear own + events (oracle)": {
+        "emerging_P@10": 0.706,
+        "spearman": 0.748
+      },
+      "event_coef_known": [
+        0.012,
+        -0.027,
+        -0.006
+      ],
+      "event_coef_oracle": [
+        0.024,
+        -0.007,
+        0.001
+      ]
+    }
+  },
+  "beyond_own": {
+    "4": {
+      "known:ev_short": {
+        "mean": -0.006,
+        "min_max": [
+          -0.102,
+          0.077
+        ],
+        "dongs_nonzero_mean": 77.2
+      },
+      "known:ev_fest": {
+        "mean": -0.023,
+        "min_max": [
+          -0.127,
+          0.086
+        ],
+        "dongs_nonzero_mean": 17.2
+      },
+      "known:ev_days": {
+        "mean": 0.043,
+        "min_max": [
+          -0.096,
+          0.143
+        ],
+        "dongs_nonzero_mean": 136.4
+      },
+      "oracle:ev_short": {
+        "mean": -0.016,
+        "min_max": [
+          -0.118,
+          0.09
+        ],
+        "dongs_nonzero_mean": 81.1
+      },
+      "oracle:ev_fest": {
+        "mean": -0.046,
+        "min_max": [
+          -0.186,
+          0.075
+        ],
+        "dongs_nonzero_mean": 21.1
+      },
+      "oracle:ev_days": {
+        "mean": 0.028,
+        "min_max": [
+          -0.04,
+          0.119
+        ],
+        "dongs_nonzero_mean": 145.1
+      }
+    },
+    "8": {
+      "known:ev_short": {
+        "mean": 0.024,
+        "min_max": [
+          -0.049,
+          0.113
+        ],
+        "dongs_nonzero_mean": 100.9
+      },
+      "known:ev_fest": {
+        "mean": 0.022,
+        "min_max": [
+          -0.062,
+          0.095
+        ],
+        "dongs_nonzero_mean": 26.2
+      },
+      "known:ev_days": {
+        "mean": 0.023,
+        "min_max": [
+          -0.057,
+          0.096
+        ],
+        "dongs_nonzero_mean": 153.9
+      },
+      "oracle:ev_short": {
+        "mean": -0.032,
+        "min_max": [
+          -0.092,
+          0.074
+        ],
+        "dongs_nonzero_mean": 109.1
+      },
+      "oracle:ev_fest": {
+        "mean": -0.038,
+        "min_max": [
+          -0.203,
+          0.073
+        ],
+        "dongs_nonzero_mean": 32.8
+      },
+      "oracle:ev_days": {
+        "mean": 0.014,
+        "min_max": [
+          -0.044,
+          0.108
+        ],
+        "dongs_nonzero_mean": 169.6
+      }
+    },
+    "13": {
+      "known:ev_short": {
+        "mean": 0.029,
+        "min_max": [
+          0.007,
+          0.055
+        ],
+        "dongs_nonzero_mean": 119.8
+      },
+      "known:ev_fest": {
+        "mean": 0.015,
+        "min_max": [
+          -0.022,
+          0.056
+        ],
+        "dongs_nonzero_mean": 40.8
+      },
+      "known:ev_days": {
+        "mean": 0.02,
+        "min_max": [
+          -0.019,
+          0.078
+        ],
+        "dongs_nonzero_mean": 172.4
+      },
+      "oracle:ev_short": {
+        "mean": -0.03,
+        "min_max": [
+          -0.063,
+          0.007
+        ],
+        "dongs_nonzero_mean": 132.6
+      },
+      "oracle:ev_fest": {
+        "mean": -0.034,
+        "min_max": [
+          -0.081,
+          0.042
+        ],
+        "dongs_nonzero_mean": 51.8
+      },
+      "oracle:ev_days": {
+        "mean": 0.011,
+        "min_max": [
+          -0.039,
+          0.067
+        ],
+        "dongs_nonzero_mean": 189.4
+      }
+    }
+  },
+  "watch_dongs_2025-04-28_h13": {
+    "종로구 삼청동": {
+      "oracle_short_fest_days": [
+        0,
+        0,
+        105
+      ],
+      "known_short_fest_days": [
+        0,
+        0,
+        12
+      ]
+    },
+    "종로구 청운효자동": {
+      "oracle_short_fest_days": [
+        2,
+        1,
+        94
+      ],
+      "known_short_fest_days": [
+        1,
+        1,
+        3
+      ]
+    },
+    "종로구 사직동": {
+      "oracle_short_fest_days": [
+        71,
+        5,
+        909
+      ],
+      "known_short_fest_days": [
+        22,
+        2,
+        292
+      ]
+    },
+    "송파구 오륜동": {
+      "oracle_short_fest_days": [
+        4,
+        0,
+        115
+      ],
+      "known_short_fest_days": [
+        0,
+        0,
+        16
+      ]
+    },
+    "송파구 잠실2동": {
+      "oracle_short_fest_days": [
+        0,
+        0,
+        0
+      ],
+      "known_short_fest_days": [
+        0,
+        0,
+        0
+      ]
+    },
+    "동작구 신대방2동": {
+      "oracle_short_fest_days": [
+        1,
+        1,
+        74
+      ],
+      "known_short_fest_days": [
+        0,
+        1,
+        31
+      ]
+    },
+    "성동구 성수2가3동": {
+      "oracle_short_fest_days": [
+        0,
+        0,
+        12
+      ],
+      "known_short_fest_days": [
+        0,
+        0,
+        0
+      ]
+    },
+    "마포구 염리동": {
+      "oracle_short_fest_days": [
+        7,
+        2,
+        172
+      ],
+      "known_short_fest_days": [
+        4,
+        0,
+        5
+      ]
+    },
+    "용산구 서빙고동": {
+      "oracle_short_fest_days": [
+        2,
+        0,
+        4
+      ],
+      "known_short_fest_days": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

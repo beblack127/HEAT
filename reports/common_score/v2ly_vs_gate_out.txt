@@ -1,0 +1,9 @@
+v2_ly vs gate x=0.40 (positive = v2_ly better), 40 level origins, team dong sets
+fill_lastyear e13_median    v2_ly 0.0500 gate 0.0504 | origins 22/2/16 blocks (2, 0, 2) boot 0.800
+fill_lastyear wape_weekly   v2_ly 7.4986 gate 7.4683 | origins 13/0/27 blocks (2, 0, 2) boot 0.184
+fill_lastyear wape_trusted  v2_ly 6.8664 gate 6.8949 | origins 29/0/11 blocks (2, 0, 2) boot 0.853
+fill_lastyear wape_flagged  v2_ly 14.0029 gate 13.3390 | origins 7/0/33 blocks (1, 0, 3) boot 0.000
+none          e13_median    v2_ly 0.0470 gate 0.0480 | origins 28/0/12 blocks (3, 0, 1) boot 0.979
+none          wape_weekly   v2_ly 7.2544 gate 7.2660 | origins 24/0/16 blocks (2, 0, 2) boot 0.710
+none          wape_trusted  v2_ly 6.6299 gate 6.6948 | origins 34/0/6 blocks (4, 0, 0) boot 0.998
+none          wape_flagged  v2_ly 12.9934 gate 12.5104 | origins 4/0/36 blocks (0, 0, 4) boot 0.000
