@@ -240,7 +240,7 @@ for name, ds in FEST.items():
         for d in pd.date_range(a, b):
             HOLW.setdefault((d - timedelta(days=d.weekday())).strftime("%Y-%m-%d"), set()).add(name)
 S_LAST, F_LAST = s_months[-1], f_months[-1]
-tabs, meta_out = {}, {}
+tabs, meta_out, SR, FN = {}, {}, {}, {}
 for key, T in FS["tabs"].items():
     osun = date.fromisoformat(T["osun"])
     fw0, fw1 = date.fromisoformat(T["fw"][0]), date.fromisoformat(T["fw"][-1]) + timedelta(days=6)
@@ -262,6 +262,18 @@ for key, T in FS["tabs"].items():
             rec["fn"] = fs
     T["hol"] = {w: sorted(HOLW[w]) for w in T["fw"] if w in HOLW}
     T["s_last"], T["f_last"] = str(s_last), str(f_last)
+    # 파일 크기: 검색·음식점 그래프는 같은 달이면 같으니 달별로 한 번만 싣고(SR, FN), 80% 범위는 sj·q로 화면에서 다시 계산한다
+    for c, rec in T["dongs"].items():
+        if "sr" in rec:
+            SR.setdefault(T["s_last"], {})[c] = rec.pop("sr")
+        if "fn" in rec:
+            FN.setdefault(T["f_last"], {})[c] = rec.pop("fn")
+        rec.pop("lo", None); rec.pop("hi", None); rec.pop("ep", None)
+        if "a" in rec:   # 실제 값은 hist와 같다 (확인함). 화면에서 hist로 다시 채운다
+            hy = FS["hist"]["y"].get(c); ix = [FS["hist"]["ax"].index(w) if w in FS["hist"]["ax"] else None for w in T["fw"]]
+            assert hy is not None and all(i is not None and abs(hy[i] - v) <= 1 for i, v in zip(ix, rec["a"])), (key, c)
+            rec.pop("a"); rec["ha"] = 1
+    T.pop("prob", None)
     tabs[key] = T
     meta_out[key] = {"types": type_src, "events": int(len(E)), "event_dongs": int(E.unit.nunique()), "hot_n": T["hot_n"], "em_n": T["em_n"],
                      "dongs": len(T["dongs"]), "search_to": str(s_last), "fnb_to": str(f_last), "coverage80": T["coverage80"]}
@@ -274,7 +286,7 @@ data = {
     "geo": {"dongs": S["dongs"], "gus": S["gus"], "gu_labels": S["gu_labels"], "river": S["river"],
             "st": [{"n": s["name"], "ll": [round(s["lat"], 5), round(s["lon"], 5)]} for s in S["stations"]]},
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
-    "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
+    "sr": SR, "fn": FN, "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
 }
 tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
 title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py

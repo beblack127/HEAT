@@ -111,7 +111,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
 </style>
     <div class="brand"><div><h1 class="t">HEAT 서울 핫플 지도</h1><p>20~39세가 다음 13주 동안 많이 찾을 동네와 새로 뜨는 동네</p></div><span class="lines" aria-hidden="true"><i></i><i></i></span></div>
     <div class="tabs" id="tab" role="tablist"><button data-v="live" class="on">다음 13주 예측</button><button data-v="test">2026 실제와 비교</button>
-      <select id="org" aria-label="2026 예측 시점 고르기" hidden></select></div>
+</div>
     <div class="top2"><div class="find">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
       <input id="q" type="search" autocomplete="off" placeholder="홍대입구역, 성수동카페거리, 잠실" aria-label="동네, 역, 상권, 명소 이름으로 찾기">
@@ -290,6 +290,11 @@ ul.ev em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-
 {
 window.addEventListener('error', e => { const p = document.getElementById('detail'); if (p) { document.body.classList.add('sel'); p.innerHTML = '<p class="none">화면을 그리지 못했어요: ' + (e.message || e) + '</p>'; } });
 const D = JSON.parse(document.getElementById('data').textContent);
+// 실린 자료 펼치기: 80% 범위 = 예측 × exp(sj × q[h]) (make_final_site_data.py와 같은 식), 검색·음식점은 달별 표에서
+for (const T0 of Object.values(D.tabs)) for (const [c, r] of Object.entries(T0.dongs)) {
+  r.lo = r.f.map((v, h) => Math.round(v * Math.exp(r.sj * T0.q[h][0]))); r.hi = r.f.map((v, h) => Math.round(v * Math.exp(r.sj * T0.q[h][1])));
+  if (r.ha) { const ix = T0.fw.map(w => D.hist.ax.indexOf(w)); r.a = ix.map(i => D.hist.y[c][i]); delete r.ha; }
+  const s = (D.sr[T0.s_last] || {})[c], n = (D.fn[T0.f_last] || {})[c]; if (s) r.sr = s; if (n) r.fn = n; }
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtn = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
@@ -326,7 +331,8 @@ const emB = () => [10, 20, T.em_n, 48, 80];
 let SLI = null;
 // 2026 탭은 그 시점 뒤 실제(11월까지)도 넘겨 볼 수 있게, 끝 칸이 예측
 const END = () => TAB === 'test' ? D.hist.ax.length - 1 : T.oi;
-const atFc = () => SLI == null || SLI > END();
+// 2026 탭: 시간 막대 한 칸 = 예측한 주 하나(30시점). 막대를 옮기면 그 주에 한 예측을 보여 준다
+const atFc = () => TAB === 'test' || SLI == null || SLI > END();
 const PS = {};
 function past(i){   // 그 주까지 13주 실제 평균으로 핫플 순위, 1년 전 같은 13주 대비 서울 안 비중 변화로 뜨는 곳 순위
   const key = TAB + i; if (PS[key]) return PS[key];
@@ -479,13 +485,8 @@ document.getElementById('gu').addEventListener('change', e => { GU = e.target.va
 const segs = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
 segs('tab', v => { setTab(v); if (SEL) select(SEL, false, FOUND, true); });
-const orgEl = document.getElementById('org');
-orgEl.innerHTML = D.test.map(k => { const t = D.tabs[k]; return `<option value="${k}">${+k.slice(5, 7)}월 말 시점</option>`; }).join('');
-orgEl.value = ORG;
-orgEl.addEventListener('change', () => { ORG = orgEl.value; setTab('test'); if (SEL) select(SEL, false, FOUND, true); });
 segs('mode', v => { MODE = v; PICK.clear(); redraw(); });
 function setTab(k){ TAB = k; T = D.tabs[k === 'live' ? D.live : ORG]; SLI = null; stopPlay(); syncBar();
-  document.getElementById('org').hidden = k !== 'test';
   redraw(); }
 function drawScore(){
   const el = document.getElementById('score'), s = D.score2026;
@@ -501,6 +502,15 @@ function redraw(){ dongLayer.setStyle(style); drawLegend(); drawList(); drawScor
 const rng = document.getElementById('trange'), tlab = document.getElementById('tlab'), tplay = document.getElementById('tplay');
 let raf = 0, timer = 0;
 function syncBar(){
+  if (TAB === 'test') {
+    rng.min = 0; rng.max = D.test.length - 1; rng.value = D.test.indexOf(ORG);
+    tlab.innerHTML = `<b>${+T.osun.slice(5, 7)}월 ${+T.osun.slice(8, 10)}일에 한 예측</b><span>${ymd(T.fw[0])} ~ ${ymd(addDays(T.fw[T.fw.length - 1], 6))}</span>`;
+    document.getElementById('tbar').classList.remove('past');
+    document.getElementById('tstart').textContent = `${ymd(D.tabs[D.test[0]].osun)}부터 매주`;
+    rng.setAttribute('aria-label', '보여 줄 예측 시점 고르기');
+    return;
+  }
+  rng.setAttribute('aria-label', '지도에 보여 줄 13주 고르기');
   rng.min = 12; rng.max = END() + 1; rng.value = SLI == null ? END() + 1 : SLI;
   const fc = atFc();
   if (fc) tlab.innerHTML = `<b>${T.has_actual ? '그때의 13주 예측' : '다음 13주 예측'}</b><span>${ymd(T.fw[0])} ~ ${ymd(addDays(T.fw[T.fw.length - 1], 6))}</span>`;
@@ -508,16 +518,20 @@ function syncBar(){
   document.getElementById('tbar').classList.toggle('past', !fc);
   document.getElementById('tstart').textContent = `${D.hist.ax[0].slice(0, 4)}.${+D.hist.ax[0].slice(5, 7)}부터`;
 }
-function onSlide(){ const v = +rng.value; SLI = v > END() ? null : v; syncBar();
+function onSlide(){ const v = +rng.value;
+  if (TAB === 'test') { ORG = D.test[v]; T = D.tabs[ORG]; SLI = null; syncBar();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) select(SEL, false, FOUND, true); }); return; }
+  SLI = v > END() ? null : v; syncBar();
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) redrawChart(); }); }
 rng.addEventListener('input', () => { stopPlay(); onSlide(); });
 function stopPlay(){ clearInterval(timer); timer = 0; tplay.classList.remove('on'); tplay.setAttribute('aria-label', '자동으로 넘기기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>'; }
 tplay.addEventListener('click', () => {
   if (timer) { stopPlay(); return; }
-  if (atFc()) rng.value = 12;
+  if (TAB === 'test') { if (+rng.value >= +rng.max) rng.value = 0; } else if (atFc()) rng.value = 12;
   tplay.classList.add('on'); tplay.setAttribute('aria-label', '멈추기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>';
   onSlide();
-  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > END()) stopPlay(); }, still() ? 300 : 130);
+  const last = () => TAB === 'test' ? +rng.max : END() + 1;
+  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v >= last()) stopPlay(); }, TAB === 'test' ? (still() ? 1200 : 600) : (still() ? 300 : 130));
 });
 document.getElementById('tnow').addEventListener('click', () => { stopPlay(); rng.value = END() + 1; onSlide(); });
 

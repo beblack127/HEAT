@@ -8,7 +8,7 @@
 확인: 2026 시험 떠오름 19시점 P@10 0.62594, Spearman 0.70315, 수준 e13 0.0858 (준혁 summary.json과 같음).
 
 탭
-- 2026 실제와 비교: 1~7월 말 시점(2026-01-25 ~ 07-26). 1·2월 말은 1년 전 비교 주(2025-01, 03~04)가 이상 구간이라
+- 2026 실제와 비교: 시험 30시점 모두(2026-01-04 ~ 07-26, 매주). 화면 시간 막대로 넘긴다. 1·2월 말은 1년 전 비교 주(2025-01, 03~04)가 이상 구간이라
   떠오름 점수와 정답이 없다(채점 주 7주 미만). 수준만 비교한다
 - 다음 13주 예측: 2026-11-29 시점(11월 끝까지 공개된 실측, 시차 없음), 2026-11-30 ~ 2027-02-28
 
@@ -34,7 +34,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 H = 13
-TEST_TABS = ["2026-01-25", "2026-02-22", "2026-03-29", "2026-04-26", "2026-05-31", "2026-06-28", "2026-07-26"]
+TEST_TABS = None   # 2026 시험 30시점 모두 (2026-01-04 ~ 07-26, 매주). 아래에서 예측 파일 이름으로 채운다
 LIVE = "2026-11-29"
 BINS = [10, 20, 32, 48, 80]
 NONLEVEL = ("11230536", "11680675")
@@ -88,6 +88,8 @@ def mats(folder):
 
 
 RID = {**mats(FF / "rehearsal2025/ridge"), **mats(FF / "test2026/ridge")}
+TEST_TABS = sorted(f.name.split("_")[-1][:10] for f in (FF / "test2026/ridge").glob("*.csv.gz"))
+assert len(TEST_TABS) == 30, TEST_TABS
 LEV = {**mats(FF / "rehearsal2025/v2_ly_gate"), **mats(FF / "test2026/v2_ly_gate")}
 NEXT_R = mats(FF / "next13")   # both files keyed by the same origin; split by name below
 nr = {f.name: load_frame(f) for f in (FF / "next13").glob("*.csv.gz")}
@@ -238,7 +240,7 @@ for key in TEST_TABS + [LIVE]:
         j = pos.get(d)
         sj = s[j] if j is not None else float(np.sqrt(np.nanmean(s ** 2)))
         lo, hi = f * np.exp(sj * q[:, 0]), f * np.exp(sj * q[:, 1])
-        rec = {"f": [round(x) for x in f], "lo": [round(x) for x in lo], "hi": [round(x) for x in hi],
+        rec = {"f": [round(x) for x in f], "lo": [round(x) for x in lo], "hi": [round(x) for x in hi], "sj": float(f"{sj:.6g}"),
                "rec13": round(float(Yk[d].iloc[-13:].mean())), "ly13": round(float(Yfull[d].reindex(ly_w).mean())),
                "lr": lr[d], "warn": bool(j is not None and past_abs[j] >= warn_cut)}
         if src == "ridge":
@@ -256,7 +258,7 @@ for key in TEST_TABS + [LIVE]:
         D[d] = rec
     cov = float(np.concatenate(cover).mean()) if cover else None
     tabs[key] = {"origin": mon(weeks[o]), "osun": key, "oi": hist_ax.index(mon(weeks[o])), "fw": [mon(w) for w in tw],
-                 "has_actual": not live, "hot_n": hot_n, "em_n": em_n, "prob": prob, "coverage80": cov,
+                 "has_actual": not live, "hot_n": hot_n, "em_n": em_n, "prob": prob, "q": [[float(f"{v:.6g}") for v in row] for row in q], "coverage80": cov,
                  "known_until": mon(weeks[a]), "em_none": not cl, "dongs": D}
     report[key] = {"level_dongs": len(F), "from_ridge": sum(v[1] == "ridge" for v in F.values()), "em_clean": len(cl),
                    "band_past_origins": n_lv, "prob_past_origins": n_em, "coverage80": cov,
