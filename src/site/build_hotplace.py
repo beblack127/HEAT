@@ -282,24 +282,19 @@ for key, T in FS["tabs"].items():
 SCORE2026 = {"em_p10": 0.626, "em_random": 0.10, "e13": 0.0858, "e13_ly": 0.0712, "hot": 0.935, "hot_persist": 0.928,
              "cover80": 0.549}
 
-# 시간 막대 과거 칸에서 "그때 있었던 일": 동별 행사 전부(show = 1), 크게 튄 날과 그 설명, 명절 주
+# 시간 막대 과거 칸에서 "그때 있었던 일": 동별 행사 전부(show = 1)와 명절 주
 MG = {"11230515": "11230536", "11230533": "11230536"}
 EVALL = {}
 for u, d, n, cat, a_, b_ in zip(ev.unit, ev.date, ev.event, ev.category, ev.ratio_p25, ev.ratio_p75):
     nm = clean_event_name(n)
     EVALL.setdefault(MG.get(u, u), []).append([d.isoformat(), nm, event_group(nm, cat), rnd(a_, 1), rnd(b_, 1)])
-pk = pd.read_csv(ROOT / "reports/events_jh/B_peaks_explained.csv", dtype={"unit": str}, encoding="utf-8-sig")
-pk = pk[~pk.explained_by.str.contains("자료 변경")]
-PEAKS = {}
-for u, d, r_, x, n in zip(pk.unit, pk.date, pk.ratio, pk.explained_by, pk.event_name):
-    PEAKS.setdefault(MG.get(u, u), []).append([d, rnd(r_, 1), x, clean_event_name(n) if isinstance(n, str) else ""])
 HOLW_ALL = {w: sorted(v) for w, v in HOLW.items()}
 
 data = {
     "geo": {"dongs": S["dongs"], "gus": S["gus"], "gu_labels": S["gu_labels"], "river": S["river"],
             "st": [{"n": s["name"], "ll": [round(s["lat"], 5), round(s["lon"], 5)]} for s in S["stations"]]},
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
-    "sr": SR, "fn": FN, "evall": EVALL, "peaks": PEAKS, "holw": HOLW_ALL, "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
+    "sr": SR, "fn": FN, "evall": EVALL, "holw": HOLW_ALL, "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
 }
 tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
 title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py
