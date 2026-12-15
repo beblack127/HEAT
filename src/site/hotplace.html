@@ -320,7 +320,9 @@ const EMC = ['--g6', '--g5', '--g4', '--g3', '--g2', '--g1'];
 const emB = () => [10, 20, T.em_n, 48, 80];
 // 시간 막대: SLI = 과거 주 번호(그 주까지 13주 실제), null이면 다음 13주 예측
 let SLI = null;
-const atFc = () => SLI == null || SLI > T.oi;
+// 2026 탭은 그 시점 뒤 실제(11월까지)도 넘겨 볼 수 있게, 끝 칸이 예측
+const END = () => TAB === 'test' ? D.hist.ax.length - 1 : T.oi;
+const atFc = () => SLI == null || SLI > END();
 const PS = {};
 function past(i){   // 그 주까지 13주 실제 평균으로 핫플 순위, 1년 전 같은 13주 대비 서울 안 비중 변화로 뜨는 곳 순위
   const key = TAB + i; if (PS[key]) return PS[key];
@@ -485,14 +487,14 @@ function redraw(){ dongLayer.setStyle(style); drawLegend(); drawList(); drawScor
 const rng = document.getElementById('trange'), tlab = document.getElementById('tlab'), tplay = document.getElementById('tplay');
 let raf = 0, timer = 0;
 function syncBar(){
-  rng.min = 12; rng.max = T.oi + 1; rng.value = SLI == null ? T.oi + 1 : SLI;
+  rng.min = 12; rng.max = END() + 1; rng.value = SLI == null ? END() + 1 : SLI;
   const fc = atFc();
   if (fc) tlab.innerHTML = `<b>${T.has_actual ? '그때의 13주 예측' : '다음 13주 예측'}</b><span>${ymd(T.fw[0])} ~ ${ymd(addDays(T.fw[T.fw.length - 1], 6))}</span>`;
-  else { const [a, b] = win(SLI); tlab.innerHTML = `<b>${ymd(b)}까지 13주 실제</b><span>${ymd(a)}부터${D.hist.ax.slice(SLI - 12, SLI + 1).some(inFix) ? ', 보정 구간 포함' : ''}</span>`; }
+  else { const [a, b] = win(SLI); tlab.innerHTML = `<b>${ymd(b)}까지 13주 실제</b><span>${ymd(a)}부터${SLI > T.oi ? ', 예측 시점 뒤' : ''}${D.hist.ax.slice(SLI - 12, SLI + 1).some(inFix) ? ', 보정 구간 포함' : ''}</span>`; }
   document.getElementById('tbar').classList.toggle('past', !fc);
   document.getElementById('tstart').textContent = `${D.hist.ax[0].slice(0, 4)}.${+D.hist.ax[0].slice(5, 7)}부터`;
 }
-function onSlide(){ const v = +rng.value; SLI = v > T.oi ? null : v; syncBar();
+function onSlide(){ const v = +rng.value; SLI = v > END() ? null : v; syncBar();
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) redrawChart(); }); }
 rng.addEventListener('input', () => { stopPlay(); onSlide(); });
 function stopPlay(){ clearInterval(timer); timer = 0; tplay.classList.remove('on'); tplay.setAttribute('aria-label', '자동으로 넘기기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>'; }
@@ -501,9 +503,9 @@ tplay.addEventListener('click', () => {
   if (atFc()) rng.value = 12;
   tplay.classList.add('on'); tplay.setAttribute('aria-label', '멈추기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>';
   onSlide();
-  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > T.oi) stopPlay(); }, still() ? 300 : 130);
+  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > END()) stopPlay(); }, still() ? 300 : 130);
 });
-document.getElementById('tnow').addEventListener('click', () => { stopPlay(); rng.value = T.oi + 1; onSlide(); });
+document.getElementById('tnow').addEventListener('click', () => { stopPlay(); rng.value = END() + 1; onSlide(); });
 
 // ---------------- 찾기 ----------------
 const KORD = {'행정동': 0, '역': 1, '상권': 2, '명소': 3, '동네': 4};
@@ -563,7 +565,7 @@ function chart(c, r, W, H = 230, pre = 'c'){
   if (r.a) g += `<path d="M${X(nh - 1).toFixed(1)},${Y(hy[nh - 1]).toFixed(1)}L${r.a.map((v, k) => X(nh + k).toFixed(1) + ',' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   const evw = {}; (r.ev || []).forEach(e => { const i = weeks.indexOf(mondayOf(e.d)); if (i >= 0) (evw[i] = evw[i] || []).push(e); });
   Object.keys(evw).forEach(i => g += `<path d="M${X(+i).toFixed(1)},${mt - 3}l4,-7h-8z" fill="${css('--ev')}"/>`);
-  if (!atFc() && SLI - s0 >= 0) { const a = Math.max(0, SLI - 12 - s0), b = SLI - s0;
+  if (!atFc() && SLI - s0 >= 0 && SLI - 12 - s0 < n) { const a = Math.max(0, SLI - 12 - s0), b = Math.min(n - 1, SLI - s0);
     g += `<rect x="${(X(a) - bw / 2).toFixed(1)}" y="${mt}" width="${(X(b) - X(a) + bw).toFixed(1)}" height="${ph}" fill="none" stroke="${css('--ink')}" stroke-width="1.5" rx="3"/><text x="${((X(a) + X(b)) / 2).toFixed(1)}" y="${mt + ph - 5}" text-anchor="middle" font-size="10.5" fill="${css('--ink')}">지도에서 보는 13주</text>`; }
   g += `<line x1="${X(nh - 0.5).toFixed(1)}" x2="${X(nh - 0.5).toFixed(1)}" y1="${mt}" y2="${mt + ph}" stroke="${css('--ink')}" stroke-dasharray="3 3" opacity=".5"/>`;
   g += `<text x="${(X(nh - 0.5) + 5).toFixed(1)}" y="${mt + 11}" font-size="11" fill="${css('--ink')}">예측</text>`;
