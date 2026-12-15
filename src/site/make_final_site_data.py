@@ -8,7 +8,8 @@
 확인: 2026 시험 떠오름 19시점 P@10 0.62594, Spearman 0.70315, 수준 e13 0.0858 (준혁 summary.json과 같음).
 
 탭
-- 2026 실제와 비교: 2026-03-29, 04-26, 05-31, 06-28, 07-26 시점 (떠오름 정답이 있는 달마다 마지막 시점)
+- 2026 실제와 비교: 1~7월 말 시점(2026-01-25 ~ 07-26). 1·2월 말은 1년 전 비교 주(2025-01, 03~04)가 이상 구간이라
+  떠오름 점수와 정답이 없다(채점 주 7주 미만). 수준만 비교한다
 - 다음 13주 예측: 2026-11-29 시점(11월 끝까지 공개된 실측, 시차 없음), 2026-11-30 ~ 2027-02-28
 
 80% 범위 (재민 C안, src/site_prep/run_uncertainty.py): 오차 e = log(실제 원값 / 예측), 동별 폭
@@ -33,7 +34,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 H = 13
-TEST_TABS = ["2026-03-29", "2026-04-26", "2026-05-31", "2026-06-28", "2026-07-26"]
+TEST_TABS = ["2026-01-25", "2026-02-22", "2026-03-29", "2026-04-26", "2026-05-31", "2026-06-28", "2026-07-26"]
 LIVE = "2026-11-29"
 BINS = [10, 20, 32, 48, 80]
 NONLEVEL = ("11230536", "11680675")
@@ -208,8 +209,8 @@ for key in TEST_TABS + [LIVE]:
     # 떠오름
     sc = em_score(o, RX)
     km = clean_mask(o)
-    cl = [kd[i] for i in np.flatnonzero(km)]
-    scc = sc[km]
+    cl = [kd[i] for i in np.flatnonzero(km)] if sc is not None else []
+    scc = sc[km] if sc is not None else np.array([])
     order = np.argsort(-scc, kind="stable")
     er = {cl[i]: k + 1 for k, i in enumerate(order)}
     es = {cl[i]: float(scc[i]) for i in range(len(cl))}
@@ -218,7 +219,7 @@ for key in TEST_TABS + [LIVE]:
     true_em = None
     if not live:
         g, _ = M.truth(o, H)
-        if g is not None:
+        if g is not None and cl:
             gc = g[km]; tt = S.topk(gc)
             ordg = np.argsort(-gc, kind="stable"); true_rank = {cl[i]: k + 1 for k, i in enumerate(ordg)}
             true_em = {cl[i]: (true_rank[cl[i]], i in tt) for i in range(len(cl))}
@@ -248,7 +249,7 @@ for key in TEST_TABS + [LIVE]:
             if true_em and d in true_em:
                 rec["ea"] = [int(true_em[d][0]), bool(true_em[d][1])]
         else:
-            rec["eskip"] = "small" if d not in kd else "data"
+            rec["eskip"] = "small" if d not in kd else ("data" if cl else "nodata")
         if d in act:
             rec["a"] = [round(x) for x in act[d]]; rec["ar"] = ar[d]
             cover.append(((act[d] >= lo) & (act[d] <= hi)))
@@ -256,7 +257,7 @@ for key in TEST_TABS + [LIVE]:
     cov = float(np.concatenate(cover).mean()) if cover else None
     tabs[key] = {"origin": mon(weeks[o]), "osun": key, "oi": hist_ax.index(mon(weeks[o])), "fw": [mon(w) for w in tw],
                  "has_actual": not live, "hot_n": hot_n, "em_n": em_n, "prob": prob, "coverage80": cov,
-                 "known_until": mon(weeks[a]), "dongs": D}
+                 "known_until": mon(weeks[a]), "em_none": not cl, "dongs": D}
     report[key] = {"level_dongs": len(F), "from_ridge": sum(v[1] == "ridge" for v in F.values()), "em_clean": len(cl),
                    "band_past_origins": n_lv, "prob_past_origins": n_em, "coverage80": cov,
                    "hot_hit": (sum(1 for d in lr if lr[d] <= hot_n and ar.get(d, 1e9) <= hot_n) / hot_n) if ar else None,
