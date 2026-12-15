@@ -186,6 +186,7 @@ details.help b{color:var(--ink)}
 .tag.hot{background:var(--red);color:var(--on)}
 .tag.em{background:var(--grn);color:var(--on)}
 .tag.ty{border:1.5px solid var(--ink);padding:2px 11px}
+.ev li.pk b{font-weight:700;color:var(--red)}
 .tydesc{margin:12px 0 0;padding:11px 14px;border-left:4px solid var(--ink);background:var(--wash);border-radius:0 10px 10px 0}
 .tydesc b{display:block;font-family:var(--title);font-weight:400;font-size:17px;line-height:1.2;color:var(--ink)}
 .tydesc p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
@@ -631,6 +632,7 @@ const ym = s => `${s.slice(2, 4)}.${+s.slice(5, 7)}`;
 const lastMonth = (m0, n) => { let y = +m0.slice(0, 4), m = +m0.slice(5, 7) + n - 1; y += Math.floor((m - 1) / 12); m = (m - 1) % 12 + 1; return `${y}-${String(m).padStart(2, '0')}`; };
 
 // ---------------- 동 화면 ----------------
+const byDate = xs => xs.sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).map(x => x[1]).join('');
 function groupEvents(evs){
   const g = new Map(); evs.forEach(e => { const k = e.g || e.n; if (!g.has(k)) g.set(k, {n: k, d: [], lo: e.lo, hi: e.hi, many: k !== e.n}); g.get(k).d.push(e.d); });
   return [...g.values()].sort((a, b) => a.d[0].localeCompare(b.d[0]));
@@ -676,13 +678,33 @@ function detailHTML(c, found){
   const evs = groupEvents(r.ev || []), hol = Object.entries(T.hol).filter(([w]) => T.fw.includes(w));
   if (!PV) { h += '<div class="sec"><h3>예정된 일</h3>';
   if (evs.length || hol.length) {
-    h += '<ul class="ev">' + hol.map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x] || x).join(', ')} 연휴</span></li>`).join('')
-      + evs.slice(0, 8).map(e => e.many && e.d.length > 3
+    // 명절과 행사를 날짜 순서대로
+    h += '<ul class="ev">' + byDate([
+      ...hol.map(([w, ns]) => [w, `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x] || x).join(', ')} 연휴</span></li>`]),
+      ...evs.slice(0, 8).map(e => [e.d[0], e.many && e.d.length > 3
           ? `<li><span>${e.d.length}일</span><span>${esc(e.n)}<em>${md(e.d[0])}부터 ${md(e.d[e.d.length - 1])}까지, 경기 날 방문이 보통 평소의 ${e.lo}~${e.hi}배</em></span></li>`
-          : `<li><span>${dates(e.d)}</span><span>${esc(e.n)}<em>행사 날 방문이 보통 평소의 ${e.lo}~${e.hi}배</em></span></li>`).join('') + '</ul>';
+          : `<li><span>${dates(e.d)}</span><span>${esc(e.n)}<em>행사 날 방문이 보통 평소의 ${e.lo}~${e.hi}배</em></span></li>`])]) + '</ul>';
     if (evs.length > 8) h += `<p class="note">외 행사 ${evs.length - 8}건</p>`;
   } else h += '<p class="none">이 기간에 미리 알려진 큰 행사나 명절이 없어요.</p>';
   h += '</div>'; }
+  else {   // 과거 칸: 그 13주에 있었던 일
+    const [wa, wb] = win(SLI), inW = d => d >= wa && d <= wb;
+    const pev = groupEvents((D.evall[c] || []).filter(e => inW(e[0])).map(e => ({d: e[0], n: e[1], g: e[2], lo: e[3], hi: e[4]})));
+    const phol = D.hist.ax.slice(SLI - 12, SLI + 1).filter(w => D.holw[w]).map(w => [w, D.holw[w]]);
+    const pk = (D.peaks[c] || []).filter(e => inW(e[0])).sort((x, y) => y[1] - x[1]);
+    h += '<div class="sec"><h3>그때 있었던 일</h3>';
+    const items = [
+      ...phol.map(([w, ns]) => [w, `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x] || x).join(', ')} 연휴</span></li>`]),
+      ...pev.slice(0, 10).map(e => [e.d[0], e.many && e.d.length > 3
+          ? `<li><span>${e.d.length}일</span><span>${esc(e.n)}<em>${md(e.d[0])}부터 ${md(e.d[e.d.length - 1])}까지</em></span></li>`
+          : `<li><span>${dates(e.d)}</span><span>${esc(e.n)}</span></li>`]),
+      ...pk.slice(0, 6).map(e => [e[0], `<li class="pk"><span>${md(e[0])}</span><span>방문이 평소의 <b>${e[1]}배</b><em>${esc(e[2])}${e[3] ? ': ' + esc(e[3]) : ''}</em></span></li>`])];
+    if (items.length) h += '<ul class="ev">' + byDate(items) + '</ul>';
+    const more = Math.max(0, pev.length - 10) + Math.max(0, pk.length - 6);
+    if (more) h += `<p class="note">외 ${more}건</p>`;
+    if (!items.length) h += '<p class="none">이 기간에 기록된 큰 행사나 명절, 크게 튄 날이 없어요.</p>';
+    h += '</div>';
+  }
   h += '</div><div class="cd">';
   const nr = [['역', n.st], ['상권', n.gw], ['동네', n.bj], ['명소', n.lm]].filter(x => x[1].length);
   if (nr.length) h += '<div class="sec"><h3>이 동에 있는 곳</h3><div class="near">' + nr.map(([k, xs]) => `<div><span>${k}</span><span>${xs.map(esc).join(', ')}</span></div>`).join('') + '</div></div>';
