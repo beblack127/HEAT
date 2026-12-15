@@ -241,7 +241,10 @@ for name, ds in FEST.items():
             HOLW.setdefault((d - timedelta(days=d.weekday())).strftime("%Y-%m-%d"), set()).add(name)
 S_LAST, F_LAST = s_months[-1], f_months[-1]
 tabs, meta_out, SR, FN = {}, {}, {}, {}
+# 화면은 다음 13주 예측만 보여 준다 (2026 실제와 비교 탭은 뺌, 2026-12-15). 시험 시점 자료는 final_site.json.gz에 그대로 있다
 for key, T in FS["tabs"].items():
+    if T["has_actual"]:
+        continue
     osun = date.fromisoformat(T["osun"])
     fw0, fw1 = date.fromisoformat(T["fw"][0]), date.fromisoformat(T["fw"][-1]) + timedelta(days=6)
     s_last = min(month_of(osun) if (osun + timedelta(days=1)).month != osun.month else month_of(osun) - 1, S_LAST)
