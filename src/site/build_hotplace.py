@@ -296,11 +296,8 @@ data = {
     "names": names, "near": near, "types": {k: list(v) for k, v in TYPE_TEXT.items()}, "tabs": tabs,
     "sr": SR, "fn": FN, "evall": EVALL, "holw": HOLW_ALL, "hist": FS["hist"], "fix": FS["fix"], "score2026": SCORE2026, "live": max(tabs), "test": sorted(k for k in tabs if tabs[k]["has_actual"]),
 }
-tpl = (ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")
-title_font = (ROOT / "src" / "site" / "title_font.css").read_text(encoding="utf-8")   # make_title_font.py
-html = (tpl.replace("{{TITLE_FONT}}", title_font).replace("{{LEAFLET_CSS}}", leaflet_css).replace("{{LEAFLET_JS}}", leaflet_js)
-        .replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")))
-assert "{{" not in html
+from src.site.render_hotplace import render_hotplace
+html = render_hotplace(data, leaflet_css, leaflet_js)
 OUT.write_text(html, encoding="utf-8")
 print(f"wrote {OUT} ({len(html) / 1e6:.2f} MB)")
 print(json.dumps(meta_out, ensure_ascii=False, indent=1))

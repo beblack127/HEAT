@@ -77,6 +77,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
 <body>
 <div class="app">
   <div class="mapwrap"><div id="map" aria-label="서울 행정동 지도"></div>
+    <div class="map-guide" id="map-guide">동네를 누르면 HEAT가 찾아가요</div>
+    <button class="map-detail" id="map-detail" hidden>선택한 동 상세 보기 ↓</button>
+    <div class="heat-status" id="heat-status" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="tbar" id="tbar">
       <button class="tplay" id="tplay" aria-label="자동으로 넘기기"></button>
       <div class="tmid"><div class="tlab" id="tlab"></div>
@@ -109,7 +112,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{o
 .sugg .d{font-size:12px;color:var(--sub)}
 .sugg .none{display:block;color:var(--sub);cursor:default;font-size:13px}
 </style>
-    <div class="brand"><div><h1 class="t">HEAT 서울 핫플 지도</h1><p>20~39세가 다음 13주 동안 많이 찾을 동네와 새로 뜨는 동네</p></div><span class="lines" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="brand"><div><h1 class="t brand-name"><img class="brand-logo" src="{{BRAND_LOGO}}" width="186" height="62" alt="HEAT"><span>서울 핫플 지도</span></h1><p>20~39세가 다음 13주 동안 많이 찾을 동네와 새로 뜨는 동네</p></div><span class="lines" aria-hidden="true"><i></i><i></i></span></div>
     <div class="tabs" id="tab" role="tablist"><button data-v="live" class="on">다음 13주 예측</button><button data-v="test">2026 실제와 비교</button>
 </div>
     <div class="top2"><div class="find">
@@ -286,8 +289,11 @@ ul.ev em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-
 }
 </style>
 <div class="ctip" id="ctip"></div>
+<style>{{MASCOT_CSS}}</style>
 <script>{{LEAFLET_JS}}</script>
 <script id="data" type="application/json">{{DATA}}</script>
+<script id="heat-brand" type="application/json">{{BRAND_DATA}}</script>
+<script>{{MASCOT_JS}}</script>
 <script>
 {
 window.addEventListener('error', e => { const p = document.getElementById('detail'); if (p) { document.body.classList.add('sel'); p.innerHTML = '<p class="none">화면을 그리지 못했어요: ' + (e.message || e) + '</p>'; } });
@@ -366,10 +372,18 @@ const PICK = new Set();
 const style = f => { const c = f.properties.dong_code8, k = cls(c), dim = GU && f.properties.gu !== GU, off = PICK.size && !PICK.has(k);
   return {color: css('--bg'), weight: 0.8, fillColor: off ? css('--na') : css(k), fillOpacity: off ? 0.12 : dim ? 0.22 : 0.92}; };
 const dongLayer = L.geoJSON(D.geo.dongs, {style, onEachFeature: (f, layer) => {
-  layer.on('click', () => select(f.properties.dong_code8, false));
+  layer.on('click', e => select(f.properties.dong_code8, false, null, false, e.latlng));
   layer.bindTooltip(() => tipText(f.properties.dong_code8), {sticky: true, direction: 'top'});
 }}).addTo(map);
 const layerOf = {}; dongLayer.eachLayer(l => layerOf[l.feature.properties.dong_code8] = l);
+const mascot = new HeatBrand.Mascot(map, L, JSON.parse(document.getElementById('heat-brand').textContent), {
+  status: document.getElementById('heat-status'), guide: document.getElementById('map-guide')
+});
+let mascotMove = null;
+function cancelMascotMove(){ if (mascotMove) map.off('moveend', mascotMove); mascotMove = null; }
+document.getElementById('map-detail').addEventListener('click', () => {
+  document.getElementById('aside').scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'});
+});
 function tipText(c){
   const p = INFO[c], r = rec(c); let s = `<b>${esc(p.dong_name)}</b> <span style="color:${css('--sub')}">${esc(p.gu)}</span>`;
   if (!r) return s;
@@ -487,7 +501,7 @@ document.getElementById('gu').addEventListener('change', e => { GU = e.target.va
 const segs = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.v); });
 segs('tab', v => { setTab(v); if (SEL) select(SEL, false, FOUND, true); });
-segs('mode', v => { MODE = v; PICK.clear(); redraw(); });
+segs('mode', v => { MODE = v; mascot.setMode(v); PICK.clear(); redraw(); });
 function setTab(k){ TAB = k; T = D.tabs[k === 'live' ? D.live : ORG]; SLI = null; stopPlay(); syncBar();
   redraw(); }
 function drawScore(){
@@ -727,16 +741,23 @@ function drawOutline(c){
     el.getBoundingClientRect(); el.classList.add('drawn'); el.style.strokeDashoffset = 0;
     setTimeout(() => { el.classList.remove('drawn'); el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }, 900); });
 }
-function select(c, fly, found, quiet){
+function select(c, fly, found, quiet, clicked){
   const l = layerOf[c]; if (!l || !rec(c)) return;
   if (found && !found.d.includes(c)) found = null;
+  if (!quiet) { cancelMascotMove(); map.stop(); }
   SEL = c; FOUND = found || null;
+  const arrived = () => {
+    mascotMove = null;
+    if (SEL !== c) return;
+    drawOutline(c);
+    mascot.visit(l.feature, INFO[c].dong_name, MODE, clicked, !quiet);
+  };
   if (fly) {
     const b = l.getBounds(), z = Math.min(14, map.getBoundsZoom(b, false, L.point(80, 80)));
-    const done = () => drawOutline(c);
-    if (still()) { map.fitBounds(b, {maxZoom: 14, padding: [40, 40], animate: false}); done(); }
-    else { map.once('moveend', done); map.flyTo(b.getCenter(), z, {duration: 0.9}); }
-  } else drawOutline(c);
+    if (still()) { map.fitBounds(b, {maxZoom: 14, padding: [40, 40], animate: false}); arrived(); }
+    else if (map.getCenter().equals(b.getCenter(), 1e-9) && Math.abs(map.getZoom() - z) < .001) arrived();
+    else { mascot.finish(); mascotMove = arrived; map.once('moveend', arrived); map.flyTo(b.getCenter(), z, {duration: 0.9}); }
+  } else arrived();
   document.body.classList.add('sel');
   const el = document.getElementById('detail'); el.innerHTML = detailHTML(c, FOUND); redrawChart();
   document.getElementById('chartbox').addEventListener('click', openBig);
@@ -745,7 +766,10 @@ function select(c, fly, found, quiet){
   el.querySelector('#span').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FULL = b.dataset.v === 'all';
     el.querySelectorAll('#span button').forEach(x => x.classList.toggle('on', x === b));
     redrawChart(); });
-  if (window.innerWidth <= 760 && !quiet) document.getElementById('aside').scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'});
+  const detailButton = document.getElementById('map-detail');
+  detailButton.hidden = false; detailButton.textContent = INFO[c].dong_name + ' 상세 보기 ↓';
+  // Keep the landing visible on a phone; the nearby button opens the details.
+  if (window.innerWidth <= 760 && !quiet) document.querySelector('.mapwrap').scrollIntoView({behavior: still() ? 'auto' : 'smooth', block: 'start'});
   else if (!quiet) document.getElementById('aside').scrollTop = 0;
 }
 function redrawChart(){ const box = document.getElementById('chartbox'); if (box && SEL) box.innerHTML = chart(SEL, rec(SEL), Math.max(300, box.clientWidth || 380)); drawBig(); }
@@ -766,7 +790,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !big.hidde
 document.getElementById('bigspan').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; FULL = b.dataset.v === 'all';
   document.querySelectorAll('#span button').forEach(x => x.classList.toggle('on', (x.dataset.v === 'all') === FULL)); redrawChart(); });
 window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redrawChart); });
-function unselect(){ closeBig(); SEL = null; FOUND = null; selLayer.clearLayers(); document.body.classList.remove('sel'); qEl.value = ''; }
+function unselect(){ cancelMascotMove(); map.stop(); mascot.clear(); document.getElementById('map-detail').hidden = true;
+  closeBig(); SEL = null; FOUND = null; selLayer.clearLayers(); document.body.classList.remove('sel'); qEl.value = ''; }
 const rethemed = () => { dongLayer.setStyle(style); guLine.setStyle(() => ({color: css('--ink'), weight: 1.3, opacity: .55, fill: false})); drawLegend(); if (SEL) select(SEL, false, FOUND, true); };
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rethemed);
 new MutationObserver(rethemed).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
