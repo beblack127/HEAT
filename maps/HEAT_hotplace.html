@@ -1188,7 +1188,7 @@ tplay.addEventListener('click', () => {
   if (atFc()) rng.value = 12;
   tplay.classList.add('on'); tplay.setAttribute('aria-label', '멈추기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>';
   onSlide();
-  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > T.oi) stopPlay(); }, still() ? 600 : 260);
+  timer = setInterval(() => { const v = +rng.value + 1; rng.value = v; onSlide(); if (v > T.oi) stopPlay(); }, still() ? 300 : 130);
 });
 document.getElementById('tnow').addEventListener('click', () => { stopPlay(); rng.value = T.oi + 1; onSlide(); });
 
