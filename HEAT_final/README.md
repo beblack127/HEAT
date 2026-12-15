@@ -10,18 +10,11 @@
 | `heat_pipeline/models/` | Ridge와 방문 수준 모델 로직 |
 | `heat_pipeline/_engine/` | 원래 주간 패널, 특성 생성, 공휴일 정렬, 공개 시차 구현에서 가져온 Python 코드 |
 | `config/` | 2026 시험과 최신 13주 예측 설정 |
-| `inputs/` | 준비 스크립트가 채우는 로컬 주간 입력표와 보조자료 |
+| `inputs/` | 2026 시험과 최신 예측에 사용하는 주간 입력표와 보조자료 |
 
 ## 입력 준비
 
-저장소 루트의 기존 보조자료를 재사용합니다. 2026년 주간 입력표 두 개가 있는 폴더를 지정해 패키지의 로컬 `inputs/`를 채우세요. 아래 예시는 기존 독립 보관본을 사용합니다.
-
-```powershell
-cd HEAT_final
-.\prepare-inputs.ps1 -MobilityDirectory 'C:\Users\kaich\Desktop\ts\HEAT_final\inputs'
-```
-
-`inputs/`는 Git에서 제외되므로 다른 작업 폴더에서 실행할 때도 이 준비가 필요합니다.
+기본 입력은 이 패키지의 `inputs/`에 포함됩니다. `submit` 브랜치에서 `HEAT_final/` 폴더 전체를 받으면 아래 명령으로 실행할 수 있습니다. 입력을 교체할 때는 `--input`을 사용하세요. 저장소의 보조자료와 별도 주간 입력표를 다시 모으려면 `prepare-inputs.ps1 -MobilityDirectory <주간 입력표 폴더>`를 사용할 수 있습니다.
 
 ## 실행
 
