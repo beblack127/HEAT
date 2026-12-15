@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PKG = Path(sys.argv[1])
 OUT = ROOT / "src" / "site" / "title_font.css"
 
-chars = set((ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8"))
+chars = set((ROOT / "src" / "site" / "hotplace.html").read_text(encoding="utf-8")) | set((ROOT / "src" / "site" / "build_hotplace.py").read_text(encoding="utf-8"))   # 유형 이름(TYPE_TEXT)도 제목 글꼴로 쓴다
 t = (ROOT / "maps" / "HEAT_system.html").read_text(encoding="utf-8")
 data = json.loads(next(b for a, b in re.findall(r"<script([^>]*)>(.*?)</script>", t, re.S) if 'id="data"' in a))
 for f in data["dongs"]["features"]:

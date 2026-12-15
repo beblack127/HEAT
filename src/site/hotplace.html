@@ -186,7 +186,9 @@ details.help b{color:var(--ink)}
 .tag.hot{background:var(--red);color:var(--on)}
 .tag.em{background:var(--grn);color:var(--on)}
 .tag.ty{border:1.5px solid var(--ink);padding:2px 11px}
-.tydesc{font-size:13px;color:var(--sub);margin:8px 0 0}
+.tydesc{margin:12px 0 0;padding:11px 14px;border-left:4px solid var(--ink);background:var(--wash);border-radius:0 10px 10px 0}
+.tydesc b{display:block;font-family:var(--title);font-weight:400;font-size:17px;line-height:1.2;color:var(--ink)}
+.tydesc p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .big{margin:18px 0 0;padding:0 0 14px;border-bottom:1px solid var(--rule)}
 .big small{display:block;color:var(--sub);font-size:12.5px}
 .big b{font-family:var(--title);font-weight:400;font-size:44px;line-height:1.05;font-variant-numeric:tabular-nums}
@@ -346,7 +348,7 @@ function past(i){   // 그 주까지 13주 실제 평균으로 핫플 순위, 1�
   if (i >= 64) { const el = cs.filter(c => ly[c] > 0 && rec(c).er != null && m[c] >= small);
     el.forEach(c => g[c] = (m[c] / sm) / (ly[c] / sl) - 1);
     el.sort((a, b) => g[b] - g[a]).forEach((c, k) => er[c] = k + 1); }
-  return PS[key] = {m, lr, n: cs.length, g, er, emN: Math.round(Object.keys(er).length * 0.1), hotN: Math.round(cs.length * 0.1)};
+  return PS[key] = {m, ly, lr, n: cs.length, g, er, emN: Math.round(Object.keys(er).length * 0.1), hotN: Math.round(cs.length * 0.1)};
 }
 const win = i => [D.hist.ax[i - 12], addDays(D.hist.ax[i], 6)];
 function cls(c){   // 범례 칸 이름(--r6 등)
@@ -522,7 +524,7 @@ function onSlide(){ const v = +rng.value;
   if (TAB === 'test') { ORG = D.test[v]; T = D.tabs[ORG]; SLI = null; syncBar();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) select(SEL, false, FOUND, true); }); return; }
   SLI = v > END() ? null : v; syncBar();
-  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) redrawChart(); }); }
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { redraw(); if (SEL) select(SEL, false, FOUND, true); }); }
 rng.addEventListener('input', () => { stopPlay(); onSlide(); });
 function stopPlay(){ clearInterval(timer); timer = 0; tplay.classList.remove('on'); tplay.setAttribute('aria-label', '자동으로 넘기기'); tplay.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>'; }
 tplay.addEventListener('click', () => {
@@ -644,32 +646,43 @@ function detailHTML(c, found){
   if (found && found.d[0] === c && found.k !== '행정동') {
     const others = found.d.slice(1).filter(x => INFO[x]);
     h += `<p class="found">‘${esc(found.n)}’(으)로 찾았어요.${others.length ? ' 함께 걸친 동: ' + others.map(x => `<button data-go="${x}">${esc(INFO[x].dong_name)}</button>`).join('') : ''}</p>`; }
-  const tags = (isHot(r) ? `<span class="tag hot"><i></i>핫플, 서울 ${r.lr}위</span>` : '') + (isEm(r) ? `<span class="tag em"><i></i>뜨는 곳, 서울 ${r.er}위</span>` : '') + (ty[1] ? `<span class="tag ty">${ty[0]}</span>` : '');
+  // 시간 막대가 과거에 있으면 그때 13주 실제로 보여 준다
+  const PV = atFc() ? null : past(SLI);
+  const pHot = PV && PV.lr[c] != null && PV.lr[c] <= PV.hotN, pEm = PV && PV.er[c] != null && PV.er[c] <= PV.emN;
+  const tags = PV
+    ? (pHot ? `<span class="tag hot"><i></i>핫플, 서울 ${PV.lr[c]}위</span>` : '') + (pEm ? `<span class="tag em"><i></i>뜨는 곳, 서울 ${PV.er[c]}위</span>` : '')
+    : (isHot(r) ? `<span class="tag hot"><i></i>핫플, 서울 ${r.lr}위</span>` : '') + (isEm(r) ? `<span class="tag em"><i></i>뜨는 곳, 서울 ${r.er}위</span>` : '');
   if (tags) h += `<div class="tags">${tags}</div>`;
-  if (ty[1]) h += `<p class="tydesc">${ty[1]}</p>`;
+  if (ty[1]) h += `<div class="tydesc"><b>${ty[0]}</b><p>${ty[1]}</p></div>`;
   h += `<div class="dgrid"><div class="ca">`;
-  h += `<div class="big"><small>${T.has_actual ? '그때 예측한 13주 하루 평균 방문' : '다음 13주 하루 평균 방문'}</small><b>${fmtn(m13)}<em>건</em></b><span>10번 중 8번은 ${fmtn(mean(r.lo))}건에서 ${fmtn(mean(r.hi))}건 사이</span></div>`;
+  if (PV) {
+    const [wa, wb] = win(SLI), pm = PV.m[c], pl = PV.ly[c], ne = Object.keys(PV.er).length;
+    h += `<div class="big past"><small>${ymd(wa)} ~ ${ymd(wb)} 실제 하루 평균 방문</small><b>${pm != null ? fmtn(pm) : '–'}<em>건</em></b></div>`;
+    h += `<div class="stats"><div><small>작년 같은 때보다</small><b class="${pm && pl && pm / pl - 1 > 0.03 ? 'up' : ''}">${pm && pl ? fmtp(pm / pl - 1) : '–'}</b><span>${pl ? '그때 13주 실제' : '1년 전 자료가 없어요'}</span></div>`
+      + `<div><small>방문 순위</small><b>${PV.lr[c] != null ? PV.lr[c] + '위' : '–'}</b><span>서울 ${PV.n}개 동 중</span></div>`
+      + `<div><small>뜨는 곳 순위</small>${PV.er[c] != null ? `<b class="${pEm ? 'grn' : ''}">${PV.er[c]}위</b><span>${ne}개 동 중</span>` : `<b>–</b><span>${SLI < 64 ? '1년 전 자료가 없어요' : '판정 안 함'}</span>`}</div></div>`;
+  } else {
+  h += `<div class="big"><small>${T.has_actual ? '그때 예측한 13주 하루 평균 방문' : '다음 13주 하루 평균 방문'}</small><b>${fmtn(m13)}<em>건</em></b></div>`;
   h += `<div class="stats"><div><small>작년 같은 때보다</small><b class="${vsLy > 0.03 ? 'up' : ''}">${fmtp(vsLy)}</b><span>최근 13주보다 ${fmtp(vsRec)}</span></div>`
     + `<div><small>방문 순위</small><b>${r.lr}위</b><span>서울 ${nDong()}개 동 중</span></div>`
     + `<div><small>뜨는 곳 순위</small>${r.er != null ? `<b class="${isEm(r) ? 'grn' : ''}">${r.er}위</b><span>${r.eof}개 동 중</span>`
         : `<b>–</b><span>${r.eskip === 'small' ? '방문이 적어 판정 안 함' : r.eskip === 'nodata' ? '1년 전 비교 자료가 없어 계산 안 함' : '자료 집계가 바뀌어 판정 안 함'}</span>`}</div></div>`;
   if (r.a) { const am = mean(r.a), inR = am >= mean(r.lo) && am <= mean(r.hi);
     h += `<div class="check">실제 결과는 하루 평균 <b>${fmtn(am)}건</b>이었어요. 예측보다 ${fmtp(am / m13 - 1)}, ${inR ? '범위 안' : '범위 밖'}이에요. 방문 <b>${r.ar}위</b>${r.ar <= T.hot_n ? '로 핫플 ✓' : ''}${r.ea ? `, 뜨는 곳 <b>${r.ea[0]}위</b>${r.ea[1] ? ' ✓' : ''}` : ''}.</div>`; }
-  if (r.warn) h += `<div class="warn">예측이 자주 빗나간 동이에요. 범위를 넉넉히 보세요.</div>`;
   if (r.lvsrc === 'ridge') h += `<div class="warn">이 동은 방문 수 모델의 대상이 아니라 뜨는 곳 모델(ridge)의 예측으로 그렸어요.</div>`;
+  }
   h += '</div><div class="cb">';
   h += `<div class="sec"><div class="sechead"><h3>주별 하루 평균 방문</h3><div class="span" id="span"><button data-v="1y" class="${FULL ? '' : 'on'}">최근 1년</button><button data-v="all" class="${FULL ? 'on' : ''}">2023년부터</button></div></div><div class="keys"><span><i style="background:var(--hist)"></i>지난 값</span><span><i style="background:var(--red)"></i>예측</span><span><i style="background:var(--band);height:8px;opacity:.3"></i>범위</span>${r.a ? '<span><i style="background:var(--ink)"></i>실제(점선)</span>' : ''}${Object.keys(T.hol).length ? '<span><i style="background:var(--hol);height:8px"></i>명절</span>' : ''}${r.ev ? `<span><span style="color:var(--ev)">▼</span> 행사</span>` : ''}<span><i style="background:var(--fixc);height:8px"></i>보정 구간</span></div><div id="chartbox"></div></div></div><div class="cc">`;
   const evs = groupEvents(r.ev || []), hol = Object.entries(T.hol).filter(([w]) => T.fw.includes(w));
-  h += '<div class="sec"><h3>예정된 일</h3>';
+  if (!PV) { h += '<div class="sec"><h3>예정된 일</h3>';
   if (evs.length || hol.length) {
-    h += '<ul class="ev">' + hol.map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x] || x).join(', ')} 연휴<em>작년 명절 주에 맞춰 예측했어요.</em></span></li>`).join('')
+    h += '<ul class="ev">' + hol.map(([w, ns]) => `<li><span>${md(w)} 주</span><span>${ns.map(x => HOL[x] || x).join(', ')} 연휴</span></li>`).join('')
       + evs.slice(0, 8).map(e => e.many && e.d.length > 3
           ? `<li><span>${e.d.length}일</span><span>${esc(e.n)}<em>${md(e.d[0])}부터 ${md(e.d[e.d.length - 1])}까지, 경기 날 방문이 보통 평소의 ${e.lo}~${e.hi}배</em></span></li>`
           : `<li><span>${dates(e.d)}</span><span>${esc(e.n)}<em>행사 날 방문이 보통 평소의 ${e.lo}~${e.hi}배</em></span></li>`).join('') + '</ul>';
     if (evs.length > 8) h += `<p class="note">외 행사 ${evs.length - 8}건</p>`;
-    if (evs.length) h += '<p class="note">이 시점에 이미 발표된 행사만 적었어요. 배수는 비슷한 규모 행사의 과거 반응이고, 일정은 바뀔 수 있어요. 행사 하루는 13주 평균에는 크게 영향을 주지 않아요.</p>';
   } else h += '<p class="none">이 기간에 미리 알려진 큰 행사나 명절이 없어요.</p>';
-  h += '</div>';
+  h += '</div>'; }
   h += '</div><div class="cd">';
   const nr = [['역', n.st], ['상권', n.gw], ['동네', n.bj], ['명소', n.lm]].filter(x => x[1].length);
   if (nr.length) h += '<div class="sec"><h3>이 동에 있는 곳</h3><div class="near">' + nr.map(([k, xs]) => `<div><span>${k}</span><span>${xs.map(esc).join(', ')}</span></div>`).join('') + '</div></div>';
