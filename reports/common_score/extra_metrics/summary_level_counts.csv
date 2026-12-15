@@ -1,0 +1,6 @@
+mode,candidate,n_entry,n_exit,n_entry_boundary,n_sched_cells
+fill_lastyear,baseline_v2,119,119,68,23746
+fill_lastyear,gate x=0.40,119,119,68,23746
+fill_lastyear,last_year,119,119,68,23746
+fill_lastyear,persistence,119,119,68,23746
+fill_lastyear,ridge v2_final,119,119,68,23746
