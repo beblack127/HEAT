@@ -1,0 +1,9 @@
+mode: test
+target: inputs/target_2023_2026_s4.csv
+reference_dir: inputs/reference
+data_end: "2026-10-25"
+origins: ["2026-01-04", "2026-07-26"]
+horizon: 13
+release_mode: fill_lastyear
+level_lambda: 4
+gate_threshold: 0.40
