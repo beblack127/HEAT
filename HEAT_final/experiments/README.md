@@ -9,7 +9,7 @@
 | 작년 같은 주, ARIMA, 푸리에, 외부 입력 | 중간 실험에서 보정된 작년 같은 주와 ARIMA·푸리에를 섞은 모델의 4개 시점 WAPE는 11.8%였다. 같은 평가에서 작년 같은 주는 13.9%였다. 검색량·지하철·음식점 개폐업을 추가한 조합에서는 일관된 개선을 확인하기 어려웠다. | [초기 실험 정리](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/gt_midterm/10_%EC%8B%A4%ED%97%98_%EC%B6%9C%EC%B2%98%EB%B3%84_%EC%A0%95%EB%A6%AC.md) |
 | Ridge와 작년 같은 주 예측의 결합 | 공통 평가에서 떠오름 P@10은 Ridge 결합 63.1%, 기존 blend 58.9%였다. 방문 수준에서는 Ridge가 교체 기준을 충족하지 않아 `baseline_v2`를 기준으로 유지했다. | [Ridge 비교](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/ml_common/REPORT_2026-11-30.md) |
 | 공개 시차를 반영한 재평가 | 예측 시점에 공개된 생활이동만 관측값으로 사용하고 빈 주를 전년 비율로 채웠다. 떠오름 P@10은 Ridge 54.2%, blend 51.7%였다. 이후 최종 시험에도 공개 시차를 적용했다. | [공개 시차 보고서](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/release_lag/REPORT_2026-12-04.md) |
-| 딥러닝 대안 | 순위 손실 모델과 이웃 동 그래프 모델은 떠오름에서 Ridge를 교체할 기준을 충족하지 못했다. | [딥러닝 비교](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/dl_v2/REPORT_2026-12-03.md) |
+| 딥러닝 대안 | 순위 손실 모델과 이웃 동 그래프 모델은 떠오름에서 Ridge를 교체할 기준을 충족하지 못했다. 공개 시차를 반영한 재평가에서 Ridge와 MLP를 평균한 DL v2의 떠오름 P@10은 56.3%로 Ridge 54.2%보다 높았지만, 기존 blend와 비교한 13주 묶음 조건(2승 3패)을 충족하지 못해 채택하지 않았다. | [시차 반영 DL v2](https://github.com/beblack127/HEAT/blob/bed660e/reports/dl_lag/REPORT_2026-12-05.md) · [딥러닝 비교](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/dl_v2/REPORT_2026-12-03.md) |
 | 결합 비율, 변화점 보정, 동 유형별 모델 배정 | Ridge의 50:50 결합과 최근 13주 창을 유지했다. 변화점 보정을 적용한 `ref_adjust`와 `v2_ly+gate`, 동 유형별 배정을 최종 시험의 도전자로 올렸다. 유형별 배정 B안은 개발 결과를 바탕으로 고른 설정이다. | [결합·변화점 실험](https://github.com/beblack127/HEAT/blob/92dea5f66876cfc8fe95874c45a9c3c38266776f/reports/shift/REPORT_2026-12-06.md) · [유형별 비교](https://github.com/beblack127/HEAT/tree/669f01a5243813db6b72fb467d029b0590f300a7/reports/types_exp4) |
 
 개발 실험은 2025년까지의 자료로 진행했다. 초기 실험과 공통 평가의 시점과 지표는 각 보고서에 기록돼 있다. 아래 표는 별도로 고정한 2026년 최종 시험 결과다.
@@ -23,7 +23,11 @@
 | 떠오름 · P@10 ↑ | `ridge v2_final` **62.59%** | `ref_adjust` 63.35%, 유형별 배정 64.10% | **Ridge 유지.** 두 도전자의 개선 폭이 2%p에 못 미쳤고 부트스트랩 기준 0.95도 충족하지 못했다. |
 | 방문 수준 · e13 ↓ | `baseline_v2` **9.10%** | `v2_ly+gate` 8.58%, 유형별 배정 9.04% | **`v2_ly+gate` 채택.** 두 도전자가 교체 기준을 충족했고, `v2_ly+gate`의 개선 폭이 가장 컸다. |
 
-`v2_ly+gate`는 기존 대표보다 30개 중 26개 시점에서 오차가 낮았다. 평균 개선 폭은 0.52%p였고 95% 부트스트랩 구간은 0.29~0.78%p였다. 후보별 보조 지표와 시점별 점수는 함께 제공한다. [전체 집계](final-test-2026/summary.json) · [떠오름 시점별 점수](final-test-2026/emerging_by_origin.csv) · [방문 수준 시점별 점수](final-test-2026/level_by_origin.csv)
+`v2_ly+gate`는 기존 대표보다 30개 중 26개 시점에서 오차가 낮았다. 평균 개선 폭은 0.52%p였고 95% 부트스트랩 구간은 0.29~0.78%p였다.
+
+다만 단순 기준선인 작년 같은 주(7.12%)와 Ridge(7.58%)의 방문 수준 오차가 최종 수준 모델(8.58%)보다 낮았다. 작년 같은 주는 30개 중 18개 시점에서 최종 모델보다 오차가 작았다. 최종 모델은 사전에 정한 규칙대로 기존 대표 `baseline_v2`와 비교해 선정했으며, 이 결과를 본 뒤 판정을 바꾸지 않았다.
+
+후보별 보조 지표와 시점별 점수는 함께 제공한다. [전체 집계](final-test-2026/summary.json) · [떠오름 시점별 점수](final-test-2026/emerging_by_origin.csv) · [방문 수준 시점별 점수](final-test-2026/level_by_origin.csv)
 
 ## 오류 사례와 한계
 
